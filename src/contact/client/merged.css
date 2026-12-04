@@ -69,7 +69,7 @@
 .contact-preview .local-page .contact-channels h2 { margin-bottom: 20px; }
 .contact-preview .contact-card-list {
   display: grid;
-  grid-template-rows: auto minmax(min-content, 1fr);
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
   gap: 24px;
   min-width: 0;
 }
@@ -102,15 +102,39 @@
 .contact-preview .local-page .wechat-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 24px;
-  padding-block: 32px;
+  align-items: stretch;
+  gap: 20px;
 }
+.contact-preview .local-page .wechat-card .qr-link { align-self: center; }
+.contact-preview .local-page .wechat-card .wechat-id {
+  margin: 0;
+  text-align: center;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.contact-preview .social-links { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.contact-preview .social-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  text-decoration: none;
+}
+.contact-preview .social-links a:hover { border-color: var(--blue); color: var(--blue); }
+.contact-preview .social-links a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.contact-preview .social-links .brand-icon { width: 18px; height: 18px; flex: none; fill: currentColor; }
+.contact-preview .social-links .social-name { font-weight: 650; }
+.contact-preview .social-links .social-arrow { margin-left: auto; color: var(--muted); }
 .contact-preview .local-page .wechat-card .qr-link { flex: none; }
 .contact-preview .local-page .wechat-card .qr-link img {
-  width: 260px;
+  width: 200px;
   max-width: 100%;
   height: auto;
 }
@@ -178,6 +202,7 @@
   .contact-preview .local-page .contact-content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   .contact-preview .local-page .contact-channels { grid-column: 1 / -1; }
   .contact-preview .contact-card-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; align-items: stretch; }
+  .contact-preview .local-page .social-card { grid-column: 1 / -1; }
 }
 @media (width <= 720px) {
   .contact-preview .local-page .contact-content,

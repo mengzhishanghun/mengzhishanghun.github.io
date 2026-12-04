@@ -1025,9 +1025,9 @@
     },
     {
       "path": "assets/site-ui/contact-merged.css",
-      "size": 6002,
-      "gitBlob": "864da1bb0cbab8387c771de82d720ec44a7680d3",
-      "sha256": "9a3a7d6599c1896d3943cf2437b7ad5e1ce93ab614835c52dc8b38858081a98a",
+      "size": 7298,
+      "gitBlob": "7b96855280eccb182fbd3796c5fc588c5b9ea114",
+      "sha256": "a9d7f428340c17fdd9cee62c3b99ccf325944a47bd1e3b49fb7530fb0cf725b2",
       "target": "both"
     },
     {
@@ -5925,9 +5925,9 @@
     },
     {
       "path": "en/contact/index.html",
-      "size": 43318,
-      "gitBlob": "0b1dcd77c9a1d0748f2c4a766386417c4bd6c58b",
-      "sha256": "19244c46e225d07df07952eeaa8d1bcd511bd2bbb0df9fa6b32fa6ccfd7b7afb",
+      "size": 46505,
+      "gitBlob": "95c9cbb2137ea7c1b1abda0c3f96f90682d87d06",
+      "sha256": "2240533f5c359e9c8e2551e77b139cebf4dedd76bb15a7b21286e06fcf355cd4",
       "target": "both"
     },
     {
@@ -6185,8 +6185,8 @@
     {
       "path": "en/support/index.html",
       "size": 41723,
-      "gitBlob": "8cf4b7d109063aaa2aa7f55c122e49209952bbe1",
-      "sha256": "5185647bd70bb1934e49a8b0058862b012416b867ae8e6f5951c949d88e0810b",
+      "gitBlob": "03c5030be40bcaf3be244ef86d403998afaedb95",
+      "sha256": "a57b91ab905c8738f9f1d217961c9863a4991bcd7b854d9389b85740e58e881d",
       "target": "both"
     },
     {
@@ -13674,9 +13674,9 @@
     },
     {
       "path": "zh/contact/index.html",
-      "size": 42644,
-      "gitBlob": "fafd0179f24e47bffbd7fefd8f71f1362fa32f62",
-      "sha256": "4ac1e02578049f929caeb6335782299336cbff66b870fd063b4252a5fab7c079",
+      "size": 45827,
+      "gitBlob": "86ab0a0666bb5e63eed96abc4f8eb18e0be138d7",
+      "sha256": "b1588c2fe40841293143994b177bb7935a96887ccd7598b4d30b007d35cffa8a",
       "target": "both"
     },
     {
@@ -13934,8 +13934,8 @@
     {
       "path": "zh/support/index.html",
       "size": 41154,
-      "gitBlob": "664aa6d3327b0c509941193d83657f158e1a9da0",
-      "sha256": "628f27f71bd6215d94e846487e6aac6c0e57e8ecca1a4500138d5c8dda1e6871",
+      "gitBlob": "87238b2b09a4a963e5c564709e6990385cbeadc5",
+      "sha256": "f15d4e80e8237c0940c3d6b953bdc19dc022ef7608078d0e2189eee12c60978b",
       "target": "both"
     },
     {

@@ -71,3 +71,12 @@ mzsh.me@icloud.com
 ### 个人微信
 
 [![小毛的个人微信二维码](/media-occurrence/page%3Acontact%3Amedia%3A2)](/assets/contact/wechat-personal-qr.webp)
+
+微信号：mengzhishanghun
+
+### 其他联系方式
+
+- [B站](https://space.bilibili.com/189167598)
+- [小红书](https://www.xiaohongshu.com/user/profile/5fdc77320000000001005771)
+- [GitHub](https://github.com/mengzhishanghun)
+- [X](https://x.com/mengzhishanghun)

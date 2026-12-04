@@ -4519,6 +4519,10 @@ shellSlots:
     contact.emailTitle: "Email"
     contact.email: "mzsh.me@icloud.com"
     contact.wechat: "Personal WeChat"
+    contact.wechatId: "mengzhishanghun"
+    contact.bilibili: "Bilibili"
+    contact.xiaohongshu: "Xiaohongshu (RedNote)"
+    contact.socialTitle: "Other channels"
     contact.projects.1.title: "UE projects and interactive applications"
     contact.projects.1.description: "Gameplay features and prototypes, 3D interaction, simulation, digital twins and VR projects."
     contact.projects.2.title: "Digital humans and AI integration"
@@ -8576,7 +8580,7 @@ engagementLabels:
   manual: Select and copy the link below.
   manualLabel: Share link (select and copy)
 translationKey: site-copy
-sourceHash: a11d845769be5437bc6cc1b1052fc798dd6dbe5bf1128e1740f312e5c32adadb
+sourceHash: 8d5053cff2a10b08e7ff7d9d45f6aaf3a10ee618362a16db2a9376b703b51b42
 translationStatus: translated
 generatedBodyHash: 56270112c732db46770efbd0a329d6681de550086616c09cfe9aa271c843e409
 workLabels:

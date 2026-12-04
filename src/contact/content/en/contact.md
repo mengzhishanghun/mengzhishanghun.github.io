@@ -8,9 +8,9 @@ websiteRoute: /contact/
 template: contact/index.html
 lang: en
 translationKey: contact
-sourceHash: b00456ceb12afad047c7697ee3ed6aeb53359ed7dd686715bdb74f8af1a023b5
+sourceHash: c37a991809a9e54478596a77e72c66bb33874bf2d998edea1ce1ca98a7aec4fd
 translationStatus: translated
-generatedBodyHash: 3f905c670ebba4f820adabe764c3f74c18eaf21be1987b97e6b10bfc333f0184
+generatedBodyHash: 4b7c4bb93e5f2b6a1d006aafd134589f3a6c85550d11a0624b0cdf433c695544
 ---
 
 ![](/media-occurrence/page%3Acontact%3Amedia%3A1)
@@ -74,3 +74,12 @@ mzsh.me@icloud.com
 ### Personal WeChat
 
 [![Xiao Mao's personal WeChat QR code](/media-occurrence/page%3Acontact%3Amedia%3A2)](/assets/contact/wechat-personal-qr.webp)
+
+WeChat ID: mengzhishanghun
+
+### Other channels
+
+- [Bilibili](https://space.bilibili.com/189167598)
+- [Xiaohongshu (RedNote)](https://www.xiaohongshu.com/user/profile/5fdc77320000000001005771)
+- [GitHub](https://github.com/mengzhishanghun)
+- [X](https://x.com/mengzhishanghun)
