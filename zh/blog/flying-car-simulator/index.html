@@ -49,7 +49,7 @@
 <p>角度、速度和角速度的增益项也分别设置。目前这些配置使用比例项 P，I、D 为零，采用的是比例控制参数；不能仅凭参数结构就称其为经过完整调校的 PID 飞控。</p>
 <h2 id="版本适配与联动范围">版本适配与联动范围</h2>
 <p>我处理了 AirSim 在 UE 5.6 下的接口和初始化适配。相机方面停用了 CameraDirector 的初始化，减少它与项目相机管理之间的竞争；飞行控制、观察视角和相机归属分别处理，避免把镜头变化误判为飞行器运动异常。</p>
-<p>项目还涉及六轴联动测试、VR 与相机配置精简，平台侧的软件处理见<a href="/zh/cases/six-dof-motion-platform/">六自由度运动平台案例</a>。这些工作对应具体接入与调整，完整 VR 体验、飞行动力学精度和设备响应仍需结合所用模型与运行环境测试。</p>
+<p>项目还涉及六轴联动测试、VR 与相机配置精简，平台侧的软件处理见<a href="/zh/cases/motion-platform-filming/">六自由度运动平台案例</a>。这些工作对应具体接入与调整，完整 VR 体验、飞行动力学精度和设备响应仍需结合所用模型与运行环境测试。</p>
 <h2 id="项目展示">项目展示</h2>
 <p><a href="/zh/cases/flight-simulation/">飞行仿真</a></p></div></article></div></mzsh-reading></section></div></main><footer data-astro-transition-persist="site-footer" class="site-footer"><div class="shell legal-footer"><span>© MZSH</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026011728号-2</a><a class="police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="20" height="20" loading="lazy" decoding="async">晋公网安备14082502000144号</a></div></footer></div><script>
   if (!document.documentElement.dataset.siteChromeBound) {
