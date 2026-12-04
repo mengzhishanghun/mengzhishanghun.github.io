@@ -23,7 +23,7 @@ lang: en
 translationKey: plugin-release-workflow
 date: 2026-10-29
 publishedAt: 2026-10-29
-sourceHash: "887f1b524afb662f838d54531248e1196bd7fe7cfc5e06d34b57230e42ff607c"
+sourceHash: "829cbafbd9891bbc5965ee1e9fdff28b453f171adeb84a83ab615758609b5e8a"
 translationStatus: translated
 generatedBodyHash: 69b6a760a47fb516eae38e794791ea3175d0ccd15f7194f34ad9bf70acd72f96
 ---

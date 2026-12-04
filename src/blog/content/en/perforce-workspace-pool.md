@@ -21,9 +21,9 @@ coverAlt: "Managing Perforce branch workspaces and local caches cover"
 websiteCoverUrl: "/media/covers/blog/perforce-workspace-pool-20261101.webp"
 date: 2026-10-29
 publishedAt: 2026-10-29
-sourceHash: "92465b6cfb0786e26d7b2bd687fee38a49b5f936ffde6cba0764b1e87f2573ef"
+sourceHash: "5a52707390cf7313c79898dc77db606c3b5eba547d8ed5cc4af8746bf03fbab4"
 translationStatus: translated
-generatedBodyHash: 561ee435092a237b75595ecfa6614e1156d3d9ca87206f80ffd7fb95ec53fd28
+generatedBodyHash: a658bd66aa57ca6bcd735ff34ac02a4de9eddce851342187ecd36ee3726691cd
 ---
 
 ## Background and constraints
@@ -55,5 +55,5 @@ Normal cleanup can delete extra local files that are not ignored; offline mode c
 ## Related content
 
 - [P4StreamSwitcher work](/en/works/p4-stream-switcher/)
-- [Usage guide](/en/docs/tools/p4-stream-switcher/)
+- [Usage guide](/en/works/p4-stream-switcher/docs/normal-switch/)
 - [Python stream switching blog](/en/blog/python-perforce-stream-switch-safety/)

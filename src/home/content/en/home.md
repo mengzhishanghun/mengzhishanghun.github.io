@@ -8,9 +8,9 @@ websiteRoute: /
 template: index.html
 lang: en
 translationKey: home
-sourceHash: eeef856f40a6701a7fdc0b96414e2ac14f58e7e28e22866691927fe61c5984da
+sourceHash: 6165da0015bbc451f7fc9121c731a27072ff3481fe28ba569be1f72c6a2b8337
 translationStatus: translated
-generatedBodyHash: 2e14b59b06e4369cc58aaae844b4ffbf7ac29c6263f97e1c5672ba6351eae829
+generatedBodyHash: 1ca8c65d6825dd8daa716589185c6d24233db047c13d9cd5956e0a5835b4a0c3
 ---
 
 # Complexity can be encapsulated;
@@ -28,13 +28,13 @@ This website is where I share my plugins, tools, and games, present projects I h
 
 [View All](/works/)
 
-### [MCPBlueprint](/works/mcp-blueprint/)
+### [MCPBlueprint](/works/mcpblueprint/)
 
 AI blueprint editing and compile feedback
 
 Let AI inspect and edit blueprint graphs, variables, functions and components, with reference checks, compile diagnostics and explicit saving.
 
-[View Details](/works/mcp-blueprint/)
+[View Details](/works/mcpblueprint/)
 
 ![](/media-occurrence/page%3Ahome%3Amedia%3A2)
 

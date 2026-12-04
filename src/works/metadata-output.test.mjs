@@ -53,7 +53,7 @@ test('developing work pages and their legacy routes are absent while tutorials s
   const routes=[...entry.legacyRoutes,...['zh','en'].map(lang=>'/'+lang+'/works/'+entry.slug+'/'),...(manifest.redirects||[]).filter(a=>a.id===entry.id).map(a=>a.route)];
   for(const route of routes){assert.equal(fs.existsSync(path.resolve(root,route.slice(1)+(route.endsWith('/')?'index.html':''))),false,route);assert.equal(sitemap.includes('https://mzsh.me'+route+'<'),false,route);}
  }
- for(const entry of manifest.entries.filter(e=>e.type==='doc'&&e.slug.startsWith('mcp-')))for(const lang of ['zh','en']){
+ for(const entry of manifest.entries.filter(e=>e.type==='doc'&&/^mcp[a-z]+-/.test(e.slug)))for(const lang of ['zh','en']){
   const route=localeRoute(entry,lang);assert.ok(fs.existsSync(path.resolve(process.env.SITE_OUTPUT||'dist/site',route.slice(1),'index.html')),entry.id);
  }
 });

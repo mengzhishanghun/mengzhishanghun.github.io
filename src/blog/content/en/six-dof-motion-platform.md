@@ -19,7 +19,7 @@ lang: en
 translationKey: six-dof-motion-platform
 date: 2026-10-29
 publishedAt: 2026-10-29
-sourceHash: "8c8b646a11531690d2251bc0efc0664f0a80b4236f13ec82f61322b566e0fbad"
+sourceHash: "be47ea622361813c6a3c951d2616d085bbd0a2d91788e2a2d36980b40deb683c"
 translationStatus: translated
 generatedBodyHash: f3f4c599d3ea782093ef75374d9f6bc8a0fdaa9a5dd849a92bb564255884eb7b
 ---

@@ -17,9 +17,9 @@ tags:
   - 开发工具
 productIds:
   - p4-stream-switcher
-coverAlt: "管理 Perforce 分支工作区与本地缓存封面"
-websiteCoverUrl: "/media/covers/blog/perforce-workspace-pool-20261101.webp"
-lang: "zh"
+coverAlt: 管理 Perforce 分支工作区与本地缓存封面
+websiteCoverUrl: /media/covers/blog/perforce-workspace-pool-20261101.webp
+lang: zh
 translationKey: perforce-workspace-pool
 ---
 
@@ -52,5 +52,5 @@ P4StreamSwitcher 面向多项目、多分支的 Perforce 开发环境。工作�
 ## 相关内容
 
 - [P4StreamSwitcher 作品](</zh/works/p4-stream-switcher/>)
-- [使用文档](</zh/docs/tools/p4-stream-switcher/>)
+- [使用文档](</zh/works/p4-stream-switcher/docs/normal-switch/>)
 - [Python 切流工具博客](</zh/blog/python-perforce-stream-switch-safety/>)

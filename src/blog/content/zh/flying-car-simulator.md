@@ -15,9 +15,9 @@ sitePublish: true
 tags:
   - 仿真
   - 交通
-coverAlt: "UE 飞行仿真中的 AirSim 控制适配封面"
-websiteCoverUrl: "/media/covers/blog/flying-car-simulator-20261101.webp"
-lang: "zh"
+coverAlt: UE 飞行仿真中的 AirSim 控制适配封面
+websiteCoverUrl: /media/covers/blog/flying-car-simulator-20261101.webp
+lang: zh
 translationKey: flying-car-simulator
 ---
 
@@ -60,7 +60,7 @@ UE 常用厘米，AirSim 速度接口以米每秒组织数据，两侧交换时�
 
 我处理了 AirSim 在 UE 5.6 下的接口和初始化适配。相机方面停用了 CameraDirector 的初始化，减少它与项目相机管理之间的竞争；飞行控制、观察视角和相机归属分别处理，避免把镜头变化误判为飞行器运动异常。
 
-项目还涉及六轴联动测试、VR 与相机配置精简，平台侧的软件处理见[六自由度运动平台案例](/zh/cases/six-dof-motion-platform/)。这些工作对应具体接入与调整，完整 VR 体验、飞行动力学精度和设备响应仍需结合所用模型与运行环境测试。
+项目还涉及六轴联动测试、VR 与相机配置精简，平台侧的软件处理见[六自由度运动平台案例](/zh/cases/motion-platform-filming/)。这些工作对应具体接入与调整，完整 VR 体验、飞行动力学精度和设备响应仍需结合所用模型与运行环境测试。
 
 ## 项目展示
 

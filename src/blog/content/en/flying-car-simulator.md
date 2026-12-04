@@ -19,9 +19,9 @@ lang: en
 translationKey: flying-car-simulator
 date: 2026-10-29
 publishedAt: 2026-10-29
-sourceHash: "642ea9df6349c6ad66ab6f9e71c6d6d4de266d99b1bcd9770082b54a341da49d"
+sourceHash: "61144fc1b207f293c037b1a70c6b31727ef11743e6326c5bcb4faabde76033bc"
 translationStatus: translated
-generatedBodyHash: 1aa128153b055cc9e01888234ef720e76b1759f8fb5aa2fe5b6a29781c239d11
+generatedBodyHash: 722314f72924a5e126590458ab8cad01ae56653a9f9d1d2ea7138bb70accf839
 ---
 
 ## Flight Input and Scene Updates
@@ -63,7 +63,7 @@ Angle, velocity, and angular-rate gains are configured separately. These setting
 
 I adapted AirSim interfaces and initialization for UE 5.6. CameraDirector initialization was disabled to reduce competition with the project's camera management. Flight control, viewing direction, and camera ownership are handled separately so a camera change is less likely to be mistaken for abnormal vehicle motion.
 
-The project also involved six-axis integration tests, VR, and a simpler camera configuration. See the [six-DOF platform case](/en/cases/six-dof-motion-platform/) for the platform-side software work. These tasks cover specific integrations and adjustments. The complete VR experience, flight-dynamics accuracy, and device response still require testing with the chosen model and runtime environment.
+The project also involved six-axis integration tests, VR, and a simpler camera configuration. See the [six-DOF platform case](/en/cases/motion-platform-filming/) for the platform-side software work. These tasks cover specific integrations and adjustments. The complete VR experience, flight-dynamics accuracy, and device response still require testing with the chosen model and runtime environment.
 
 ## Project overview
 
