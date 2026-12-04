@@ -42,10 +42,10 @@ test('shared navigation reaches distinct contact and support pages in both langu
     for(const route of ['', 'works/','cases/','blog/','contact/','support/']) {
       const doc=page(locale+'/'+route),nav=find(doc,n=>attrs(n).id==='main-navigation')[0];
       const links=find(nav,n=>n.tagName==='a');
-      assert.deepEqual(links.map(n=>attrs(n).href),['','works/','cases/','blog/','contact/','support/'].map(p=>'/'+locale+'/'+p));
+      assert.deepEqual(links.map(n=>attrs(n).href),['','cases/','works/','blog/','contact/','support/'].map(p=>'/'+locale+'/'+p));
       assert.equal(links.filter(n=>attrs(n)['aria-current']==='page').length,1);
       assert.equal(attrs(links.find(n=>attrs(n)['aria-current']==='page')).href,'/'+locale+'/'+route);
-      if(locale==='zh')assert.deepEqual(links.map(text),['首页','作品展示','项目案例','个人博客','联系合作','支持创作']);
+      if(locale==='zh')assert.deepEqual(links.map(text),['首页','案例','作品','博客','联系','赞赏']);
       const actions=find(doc,n=>(attrs(n).class || '').split(/\s+/).includes('header-actions'))[0];
       assert.equal(find(actions,n=>n.tagName==='a').length,0);
       assert.equal(find(actions,n=>attrs(n)['data-site-language-select']!==undefined).length,1);

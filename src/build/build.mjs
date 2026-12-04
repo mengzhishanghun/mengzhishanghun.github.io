@@ -227,7 +227,7 @@ export async function renderBody(entry,locale,processor,site) {
       for (const child of node.children || []) visit(child);
     }; visit(tree);
   };
-  const markdown = await createMarkdownProcessor({syntaxHighlight:entry.type==='blog'?'shiki':false,shikiConfig:{theme:'github-dark'},remarkPlugins:[mediaPlugin],rehypePlugins:entry.type==='blog'?[]:[rehypeExpressiveCode]});
+  const markdown = await createMarkdownProcessor({syntaxHighlight:entry.type==='blog'?'shiki':false,shikiConfig:{theme:'github-dark'},remarkPlugins:[mediaPlugin],rehypePlugins:entry.type==='blog'?[]:[[rehypeExpressiveCode,{themes:['github-dark','github-light'],useDarkModeMediaQuery:false,themeCssSelector:theme=>`[data-theme='${theme.type}']`}]]});
   let body = entry.original?source.body:withoutSourceAttribution(source);
   if(!entry.original&&!entry.docPage)body=body.replace(/^\s*# [^\n]+\n/,'');
   if(entry.type==='page' && entry.slug==='not-found')body=source.body.trim().split(/\n\s*\n/).at(-1);
@@ -440,6 +440,7 @@ function completeHTML(html,entry,locale,entries,labels,anchors,scriptSlots,dict,
     if (node.tagName==='head') {
       if(contentIndex||entry.id==='page:home')edits.push([loc.endTag.startOffset,loc.endTag.startOffset,'<link rel="stylesheet" href="/assets/site-ui/content-index.css">']);
       edits.push([loc.startTag.endOffset,loc.startTag.endOffset,`<script>window.SiteCopy=${safeJSON(scriptSlots || {})};window.SiteLanguageCode=${safeJSON(locale)};window.SitePrimaryCode=${safeJSON(config.primary)}</script>`]);
+      edits.push([loc.endTag.startOffset,loc.endTag.startOffset,'<link rel="stylesheet" href="/assets/site-ui/site-design.css'+(resourceVersions?.has('/assets/site-ui/site-design.css')?'?v='+resourceVersions.get('/assets/site-ui/site-design.css'):'')+'"><script defer src="/assets/site-ui/site-design.js'+(resourceVersions?.has('/assets/site-ui/site-design.js')?'?v='+resourceVersions.get('/assets/site-ui/site-design.js'):'')+'"></script>']);
       edits.push([loc.endTag.startOffset,loc.endTag.startOffset,`<link rel="stylesheet" href="/assets/site-ui/language-switch.css">`+config.languages.map(({code:l})=>`<link rel="alternate" hreflang="${l}" href="https://mzsh.me${urls[l]}">`).join('')]);
       if(article)edits.push([loc.endTag.startOffset,loc.endTag.startOffset,'<link rel="stylesheet" href="/assets/site-ui/engagement.css'+(resourceVersions?.has('/assets/site-ui/engagement.css')?'?v='+resourceVersions.get('/assets/site-ui/engagement.css'):'')+'"><script defer src="/assets/site-ui/engagement.js'+(resourceVersions?.has('/assets/site-ui/engagement.js')?'?v='+resourceVersions.get('/assets/site-ui/engagement.js'):'')+'"></script>']);
     }
@@ -490,7 +491,12 @@ function completeHTML(html,entry,locale,entries,labels,anchors,scriptSlots,dict,
   if (actions!==1) throw new Error('header-actions不是唯一: '+entry.id);
   if(article && engagementBodies!==1)throw new Error('文章互动正文容器不是唯一: '+entry.id);
   if(article && engagementSlots!==1)throw new Error('文章互动侧栏插槽不是唯一: '+entry.id);
-  return applyEdits(html,edits);
+  return mainNavigation(applyEdits(html,edits));
+}
+// 主导航：中文栏目名缩成两个字，案例排在作品前面（按重要程度）
+const shortNavigation={'作品展示':'作品','项目案例':'案例','个人博客':'博客','联系合作':'联系','支持创作':'赞赏'};
+export function mainNavigation(html){
+  return html.replace(/<nav id="main-navigation"[\s\S]*?<\/nav>/,nav=>nav.replace(/>(作品展示|项目案例|个人博客|联系合作|支持创作)</g,(_,word)=>'>'+shortNavigation[word]+'<').replace(/(<a [^>]*href="(?:\/[a-z-]+)?\/works\/"[^>]*>[^<]*<\/a>)(<a [^>]*href="(?:\/[a-z-]+)?\/cases\/"[^>]*>[^<]*<\/a>)/,'$2$1'));
 }
 function redirect({pathname,entry,explicitLocale=null,anchors={},config,labels}) {
   const locale=config.languages.find(l=>l.code===(explicitLocale || config.primary));

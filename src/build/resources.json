@@ -1050,6 +1050,46 @@
       "mode": "authored"
     },
     {
+      "source": "src/shared/design/site-design.css",
+      "outputs": [
+        "assets/site-ui/site-design.css"
+      ],
+      "sha256": "8289c98db988a25ca1ab4a364dc5646b63ce12428589971f350851f66b7cb0e1",
+      "mode": "authored"
+    },
+    {
+      "source": "src/shared/design/site-design.js",
+      "outputs": [
+        "assets/site-ui/site-design.js"
+      ],
+      "sha256": "db15a7331339814ae51b70725e993eb70565d93e31cfe38ccfd238864bc23b72",
+      "mode": "authored"
+    },
+    {
+      "source": "src/home/media/hero-reel.mp4",
+      "outputs": [
+        "assets/home/hero-reel.mp4"
+      ],
+      "sha256": "8911c2fba19eaa47a0fcd6cfe206212d0e22812ffac3e3f98c032c4223497b94",
+      "mode": "frozen"
+    },
+    {
+      "source": "src/home/media/hero-reel-m.mp4",
+      "outputs": [
+        "assets/home/hero-reel-m.mp4"
+      ],
+      "sha256": "2abd9c7182cea37855b083443a66c972a726870a5d70deae51c6662d465d112d",
+      "mode": "frozen"
+    },
+    {
+      "source": "src/home/media/hero-reel.jpg",
+      "outputs": [
+        "assets/home/hero-reel.jpg"
+      ],
+      "sha256": "2db3241676e93666fa355df08c04f48d75b521ff6b0ef540135edc54c4eb2004",
+      "mode": "frozen"
+    },
+    {
       "source": "src/contact/client/support-contact.css",
       "outputs": [
         "assets/site-ui/support-contact.css"
