@@ -53,7 +53,7 @@ test('home puts MCPBlueprint first, followed by AIDataAsset and UEQuickStart',()
   assert.equal(panels.length,3);assert.equal(controls.length,3);
   panels.forEach((panel,index)=>{
     const links=[],images=[];walk(panel,node=>{if(node.tagName==='a')links.push(attrs(node).href);if(node.tagName==='img')images.push(attrs(node).src);});
-    assert.ok(links.length>0);const work=manifest.entries.find(entry=>entry.id==='work:'+expected[index]);assert.ok(links.every(link=>link==='/works/'+work.slug+'/'));
+    assert.ok(links.length>0);assert.ok(links.every(link=>link==='/works/'+expected[index]+'/'));
     assert.deepEqual(images,[manifest.entries.find(entry=>entry.id==='work:'+expected[index]).cover.websiteUrl]);
     assert.equal(controls[index]['data-feature-select'],String(index));
     assert.equal(controls[index]['aria-controls'],attrs(panel).id);

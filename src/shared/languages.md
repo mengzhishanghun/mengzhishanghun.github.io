@@ -83,15 +83,15 @@ languages:
       blog:python-excel-column-update: blog/content/zh/python-excel-column-update.md
       blog:python-directory-diff-report: blog/content/zh/python-directory-diff-report.md
       blog:python-perforce-stream-switch-safety: blog/content/zh/python-perforce-stream-switch-safety.md
-      work:mcp-animation: works/content/zh/mcpanimation.md
-      work:mcp-behavior-tree: works/content/zh/mcpbehaviortree.md
-      work:mcp-blueprint: works/content/zh/mcpblueprint.md
-      work:mcp-dev-tools: works/content/zh/mcpdevtools.md
-      work:mcp-level-sequence: works/content/zh/mcplevelsequence.md
-      work:mcp-material: works/content/zh/mcpmaterial.md
-      work:mcp-niagara: works/content/zh/mcpniagara.md
-      work:mcp-umg: works/content/zh/mcpumg.md
-      work:mcp-world-editor: works/content/zh/mcpworldeditor.md
+      work:mcp-animation: works/content/zh/mcp-animation.md
+      work:mcp-behavior-tree: works/content/zh/mcp-behavior-tree.md
+      work:mcp-blueprint: works/content/zh/mcp-blueprint.md
+      work:mcp-dev-tools: works/content/zh/mcp-dev-tools.md
+      work:mcp-level-sequence: works/content/zh/mcp-level-sequence.md
+      work:mcp-material: works/content/zh/mcp-material.md
+      work:mcp-niagara: works/content/zh/mcp-niagara.md
+      work:mcp-umg: works/content/zh/mcp-umg.md
+      work:mcp-world-editor: works/content/zh/mcp-world-editor.md
       work:shaniu: works/content/zh/shaniu.md
       work:p4-stream-switcher: works/content/zh/p4-stream-switcher.md
       blog:ai-digital-human-integration: blog/content/zh/ai-digital-human-integration.md
@@ -153,35 +153,35 @@ languages:
       doc:plugin-manager:enable-disable: docs/content/zh/plugin-manager-enable-disable.md
       doc:plugin-manager:folder-actions: docs/content/zh/plugin-manager-folder-actions.md
       doc:ue-quick-start:open-project: docs/content/zh/ue-quick-start-open-project.md
-      doc:mcpanimation:find-assets: docs/content/zh/mcpanimation-find-assets.md
-      doc:mcpanimation:animation-blueprint: docs/content/zh/mcpanimation-animation-blueprint.md
-      doc:mcpanimation:montage-and-blendspace: docs/content/zh/mcpanimation-montage-and-blendspace.md
-      doc:mcpbehaviortree:connect-and-inspect: docs/content/zh/mcpbehaviortree-connect-and-inspect.md
-      doc:mcpbehaviortree:edit-tree: docs/content/zh/mcpbehaviortree-edit-tree.md
-      doc:mcpblueprint:connect: docs/content/zh/mcpblueprint-connect.md
-      doc:mcpblueprint:graphs: docs/content/zh/mcpblueprint-graphs.md
-      doc:mcpblueprint:members-and-types: docs/content/zh/mcpblueprint-members-and-types.md
-      doc:mcpblueprint:components-and-inheritance: docs/content/zh/mcpblueprint-components-and-inheritance.md
-      doc:mcpdevtools:inspect-editor: docs/content/zh/mcpdevtools-inspect-editor.md
-      doc:mcplevelsequence:connect: docs/content/zh/mcplevelsequence-connect.md
-      doc:mcplevelsequence:edit-sequence: docs/content/zh/mcplevelsequence-edit-sequence.md
-      doc:mcpmaterial:edit-graph: docs/content/zh/mcpmaterial-edit-graph.md
-      doc:mcpmaterial:instance-parameters: docs/content/zh/mcpmaterial-instance-parameters.md
-      doc:mcpniagara:inspect: docs/content/zh/mcpniagara-inspect.md
-      doc:mcpniagara:edit-emitter: docs/content/zh/mcpniagara-edit-emitter.md
-      doc:mcpniagara:parameters-preview: docs/content/zh/mcpniagara-parameters-preview.md
-      doc:mcpumg:connect: docs/content/zh/mcpumg-connect.md
-      doc:mcpumg:layout: docs/content/zh/mcpumg-layout.md
-      doc:mcpumg:components-styles: docs/content/zh/mcpumg-components-styles.md
-      doc:mcpumg:events-navigation-animation: docs/content/zh/mcpumg-events-navigation-animation.md
-      doc:mcpumg:preview-runtime: docs/content/zh/mcpumg-preview-runtime.md
-      doc:mcpumg:batch-migration: docs/content/zh/mcpumg-batch-migration.md
-      doc:mcpworldeditor:connect: docs/content/zh/mcpworldeditor-connect.md
-      doc:mcpworldeditor:maps: docs/content/zh/mcpworldeditor-maps.md
-      doc:mcpworldeditor:actors: docs/content/zh/mcpworldeditor-actors.md
-      doc:mcpworldeditor:streamed-world: docs/content/zh/mcpworldeditor-streamed-world.md
-      doc:mcpworldeditor:landscape: docs/content/zh/mcpworldeditor-landscape.md
-      doc:mcpworldeditor:materials: docs/content/zh/mcpworldeditor-materials.md
+      doc:mcp-animation:find-assets: docs/content/zh/mcp-animation-find-assets.md
+      doc:mcp-animation:animation-blueprint: docs/content/zh/mcp-animation-animation-blueprint.md
+      doc:mcp-animation:montage-and-blendspace: docs/content/zh/mcp-animation-montage-and-blendspace.md
+      doc:mcp-behavior-tree:connect-and-inspect: docs/content/zh/mcp-behavior-tree-connect-and-inspect.md
+      doc:mcp-behavior-tree:edit-tree: docs/content/zh/mcp-behavior-tree-edit-tree.md
+      doc:mcp-blueprint:connect: docs/content/zh/mcp-blueprint-connect.md
+      doc:mcp-blueprint:graphs: docs/content/zh/mcp-blueprint-graphs.md
+      doc:mcp-blueprint:members-and-types: docs/content/zh/mcp-blueprint-members-and-types.md
+      doc:mcp-blueprint:components-and-inheritance: docs/content/zh/mcp-blueprint-components-and-inheritance.md
+      doc:mcp-dev-tools:inspect-editor: docs/content/zh/mcp-dev-tools-inspect-editor.md
+      doc:mcp-level-sequence:connect: docs/content/zh/mcp-level-sequence-connect.md
+      doc:mcp-level-sequence:edit-sequence: docs/content/zh/mcp-level-sequence-edit-sequence.md
+      doc:mcp-material:edit-graph: docs/content/zh/mcp-material-edit-graph.md
+      doc:mcp-material:instance-parameters: docs/content/zh/mcp-material-instance-parameters.md
+      doc:mcp-niagara:inspect: docs/content/zh/mcp-niagara-inspect.md
+      doc:mcp-niagara:edit-emitter: docs/content/zh/mcp-niagara-edit-emitter.md
+      doc:mcp-niagara:parameters-preview: docs/content/zh/mcp-niagara-parameters-preview.md
+      doc:mcp-umg:connect: docs/content/zh/mcp-umg-connect.md
+      doc:mcp-umg:layout: docs/content/zh/mcp-umg-layout.md
+      doc:mcp-umg:components-styles: docs/content/zh/mcp-umg-components-styles.md
+      doc:mcp-umg:events-navigation-animation: docs/content/zh/mcp-umg-events-navigation-animation.md
+      doc:mcp-umg:preview-runtime: docs/content/zh/mcp-umg-preview-runtime.md
+      doc:mcp-umg:batch-migration: docs/content/zh/mcp-umg-batch-migration.md
+      doc:mcp-world-editor:connect: docs/content/zh/mcp-world-editor-connect.md
+      doc:mcp-world-editor:maps: docs/content/zh/mcp-world-editor-maps.md
+      doc:mcp-world-editor:actors: docs/content/zh/mcp-world-editor-actors.md
+      doc:mcp-world-editor:streamed-world: docs/content/zh/mcp-world-editor-streamed-world.md
+      doc:mcp-world-editor:landscape: docs/content/zh/mcp-world-editor-landscape.md
+      doc:mcp-world-editor:materials: docs/content/zh/mcp-world-editor-materials.md
       doc:p4-stream-switcher:normal-switch: docs/content/zh/p4-stream-switcher-normal-switch.md
       doc:p4-stream-switcher:offline-switch: docs/content/zh/p4-stream-switcher-offline-switch.md
       doc:p4-stream-switcher:recycle-workspace: docs/content/zh/p4-stream-switcher-recycle-workspace.md
@@ -213,69 +213,69 @@ languages:
       doc:ue-quick-start:normalize-line-endings: docs/content/zh/ue-quick-start-normalize-line-endings.md
       doc:p4-stream-switcher:install-and-connect: docs/content/zh/p4-stream-switcher-install-and-connect.md
       doc:p4-stream-switcher:workspace-settings: docs/content/zh/p4-stream-switcher-workspace-settings.md
-      doc:mcpumg:image-to-umg: docs/content/zh/mcpumg-image-to-umg.md
-      doc:mcpumg:layout-inspection: docs/content/zh/mcpumg-layout-inspection.md
-      doc:mcpumg:component-extraction: docs/content/zh/mcpumg-component-extraction.md
-      doc:mcpumg:widget-styles: docs/content/zh/mcpumg-widget-styles.md
-      doc:mcpumg:widget-themes: docs/content/zh/mcpumg-widget-themes.md
-      doc:mcpumg:navigation: docs/content/zh/mcpumg-navigation.md
-      doc:mcpumg:animation: docs/content/zh/mcpumg-animation.md
-      doc:mcpumg:commonui: docs/content/zh/mcpumg-commonui.md
-      doc:mcpumg:mvvm: docs/content/zh/mcpumg-mvvm.md
-      doc:mcpumg:runtime-diagnostics: docs/content/zh/mcpumg-runtime-diagnostics.md
-      doc:mcpblueprint:asset-lifecycle: docs/content/zh/mcpblueprint-asset-lifecycle.md
-      doc:mcpblueprint:graph-screenshots: docs/content/zh/mcpblueprint-graph-screenshots.md
-      doc:mcpblueprint:variables: docs/content/zh/mcpblueprint-variables.md
-      doc:mcpblueprint:events-dispatchers: docs/content/zh/mcpblueprint-events-dispatchers.md
-      doc:mcpblueprint:interfaces: docs/content/zh/mcpblueprint-interfaces.md
-      doc:mcpblueprint:user-defined-structs: docs/content/zh/mcpblueprint-user-defined-structs.md
-      doc:mcpblueprint:user-defined-enums: docs/content/zh/mcpblueprint-user-defined-enums.md
-      doc:mcpblueprint:class-defaults: docs/content/zh/mcpblueprint-class-defaults.md
-      doc:mcpblueprint:class-inheritance: docs/content/zh/mcpblueprint-class-inheritance.md
-      doc:mcpworldeditor:save-level-packages: docs/content/zh/mcpworldeditor-save-level-packages.md
-      doc:mcpworldeditor:navigation: docs/content/zh/mcpworldeditor-navigation.md
-      doc:mcpworldeditor:lighting-build: docs/content/zh/mcpworldeditor-lighting-build.md
-      doc:mcpworldeditor:world-settings: docs/content/zh/mcpworldeditor-world-settings.md
-      doc:mcpworldeditor:foliage: docs/content/zh/mcpworldeditor-foliage.md
-      doc:mcpworldeditor:instanced-meshes: docs/content/zh/mcpworldeditor-instanced-meshes.md
-      doc:mcpworldeditor:actor-splines: docs/content/zh/mcpworldeditor-actor-splines.md
-      doc:mcpworldeditor:actor-hierarchy: docs/content/zh/mcpworldeditor-actor-hierarchy.md
-      doc:mcpworldeditor:actor-components: docs/content/zh/mcpworldeditor-actor-components.md
-      doc:mcpworldeditor:streaming-levels: docs/content/zh/mcpworldeditor-streaming-levels.md
-      doc:mcpworldeditor:world-partition-regions: docs/content/zh/mcpworldeditor-world-partition-regions.md
-      doc:mcpworldeditor:level-instances: docs/content/zh/mcpworldeditor-level-instances.md
-      doc:mcpworldeditor:landscape-paint-layers: docs/content/zh/mcpworldeditor-landscape-paint-layers.md
-      doc:mcpworldeditor:landscape-splines: docs/content/zh/mcpworldeditor-landscape-splines.md
-      doc:mcpworldeditor:editor-viewport: docs/content/zh/mcpworldeditor-editor-viewport.md
-      doc:mcpworldeditor:editor-pie: docs/content/zh/mcpworldeditor-editor-pie.md
-      doc:mcpworldeditor:viewport-statistics: docs/content/zh/mcpworldeditor-viewport-statistics.md
-      doc:mcplevelsequence:sequence-assets: docs/content/zh/mcplevelsequence-sequence-assets.md
-      doc:mcplevelsequence:sequence-bindings: docs/content/zh/mcplevelsequence-sequence-bindings.md
-      doc:mcplevelsequence:sequence-keyframes: docs/content/zh/mcplevelsequence-sequence-keyframes.md
-      doc:mcplevelsequence:sequence-timing: docs/content/zh/mcplevelsequence-sequence-timing.md
-      doc:mcplevelsequence:sequence-preview: docs/content/zh/mcplevelsequence-sequence-preview.md
-      doc:mcpniagara:niagara-system-assets: docs/content/zh/mcpniagara-niagara-system-assets.md
-      doc:mcpniagara:niagara-preview: docs/content/zh/mcpniagara-niagara-preview.md
-      doc:mcpniagara:niagara-renderers: docs/content/zh/mcpniagara-niagara-renderers.md
-      doc:mcpanimation:connect: docs/content/zh/mcpanimation-connect.md
-      doc:mcpanimation:animation-notifies: docs/content/zh/mcpanimation-animation-notifies.md
-      doc:mcpanimation:animation-blend-spaces: docs/content/zh/mcpanimation-animation-blend-spaces.md
-      doc:mcpbehaviortree:blackboard-keys: docs/content/zh/mcpbehaviortree-blackboard-keys.md
-      doc:mcpmaterial:connect: docs/content/zh/mcpmaterial-connect.md
-      doc:mcpmaterial:material-assets: docs/content/zh/mcpmaterial-material-assets.md
-      doc:mcpmaterial:material-preview: docs/content/zh/mcpmaterial-material-preview.md
-      doc:mcpmaterial:material-compilation: docs/content/zh/mcpmaterial-material-compilation.md
-      doc:mcpdevtools:connect: docs/content/zh/mcpdevtools-connect.md
-      doc:mcpdevtools:asset-registry: docs/content/zh/mcpdevtools-asset-registry.md
-      doc:mcpdevtools:data-assets: docs/content/zh/mcpdevtools-data-assets.md
-      doc:mcpdevtools:data-tables: docs/content/zh/mcpdevtools-data-tables.md
-      doc:mcpdevtools:curves: docs/content/zh/mcpdevtools-curves.md
-      doc:mcpdevtools:curve-tables: docs/content/zh/mcpdevtools-curve-tables.md
-      doc:mcpdevtools:string-tables: docs/content/zh/mcpdevtools-string-tables.md
-      doc:mcpdevtools:primary-asset-labels: docs/content/zh/mcpdevtools-primary-asset-labels.md
-      doc:mcpdevtools:enhanced-input: docs/content/zh/mcpdevtools-enhanced-input.md
-      doc:mcpumg:import-ui-fonts: docs/content/zh/mcpumg-import-ui-fonts.md
-      doc:mcpumg:widget-performance: docs/content/zh/mcpumg-widget-performance.md
+      doc:mcp-umg:image-to-umg: docs/content/zh/mcp-umg-image-to-umg.md
+      doc:mcp-umg:layout-inspection: docs/content/zh/mcp-umg-layout-inspection.md
+      doc:mcp-umg:component-extraction: docs/content/zh/mcp-umg-component-extraction.md
+      doc:mcp-umg:widget-styles: docs/content/zh/mcp-umg-widget-styles.md
+      doc:mcp-umg:widget-themes: docs/content/zh/mcp-umg-widget-themes.md
+      doc:mcp-umg:navigation: docs/content/zh/mcp-umg-navigation.md
+      doc:mcp-umg:animation: docs/content/zh/mcp-umg-animation.md
+      doc:mcp-umg:commonui: docs/content/zh/mcp-umg-commonui.md
+      doc:mcp-umg:mvvm: docs/content/zh/mcp-umg-mvvm.md
+      doc:mcp-umg:runtime-diagnostics: docs/content/zh/mcp-umg-runtime-diagnostics.md
+      doc:mcp-blueprint:asset-lifecycle: docs/content/zh/mcp-blueprint-asset-lifecycle.md
+      doc:mcp-blueprint:graph-screenshots: docs/content/zh/mcp-blueprint-graph-screenshots.md
+      doc:mcp-blueprint:variables: docs/content/zh/mcp-blueprint-variables.md
+      doc:mcp-blueprint:events-dispatchers: docs/content/zh/mcp-blueprint-events-dispatchers.md
+      doc:mcp-blueprint:interfaces: docs/content/zh/mcp-blueprint-interfaces.md
+      doc:mcp-blueprint:user-defined-structs: docs/content/zh/mcp-blueprint-user-defined-structs.md
+      doc:mcp-blueprint:user-defined-enums: docs/content/zh/mcp-blueprint-user-defined-enums.md
+      doc:mcp-blueprint:class-defaults: docs/content/zh/mcp-blueprint-class-defaults.md
+      doc:mcp-blueprint:class-inheritance: docs/content/zh/mcp-blueprint-class-inheritance.md
+      doc:mcp-world-editor:save-level-packages: docs/content/zh/mcp-world-editor-save-level-packages.md
+      doc:mcp-world-editor:navigation: docs/content/zh/mcp-world-editor-navigation.md
+      doc:mcp-world-editor:lighting-build: docs/content/zh/mcp-world-editor-lighting-build.md
+      doc:mcp-world-editor:world-settings: docs/content/zh/mcp-world-editor-world-settings.md
+      doc:mcp-world-editor:foliage: docs/content/zh/mcp-world-editor-foliage.md
+      doc:mcp-world-editor:instanced-meshes: docs/content/zh/mcp-world-editor-instanced-meshes.md
+      doc:mcp-world-editor:actor-splines: docs/content/zh/mcp-world-editor-actor-splines.md
+      doc:mcp-world-editor:actor-hierarchy: docs/content/zh/mcp-world-editor-actor-hierarchy.md
+      doc:mcp-world-editor:actor-components: docs/content/zh/mcp-world-editor-actor-components.md
+      doc:mcp-world-editor:streaming-levels: docs/content/zh/mcp-world-editor-streaming-levels.md
+      doc:mcp-world-editor:world-partition-regions: docs/content/zh/mcp-world-editor-world-partition-regions.md
+      doc:mcp-world-editor:level-instances: docs/content/zh/mcp-world-editor-level-instances.md
+      doc:mcp-world-editor:landscape-paint-layers: docs/content/zh/mcp-world-editor-landscape-paint-layers.md
+      doc:mcp-world-editor:landscape-splines: docs/content/zh/mcp-world-editor-landscape-splines.md
+      doc:mcp-world-editor:editor-viewport: docs/content/zh/mcp-world-editor-editor-viewport.md
+      doc:mcp-world-editor:editor-pie: docs/content/zh/mcp-world-editor-editor-pie.md
+      doc:mcp-world-editor:viewport-statistics: docs/content/zh/mcp-world-editor-viewport-statistics.md
+      doc:mcp-level-sequence:sequence-assets: docs/content/zh/mcp-level-sequence-sequence-assets.md
+      doc:mcp-level-sequence:sequence-bindings: docs/content/zh/mcp-level-sequence-sequence-bindings.md
+      doc:mcp-level-sequence:sequence-keyframes: docs/content/zh/mcp-level-sequence-sequence-keyframes.md
+      doc:mcp-level-sequence:sequence-timing: docs/content/zh/mcp-level-sequence-sequence-timing.md
+      doc:mcp-level-sequence:sequence-preview: docs/content/zh/mcp-level-sequence-sequence-preview.md
+      doc:mcp-niagara:niagara-system-assets: docs/content/zh/mcp-niagara-niagara-system-assets.md
+      doc:mcp-niagara:niagara-preview: docs/content/zh/mcp-niagara-niagara-preview.md
+      doc:mcp-niagara:niagara-renderers: docs/content/zh/mcp-niagara-niagara-renderers.md
+      doc:mcp-animation:connect: docs/content/zh/mcp-animation-connect.md
+      doc:mcp-animation:animation-notifies: docs/content/zh/mcp-animation-animation-notifies.md
+      doc:mcp-animation:animation-blend-spaces: docs/content/zh/mcp-animation-animation-blend-spaces.md
+      doc:mcp-behavior-tree:blackboard-keys: docs/content/zh/mcp-behavior-tree-blackboard-keys.md
+      doc:mcp-material:connect: docs/content/zh/mcp-material-connect.md
+      doc:mcp-material:material-assets: docs/content/zh/mcp-material-material-assets.md
+      doc:mcp-material:material-preview: docs/content/zh/mcp-material-material-preview.md
+      doc:mcp-material:material-compilation: docs/content/zh/mcp-material-material-compilation.md
+      doc:mcp-dev-tools:connect: docs/content/zh/mcp-dev-tools-connect.md
+      doc:mcp-dev-tools:asset-registry: docs/content/zh/mcp-dev-tools-asset-registry.md
+      doc:mcp-dev-tools:data-assets: docs/content/zh/mcp-dev-tools-data-assets.md
+      doc:mcp-dev-tools:data-tables: docs/content/zh/mcp-dev-tools-data-tables.md
+      doc:mcp-dev-tools:curves: docs/content/zh/mcp-dev-tools-curves.md
+      doc:mcp-dev-tools:curve-tables: docs/content/zh/mcp-dev-tools-curve-tables.md
+      doc:mcp-dev-tools:string-tables: docs/content/zh/mcp-dev-tools-string-tables.md
+      doc:mcp-dev-tools:primary-asset-labels: docs/content/zh/mcp-dev-tools-primary-asset-labels.md
+      doc:mcp-dev-tools:enhanced-input: docs/content/zh/mcp-dev-tools-enhanced-input.md
+      doc:mcp-umg:import-ui-fonts: docs/content/zh/mcp-umg-import-ui-fonts.md
+      doc:mcp-umg:widget-performance: docs/content/zh/mcp-umg-widget-performance.md
       doc:simple-file-updater:updates-2025-05-03: docs/content/zh/simple-file-updater-updates-2025-05-03.md
       doc:simple-file-updater:updates-2026-04-18: docs/content/zh/simple-file-updater-updates-2026-04-18.md
       doc:p4-case-sync:updates-2025-10-16: docs/content/zh/p4-case-sync-updates-2025-10-16.md
@@ -298,7 +298,7 @@ languages:
       doc:ue-quick-start:updates-2026-01-31: docs/content/zh/ue-quick-start-updates-2026-01-31.md
       doc:ue-quick-start:updates-2026-03-18: docs/content/zh/ue-quick-start-updates-2026-03-18.md
       doc:ue-quick-start:updates-2026-06-13: docs/content/zh/ue-quick-start-updates-2026-06-13.md
-      doc:mcpniagara:quickstart: docs/content/zh/mcpniagara-quickstart.md
+      doc:mcp-niagara:quickstart: docs/content/zh/mcp-niagara-quickstart.md
       doc:p4-stream-switcher:updates-2026-01-09: docs/content/zh/p4-stream-switcher-updates-2026-01-09.md
       doc:p4-stream-switcher:updates-2026-01-13: docs/content/zh/p4-stream-switcher-updates-2026-01-13.md
       doc:p4-stream-switcher:updates-2026-01-16: docs/content/zh/p4-stream-switcher-updates-2026-01-16.md
@@ -386,15 +386,15 @@ languages:
       blog:python-excel-column-update: blog/content/en/python-excel-column-update.md
       blog:python-directory-diff-report: blog/content/en/python-directory-diff-report.md
       blog:python-perforce-stream-switch-safety: blog/content/en/python-perforce-stream-switch-safety.md
-      work:mcp-animation: works/content/en/mcpanimation.md
-      work:mcp-behavior-tree: works/content/en/mcpbehaviortree.md
-      work:mcp-blueprint: works/content/en/mcpblueprint.md
-      work:mcp-dev-tools: works/content/en/mcpdevtools.md
-      work:mcp-level-sequence: works/content/en/mcplevelsequence.md
-      work:mcp-material: works/content/en/mcpmaterial.md
-      work:mcp-niagara: works/content/en/mcpniagara.md
-      work:mcp-umg: works/content/en/mcpumg.md
-      work:mcp-world-editor: works/content/en/mcpworldeditor.md
+      work:mcp-animation: works/content/en/mcp-animation.md
+      work:mcp-behavior-tree: works/content/en/mcp-behavior-tree.md
+      work:mcp-blueprint: works/content/en/mcp-blueprint.md
+      work:mcp-dev-tools: works/content/en/mcp-dev-tools.md
+      work:mcp-level-sequence: works/content/en/mcp-level-sequence.md
+      work:mcp-material: works/content/en/mcp-material.md
+      work:mcp-niagara: works/content/en/mcp-niagara.md
+      work:mcp-umg: works/content/en/mcp-umg.md
+      work:mcp-world-editor: works/content/en/mcp-world-editor.md
       work:shaniu: works/content/en/shaniu.md
       work:p4-stream-switcher: works/content/en/p4-stream-switcher.md
       blog:ai-digital-human-integration: blog/content/en/ai-digital-human-integration.md
@@ -456,35 +456,35 @@ languages:
       doc:plugin-manager:enable-disable: docs/content/en/plugin-manager-enable-disable.md
       doc:plugin-manager:folder-actions: docs/content/en/plugin-manager-folder-actions.md
       doc:ue-quick-start:open-project: docs/content/en/ue-quick-start-open-project.md
-      doc:mcpanimation:find-assets: docs/content/en/mcpanimation-find-assets.md
-      doc:mcpanimation:animation-blueprint: docs/content/en/mcpanimation-animation-blueprint.md
-      doc:mcpanimation:montage-and-blendspace: docs/content/en/mcpanimation-montage-and-blendspace.md
-      doc:mcpbehaviortree:connect-and-inspect: docs/content/en/mcpbehaviortree-connect-and-inspect.md
-      doc:mcpbehaviortree:edit-tree: docs/content/en/mcpbehaviortree-edit-tree.md
-      doc:mcpblueprint:connect: docs/content/en/mcpblueprint-connect.md
-      doc:mcpblueprint:graphs: docs/content/en/mcpblueprint-graphs.md
-      doc:mcpblueprint:members-and-types: docs/content/en/mcpblueprint-members-and-types.md
-      doc:mcpblueprint:components-and-inheritance: docs/content/en/mcpblueprint-components-and-inheritance.md
-      doc:mcpdevtools:inspect-editor: docs/content/en/mcpdevtools-inspect-editor.md
-      doc:mcplevelsequence:connect: docs/content/en/mcplevelsequence-connect.md
-      doc:mcplevelsequence:edit-sequence: docs/content/en/mcplevelsequence-edit-sequence.md
-      doc:mcpmaterial:edit-graph: docs/content/en/mcpmaterial-edit-graph.md
-      doc:mcpmaterial:instance-parameters: docs/content/en/mcpmaterial-instance-parameters.md
-      doc:mcpniagara:inspect: docs/content/en/mcpniagara-inspect.md
-      doc:mcpniagara:edit-emitter: docs/content/en/mcpniagara-edit-emitter.md
-      doc:mcpniagara:parameters-preview: docs/content/en/mcpniagara-parameters-preview.md
-      doc:mcpumg:connect: docs/content/en/mcpumg-connect.md
-      doc:mcpumg:layout: docs/content/en/mcpumg-layout.md
-      doc:mcpumg:components-styles: docs/content/en/mcpumg-components-styles.md
-      doc:mcpumg:events-navigation-animation: docs/content/en/mcpumg-events-navigation-animation.md
-      doc:mcpumg:preview-runtime: docs/content/en/mcpumg-preview-runtime.md
-      doc:mcpumg:batch-migration: docs/content/en/mcpumg-batch-migration.md
-      doc:mcpworldeditor:connect: docs/content/en/mcpworldeditor-connect.md
-      doc:mcpworldeditor:maps: docs/content/en/mcpworldeditor-maps.md
-      doc:mcpworldeditor:actors: docs/content/en/mcpworldeditor-actors.md
-      doc:mcpworldeditor:streamed-world: docs/content/en/mcpworldeditor-streamed-world.md
-      doc:mcpworldeditor:landscape: docs/content/en/mcpworldeditor-landscape.md
-      doc:mcpworldeditor:materials: docs/content/en/mcpworldeditor-materials.md
+      doc:mcp-animation:find-assets: docs/content/en/mcp-animation-find-assets.md
+      doc:mcp-animation:animation-blueprint: docs/content/en/mcp-animation-animation-blueprint.md
+      doc:mcp-animation:montage-and-blendspace: docs/content/en/mcp-animation-montage-and-blendspace.md
+      doc:mcp-behavior-tree:connect-and-inspect: docs/content/en/mcp-behavior-tree-connect-and-inspect.md
+      doc:mcp-behavior-tree:edit-tree: docs/content/en/mcp-behavior-tree-edit-tree.md
+      doc:mcp-blueprint:connect: docs/content/en/mcp-blueprint-connect.md
+      doc:mcp-blueprint:graphs: docs/content/en/mcp-blueprint-graphs.md
+      doc:mcp-blueprint:members-and-types: docs/content/en/mcp-blueprint-members-and-types.md
+      doc:mcp-blueprint:components-and-inheritance: docs/content/en/mcp-blueprint-components-and-inheritance.md
+      doc:mcp-dev-tools:inspect-editor: docs/content/en/mcp-dev-tools-inspect-editor.md
+      doc:mcp-level-sequence:connect: docs/content/en/mcp-level-sequence-connect.md
+      doc:mcp-level-sequence:edit-sequence: docs/content/en/mcp-level-sequence-edit-sequence.md
+      doc:mcp-material:edit-graph: docs/content/en/mcp-material-edit-graph.md
+      doc:mcp-material:instance-parameters: docs/content/en/mcp-material-instance-parameters.md
+      doc:mcp-niagara:inspect: docs/content/en/mcp-niagara-inspect.md
+      doc:mcp-niagara:edit-emitter: docs/content/en/mcp-niagara-edit-emitter.md
+      doc:mcp-niagara:parameters-preview: docs/content/en/mcp-niagara-parameters-preview.md
+      doc:mcp-umg:connect: docs/content/en/mcp-umg-connect.md
+      doc:mcp-umg:layout: docs/content/en/mcp-umg-layout.md
+      doc:mcp-umg:components-styles: docs/content/en/mcp-umg-components-styles.md
+      doc:mcp-umg:events-navigation-animation: docs/content/en/mcp-umg-events-navigation-animation.md
+      doc:mcp-umg:preview-runtime: docs/content/en/mcp-umg-preview-runtime.md
+      doc:mcp-umg:batch-migration: docs/content/en/mcp-umg-batch-migration.md
+      doc:mcp-world-editor:connect: docs/content/en/mcp-world-editor-connect.md
+      doc:mcp-world-editor:maps: docs/content/en/mcp-world-editor-maps.md
+      doc:mcp-world-editor:actors: docs/content/en/mcp-world-editor-actors.md
+      doc:mcp-world-editor:streamed-world: docs/content/en/mcp-world-editor-streamed-world.md
+      doc:mcp-world-editor:landscape: docs/content/en/mcp-world-editor-landscape.md
+      doc:mcp-world-editor:materials: docs/content/en/mcp-world-editor-materials.md
       doc:p4-stream-switcher:normal-switch: docs/content/en/p4-stream-switcher-normal-switch.md
       doc:p4-stream-switcher:offline-switch: docs/content/en/p4-stream-switcher-offline-switch.md
       doc:p4-stream-switcher:recycle-workspace: docs/content/en/p4-stream-switcher-recycle-workspace.md
@@ -516,69 +516,69 @@ languages:
       doc:ue-quick-start:normalize-line-endings: docs/content/en/ue-quick-start-normalize-line-endings.md
       doc:p4-stream-switcher:install-and-connect: docs/content/en/p4-stream-switcher-install-and-connect.md
       doc:p4-stream-switcher:workspace-settings: docs/content/en/p4-stream-switcher-workspace-settings.md
-      doc:mcpumg:image-to-umg: docs/content/en/mcpumg-image-to-umg.md
-      doc:mcpumg:layout-inspection: docs/content/en/mcpumg-layout-inspection.md
-      doc:mcpumg:component-extraction: docs/content/en/mcpumg-component-extraction.md
-      doc:mcpumg:widget-styles: docs/content/en/mcpumg-widget-styles.md
-      doc:mcpumg:widget-themes: docs/content/en/mcpumg-widget-themes.md
-      doc:mcpumg:navigation: docs/content/en/mcpumg-navigation.md
-      doc:mcpumg:animation: docs/content/en/mcpumg-animation.md
-      doc:mcpumg:commonui: docs/content/en/mcpumg-commonui.md
-      doc:mcpumg:mvvm: docs/content/en/mcpumg-mvvm.md
-      doc:mcpumg:runtime-diagnostics: docs/content/en/mcpumg-runtime-diagnostics.md
-      doc:mcpblueprint:asset-lifecycle: docs/content/en/mcpblueprint-asset-lifecycle.md
-      doc:mcpblueprint:graph-screenshots: docs/content/en/mcpblueprint-graph-screenshots.md
-      doc:mcpblueprint:variables: docs/content/en/mcpblueprint-variables.md
-      doc:mcpblueprint:events-dispatchers: docs/content/en/mcpblueprint-events-dispatchers.md
-      doc:mcpblueprint:interfaces: docs/content/en/mcpblueprint-interfaces.md
-      doc:mcpblueprint:user-defined-structs: docs/content/en/mcpblueprint-user-defined-structs.md
-      doc:mcpblueprint:user-defined-enums: docs/content/en/mcpblueprint-user-defined-enums.md
-      doc:mcpblueprint:class-defaults: docs/content/en/mcpblueprint-class-defaults.md
-      doc:mcpblueprint:class-inheritance: docs/content/en/mcpblueprint-class-inheritance.md
-      doc:mcpworldeditor:save-level-packages: docs/content/en/mcpworldeditor-save-level-packages.md
-      doc:mcpworldeditor:navigation: docs/content/en/mcpworldeditor-navigation.md
-      doc:mcpworldeditor:lighting-build: docs/content/en/mcpworldeditor-lighting-build.md
-      doc:mcpworldeditor:world-settings: docs/content/en/mcpworldeditor-world-settings.md
-      doc:mcpworldeditor:foliage: docs/content/en/mcpworldeditor-foliage.md
-      doc:mcpworldeditor:instanced-meshes: docs/content/en/mcpworldeditor-instanced-meshes.md
-      doc:mcpworldeditor:actor-splines: docs/content/en/mcpworldeditor-actor-splines.md
-      doc:mcpworldeditor:actor-hierarchy: docs/content/en/mcpworldeditor-actor-hierarchy.md
-      doc:mcpworldeditor:actor-components: docs/content/en/mcpworldeditor-actor-components.md
-      doc:mcpworldeditor:streaming-levels: docs/content/en/mcpworldeditor-streaming-levels.md
-      doc:mcpworldeditor:world-partition-regions: docs/content/en/mcpworldeditor-world-partition-regions.md
-      doc:mcpworldeditor:level-instances: docs/content/en/mcpworldeditor-level-instances.md
-      doc:mcpworldeditor:landscape-paint-layers: docs/content/en/mcpworldeditor-landscape-paint-layers.md
-      doc:mcpworldeditor:landscape-splines: docs/content/en/mcpworldeditor-landscape-splines.md
-      doc:mcpworldeditor:editor-viewport: docs/content/en/mcpworldeditor-editor-viewport.md
-      doc:mcpworldeditor:editor-pie: docs/content/en/mcpworldeditor-editor-pie.md
-      doc:mcpworldeditor:viewport-statistics: docs/content/en/mcpworldeditor-viewport-statistics.md
-      doc:mcplevelsequence:sequence-assets: docs/content/en/mcplevelsequence-sequence-assets.md
-      doc:mcplevelsequence:sequence-bindings: docs/content/en/mcplevelsequence-sequence-bindings.md
-      doc:mcplevelsequence:sequence-keyframes: docs/content/en/mcplevelsequence-sequence-keyframes.md
-      doc:mcplevelsequence:sequence-timing: docs/content/en/mcplevelsequence-sequence-timing.md
-      doc:mcplevelsequence:sequence-preview: docs/content/en/mcplevelsequence-sequence-preview.md
-      doc:mcpniagara:niagara-system-assets: docs/content/en/mcpniagara-niagara-system-assets.md
-      doc:mcpniagara:niagara-preview: docs/content/en/mcpniagara-niagara-preview.md
-      doc:mcpniagara:niagara-renderers: docs/content/en/mcpniagara-niagara-renderers.md
-      doc:mcpanimation:connect: docs/content/en/mcpanimation-connect.md
-      doc:mcpanimation:animation-notifies: docs/content/en/mcpanimation-animation-notifies.md
-      doc:mcpanimation:animation-blend-spaces: docs/content/en/mcpanimation-animation-blend-spaces.md
-      doc:mcpbehaviortree:blackboard-keys: docs/content/en/mcpbehaviortree-blackboard-keys.md
-      doc:mcpmaterial:connect: docs/content/en/mcpmaterial-connect.md
-      doc:mcpmaterial:material-assets: docs/content/en/mcpmaterial-material-assets.md
-      doc:mcpmaterial:material-preview: docs/content/en/mcpmaterial-material-preview.md
-      doc:mcpmaterial:material-compilation: docs/content/en/mcpmaterial-material-compilation.md
-      doc:mcpdevtools:connect: docs/content/en/mcpdevtools-connect.md
-      doc:mcpdevtools:asset-registry: docs/content/en/mcpdevtools-asset-registry.md
-      doc:mcpdevtools:data-assets: docs/content/en/mcpdevtools-data-assets.md
-      doc:mcpdevtools:data-tables: docs/content/en/mcpdevtools-data-tables.md
-      doc:mcpdevtools:curves: docs/content/en/mcpdevtools-curves.md
-      doc:mcpdevtools:curve-tables: docs/content/en/mcpdevtools-curve-tables.md
-      doc:mcpdevtools:string-tables: docs/content/en/mcpdevtools-string-tables.md
-      doc:mcpdevtools:primary-asset-labels: docs/content/en/mcpdevtools-primary-asset-labels.md
-      doc:mcpdevtools:enhanced-input: docs/content/en/mcpdevtools-enhanced-input.md
-      doc:mcpumg:import-ui-fonts: docs/content/en/mcpumg-import-ui-fonts.md
-      doc:mcpumg:widget-performance: docs/content/en/mcpumg-widget-performance.md
+      doc:mcp-umg:image-to-umg: docs/content/en/mcp-umg-image-to-umg.md
+      doc:mcp-umg:layout-inspection: docs/content/en/mcp-umg-layout-inspection.md
+      doc:mcp-umg:component-extraction: docs/content/en/mcp-umg-component-extraction.md
+      doc:mcp-umg:widget-styles: docs/content/en/mcp-umg-widget-styles.md
+      doc:mcp-umg:widget-themes: docs/content/en/mcp-umg-widget-themes.md
+      doc:mcp-umg:navigation: docs/content/en/mcp-umg-navigation.md
+      doc:mcp-umg:animation: docs/content/en/mcp-umg-animation.md
+      doc:mcp-umg:commonui: docs/content/en/mcp-umg-commonui.md
+      doc:mcp-umg:mvvm: docs/content/en/mcp-umg-mvvm.md
+      doc:mcp-umg:runtime-diagnostics: docs/content/en/mcp-umg-runtime-diagnostics.md
+      doc:mcp-blueprint:asset-lifecycle: docs/content/en/mcp-blueprint-asset-lifecycle.md
+      doc:mcp-blueprint:graph-screenshots: docs/content/en/mcp-blueprint-graph-screenshots.md
+      doc:mcp-blueprint:variables: docs/content/en/mcp-blueprint-variables.md
+      doc:mcp-blueprint:events-dispatchers: docs/content/en/mcp-blueprint-events-dispatchers.md
+      doc:mcp-blueprint:interfaces: docs/content/en/mcp-blueprint-interfaces.md
+      doc:mcp-blueprint:user-defined-structs: docs/content/en/mcp-blueprint-user-defined-structs.md
+      doc:mcp-blueprint:user-defined-enums: docs/content/en/mcp-blueprint-user-defined-enums.md
+      doc:mcp-blueprint:class-defaults: docs/content/en/mcp-blueprint-class-defaults.md
+      doc:mcp-blueprint:class-inheritance: docs/content/en/mcp-blueprint-class-inheritance.md
+      doc:mcp-world-editor:save-level-packages: docs/content/en/mcp-world-editor-save-level-packages.md
+      doc:mcp-world-editor:navigation: docs/content/en/mcp-world-editor-navigation.md
+      doc:mcp-world-editor:lighting-build: docs/content/en/mcp-world-editor-lighting-build.md
+      doc:mcp-world-editor:world-settings: docs/content/en/mcp-world-editor-world-settings.md
+      doc:mcp-world-editor:foliage: docs/content/en/mcp-world-editor-foliage.md
+      doc:mcp-world-editor:instanced-meshes: docs/content/en/mcp-world-editor-instanced-meshes.md
+      doc:mcp-world-editor:actor-splines: docs/content/en/mcp-world-editor-actor-splines.md
+      doc:mcp-world-editor:actor-hierarchy: docs/content/en/mcp-world-editor-actor-hierarchy.md
+      doc:mcp-world-editor:actor-components: docs/content/en/mcp-world-editor-actor-components.md
+      doc:mcp-world-editor:streaming-levels: docs/content/en/mcp-world-editor-streaming-levels.md
+      doc:mcp-world-editor:world-partition-regions: docs/content/en/mcp-world-editor-world-partition-regions.md
+      doc:mcp-world-editor:level-instances: docs/content/en/mcp-world-editor-level-instances.md
+      doc:mcp-world-editor:landscape-paint-layers: docs/content/en/mcp-world-editor-landscape-paint-layers.md
+      doc:mcp-world-editor:landscape-splines: docs/content/en/mcp-world-editor-landscape-splines.md
+      doc:mcp-world-editor:editor-viewport: docs/content/en/mcp-world-editor-editor-viewport.md
+      doc:mcp-world-editor:editor-pie: docs/content/en/mcp-world-editor-editor-pie.md
+      doc:mcp-world-editor:viewport-statistics: docs/content/en/mcp-world-editor-viewport-statistics.md
+      doc:mcp-level-sequence:sequence-assets: docs/content/en/mcp-level-sequence-sequence-assets.md
+      doc:mcp-level-sequence:sequence-bindings: docs/content/en/mcp-level-sequence-sequence-bindings.md
+      doc:mcp-level-sequence:sequence-keyframes: docs/content/en/mcp-level-sequence-sequence-keyframes.md
+      doc:mcp-level-sequence:sequence-timing: docs/content/en/mcp-level-sequence-sequence-timing.md
+      doc:mcp-level-sequence:sequence-preview: docs/content/en/mcp-level-sequence-sequence-preview.md
+      doc:mcp-niagara:niagara-system-assets: docs/content/en/mcp-niagara-niagara-system-assets.md
+      doc:mcp-niagara:niagara-preview: docs/content/en/mcp-niagara-niagara-preview.md
+      doc:mcp-niagara:niagara-renderers: docs/content/en/mcp-niagara-niagara-renderers.md
+      doc:mcp-animation:connect: docs/content/en/mcp-animation-connect.md
+      doc:mcp-animation:animation-notifies: docs/content/en/mcp-animation-animation-notifies.md
+      doc:mcp-animation:animation-blend-spaces: docs/content/en/mcp-animation-animation-blend-spaces.md
+      doc:mcp-behavior-tree:blackboard-keys: docs/content/en/mcp-behavior-tree-blackboard-keys.md
+      doc:mcp-material:connect: docs/content/en/mcp-material-connect.md
+      doc:mcp-material:material-assets: docs/content/en/mcp-material-material-assets.md
+      doc:mcp-material:material-preview: docs/content/en/mcp-material-material-preview.md
+      doc:mcp-material:material-compilation: docs/content/en/mcp-material-material-compilation.md
+      doc:mcp-dev-tools:connect: docs/content/en/mcp-dev-tools-connect.md
+      doc:mcp-dev-tools:asset-registry: docs/content/en/mcp-dev-tools-asset-registry.md
+      doc:mcp-dev-tools:data-assets: docs/content/en/mcp-dev-tools-data-assets.md
+      doc:mcp-dev-tools:data-tables: docs/content/en/mcp-dev-tools-data-tables.md
+      doc:mcp-dev-tools:curves: docs/content/en/mcp-dev-tools-curves.md
+      doc:mcp-dev-tools:curve-tables: docs/content/en/mcp-dev-tools-curve-tables.md
+      doc:mcp-dev-tools:string-tables: docs/content/en/mcp-dev-tools-string-tables.md
+      doc:mcp-dev-tools:primary-asset-labels: docs/content/en/mcp-dev-tools-primary-asset-labels.md
+      doc:mcp-dev-tools:enhanced-input: docs/content/en/mcp-dev-tools-enhanced-input.md
+      doc:mcp-umg:import-ui-fonts: docs/content/en/mcp-umg-import-ui-fonts.md
+      doc:mcp-umg:widget-performance: docs/content/en/mcp-umg-widget-performance.md
       doc:simple-file-updater:updates-2025-05-03: docs/content/en/simple-file-updater-updates-2025-05-03.md
       doc:simple-file-updater:updates-2026-04-18: docs/content/en/simple-file-updater-updates-2026-04-18.md
       doc:p4-case-sync:updates-2025-10-16: docs/content/en/p4-case-sync-updates-2025-10-16.md
@@ -601,7 +601,7 @@ languages:
       doc:ue-quick-start:updates-2026-01-31: docs/content/en/ue-quick-start-updates-2026-01-31.md
       doc:ue-quick-start:updates-2026-03-18: docs/content/en/ue-quick-start-updates-2026-03-18.md
       doc:ue-quick-start:updates-2026-06-13: docs/content/en/ue-quick-start-updates-2026-06-13.md
-      doc:mcpniagara:quickstart: docs/content/en/mcpniagara-quickstart.md
+      doc:mcp-niagara:quickstart: docs/content/en/mcp-niagara-quickstart.md
       doc:p4-stream-switcher:updates-2026-01-09: docs/content/en/p4-stream-switcher-updates-2026-01-09.md
       doc:p4-stream-switcher:updates-2026-01-13: docs/content/en/p4-stream-switcher-updates-2026-01-13.md
       doc:p4-stream-switcher:updates-2026-01-16: docs/content/en/p4-stream-switcher-updates-2026-01-16.md

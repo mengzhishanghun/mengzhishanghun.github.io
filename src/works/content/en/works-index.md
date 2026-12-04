@@ -8,9 +8,9 @@ websiteRoute: /works/
 template: works/index.html
 lang: en
 translationKey: works-index
-sourceHash: bffe94cf535fcf6659167189bad36726f0034eae9becb1338ac693aec53b1794
+sourceHash: 42c2311599d993ce10b76d2d74914cfe70e922e0e043f06039c51eceaa80f221
 translationStatus: translated
-generatedBodyHash: "329968a71bfa356f7d1c76d37d0132e1cf9079c4281d31368a96262116033134"
+generatedBodyHash: "fb0a069ae40a24cfef8f112b55c9d4490e285fa9343e0d7b5014d47e4f052c1f"
 ---
 
 ![](/media-occurrence/page%3Aworks-index%3Amedia%3A1)
@@ -161,63 +161,63 @@ Configuration management · Enums](/works/simple-auto-enum/)
 
 MCPAnimation is an Unreal Editor MCP plugin in development, providing tool interfaces for Animation Blueprints, state machines and animation assets. Features and compatibility are still being verified.
 
-[MCPAnimation](/works/mcpanimation/)
+[MCPAnimation](/works/mcp-animation/)
 
 
 ## Behavior Trees and Blackboards
 
 MCPBehaviorTree is an Unreal Editor MCP plugin in development, providing tool interfaces for Behavior Tree and Blackboard assets. Features and compatibility are still being verified.
 
-[MCPBehaviorTree](/works/mcpbehaviortree/)
+[MCPBehaviorTree](/works/mcp-behavior-tree/)
 
 
 ## Blueprint discovery, editing and compilation
 
 MCPBlueprint is an Unreal Editor MCP plugin in development, providing tool interfaces for Blueprint discovery, editing and compilation feedback. Features and compatibility are still being verified.
 
-[MCPBlueprint](/works/mcpblueprint/)
+[MCPBlueprint](/works/mcp-blueprint/)
 
 
 ## Asset tools and development diagnostics
 
 MCPDevTools is an Unreal Editor MCP plugin in development, providing tool interfaces for asset tools and read-only development diagnostics. Features and compatibility are still being verified.
 
-[MCPDevTools](/works/mcpdevtools/)
+[MCPDevTools](/works/mcp-dev-tools/)
 
 
 ## Level Sequence asset editing
 
 MCPLevelSequence is an Unreal Editor MCP plugin in development, providing tool interfaces for Level Sequence asset editing. Features and compatibility are still being verified.
 
-[MCPLevelSequence](/works/mcplevelsequence/)
+[MCPLevelSequence](/works/mcp-level-sequence/)
 
 
 ## Material graphs and instances
 
 MCPMaterial is an Unreal Editor MCP plugin in development, providing tool interfaces for material graphs and material instances. Features and compatibility are still being verified.
 
-[MCPMaterial](/works/mcpmaterial/)
+[MCPMaterial](/works/mcp-material/)
 
 
 ## Niagara systems and modules
 
 MCPNiagara is an Unreal Editor MCP plugin in development, providing tool interfaces for Niagara systems, emitters and modules. Features and compatibility are still being verified.
 
-[MCPNiagara](/works/mcpniagara/)
+[MCPNiagara](/works/mcp-niagara/)
 
 
 ## Widget trees, properties and animations
 
 MCPUMG is an Unreal Editor MCP plugin in development, providing tool interfaces for Widget trees, properties and animations. Features and compatibility are still being verified.
 
-[MCPUMG](/works/mcpumg/)
+[MCPUMG](/works/mcp-umg/)
 
 
 ## Actors, levels and terrain
 
 MCPWorldEditor is an Unreal Editor MCP plugin in development, providing tool interfaces for Actors, levels, terrain and viewports. Features and compatibility are still being verified.
 
-[MCPWorldEditor](/works/mcpworldeditor/)
+[MCPWorldEditor](/works/mcp-world-editor/)
 
 
 ## ShaNiu: a local AI butler

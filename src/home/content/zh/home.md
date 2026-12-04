@@ -25,13 +25,13 @@ translationKey: home
 
 [查看全部](/works/)
 
-### [MCPBlueprint](/works/mcpblueprint/)
+### [MCPBlueprint](/works/mcp-blueprint/)
 
 AI 蓝图编辑与编译反馈
 
 让 AI 读取和编辑蓝图图表、变量、函数与组件，支持引用影响预检、编译诊断和显式保存。
 
-[查看内容](/works/mcpblueprint/)
+[查看内容](/works/mcp-blueprint/)
 
 ![](/media-occurrence/page%3Ahome%3Amedia%3A2)
 
