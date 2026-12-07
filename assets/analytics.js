@@ -1,6 +1,8 @@
 (() => {
   const domains = ['mzsh.me', 'mengzhishanghun.github.io'];
   if (!domains.includes(window.location.hostname)) return;
+  // 自动化浏览器不统计
+  if (window.navigator?.webdriver) return;
   if (window.__mzshAnalytics) return;
   window.__mzshAnalytics = true;
 
@@ -13,6 +15,10 @@
   let ready = false;
   let failed = false;
   let sending = false;
+  // 首次真人交互前只排队不上报，过滤不操作页面的无头爬虫
+  let human = false;
+  const humanEvents = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'];
+  const listenerOptions = { capture: true, passive: true };
 
   function cleanUrl(value) {
     if (!value) return '';
@@ -25,12 +31,14 @@
   }
 
   async function flush() {
-    if (sending || !ready || failed) return;
+    if (sending || !ready || failed || !human) return;
     sending = true;
     try {
       while (pending.length) {
         if (typeof window.umami?.track !== 'function') throw new Error('Umami unavailable');
-        await window.umami.track(pending.shift());
+        const event = pending.shift();
+        // 函数形式会合并 Umami 默认载荷，保留屏幕与语言
+        await window.umami.track(props => ({ ...props, ...event }));
       }
     } catch {
       pending.length = 0;
@@ -51,6 +59,14 @@
     void flush();
   }
 
+  function markHuman() {
+    if (human) return;
+    human = true;
+    for (const type of humanEvents) window.removeEventListener(type, markHuman, listenerOptions);
+    void flush();
+  }
+
+  for (const type of humanEvents) window.addEventListener(type, markHuman, listenerOptions);
   document.addEventListener('astro:page-load', recordPage);
   recordPage();
   if (window.umami?.track) {
