@@ -9,6 +9,8 @@ import { injectHtml, isPublicHtml, isPublicPath,publicLanguageCodes } from './in
 const here = path.dirname(fileURLToPath(import.meta.url));
 const script = path.join(here, 'client/analytics.js');
 const id = '123e4567-e89b-42d3-a456-426614174000';
+const defaults = { screen: '1440x900', language: 'zh-CN', hostname: 'mzsh.me', url: '/ignored', referrer: 'ignored' };
+const humanEvents = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'];
 
 test('public language metadata admits configured future routes without exposing source directories',()=>{
   const config={version:1,primary:'zh',fallback:'en',languages:['zh','en','fr'].map(code=>({code,label:code,htmlLang:code,searchLanguage:code,browserTags:[code]}))};
@@ -21,6 +23,7 @@ test('only the exact about alias joins public analytics paths while refresh page
 
 function browser(url = 'https://mzsh.me/a/?q=1#top', options = {}) {
   const listeners = new Map();
+  const windowListeners = new Map();
   const scripts = [];
   const calls = [];
   const location = new URL(url);
@@ -40,10 +43,16 @@ function browser(url = 'https://mzsh.me/a/?q=1#top', options = {}) {
     },
     addEventListener(type, fn) { listeners.set(type, fn); },
   };
-  const window = { location, document, umami: options.umami, URL };
+  const window = {
+    location, document, umami: options.umami, URL,
+    navigator: { webdriver: options.webdriver ?? false },
+    addEventListener(type, fn) { windowListeners.set(type, fn); },
+    removeEventListener(type, fn) { if (windowListeners.get(type) === fn) windowListeners.delete(type); },
+  };
   vm.runInNewContext(fs.readFileSync(script, 'utf8'), { window, document, URL, Promise });
-  return {
-    calls, window, document, scripts,
+  const page = {
+    calls, window, document, scripts, windowListeners,
+    interact(type = 'pointermove') { windowListeners.get(type)?.(); },
     emit(type) { listeners.get(type)?.(); },
     load() { scripts[0]?.emit('load'); },
     fail() { scripts[0]?.emit('error'); },
@@ -52,9 +61,13 @@ function browser(url = 'https://mzsh.me/a/?q=1#top', options = {}) {
       document.title = title;
       this.emit(event);
     },
-    setTracker(track = value => { calls.push(value); }) { window.umami = { track }; },
+    setTracker(track = value => { calls.push(typeof value === 'function' ? value({ ...defaults }) : value); }) { window.umami = { track }; },
   };
+  if (options.human !== false) page.interact();
+  return page;
 }
+
+const sent = calls => JSON.parse(JSON.stringify(calls)).map(({ website, url, title, referrer }) => ({ website, url, title, referrer }));
 
 test('first load, soft navigation, back and refresh record explicit sanitized snapshots', async () => {
   const page = browser();
@@ -62,7 +75,7 @@ test('first load, soft navigation, back and refresh record explicit sanitized sn
   page.navigate('/b/?x=2#hash', 'B');
   page.navigate('/a/', 'A again');
   await new Promise(setImmediate);
-  assert.deepEqual(JSON.parse(JSON.stringify(page.calls)), [
+  assert.deepEqual(sent(page.calls), [
     { website: id, url: 'https://mzsh.me/a/', title: 'A', referrer: 'https://search.example/results' },
     { website: id, url: 'https://mzsh.me/b/', title: 'B', referrer: 'https://mzsh.me/a/' },
     { website: id, url: 'https://mzsh.me/a/', title: 'A again', referrer: 'https://mzsh.me/b/' },
@@ -98,7 +111,7 @@ test('backup domain shares the existing website while preserving hostname and la
   page.navigate('/zh/blog/note/?other=1#next', 'Chinese note');
   vm.runInNewContext(fs.readFileSync(script, 'utf8'), { window: page.window, document: page.document, URL, Promise });
   page.emit('astro:page-load'); await new Promise(setImmediate);
-  assert.deepEqual(JSON.parse(JSON.stringify(page.calls)), [
+  assert.deepEqual(sent(page.calls), [
     { website: websiteId, url: 'https://mengzhishanghun.github.io/en/blog/note/', title: 'A', referrer: 'https://search.example/results' },
     { website: websiteId, url: 'https://mengzhishanghun.github.io/zh/blog/note/', title: 'Chinese note', referrer: 'https://mengzhishanghun.github.io/en/blog/note/' },
   ]);
@@ -160,6 +173,42 @@ test('temporary queue is bounded during delayed load', async () => {
   assert.equal(page.calls.length, 32);
   assert.equal(page.calls[0].url, 'https://mzsh.me/p8/');
   assert.equal(page.calls.at(-1).url, 'https://mzsh.me/p39/');
+});
+
+test('pageviews wait for the first human interaction and keep default screen and language', async () => {
+  const page = browser(undefined, { human: false });
+  page.navigate('/b/', 'B');
+  page.setTracker(); page.load(); await new Promise(setImmediate);
+  assert.equal(page.calls.length, 0);
+  page.interact('scroll'); await new Promise(setImmediate);
+  assert.deepEqual(page.calls.map(value => value.url), ['https://mzsh.me/a/', 'https://mzsh.me/b/']);
+  for (const value of page.calls) {
+    assert.equal(value.screen, defaults.screen);
+    assert.equal(value.language, defaults.language);
+    assert.equal(value.hostname, defaults.hostname);
+  }
+  for (const type of humanEvents) assert.equal(page.windowListeners.has(type), false);
+  page.navigate('/c/', 'C'); await new Promise(setImmediate);
+  assert.equal(page.calls.length, 3);
+});
+
+test('every listed interaction counts as human and none fires without it', async () => {
+  for (const type of humanEvents) {
+    const page = browser(undefined, { human: false }); page.setTracker(); page.load();
+    page.interact(type); await new Promise(setImmediate);
+    assert.equal(page.calls.length, 1, type);
+  }
+  const idle = browser(undefined, { human: false }); idle.setTracker(); idle.load();
+  for (let i = 0; i < 5; i++) idle.navigate(`/p${i}/`, `P${i}`);
+  await new Promise(setImmediate);
+  assert.equal(idle.calls.length, 0);
+});
+
+test('automated browsers neither load the tracker nor record pageviews', async () => {
+  const page = browser(undefined, { webdriver: true });
+  page.setTracker(); page.load(); page.navigate('/b/', 'B'); page.interact(); await new Promise(setImmediate);
+  assert.equal(page.scripts.length, 0);
+  assert.equal(page.calls.length, 0);
 });
 
 test('injection selects public HTML and stays idempotent', () => {

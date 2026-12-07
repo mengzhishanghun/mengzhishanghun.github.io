@@ -129,9 +129,9 @@
     },
     {
       "path": "assets/analytics.js",
-      "size": 2267,
-      "gitBlob": "afc9beb9646035faf44e21cd95f23f740d7135c9",
-      "sha256": "d6a4b615a352da710653ff2a3a465cf2cba0fdcb28c98031e79d94ea1ab1cb76",
+      "size": 3029,
+      "gitBlob": "dddb25bb18ceec212935200cf84c7e69ca08eb19",
+      "sha256": "e51de2e692ef3e3241326c296b1b877b073967ca97b2c93876338b2919e4d730",
       "target": "both"
     },
     {
