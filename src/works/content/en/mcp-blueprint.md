@@ -22,13 +22,14 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-blueprint
-sourceHash: f2571e3e640a9b6fbfbfe1deb2d76a07fae5578d7acb71adce59a60fcb07ab9b
-generatedBodyHash: 901975f6dd9add8c5212e431ca842e24ff53f42d4246632e37dc998bc020f33a
+sourceHash: 0018fc97513193293acf4eafc231a21d0e435896034b8bbf66a2dbf0e1498524
+generatedBodyHash: ace8e5a80909a1a003329158048c361c8b0e84ca5be7aa00d33f6987be4c6714
 translationStatus: translated
 coverAlt: MCPBlueprint cover
 websiteCoverUrl: /media/covers/works/mcp-blueprint-20261101.webp
 docIds:
   - mcp-blueprint-connect
+  - mcp-blueprint-workflow
   - mcp-blueprint-asset-lifecycle
   - mcp-blueprint-graphs
   - mcp-blueprint-graph-screenshots
@@ -41,121 +42,131 @@ docIds:
   - mcp-blueprint-components-and-inheritance
   - mcp-blueprint-class-defaults
   - mcp-blueprint-class-inheritance
+  - mcp-blueprint-timelines
+  - mcp-blueprint-macros
+  - mcp-blueprint-find-references
+  - mcp-blueprint-tool-reference
+  - mcp-blueprint-limits-troubleshooting
 ---
 
 ## About this work
 
-MCPBlueprint is an Unreal Engine Editor plugin that lets MCP-compatible AI clients read and edit Blueprints in your project. Once connected, you can ask the AI to find Blueprints, inspect graph structure, create nodes and connections, and adjust variables and functions. You can check the changes in the editor.
+MCPBlueprint is an Unreal Engine Editor plugin. Once enabled, it provides an MCP server on your machine. MCP-compatible AI clients can read and modify the Blueprints in your project from your natural-language requests.
 
-The plugin also manages components, class defaults, and user-defined Structs and Enums. Start with an existing Blueprint, make changes, check compilation, and save. You can also create Blueprint assets and functions to build the logic you need.
+You can ask the AI to find Blueprints, understand graph structure, and create nodes and connections. It can maintain variables, functions, macros, events, dispatchers, interfaces, Timelines, components, structs, and enums. After the edits, it compiles and reads errors and warnings that point to nodes, then arranges the layout, adds comment boxes, and takes screenshots to check the result. Most edits use native UE transactions and can be undone. Ordinary edits only mark the asset as modified. They do not save automatically, and you decide when to save.
+
+The mini-game in the demo video was built by an AI that orchestrated Blueprint logic through MCPBlueprint. The footage comes from Unreal Engine running the game.
 
 [Install and connect MCPBlueprint](/en/works/mcp-blueprint/docs/connect/) · [Buy on Fab](https://www.fab.com/listings/22073900-edb6-456b-b840-753db7205713)
 
 ## Main features
 
-The Fab release has 55 tools covering the Blueprint editing tasks below. Check the editor session's `tools/list` for available tools and parameters.
+This version provides 39 Blueprint tools, plus 11 general `MZSH_` tools shared with plugins of the same series. Check the editor session's `tools/list` for the tools and parameters that are actually available.
 
 ### Find and manage Blueprint assets
 
-Find Blueprints by path and inspect their parent classes, graphs, variables, components, and interfaces. Read the structure before editing to identify the assets and members you want to change.
+Find Blueprints by path and read an overview of the parent class, graphs, variables, components, and interfaces. You can create ordinary Blueprints, function libraries, and macro libraries. You can duplicate, rename, delete, and reload assets, open or close the Blueprint editor, and compile and read structured diagnostics. Reloading from disk and deleting have extra impact checks and approval requirements.
 
-Create, duplicate, rename, or move assets, open the Blueprint editor, read compilation diagnostics, and explicitly save changes. Reloading from disk and deleting assets have additional impact checks and approval requirements.
-
-[Read about asset management and compilation](/en/works/mcp-blueprint/docs/asset-lifecycle/)
+[Read about asset management](/en/works/mcp-blueprint/docs/asset-lifecycle/)
 
 ### Edit nodes, connections, and graph layouts
 
-Read nodes, Pins, connections, and positions, search for nodes available to create, then apply graph edits. Add, move, or remove nodes, change connections, and set default values on unconnected input Pins.
-
-Use Balanced, Straight, or Compact layouts to arrange existing graphs, add comment boxes, and add or remove Pins on nodes that support editable Pins. Capture a full graph or focus on a node to inspect and share the result.
+Read the nodes, pins, connections, and positions in a graph and search for the nodes you can currently create. Then add and remove nodes, add and remove connections in batches, and set default values on unconnected input pins. To arrange a graph, you can choose the `Balanced`, `Straight`, `Compact`, or `Flow` layout. `Flow` can also wrap each event area in a comment box. The screenshot tool can capture the full graph, focus on a node, or capture a specified region.
 
 [Read about graph editing](/en/works/mcp-blueprint/docs/graphs/) · [Read about graph screenshots](/en/works/mcp-blueprint/docs/graph-screenshots/)
 
-### Manage variables and functions
+### Manage variables, functions, and macros
 
-Add or remove member variables and function-local variables. Adjust member variable names, types, declaration defaults, categories, tooltips, and instance-editable settings. Existing references and other conditions restrict some changes.
+Add, modify, and delete member variables and function-local variables, and adjust declaration properties such as type, default value, category, and tooltip. Create, rename, and delete functions, and add, remove, or modify function parameters. When call sites are involved, analyze the impact first and approve as required. Macros can be created, modified, renamed, and deleted in an ordinary Blueprint or a macro library.
 
-Create, rename, or remove user functions. Add, rename, or remove function parameters, or change parameter types. When an edit affects call sites, inspect the impact first and explicitly approve reference updates as required by the tool.
+[Read about variables](/en/works/mcp-blueprint/docs/variables/) · [Read about functions](/en/works/mcp-blueprint/docs/members-and-types/) · [Read about macros](/en/works/mcp-blueprint/docs/macros/)
 
-[Read about variables](/en/works/mcp-blueprint/docs/variables/) · [Read about functions](/en/works/mcp-blueprint/docs/members-and-types/)
+### Events, dispatchers, interfaces, and Timelines
 
-### Add events, dispatchers, and interfaces
+Create custom events and component events, declare event dispatchers, and generate call, bind, and unbind nodes. Create interface assets, and implement or remove interfaces for a Blueprint. Timelines support Float, Vector, LinearColor, and Event tracks and keyframe editing. You can also find where variables, functions, macros, events, and dispatchers are used, based on this Blueprint's declarations.
 
-Create custom events, add supported event nodes, and add bound events for components or delegates. Create event dispatchers with signatures, and remove dispatchers when reference and recovery checks allow it.
+[Read about events and dispatchers](/en/works/mcp-blueprint/docs/events-dispatchers/) · [Read about interfaces and function libraries](/en/works/mcp-blueprint/docs/interfaces/) · [Read about Timelines](/en/works/mcp-blueprint/docs/timelines/) · [Read about finding references](/en/works/mcp-blueprint/docs/find-references/)
 
-Inspect the interfaces a Blueprint already implements, then supply an interface class path to add an interface. Signature editing for events and dispatchers differs from ordinary functions; see the relevant documentation for the supported operations.
+### User-defined Structs and Enums
 
-[Read about events and dispatchers](/en/works/mcp-blueprint/docs/events-dispatchers/) · [Read about interfaces](/en/works/mcp-blueprint/docs/interfaces/)
-
-### Create and modify Structs and Enums
-
-Create and read user-defined Structs, then add, adjust, or remove fields. Create and read user-defined Enums, inspect entries, values, and display names, and modify them.
-
-Preview reference impact before modifying existing types. Operations that may lose data or change the meaning of existing serialized values require explicit approval.
+Create and read user-defined Structs, add and remove fields, and rename them or change their types and defaults. Create and read user-defined Enums, add entries, change display names, delete entries, and move entries. Before you modify, you can preflight check the impact on references. Operations that may lose data or change the meaning of existing serialized values require explicit approval.
 
 [Read about Structs](/en/works/mcp-blueprint/docs/user-defined-structs/) · [Read about Enums](/en/works/mcp-blueprint/docs/user-defined-enums/)
 
-### Manage components, class defaults, and inheritance
+### Components, class defaults, and inheritance
 
-Inspect an Actor Blueprint's component tree. Add, rename, duplicate, or remove local SCS components, change SceneComponent attachment parents, and set the root component. Read and modify template properties on components added by that Blueprint.
+Read the component tree of an Actor Blueprint, add, duplicate, and rename local components, change attachment parents and the root component, and modify component template properties. The class defaults tools modify the default properties of the Blueprint's generated class, including editable inherited properties. The class settings tools read and modify native settings such as display name, category, and abstract class. Changing the Blueprint parent class uses a separate tool for preflight check and execution.
 
-Class default tools edit the Blueprint generated class's default properties, including editable inherited properties. A separate tool previews and changes the Blueprint parent class. Changing component attachments and changing a Blueprint's parent class use different tools.
+[Read about components](/en/works/mcp-blueprint/docs/components-and-inheritance/) · [Read about class defaults and class settings](/en/works/mcp-blueprint/docs/class-defaults/) · [Read about parent classes](/en/works/mcp-blueprint/docs/class-inheritance/)
 
-[Read about components](/en/works/mcp-blueprint/docs/components-and-inheritance/) · [Read about class defaults](/en/works/mcp-blueprint/docs/class-defaults/) · [Read about class inheritance](/en/works/mcp-blueprint/docs/class-inheritance/)
+## In practice
 
-## Examples
+The image below shows the `Think` function of a guard AI. It first checks the game phase, then branches by the `E_GuardState` enum into three branches: Patrol, Chase, and Return. Each branch is in its own comment box.
 
-### Create a calculation function
+![Complete function graph of the guard AI state machine](/media-occurrence/work%3Amcp-blueprint%3Amedia%3A1)
 
-The `CalculateScore` function below combines three inputs: add the base score and bonus, multiply by the multiplier, then pass the result to the return node.
+The player controller event graph after arranging with the `Flow` layout of `FormatGraph`. Each key event, Event Tick, and Enter has its own comment box:
 
-```text
-FinalScore = (BaseScore + Bonus) × Multiplier
-```
+![Event graph arranged by FormatGraph](/media-occurrence/work%3Amcp-blueprint%3Amedia%3A2)
 
-![CalculateScore calculation function in the Unreal Engine Blueprint editor](/media-occurrence/work%3Amcp-blueprint%3Amedia%3A1)
+A Timeline raises a door panel: the `Open` event plays `Rise`, and each frame multiplies `Alpha` by the height to set the door panel position.
 
-This example covers function creation, node search, node and connection edits, and graph layout. [Follow the full example](/en/works/mcp-blueprint/docs/graphs/).
+![Timeline raising a door panel](/media-occurrence/work%3Amcp-blueprint%3Amedia%3A3)
 
-### Modify existing business logic
+## Features and UE versions
 
-You can also change an existing Blueprint. For example, replace a fixed order discount of `500` with 5% of the subtotal. Read the existing graph, then change its calculation nodes and connections so the discount becomes `SubtotalCents / 20`.
+| Feature | Description | UE 5.2 | UE 5.3 | UE 5.4 | UE 5.5 | UE 5.6 | UE 5.7 | UE 5.8 |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Blueprint discovery and reading | Find Blueprints and read members, graphs, nodes, pins, and declaration details. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Ordinary Blueprints and inheritance | Create ordinary Blueprints and adjust the parent class and class settings. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Variables and defaults | Edit member variables, local variables, metadata, and class defaults. | ✅ | Local Modify limited | Local Modify limited | Local Modify limited | Local Modify limited | Local Modify limited | ✅ |
+| Function creation, rename, and delete | Create, rename, and delete functions. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Function signature and detail editing | Edit signatures, parameters, and details. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Events and dispatchers | Maintain custom events, component events, and dispatchers, and create call, bind, and unbind nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Blueprint interfaces | Create interface assets, implement interfaces for a Blueprint, and add interface events and call nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Function libraries and macro libraries | Create library assets, edit functions and macros, and generate the matching call nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Graph editing | Search available nodes, add and remove nodes in batches, connect and disconnect wires, and edit pins. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Timeline | Create, read, and delete Timelines, and maintain playback settings, Float/Vector/Color/Event tracks, keyframes, and event outputs. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Node layout and comments | Add comment boxes, move nodes, and arrange graphs automatically. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| References inside a Blueprint | Locate the node usage sites of variables, functions, macros, events, and dispatchers based on this Blueprint's declarations. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Actor Blueprint components | Add, duplicate, and rename components, and maintain the hierarchy, root component, and template defaults. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Compile diagnostics | Compile Blueprints and read structured errors, warnings, and related nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| User-defined structs | Create and query structs, and edit struct fields, types, and defaults. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| User-defined enum query and preview | Create and read enums, and preview enum entry changes and their impact on references. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| User-defined enum editing | Modify enum entries under reference and data-semantics gates. | ✅ | ✅ | ✅ | ✅ | ✅ | Limited by native undo | Limited by native undo |
+| Blueprint asset operations | Explicitly save, reload, duplicate, rename, and delete Blueprint assets. Duplicate and delete also support user-defined structs and enums. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Blueprint editor window | Open and close the asset editor of a specified Blueprint. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Graph screenshots | Capture the full graph, a node, a fixed viewport, or a specified graph region. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-Before the change, the calculation returns a fixed discount of `500`:
+UE5.2–5.8 all support modifying function signatures and function details (Signature and Details of `ManageFunction`, including preview). On UE5.3–5.6, only when the parent class's internal handle is not yet resolved (the same applies to UE5.6 with remote object handle enabled) does the tool safely reject the request and return `AssociationGap`. Creating, renaming, and deleting functions are not affected.
 
-![Before: the order uses a fixed discount of 500](/media-occurrence/work%3Amcp-blueprint%3Amedia%3A2)
+When UE5.3–5.5 enable late object handle resolution, or UE5.6 enables late/remote object handle, Modify of `ManageLocalVariable` (including preview) returns `EngineVersionLimitation`, because these versions have no non-resolving `SuperStruct` read interface that can be reused directly. Local variables can still be added, read, and deleted. A modify request is rejected before edit planning and the transaction, and the details return `Editable=false` with the reason.
 
-After the change, the discount is 5% of the subtotal:
+On UE5.7, a resident subobject may still point to a component Outer that is marked Garbage, so the compile association closure cannot be completed safely. This version therefore also rejects local Modify (including preview), and the details return `Editable=false`. Add, Remove, and read keep their original capability. The tool does not skip unsafe objects or force GC to let a modification through.
 
-![After: the order discount is calculated as SubtotalCents / 20](/media-occurrence/work%3Amcp-blueprint%3Amedia%3A3)
-
-The graph documentation also includes examples of free shipping for a first order and excluding shipping from reward points. [Follow the node and connection edits](/en/works/mcp-blueprint/docs/graphs/), or [view the complete order settlement graph](/en/works/mcp-blueprint/docs/graph-screenshots/).
+Platforms: the module declares three Editor platforms in `.uplugin`: Win64, Mac, and Linux. Build and runtime verification has so far been completed only on Windows. macOS and Linux are declared but not tested.
 
 ## Workflow
 
-1. **Connect your AI client.** Install the package matching your engine version, then give the client the actual MCP endpoint shown in the editor toolbar.
-2. **Read and locate the target.** Find the Blueprint and inspect its overview and graph details to identify the asset, nodes, or members to edit.
-3. **Preview and apply changes.** Use dry-run when the tool supports it to inspect the impact and restrictions. Explicitly approve reference updates or data changes as required.
-4. **Check, compile, and save.** Inspect the result in the editor and read compilation feedback. Fix any issues, then explicitly save the changes you want to keep.
+1. **Connect your AI client.** Install the plugin that matches your engine version and give the MCP endpoint to the client.
+2. **Read and locate the target.** Find the Blueprint, read the overview and graph details, and identify the asset, node, or member to modify.
+3. **Preflight check, then apply changes.** When the tool supports it, use dry-run first to see the scope of impact and the limits. When reference updates or data changes are involved, approve explicitly as required.
+4. **Check, compile, and save.** Check the result in the editor and read the compile feedback. After you fix the problems, explicitly save the changes you want to keep.
 
-Ordinary edits mark assets as modified without writing them to disk. Call `SaveAsset` when you want to save. A preview does not replace checking the final result; inspect the modified Blueprint in the editor.
+## Installation and connection
 
-## Requirements and scope
+Install: install MCPBlueprint for a matching Unreal Engine version through the Epic Games Launcher.
 
-- UE 5.2–5.8 Editor. The release package must match your engine minor version.
-- Windows (Win64), macOS, and Linux.
-- An MCP client that supports a local HTTP service. The service binds only to the local machine.
-- Install the plugin once per engine in its Marketplace plugin directory. You do not need to copy it into each project or add a project dependency.
-- The plugin edits assets and Blueprints in the editor. It has no Runtime / Shipping module.
+Enable: after you restart the editor, the plugin is enabled by default and starts its local MCP server. You do not need to add a plugin declaration to your project. The unified endpoint is `http://127.0.0.1:8760/mcp`. It aggregates the tools of plugins of the same series that are connected to the unified entry point and have started. Blueprint tools use the `BP_` prefix, for example `BP_ListBlueprints`. The single-plugin endpoint `http://127.0.0.1:8760/mcp/blueprint` keeps the tool names. The configured port is shared by the settings pages of all plugins and defaults to 8760. If it is occupied, the plugin automatically tries the next 19 ports and does not rewrite the configuration. Newer plugins of the same series in the same editor share the actual port. When you connect, use the actual address shown in the toolbar. The aggregate tool `MZSH_ListInstances` can discover the running instances on your machine. Instance records are in `%LOCALAPPDATA%\MZSH\MCP\Instances`.
 
-Component tools primarily edit local SCS component templates in Actor Blueprints. Changing class defaults does not retroactively override existing scene instances. The plugin currently has no general tool for calling an arbitrary Blueprint function and returning its runtime result.
+Besides the 39 Blueprint tools, both endpoints also provide 11 general `MZSH_` tools shared by plugins of the same series (`MZSH_SaveAssets`, `MZSH_OpenAsset`, `MZSH_CloseAsset`, `MZSH_Undo`, `MZSH_Redo`, `MZSH_CaptureViewport`, `MZSH_CaptureEditor`, `MZSH_CaptureGraph`, `MZSH_CaptureThumbnail`, `MZSH_CaptureWidget`, `MZSH_CompareImages`). Their names do not carry the `BP_` prefix. Save Blueprints with `MZSH_SaveAssets`. Open and close editor windows with `MZSH_OpenAsset` and `MZSH_CloseAsset`. Building and running on macOS and Linux has not been verified.
 
 ## Purchase and documentation
 
-The plugin is available on [Fab](https://www.fab.com/listings/22073900-edb6-456b-b840-753db7205713). For your first session, start with [installing and connecting MCPBlueprint](/en/works/mcp-blueprint/docs/connect/).
+The plugin is on sale on the [Fab listing](https://www.fab.com/listings/22073900-edb6-456b-b840-753db7205713). For your first session, start with [Install and connect MCPBlueprint](/en/works/mcp-blueprint/docs/connect/).
 
-The documentation covers assets and graphs, members and types, and class structure. Each guide explains the relevant operations, required parameters, and restrictions. The website documentation covers the published release.
+The documentation is organized by feature and covers assets and graphs, members and types, class structure, and reference material. Each guide explains how to use the feature, the required parameters, and the limits.
 
 ## Support
 
-For questions or feedback, use the [contact page](https://mzsh.me/contact/).
+For questions or feedback, use the [unified contact page](https://mzsh.me/contact/).

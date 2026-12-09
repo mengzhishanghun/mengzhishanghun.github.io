@@ -1,5 +1,5 @@
 ---
-title: Create and Modify User-Defined Structs
+title: User Defined Structs and Enums
 type: doc
 slug: mcp-blueprint-user-defined-structs
 draft: false
@@ -13,9 +13,9 @@ documentKind: product-manual
 websiteRoute: /en/works/mcp-blueprint/docs/user-defined-structs/
 lang: en
 translationKey: doc:mcp-blueprint:user-defined-structs
-sourceHash: f29a2453a1bf304c9ae0903f7b9d45110a9a099cd6fbad8d2c5947d8f152f83c
+sourceHash: c038f03204abf02dc191e381452aeb0bc4318478221ef152da2da2771d4bf539
 translationStatus: translated
-generatedBodyHash: b8ba3197a4d362b4ae5e882d036d8329b533405a768bde0655b83e21a70f840b
+generatedBodyHash: 91933166b2d841a9c291a49d8292c8a68a32b5c85cba636bf2915a2f0e22657d
 docPage:
   work: mcp-blueprint
   group: features
@@ -23,12 +23,12 @@ docPage:
   order: 8
 ---
 
-## Create, read, and edit fields
+- Struct/Enum modifications use field or entry identifiers and report the impact on references.
 
-| Tool | Purpose | Notes |
-| --- | --- | --- |
-| `CreateUserDefinedStruct` | Creates a User Defined Struct under `/Game`. | Does not save automatically. |
-| `GetUserDefinedStruct` | Shows Struct field definitions. | Read large Structs with pagination. |
-| `ModifyUserDefinedStruct` | Adds, edits, or removes Struct fields. | Start with `bDryRun`; potential data loss requires explicit approval. |
+After `CreateUserDefinedType` (Kind=Struct) succeeds, save the asset explicitly if you need to keep it. The create operation uses a native UE transaction. Undo reverts the initial fields while the asset remains, and Redo restores the fields. To delete the asset, use the Content Browser.
 
-For an existing Struct, read its fields first. Select the target by its field identifier, then use `bDryRun` to see which references may be affected. Give separate explicit approval for any edit that may lose data, then apply it. After creating or editing the Struct, save any changes you want to keep separately.
+When creation fails, `bTransactionUndone` means this transaction was undone, and `bCleanupComplete` means the leftovers of the new asset were cleaned up. `bRolledBack` is `true` only when both are complete. An undone transaction does not mean the new asset was deleted. When other objects still hold references, the asset keeps its original path and the tool reports that cleanup is incomplete. If transaction ownership, object identity, or content changes, the tool reports an error and leaves the state as it is, which may leave a partially created asset. When state recovery is incomplete, check the asset and the error before you continue editing. The tool does not clear the package's dirty state or save automatically.
+
+`ModifyUserDefinedStruct` provides `Add`, `Rename`, `Remove`, `ChangeType`, and `ChangeDefault`. Except when adding a field, all of them locate the field with `FieldGuid`. Set `bDryRun=true` first to see the impact on references. Removing a field or changing its type also requires you to explicitly set `bAllowPotentialDataLoss=true`. After success, save the asset if you need to keep it. Undo and Redo use native UE transactions. If a transaction is already active, finish the current edit and try again.
+
+When modification fails, `bTransactionUndone` only means this transaction was undone. It does not guarantee that all referenced data and runtime state were restored. Also check `bRolledBack`, `bRollbackStateRestored`, and the specific differences. If the proof is incomplete or the state differs, check the asset before you continue editing. If transaction ownership or object identity changes, the tool reports an error and keeps the current state. The tool does not clear the dirty state or save automatically.

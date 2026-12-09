@@ -232,6 +232,12 @@ languages:
       doc:mcp-blueprint:user-defined-enums: docs/content/zh/mcp-blueprint-user-defined-enums.md
       doc:mcp-blueprint:class-defaults: docs/content/zh/mcp-blueprint-class-defaults.md
       doc:mcp-blueprint:class-inheritance: docs/content/zh/mcp-blueprint-class-inheritance.md
+      doc:mcp-blueprint:workflow: docs/content/zh/mcp-blueprint-workflow.md
+      doc:mcp-blueprint:timelines: docs/content/zh/mcp-blueprint-timelines.md
+      doc:mcp-blueprint:macros: docs/content/zh/mcp-blueprint-macros.md
+      doc:mcp-blueprint:find-references: docs/content/zh/mcp-blueprint-find-references.md
+      doc:mcp-blueprint:tool-reference: docs/content/zh/mcp-blueprint-tool-reference.md
+      doc:mcp-blueprint:limits-troubleshooting: docs/content/zh/mcp-blueprint-limits-troubleshooting.md
       doc:mcp-world-editor:save-level-packages: docs/content/zh/mcp-world-editor-save-level-packages.md
       doc:mcp-world-editor:navigation: docs/content/zh/mcp-world-editor-navigation.md
       doc:mcp-world-editor:lighting-build: docs/content/zh/mcp-world-editor-lighting-build.md
@@ -535,6 +541,12 @@ languages:
       doc:mcp-blueprint:user-defined-enums: docs/content/en/mcp-blueprint-user-defined-enums.md
       doc:mcp-blueprint:class-defaults: docs/content/en/mcp-blueprint-class-defaults.md
       doc:mcp-blueprint:class-inheritance: docs/content/en/mcp-blueprint-class-inheritance.md
+      doc:mcp-blueprint:workflow: docs/content/en/mcp-blueprint-workflow.md
+      doc:mcp-blueprint:timelines: docs/content/en/mcp-blueprint-timelines.md
+      doc:mcp-blueprint:macros: docs/content/en/mcp-blueprint-macros.md
+      doc:mcp-blueprint:find-references: docs/content/en/mcp-blueprint-find-references.md
+      doc:mcp-blueprint:tool-reference: docs/content/en/mcp-blueprint-tool-reference.md
+      doc:mcp-blueprint:limits-troubleshooting: docs/content/en/mcp-blueprint-limits-troubleshooting.md
       doc:mcp-world-editor:save-level-packages: docs/content/en/mcp-world-editor-save-level-packages.md
       doc:mcp-world-editor:navigation: docs/content/en/mcp-world-editor-navigation.md
       doc:mcp-world-editor:lighting-build: docs/content/en/mcp-world-editor-lighting-build.md

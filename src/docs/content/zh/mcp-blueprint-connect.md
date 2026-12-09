@@ -22,53 +22,41 @@ translationKey: doc:mcp-blueprint:connect
 
 ## 要求与安装
 
-- Unreal Engine 5.2+ Editor，支持 Windows、macOS 和 Linux。
+- 源码适配目标为 Unreal Engine 5.2+ Editor，模块声明目标平台为 Windows、macOS 和 Linux；各项功能的版本范围见[作品页的“功能与 UE 版本”表](/zh/works/mcp-blueprint/)，具体限制见对应章节。
 - 支持本机 HTTP 服务的 MCP 客户端。
 - 插件包必须与 Unreal Engine 的小版本完全一致。
 
-每个引擎只安装一次 MCPBlueprint：
+安装：通过 Epic Games 启动器将 MCPBlueprint 安装到目标 UE 版本。插件包须与引擎小版本一致。
 
-```text
-<UE_5.x>/Engine/Plugins/Marketplace/MCPBlueprint/
-```
-
-MCPBlueprint 是跟随引擎安装的可选编辑器工具。`.uplugin` 使用 `Installed=true` 和 `EnabledByDefault=true`。不要把它重复复制进每个项目，也不要向用户项目的 `.uproject` 添加 MCPBlueprint。替换引擎中的插件包后，应重启对应版本的编辑器。
+启用：重启目标版本的编辑器后，MCP Blueprint 默认启用并启动服务。可在“编辑 → 插件”中检查启用状态；每个引擎只需安装一次，无需在项目中另加插件声明。
 
 ## 连接 AI 客户端
 
-MCPBlueprint 会自动启用；开启 Auto Start 后，本机 MCP 服务会随编辑器启动。用户不需要在每个项目中手动启用插件，也不需要向项目 `.uproject` 添加插件声明。
+MCPBlueprint 会自动启用，并在编辑器启动时自动启动本机 MCP 服务。用户不需要在每个项目中手动启用插件，也不需要向项目 `.uproject` 添加插件声明。
 
-在 AI 客户端的 MCP 设置中添加本机 HTTP 服务，地址使用插件工具栏显示的端点。默认端点为 `http://127.0.0.1:8766/mcp`；配置端口被占用时，MCPBlueprint 最多尝试后续九个端口。不同 AI 客户端的配置格式不同，请按所用客户端的格式填写。
+让你使用的 AI 客户端按照自身的 MCP 配置流程接入 MCPBlueprint，并把插件工具栏显示的端点交给它即可。统一端点为 `http://127.0.0.1:8760/mcp`，可访问已接入统一入口且已启动的同系列插件工具；蓝图工具使用 `BP_` 前缀，例如 `BP_ListBlueprints`。只连接蓝图插件时使用 `http://127.0.0.1:8760/mcp/blueprint`，工具名保持不变。配置端口被占用时，插件会从该端口起尝试最多 20 个候选端口，不回绕、不改写配置；同一编辑器内的同系列新版插件共用实际端口。不同 AI 客户端的配置格式不同，连接时请使用工具栏显示的实际地址。
 
-`initialize` 和 `tools/list` 通常由 MCP 客户端自动完成；`ping` 只用于排障，不是普通用户每次都要手动执行的步骤。
+多开编辑器时，可在汇总入口调用 `MZSH_ListInstances`（空参数）读取本机实例的工程路径、PID、端口和地址，再连接所需实例。连接后重新 `initialize`：直连身份在 `result._meta.mzshContext`，汇总身份在 `result._meta.mzshContexts.blueprint`。调用时可在 `params._meta.MZSHExpectedSessionId` 携带目标 `SessionId`；省略时保持原有调用方式，错误或类型不符的值会在工具执行前拒绝。这是防误投保护，不是身份认证。实例记录写在 `%LOCALAPPDATA%\MZSH\MCP\Instances`，正常退出后会清理。
+
+多开编辑器时的连接步骤：先连汇总入口 `http://127.0.0.1:8760/mcp`，调用 `MZSH_ListInstances` 找到目标工程的端口，再用该端口重新连接并核对 `mzshContext` 中的工程路径。完整的真实项目验证流程见实际项目测试方案。
+
+不会配置时，可以对 AI 说：“我使用的客户端是【客户端名称】，请按该客户端的 MCP 配置方式连接 http://127.0.0.1:8760/mcp/blueprint，并列出可用工具。”将客户端名称换成你实际使用的名称。
+
+字符串 `enum` 和 `const` 值区分大小写，应使用 `tools/list` 给出的拼写。
 
 服务器只绑定本机。浏览器风格的 `Origin` 只允许 `localhost`、`127.0.0.1` 和 `[::1]`；普通非浏览器 MCP 客户端可以省略 `Origin`。
+
+## 快速上手
+
+先准备一个已有蓝图的资产路径，例如 `/Game/Blueprints/BP_Player`。可以对 AI 说：“读取这个蓝图的概览，列出它的函数、成员变量和组件，不修改资产。”AI 使用 `GetBlueprintOverview`，传入 `BlueprintPath`；若路径不确定，先用 `ListBlueprints` 查找。成功后会返回父类、图表、声明与组件概览。
 
 ## 设置
 
 打开 **项目设置 → 插件 → MCP Blueprint**：
 
-- **Port** — 默认 `8766`；被占用时最多尝试后续九个端口。
+- **Port** — 默认 `8760`，所有 MZSH MCP 插件共用，保存在 `[MZSH.MCP] Port`。修改后运行中的服务会重新选择实际端口；整个候选范围不可用时保留原入口。
+- **Actual Port / Server Status** — 只读显示实际监听端口和 Running/Stopped 状态，不写入配置。
 - **Auto Start** — 随编辑器启动服务器。
 - **Auto Compile After Modify** — 支持的写操作完成后自动编译。
 - **Request Timeout Seconds** — 普通工具超时。
 - **Compile Timeout Seconds** — 编译类工具独立超时。
-
-## 首次读取和修改蓝图
-
-连接后，用 `ListBlueprints` 找到资产，再把确切的 `BlueprintPath` 交给 `GetBlueprintOverview`。如果要修改逻辑，先确认要编辑的图，再按[图表编辑流程](/zh/works/mcp-blueprint/docs/graphs/)预检操作。普通工具只标记资产有改动。编译和保存是两步：处理编译诊断后，需要保留改动时再调用 `SaveAsset`。
-
-## 按编辑对象选择工具
-
-- 要改声明默认值，查看[蓝图变量](/zh/works/mcp-blueprint/docs/variables/)；要改节点输入 Pin 的字面量，查看[图表编辑](/zh/works/mcp-blueprint/docs/graphs/)；要改 Entry/Result 参数，查看[函数签名](/zh/works/mcp-blueprint/docs/members-and-types/)。
-- 要改 Actor 蓝图的组件模板或附着树，查看[蓝图组件](/zh/works/mcp-blueprint/docs/components-and-inheritance/)；要改生成类的默认属性，查看[类默认值](/zh/works/mcp-blueprint/docs/class-defaults/)；要改 Blueprint 父类，查看[类继承](/zh/works/mcp-blueprint/docs/class-inheritance/)。
-
-## 排查连接和插件加载
-
-- **无法连接：** 使用工具栏显示的实际端点，配置端口可能已被占用。
-- **找不到工具：** 刷新 `tools/list`，不要依赖旧缓存。
-- **插件提示重建：** 安装与引擎小版本完全匹配的包。
-- **项目中找不到插件：** 核对插件是否安装在该引擎的 `Engine/Plugins/Marketplace`；不要用添加项目依赖的方式绕过。
-- **UE 5.5 提示项目文件过期，原因是已安装的 MCPBlueprint 不在项目描述符中：** 选择 **Not Now（暂不）**。引擎插件仍会自动加载；选择 **Update（更新）** 会把 MCPBlueprint 写入项目 `.uproject`，形成当前安装模式明确要避免的项目侧依赖。
-
-- 支持 Windows、macOS 和 Linux Editor；不提供 Runtime/Shipping 模块。

@@ -20,8 +20,10 @@ lang: zh
 translationKey: doc:mcp-blueprint:class-inheritance
 ---
 
-## 预检并更改继承关系
+## `ReparentBlueprint` 与 `ManageComponent`（Action=Reparent）：两个“父级”完全不同
 
-先用 `GetBlueprintOverview` 确认当前父类。要换成其他父类，用 `ReparentBlueprint` 传入 `NewParentClassPath`（原生完整路径、唯一已加载短名或 Blueprint 生成类）。先使用 `bDryRun=true` 查看风险；新父类不是旧父类的子类、旧父类缺失或接口冲突时，必须明确 `bAllowPotentialDataLoss=true`。应用后，工具会刷新图；若操作失败会尝试用 Undo 回滚。保存前可重新查看蓝图概览，核对当前父类。
+`ReparentBlueprint` 改的是类继承：传 `NewParentClassPath`（原生完整路径、唯一已加载短名或 Blueprint 生成类）。先使用 `bDryRun=true` 查看风险；新父类不是旧父类的子类、旧父类缺失或接口冲突时，必须明确 `bAllowPotentialDataLoss=true`。实际写入要求编辑器没有进行中的其他事务。工具会刷新图并编译；编译失败时，只在确认仍拥有自身事务的情况下尝试原生 Undo 和恢复编译。事务归属或目标身份发生变化时会停止，并报告当前恢复状态。
 
-类继承与组件附着是两个编辑对象。要移动同一蓝图中的组件，请使用 `ReparentComponent`；需要保留类继承改动时，调用 `SaveAsset`。
+`bRolledBack` 表示自身事务已撤销；`bRollbackStateRestored` 表示作者数据和运行状态均已核对恢复。包的 dirty 状态另行报告，撤销后仍可能标脏，需要保留时再使用 `MZSH_SaveAssets`。用户执行原生 Undo/Redo 后，完整生成类可能尚未重新编译；使用 `CompileBlueprint` 后再运行蓝图。
+
+`ManageComponent`（Action=Reparent）改的是同一 Actor Blueprint 内本地 **SceneComponent** 的附着树：传组件名与新的 `NewParentName`。不能把节点挂到自身或子孙节点下；非 SceneComponent 不可改；实际本地根组件必须用 `ManageComponent`（Action=SetRoot）。

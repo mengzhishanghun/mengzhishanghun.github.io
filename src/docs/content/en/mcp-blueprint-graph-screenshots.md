@@ -1,5 +1,5 @@
 ---
-title: Capture Blueprint Graph Screenshots
+title: Capture Graph Screenshots
 type: doc
 slug: mcp-blueprint-graph-screenshots
 draft: false
@@ -13,9 +13,9 @@ documentKind: product-manual
 websiteRoute: /en/works/mcp-blueprint/docs/graph-screenshots/
 lang: en
 translationKey: doc:mcp-blueprint:graph-screenshots
-sourceHash: ce63cd4089ded018df06e73227e8be2507dbc1291b10bec091ec50d0c678ff9b
+sourceHash: 5fa8b8393ffdb0251b876447d2c2c1251e18f06f67d6be164ca0b1ea091f7b72
 translationStatus: translated
-generatedBodyHash: 23cf06eded0f6e88222276c9d0f6f56c5469127f8af43af79d1f019ad7c3915c
+generatedBodyHash: cf4b8ea94c607827998b06ccaf3aeb304aa4d1504be949c17108b31109bc04ee
 docPage:
   work: mcp-blueprint
   group: features
@@ -25,18 +25,20 @@ docPage:
 
 ## Open and capture the graph
 
-Open the Blueprint with `OpenAsset`. Open the graph you want, then call `CaptureGraphScreenshot`. Capture the full graph to show its structure, focus on a node to show its connections, or reuse a specified viewport. Check that titles, pins, and links are readable before sharing.
+Call `MZSH_OpenAsset` first, then use `CaptureGraphScreenshot`. You can capture the full graph, focus on a node, or reuse a specified viewport. Before you share an image, check that titles, pins, and wires are clearly readable. The returned `SettlePasses` is the number of rounds spent arranging the node layout before the capture. When `bLayoutSettled` is false, the layout did not stabilize within the round limit, or the viewport changed during drawing. The image may be missing nodes or may not match the returned viewport. You can capture it again.
 
-The screenshot tool requires an initialized Blueprint graph editor widget. It rejects requests when the graph editor is closed or its widget has zero size.
+The screenshot tool requires an initialized Blueprint graph editor widget. It rejects requests when the graph editor is not open or the graph widget has zero size.
 
-## Calculation function screenshot
+When you capture the full graph, the nodes are scaled down. This suits viewing the overall structure (see ["Complex production business flow graph"](#complex-production-business-flow-graph) below). To read the details of one area, focus on a node with `NodeGuid`, or specify a region with `GraphRect` and give it enough `Width` and `Height`. The image below captures the area around `Switch on E_GuardState` in the same function at 1:1 scale.
 
-Read `CalculateScore` from left to right: Add combines `BaseScore` and `Bonus`, Multiply scales the sum by `Multiplier`, and the return node is at the far right.
+![Partial graph captured by region](/media-occurrence/doc%3Amcp-blueprint%3Agraph-screenshots%3Amedia%3A1)
 
-![CalculateScore graph](/media-occurrence/doc%3Amcp-blueprint%3Agraph-screenshots%3Amedia%3A1)
+The general tool `MZSH_CaptureGraph` can also capture graphs of Blueprints and Animation Blueprints. Call `MZSH_OpenAsset` first, then pass `AssetPath` and an optional `GraphName` (when omitted, it uses the first event graph). If needed, it opens and switches to that graph's tab. The optional `FileName` saves the PNG to `Saved/MZSHMCP/Captures` (a plain file name, no overwrite). When omitted, it returns the image. It captures the view that is currently displayed. It does not provide the node focus, fit-to-graph, viewport, and region modes of `CaptureGraphScreenshot`. It also requires the graph tab to be inside a visible real window. When there is no rendering environment, it returns `RenderUnavailable`. Keep using `CaptureGraphScreenshot` when you need those modes.
 
-## Complete order settlement graph screenshot
+## Normal editor screenshots
 
-`EvaluateOrderBatchV2` keeps order totals, discounts, shipping, tax, points, risk scoring, and the final result in one graph. Use the colored comment boxes to find each part of the calculation before zooming in on nodes and connections.
+### Complex production business flow graph
 
-![Order settlement graph](/media-occurrence/doc%3Amcp-blueprint%3Agraph-screenshots%3Amedia%3A2)
+The image below shows the `Think` function of a guard AI. It first checks the game phase, then branches by the `E_GuardState` enum into three branches: Patrol, Chase, and Return. Each branch is in its own comment box.
+
+![Complete function graph of the guard AI state machine](/media-occurrence/doc%3Amcp-blueprint%3Agraph-screenshots%3Amedia%3A2)

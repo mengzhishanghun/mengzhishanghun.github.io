@@ -5489,6 +5489,118 @@
       ],
       "sha256": "5a6adeb87565e69f4680312a86051bf0a3fe62e4e2fec31079ddab1b7c433478",
       "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/37c77d2aed00a237417d.png",
+      "outputs": [
+        "media/manuals/37c77d2aed00a237417d.png"
+      ],
+      "sha256": "37c77d2aed00a237417d3b3abf19d909181549186d43f7fa4853489bca330454",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/39bf28deef221466d789.png",
+      "outputs": [
+        "media/manuals/39bf28deef221466d789.png"
+      ],
+      "sha256": "39bf28deef221466d789bd002adfe5eb170c284d7612e23faaa5e9057db58f6d",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/d932771b7c7801797a9d.png",
+      "outputs": [
+        "media/manuals/d932771b7c7801797a9d.png"
+      ],
+      "sha256": "d932771b7c7801797a9d96f817ffd46a50c22107b4e1d992f8a15b2b8a5295bd",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/d0250fc40acc26513ebc.png",
+      "outputs": [
+        "media/manuals/d0250fc40acc26513ebc.png"
+      ],
+      "sha256": "d0250fc40acc26513ebce61c6b28c27af7ed1c244637fff5a42dfcc8232bf492",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/fb8d02e3001959dcd361.png",
+      "outputs": [
+        "media/manuals/fb8d02e3001959dcd361.png"
+      ],
+      "sha256": "fb8d02e3001959dcd361977540c09959a1b62f9699493b03dfc2936cb9635373",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/e1f14244c63b3c2c7661.png",
+      "outputs": [
+        "media/manuals/e1f14244c63b3c2c7661.png"
+      ],
+      "sha256": "e1f14244c63b3c2c76615113d9b6d40151821bbe06580932c25f7286ed8c18da",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/b795931cf26821a7638b.png",
+      "outputs": [
+        "media/manuals/b795931cf26821a7638b.png"
+      ],
+      "sha256": "b795931cf26821a7638b19ad86ef231a69b134dd43f7e2b8a60021f9d695c762",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/2be72f3b9ba023980106.png",
+      "outputs": [
+        "media/manuals/2be72f3b9ba023980106.png"
+      ],
+      "sha256": "2be72f3b9ba023980106c019867945773cac9b2eba7a912aef6a9b0a0566b636",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/86532a427362ef8901fe.png",
+      "outputs": [
+        "media/manuals/86532a427362ef8901fe.png"
+      ],
+      "sha256": "86532a427362ef8901fe7bdbe7d89ef2e3d2731b0c4d9303503502ffbd8bb92f",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/7489972eb0eb64d0eb5a.png",
+      "outputs": [
+        "media/manuals/7489972eb0eb64d0eb5a.png"
+      ],
+      "sha256": "7489972eb0eb64d0eb5abc53cd927ca04e14ef2c3b3b439c073011c8ec8857e2",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/manuals/513a1efe40182a4269ed.png",
+      "outputs": [
+        "media/manuals/513a1efe40182a4269ed.png"
+      ],
+      "sha256": "513a1efe40182a4269ed8aa761c0a02646d5e2e50cded64e36b9388829cd507a",
+      "mode": "frozen"
+    },
+    {
+      "source": "src/shared/project-media/76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919.png",
+      "outputs": [
+        "media/imported/projects/76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919.png"
+      ],
+      "sha256": "76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
+      "mode": "frozen"
+    },
+    {
+      "source": "src/shared/project-media/2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35.png",
+      "outputs": [
+        "media/imported/projects/2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35.png"
+      ],
+      "sha256": "2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35",
+      "mode": "frozen"
+    },
+    {
+      "source": "src/shared/project-media/f89964b5043154a7c8cb1c62c17a425ecde6d7367ec22c642f8bb347ffc018b1.mp4",
+      "outputs": [
+        "media/imported/projects/f89964b5043154a7c8cb1c62c17a425ecde6d7367ec22c642f8bb347ffc018b1.mp4"
+      ],
+      "sha256": "f89964b5043154a7c8cb1c62c17a425ecde6d7367ec22c642f8bb347ffc018b1",
+      "mode": "frozen"
     }
   ]
 }

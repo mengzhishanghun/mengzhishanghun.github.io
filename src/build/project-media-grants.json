@@ -456,6 +456,38 @@
       "websiteUrl": "/media/imported/projects/5a6adeb87565e69f4680312a86051bf0a3fe62e4e2fec31079ddab1b7c433478.png",
       "sha256": "5a6adeb87565e69f4680312a86051bf0a3fe62e4e2fec31079ddab1b7c433478",
       "basis": "owner-explicit-publication"
+    },
+    {
+      "id": "work:mcp-blueprint:ob:video:1",
+      "entryId": "work:mcp-blueprint",
+      "kind": "video",
+      "websiteUrl": "/media/imported/projects/f89964b5043154a7c8cb1c62c17a425ecde6d7367ec22c642f8bb347ffc018b1.mp4",
+      "sha256": "f89964b5043154a7c8cb1c62c17a425ecde6d7367ec22c642f8bb347ffc018b1",
+      "basis": "owner-explicit-publication"
+    },
+    {
+      "id": "work:mcp-blueprint:ob:videoPoster:1",
+      "entryId": "work:mcp-blueprint",
+      "kind": "image",
+      "websiteUrl": "/media/imported/projects/76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919.png",
+      "sha256": "76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
+      "basis": "owner-explicit-publication"
+    },
+    {
+      "id": "work:mcp-blueprint:ob:gallery:76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
+      "entryId": "work:mcp-blueprint",
+      "kind": "image",
+      "websiteUrl": "/media/imported/projects/76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919.png",
+      "sha256": "76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
+      "basis": "owner-explicit-publication"
+    },
+    {
+      "id": "work:mcp-blueprint:ob:gallery:2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35",
+      "entryId": "work:mcp-blueprint",
+      "kind": "image",
+      "websiteUrl": "/media/imported/projects/2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35.png",
+      "sha256": "2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35",
+      "basis": "owner-explicit-publication"
     }
   ]
 }

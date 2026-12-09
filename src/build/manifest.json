@@ -12279,22 +12279,22 @@
           "id": "work:mcp-blueprint:media:1",
           "ordinal": 1,
           "state": "public",
-          "websiteUrl": "/media/manuals/0fb1edd8bf48404ba784.png",
-          "publicSha256": "0fb1edd8bf48404ba78409cba3870b64b9bff1c0aaafd32a1292574b7fe4fc66"
+          "websiteUrl": "/media/manuals/d932771b7c7801797a9d.png",
+          "publicSha256": "d932771b7c7801797a9d96f817ffd46a50c22107b4e1d992f8a15b2b8a5295bd"
         },
         {
           "id": "work:mcp-blueprint:media:2",
           "ordinal": 2,
           "state": "public",
-          "websiteUrl": "/media/manuals/f46cdde0706b4e88adc8.png",
-          "publicSha256": "f46cdde0706b4e88adc8dd90feb36caa0630f80adb03234adea8852397b14462"
+          "websiteUrl": "/media/manuals/513a1efe40182a4269ed.png",
+          "publicSha256": "513a1efe40182a4269ed8aa761c0a02646d5e2e50cded64e36b9388829cd507a"
         },
         {
           "id": "work:mcp-blueprint:media:3",
           "ordinal": 3,
           "state": "public",
-          "websiteUrl": "/media/manuals/2cc65c2a8b248c6cb1d2.png",
-          "publicSha256": "2cc65c2a8b248c6cb1d28aa00540f42672534ba8c2ec2f8e9af5e850a45b042b"
+          "websiteUrl": "/media/manuals/37c77d2aed00a237417d.png",
+          "publicSha256": "37c77d2aed00a237417d3b3abf19d909181549186d43f7fa4853489bca330454"
         }
       ],
       "cover": {
@@ -15135,32 +15135,32 @@
             "anchor": "主要功能"
           },
           "概念区分先选对编辑对象": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "按编辑对象选择工具"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "概念区分先选对编辑对象"
           },
           "55-个工具逐项功能总表": {
             "id": "work:mcp-blueprint",
             "anchor": "主要功能"
           },
           "重点教程默认值签名组件与继承": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "按编辑对象选择工具"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "概念区分先选对编辑对象"
           },
           "推荐操作流程": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "预检应用和保存图表补丁"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "推荐操作流程"
           },
           "资产生命周期": {
             "id": "doc:mcp-blueprint:asset-lifecycle",
-            "anchor": "资产的创建复制与保存"
+            "anchor": "资产生命周期"
           },
           "当前限制": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "排查连接和插件加载"
+            "id": "doc:mcp-blueprint:limits-troubleshooting",
+            "anchor": "当前限制"
           },
           "故障排查": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "排查连接和插件加载"
+            "id": "doc:mcp-blueprint:limits-troubleshooting",
+            "anchor": "故障排查"
           },
           "支持": {
             "id": "work:mcp-blueprint",
@@ -15179,36 +15179,36 @@
             "anchor": "主要功能"
           },
           "concepts-choose-the-right-editing-target": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "按编辑对象选择工具"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "概念区分先选对编辑对象"
           },
           "complete-tool-reference-55-tools": {
             "id": "work:mcp-blueprint",
             "anchor": "主要功能"
           },
           "focused-guides-defaults-signatures-components-and-inheritance": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "按编辑对象选择工具"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "概念区分先选对编辑对象"
           },
           "recommended-workflow": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "预检应用和保存图表补丁"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "推荐操作流程"
           },
           "asset-lifecycle": {
             "id": "doc:mcp-blueprint:asset-lifecycle",
-            "anchor": "资产的创建复制与保存"
+            "anchor": "资产生命周期"
           },
           "settings": {
             "id": "doc:mcp-blueprint:connect",
             "anchor": "设置"
           },
           "current-limits": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "排查连接和插件加载"
+            "id": "doc:mcp-blueprint:limits-troubleshooting",
+            "anchor": "当前限制"
           },
           "troubleshooting": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "排查连接和插件加载"
+            "id": "doc:mcp-blueprint:limits-troubleshooting",
+            "anchor": "故障排查"
           },
           "support": {
             "id": "work:mcp-blueprint",
@@ -15229,36 +15229,36 @@
             "anchor": "main-features"
           },
           "概念区分先选对编辑对象": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "choose-the-tool-for-the-object-you-want-to-edit"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "concepts-choose-the-right-object-to-edit-first"
           },
           "55-个工具逐项功能总表": {
             "id": "work:mcp-blueprint",
             "anchor": "main-features"
           },
           "重点教程默认值签名组件与继承": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "choose-the-tool-for-the-object-you-want-to-edit"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "concepts-choose-the-right-object-to-edit-first"
           },
           "推荐操作流程": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "preview-apply-and-save-a-graph-patch"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "recommended-workflow"
           },
           "资产生命周期": {
             "id": "doc:mcp-blueprint:asset-lifecycle",
-            "anchor": "create-duplicate-and-save-assets"
+            "anchor": "asset-lifecycle"
           },
           "设置": {
             "id": "doc:mcp-blueprint:connect",
             "anchor": "settings"
           },
           "当前限制": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "troubleshoot-connections-and-plugin-loading"
+            "id": "doc:mcp-blueprint:limits-troubleshooting",
+            "anchor": "current-limits"
           },
           "故障排查": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "troubleshoot-connections-and-plugin-loading"
+            "id": "doc:mcp-blueprint:limits-troubleshooting",
+            "anchor": "troubleshooting"
           },
           "支持": {
             "id": "work:mcp-blueprint",
@@ -15269,32 +15269,32 @@
             "anchor": "main-features"
           },
           "concepts-choose-the-right-editing-target": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "choose-the-tool-for-the-object-you-want-to-edit"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "concepts-choose-the-right-object-to-edit-first"
           },
           "complete-tool-reference-55-tools": {
             "id": "work:mcp-blueprint",
             "anchor": "main-features"
           },
           "focused-guides-defaults-signatures-components-and-inheritance": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "choose-the-tool-for-the-object-you-want-to-edit"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "concepts-choose-the-right-object-to-edit-first"
           },
           "recommended-workflow": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "preview-apply-and-save-a-graph-patch"
+            "id": "doc:mcp-blueprint:workflow",
+            "anchor": "recommended-workflow"
           },
           "asset-lifecycle": {
             "id": "doc:mcp-blueprint:asset-lifecycle",
-            "anchor": "create-duplicate-and-save-assets"
+            "anchor": "asset-lifecycle"
           },
           "current-limits": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "troubleshoot-connections-and-plugin-loading"
+            "id": "doc:mcp-blueprint:limits-troubleshooting",
+            "anchor": "current-limits"
           },
           "troubleshooting": {
-            "id": "doc:mcp-blueprint:connect",
-            "anchor": "troubleshoot-connections-and-plugin-loading"
+            "id": "doc:mcp-blueprint:limits-troubleshooting",
+            "anchor": "troubleshooting"
           },
           "support": {
             "id": "work:mcp-blueprint",
@@ -15317,43 +15317,8 @@
           "id": "doc:mcp-blueprint:graphs:media:1",
           "ordinal": 1,
           "state": "public",
-          "websiteUrl": "/media/manuals/075b1cd3a9bc736b4265.png",
-          "publicSha256": "075b1cd3a9bc736b42654391e9989cf25162d86fab102179f34f95d022d6f9e6"
-        },
-        {
-          "id": "doc:mcp-blueprint:graphs:media:2",
-          "ordinal": 2,
-          "state": "public",
-          "websiteUrl": "/media/manuals/4791402417933b6e4910.png",
-          "publicSha256": "4791402417933b6e4910194282d7a33002e543484a700424edaa66619e06eaea"
-        },
-        {
-          "id": "doc:mcp-blueprint:graphs:media:3",
-          "ordinal": 3,
-          "state": "public",
-          "websiteUrl": "/media/manuals/378ce896a9ca6592b82f.png",
-          "publicSha256": "378ce896a9ca6592b82fe75750093789ee3a02f681e343403c64eb44bb9ff58e"
-        },
-        {
-          "id": "doc:mcp-blueprint:graphs:media:4",
-          "ordinal": 4,
-          "state": "public",
-          "websiteUrl": "/media/manuals/43fba5611a6d54d31320.png",
-          "publicSha256": "43fba5611a6d54d31320bfc2ba7390cbcfc1b6d3cf880b954abea503274e386f"
-        },
-        {
-          "id": "doc:mcp-blueprint:graphs:media:5",
-          "ordinal": 5,
-          "state": "public",
-          "websiteUrl": "/media/manuals/f46cdde0706b4e88adc8.png",
-          "publicSha256": "f46cdde0706b4e88adc8dd90feb36caa0630f80adb03234adea8852397b14462"
-        },
-        {
-          "id": "doc:mcp-blueprint:graphs:media:6",
-          "ordinal": 6,
-          "state": "public",
-          "websiteUrl": "/media/manuals/2cc65c2a8b248c6cb1d2.png",
-          "publicSha256": "2cc65c2a8b248c6cb1d28aa00540f42672534ba8c2ec2f8e9af5e850a45b042b"
+          "websiteUrl": "/media/manuals/513a1efe40182a4269ed.png",
+          "publicSha256": "513a1efe40182a4269ed8aa761c0a02646d5e2e50cded64e36b9388829cd507a"
         }
       ],
       "docPage": {
@@ -15366,133 +15331,121 @@
         "zh": {
           "3-setpindefaults只改未连接输入-pin-的字面量": {
             "id": "doc:mcp-blueprint:graphs",
-            "anchor": "设置未连接输入-pin-的默认值"
-          },
-          "教程创建计算函数": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "示例创建计算函数"
+            "anchor": "setpindefaults只改未连接输入-pin-的字面量"
           },
           "正常编辑器截图与业务规则修改对比": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "示例修改订单结算规则"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "正常编辑器截图"
           },
           "正常图表示例": {
             "id": "doc:mcp-blueprint:graph-screenshots",
-            "anchor": "计算函数截图"
+            "anchor": "正常编辑器截图"
           },
           "复杂正式业务流程全图": {
             "id": "doc:mcp-blueprint:graph-screenshots",
-            "anchor": "完整订单结算图截图"
+            "anchor": "复杂正式业务流程全图"
           },
           "修改-1region-1-增加首单免运费": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "region-1-首单免运费"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "正常编辑器截图"
           },
           "修改-2积分基数排除运费": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "积分计算排除运费"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "正常编辑器截图"
           },
           "修改-3首单折扣由固定值改为小计-5": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "首单折扣改为小计的-5"
-          },
-          "查找资产与图表": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "读取图表并查找可创建的节点"
-          },
-          "安全添加图表逻辑": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "applygraphpatch-的编辑范围"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "正常编辑器截图"
           },
           "截取图表": {
             "id": "doc:mcp-blueprint:graph-screenshots",
-            "anchor": "打开图表并截图"
+            "anchor": "截取图表"
           },
           "3-setpindefaults-literals-on-unconnected-input-pins": {
             "id": "doc:mcp-blueprint:graphs",
-            "anchor": "设置未连接输入-pin-的默认值"
+            "anchor": "setpindefaults只改未连接输入-pin-的字面量"
           },
           "tutorial-create-a-calculation-function": {
             "id": "doc:mcp-blueprint:graphs",
-            "anchor": "示例创建计算函数"
+            "anchor": "教程创建计算函数"
           },
           "editor-screenshots-and-business-rule-changes": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "示例修改订单结算规则"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "正常编辑器截图"
           },
           "a-standard-graph-example": {
             "id": "doc:mcp-blueprint:graph-screenshots",
-            "anchor": "计算函数截图"
+            "anchor": "正常编辑器截图"
           },
           "a-complete-business-workflow": {
             "id": "doc:mcp-blueprint:graph-screenshots",
-            "anchor": "完整订单结算图截图"
+            "anchor": "复杂正式业务流程全图"
           },
           "change-1-free-shipping-for-first-orders-in-region-1": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "region-1-首单免运费"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "正常编辑器截图"
           },
           "change-2-exclude-shipping-from-points": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "积分计算排除运费"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "正常编辑器截图"
           },
           "change-3-replace-a-fixed-first-order-discount-with-5-of-subtotal": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "首单折扣改为小计的-5"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "正常编辑器截图"
           },
           "find-assets-and-graphs": {
             "id": "doc:mcp-blueprint:graphs",
-            "anchor": "读取图表并查找可创建的节点"
+            "anchor": "查找资产与图表"
           },
           "add-graph-logic-safely": {
             "id": "doc:mcp-blueprint:graphs",
-            "anchor": "applygraphpatch-的编辑范围"
+            "anchor": "安全添加图表逻辑"
           },
           "capture-graphs": {
             "id": "doc:mcp-blueprint:graph-screenshots",
-            "anchor": "打开图表并截图"
+            "anchor": "截取图表"
           }
         },
         "en": {
           "3-setpindefaults只改未连接输入-pin-的字面量": {
             "id": "doc:mcp-blueprint:graphs",
-            "anchor": "set-defaults-for-unconnected-input-pins"
+            "anchor": "setpindefaults-change-only-the-literals-of-unconnected-input-pins"
           },
           "教程创建计算函数": {
             "id": "doc:mcp-blueprint:graphs",
-            "anchor": "example-create-a-calculation-function"
+            "anchor": "tutorial-create-a-calculation-function"
           },
           "正常编辑器截图与业务规则修改对比": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "examples-edit-order-settlement-rules"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "normal-editor-screenshots"
           },
           "正常图表示例": {
             "id": "doc:mcp-blueprint:graph-screenshots",
-            "anchor": "calculation-function-screenshot"
+            "anchor": "normal-editor-screenshots"
           },
           "复杂正式业务流程全图": {
             "id": "doc:mcp-blueprint:graph-screenshots",
-            "anchor": "complete-order-settlement-graph-screenshot"
+            "anchor": "complex-production-business-flow-graph"
           },
           "修改-1region-1-增加首单免运费": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "free-shipping-for-first-orders-in-region-1"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "normal-editor-screenshots"
           },
           "修改-2积分基数排除运费": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "exclude-shipping-from-points"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "normal-editor-screenshots"
           },
           "修改-3首单折扣由固定值改为小计-5": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "change-the-first-order-discount-to-5-of-subtotal"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "normal-editor-screenshots"
           },
           "查找资产与图表": {
             "id": "doc:mcp-blueprint:graphs",
-            "anchor": "read-the-graph-and-find-node-actions"
+            "anchor": "find-assets-and-graphs"
           },
           "安全添加图表逻辑": {
             "id": "doc:mcp-blueprint:graphs",
-            "anchor": "what-applygraphpatch-can-change"
+            "anchor": "add-graph-logic-safely"
           },
           "截取图表": {
             "id": "doc:mcp-blueprint:graph-screenshots",
@@ -15500,43 +15453,31 @@
           },
           "3-setpindefaults-literals-on-unconnected-input-pins": {
             "id": "doc:mcp-blueprint:graphs",
-            "anchor": "set-defaults-for-unconnected-input-pins"
-          },
-          "tutorial-create-a-calculation-function": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "example-create-a-calculation-function"
+            "anchor": "setpindefaults-change-only-the-literals-of-unconnected-input-pins"
           },
           "editor-screenshots-and-business-rule-changes": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "examples-edit-order-settlement-rules"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "normal-editor-screenshots"
           },
           "a-standard-graph-example": {
             "id": "doc:mcp-blueprint:graph-screenshots",
-            "anchor": "calculation-function-screenshot"
+            "anchor": "normal-editor-screenshots"
           },
           "a-complete-business-workflow": {
             "id": "doc:mcp-blueprint:graph-screenshots",
-            "anchor": "complete-order-settlement-graph-screenshot"
+            "anchor": "complex-production-business-flow-graph"
           },
           "change-1-free-shipping-for-first-orders-in-region-1": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "free-shipping-for-first-orders-in-region-1"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "normal-editor-screenshots"
           },
           "change-2-exclude-shipping-from-points": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "exclude-shipping-from-points"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "normal-editor-screenshots"
           },
           "change-3-replace-a-fixed-first-order-discount-with-5-of-subtotal": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "change-the-first-order-discount-to-5-of-subtotal"
-          },
-          "find-assets-and-graphs": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "read-the-graph-and-find-node-actions"
-          },
-          "add-graph-logic-safely": {
-            "id": "doc:mcp-blueprint:graphs",
-            "anchor": "what-applygraphpatch-can-change"
+            "id": "doc:mcp-blueprint:graph-screenshots",
+            "anchor": "normal-editor-screenshots"
           },
           "capture-graphs": {
             "id": "doc:mcp-blueprint:graph-screenshots",
@@ -15559,22 +15500,8 @@
           "id": "doc:mcp-blueprint:members-and-types:media:1",
           "ordinal": 1,
           "state": "public",
-          "websiteUrl": "/media/manuals/c95dbbdd74a1e85308fa.png",
-          "publicSha256": "c95dbbdd74a1e85308fa0ee51e509f69431eaf1a19dda445badf5ee460e6c8ee"
-        },
-        {
-          "id": "doc:mcp-blueprint:members-and-types:media:2",
-          "ordinal": 2,
-          "state": "public",
-          "websiteUrl": "/media/manuals/bf009f8369aff97bcab3.png",
-          "publicSha256": "bf009f8369aff97bcab3045a0e0b52484647583affd1cd6f81aff595b301efb2"
-        },
-        {
-          "id": "doc:mcp-blueprint:members-and-types:media:3",
-          "ordinal": 3,
-          "state": "public",
-          "websiteUrl": "/media/manuals/1b8fc70569fcd085606f.png",
-          "publicSha256": "1b8fc70569fcd085606f27893191c13c8c31c3bc5947a442671a4da36a4e7459"
+          "websiteUrl": "/media/manuals/fb8d02e3001959dcd361.png",
+          "publicSha256": "fb8d02e3001959dcd361977540c09959a1b62f9699493b03dfc2936cb9635373"
         }
       ],
       "docPage": {
@@ -15587,85 +15514,85 @@
         "zh": {
           "1-modifyvariable声明默认值不是节点值": {
             "id": "doc:mcp-blueprint:variables",
-            "anchor": "修改成员变量的声明与默认值"
+            "anchor": "managemembervariable成员变量声明"
           },
           "2-modifyfunctionsignature函数参数不是普通节点-pin": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "修改函数签名"
+            "anchor": "managefunctionactionsignature函数参数不是普通节点-pin"
           },
           "成员函数struct-与-enum": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "创建重命名或删除函数"
+            "anchor": "managefunctionactionsignature函数参数不是普通节点-pin"
           },
           "函数重命名示例": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "示例重命名后的函数与调用点"
+            "anchor": "managefunctionactionsignature函数参数不是普通节点-pin"
           },
           "函数事件与绑定事件示例": {
             "id": "doc:mcp-blueprint:events-dispatchers",
-            "anchor": "示例actor-生命周期与组件绑定"
+            "anchor": "修改自定义事件属性与-rpc"
           },
           "1-modifyvariable-declaration-defaults-and-node-values": {
             "id": "doc:mcp-blueprint:variables",
-            "anchor": "修改成员变量的声明与默认值"
+            "anchor": "managemembervariable成员变量声明"
           },
           "2-modifyfunctionsignature-function-parameters-and-node-pins": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "修改函数签名"
+            "anchor": "managefunctionactionsignature函数参数不是普通节点-pin"
           },
           "members-functions-structs-and-enums": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "创建重命名或删除函数"
+            "anchor": "managefunctionactionsignature函数参数不是普通节点-pin"
           },
           "function-rename-example": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "示例重命名后的函数与调用点"
+            "anchor": "managefunctionactionsignature函数参数不是普通节点-pin"
           },
           "functions-events-and-bound-events": {
             "id": "doc:mcp-blueprint:events-dispatchers",
-            "anchor": "示例actor-生命周期与组件绑定"
+            "anchor": "修改自定义事件属性与-rpc"
           }
         },
         "en": {
           "1-modifyvariable声明默认值不是节点值": {
             "id": "doc:mcp-blueprint:variables",
-            "anchor": "edit-a-member-variable-and-its-declaration-default"
+            "anchor": "managemembervariable-member-variable-declarations"
           },
           "2-modifyfunctionsignature函数参数不是普通节点-pin": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "edit-a-function-signature"
+            "anchor": "managefunction-actionsignature-function-parameters-are-not-ordinary-node-pins"
           },
           "成员函数struct-与-enum": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "create-rename-or-remove-functions"
+            "anchor": "managefunction-actionsignature-function-parameters-are-not-ordinary-node-pins"
           },
           "函数重命名示例": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "example-the-renamed-function-and-its-caller"
+            "anchor": "managefunction-actionsignature-function-parameters-are-not-ordinary-node-pins"
           },
           "函数事件与绑定事件示例": {
             "id": "doc:mcp-blueprint:events-dispatchers",
-            "anchor": "examples-actor-lifecycle-and-component-bindings"
+            "anchor": "modify-custom-event-properties-and-rpcs"
           },
           "1-modifyvariable-declaration-defaults-and-node-values": {
             "id": "doc:mcp-blueprint:variables",
-            "anchor": "edit-a-member-variable-and-its-declaration-default"
+            "anchor": "managemembervariable-member-variable-declarations"
           },
           "2-modifyfunctionsignature-function-parameters-and-node-pins": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "edit-a-function-signature"
+            "anchor": "managefunction-actionsignature-function-parameters-are-not-ordinary-node-pins"
           },
           "members-functions-structs-and-enums": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "create-rename-or-remove-functions"
+            "anchor": "managefunction-actionsignature-function-parameters-are-not-ordinary-node-pins"
           },
           "function-rename-example": {
             "id": "doc:mcp-blueprint:members-and-types",
-            "anchor": "example-the-renamed-function-and-its-caller"
+            "anchor": "managefunction-actionsignature-function-parameters-are-not-ordinary-node-pins"
           },
           "functions-events-and-bound-events": {
             "id": "doc:mcp-blueprint:events-dispatchers",
-            "anchor": "examples-actor-lifecycle-and-component-bindings"
+            "anchor": "modify-custom-event-properties-and-rpcs"
           }
         }
       }
@@ -15690,69 +15617,61 @@
         "zh": {
           "4-setcomponentproperties改-scs-模板不改实例": {
             "id": "doc:mcp-blueprint:components-and-inheritance",
-            "anchor": "修改-scs-组件模板属性"
+            "anchor": "setcomponentproperties改-scs-模板不改实例"
           },
           "5-setclassdefaults改-cdo可覆盖继承属性": {
             "id": "doc:mcp-blueprint:class-defaults",
-            "anchor": "编辑类默认对象与继承属性"
+            "anchor": "setclassdefaults改-cdo可覆盖继承属性"
           },
           "6-reparentblueprint-与-reparentcomponent两个父级完全不同": {
             "id": "doc:mcp-blueprint:class-inheritance",
-            "anchor": "预检并更改继承关系"
-          },
-          "组件与类默认值": {
-            "id": "doc:mcp-blueprint:components-and-inheritance",
-            "anchor": "读取与编辑本地组件树"
+            "anchor": "reparentblueprint-与-managecomponentactionreparent两个父级完全不同"
           },
           "4-setcomponentproperties-scs-template-properties": {
             "id": "doc:mcp-blueprint:components-and-inheritance",
-            "anchor": "修改-scs-组件模板属性"
+            "anchor": "setcomponentproperties改-scs-模板不改实例"
           },
           "5-setclassdefaults-cdo-defaults-and-inherited-properties": {
             "id": "doc:mcp-blueprint:class-defaults",
-            "anchor": "编辑类默认对象与继承属性"
+            "anchor": "setclassdefaults改-cdo可覆盖继承属性"
           },
           "6-reparentblueprint-and-reparentcomponent-class-and-component-parents": {
             "id": "doc:mcp-blueprint:class-inheritance",
-            "anchor": "预检并更改继承关系"
+            "anchor": "reparentblueprint-与-managecomponentactionreparent两个父级完全不同"
           },
           "components-and-class-defaults": {
             "id": "doc:mcp-blueprint:components-and-inheritance",
-            "anchor": "读取与编辑本地组件树"
+            "anchor": "组件与类默认值"
           }
         },
         "en": {
           "4-setcomponentproperties改-scs-模板不改实例": {
             "id": "doc:mcp-blueprint:components-and-inheritance",
-            "anchor": "edit-scs-component-template-properties"
+            "anchor": "setcomponentproperties-edit-the-scs-template-not-instances"
           },
           "5-setclassdefaults改-cdo可覆盖继承属性": {
             "id": "doc:mcp-blueprint:class-defaults",
-            "anchor": "edit-the-class-default-object-and-inherited-properties"
+            "anchor": "setclassdefaults-edit-the-cdo-including-inherited-properties"
           },
           "6-reparentblueprint-与-reparentcomponent两个父级完全不同": {
             "id": "doc:mcp-blueprint:class-inheritance",
-            "anchor": "check-and-change-class-inheritance"
+            "anchor": "reparentblueprint-and-managecomponent-actionreparent-two-completely-different-parents"
           },
           "组件与类默认值": {
             "id": "doc:mcp-blueprint:components-and-inheritance",
-            "anchor": "read-and-edit-the-local-component-tree"
+            "anchor": "components-and-class-defaults"
           },
           "4-setcomponentproperties-scs-template-properties": {
             "id": "doc:mcp-blueprint:components-and-inheritance",
-            "anchor": "edit-scs-component-template-properties"
+            "anchor": "setcomponentproperties-edit-the-scs-template-not-instances"
           },
           "5-setclassdefaults-cdo-defaults-and-inherited-properties": {
             "id": "doc:mcp-blueprint:class-defaults",
-            "anchor": "edit-the-class-default-object-and-inherited-properties"
+            "anchor": "setclassdefaults-edit-the-cdo-including-inherited-properties"
           },
           "6-reparentblueprint-and-reparentcomponent-class-and-component-parents": {
             "id": "doc:mcp-blueprint:class-inheritance",
-            "anchor": "check-and-change-class-inheritance"
-          },
-          "components-and-class-defaults": {
-            "id": "doc:mcp-blueprint:components-and-inheritance",
-            "anchor": "read-and-edit-the-local-component-tree"
+            "anchor": "reparentblueprint-and-managecomponent-actionreparent-two-completely-different-parents"
           }
         }
       }
@@ -17231,15 +17150,15 @@
           "id": "doc:mcp-blueprint:graph-screenshots:media:1",
           "ordinal": 1,
           "state": "public",
-          "websiteUrl": "/media/manuals/0fb1edd8bf48404ba784.png",
-          "publicSha256": "0fb1edd8bf48404ba78409cba3870b64b9bff1c0aaafd32a1292574b7fe4fc66"
+          "websiteUrl": "/media/manuals/86532a427362ef8901fe.png",
+          "publicSha256": "86532a427362ef8901fe7bdbe7d89ef2e3d2731b0c4d9303503502ffbd8bb92f"
         },
         {
           "id": "doc:mcp-blueprint:graph-screenshots:media:2",
           "ordinal": 2,
           "state": "public",
-          "websiteUrl": "/media/manuals/943ecc6db1c96366fd4c.png",
-          "publicSha256": "943ecc6db1c96366fd4c801c717465369caf82a97e184b278337f268be75885c"
+          "websiteUrl": "/media/manuals/d932771b7c7801797a9d.png",
+          "publicSha256": "d932771b7c7801797a9d96f817ffd46a50c22107b4e1d992f8a15b2b8a5295bd"
         }
       ]
     },
@@ -17280,15 +17199,8 @@
           "id": "doc:mcp-blueprint:events-dispatchers:media:1",
           "ordinal": 1,
           "state": "public",
-          "websiteUrl": "/media/manuals/047b7290d5dde5478ce6.png",
-          "publicSha256": "047b7290d5dde5478ce6f701145e957157ebc5df35a5b7940fb11e4d38e884ca"
-        },
-        {
-          "id": "doc:mcp-blueprint:events-dispatchers:media:2",
-          "ordinal": 2,
-          "state": "public",
-          "websiteUrl": "/media/manuals/76c2960fc16d6af47ec7.png",
-          "publicSha256": "76c2960fc16d6af47ec710e8536a0648b3bcf93aac9964bf3840fa1d769c8bf3"
+          "websiteUrl": "/media/manuals/39bf28deef221466d789.png",
+          "publicSha256": "39bf28deef221466d789bd002adfe5eb170c284d7612e23faaa5e9057db58f6d"
         }
       ]
     },
@@ -17297,7 +17209,7 @@
       "type": "doc",
       "slug": "mcp-blueprint-interfaces",
       "translationKey": "doc:mcp-blueprint:interfaces",
-      "title": "为蓝图添加接口",
+      "title": "接口与函数库",
       "template": "docs/templates/document.html",
       "shellId": "doc:chapter",
       "legacyRoutes": [],
@@ -17307,7 +17219,22 @@
         "slug": "interfaces",
         "order": 7
       },
-      "mediaOccurrences": []
+      "mediaOccurrences": [
+        {
+          "id": "doc:mcp-blueprint:interfaces:media:1",
+          "ordinal": 1,
+          "state": "public",
+          "websiteUrl": "/media/manuals/d0250fc40acc26513ebc.png",
+          "publicSha256": "d0250fc40acc26513ebce61c6b28c27af7ed1c244637fff5a42dfcc8232bf492"
+        },
+        {
+          "id": "doc:mcp-blueprint:interfaces:media:2",
+          "ordinal": 2,
+          "state": "public",
+          "websiteUrl": "/media/manuals/2be72f3b9ba023980106.png",
+          "publicSha256": "2be72f3b9ba023980106c019867945773cac9b2eba7a912aef6a9b0a0566b636"
+        }
+      ]
     },
     {
       "id": "doc:mcp-blueprint:user-defined-structs",
@@ -17341,14 +17268,22 @@
         "slug": "user-defined-enums",
         "order": 9
       },
-      "mediaOccurrences": []
+      "mediaOccurrences": [
+        {
+          "id": "doc:mcp-blueprint:user-defined-enums:media:1",
+          "ordinal": 1,
+          "state": "public",
+          "websiteUrl": "/media/manuals/7489972eb0eb64d0eb5a.png",
+          "publicSha256": "7489972eb0eb64d0eb5abc53cd927ca04e14ef2c3b3b439c073011c8ec8857e2"
+        }
+      ]
     },
     {
       "id": "doc:mcp-blueprint:class-defaults",
       "type": "doc",
       "slug": "mcp-blueprint-class-defaults",
       "translationKey": "doc:mcp-blueprint:class-defaults",
-      "title": "读取与修改蓝图类默认值",
+      "title": "读取与修改类默认值和类设置",
       "template": "docs/templates/document.html",
       "shellId": "doc:chapter",
       "legacyRoutes": [],
@@ -17374,6 +17309,131 @@
         "group": "features",
         "slug": "class-inheritance",
         "order": 12
+      },
+      "mediaOccurrences": []
+    },
+    {
+      "id": "doc:mcp-blueprint:workflow",
+      "type": "doc",
+      "slug": "mcp-blueprint-workflow",
+      "translationKey": "doc:mcp-blueprint:workflow",
+      "title": "编辑对象与操作流程",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-blueprint",
+        "group": "getting-started",
+        "slug": "workflow",
+        "order": 2
+      },
+      "mediaOccurrences": []
+    },
+    {
+      "id": "doc:mcp-blueprint:timelines",
+      "type": "doc",
+      "slug": "mcp-blueprint-timelines",
+      "translationKey": "doc:mcp-blueprint:timelines",
+      "title": "Timeline 动画与事件",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-blueprint",
+        "group": "features",
+        "slug": "timelines",
+        "order": 13
+      },
+      "mediaOccurrences": [
+        {
+          "id": "doc:mcp-blueprint:timelines:media:1",
+          "ordinal": 1,
+          "state": "public",
+          "websiteUrl": "/media/manuals/37c77d2aed00a237417d.png",
+          "publicSha256": "37c77d2aed00a237417d3b3abf19d909181549186d43f7fa4853489bca330454"
+        }
+      ]
+    },
+    {
+      "id": "doc:mcp-blueprint:macros",
+      "type": "doc",
+      "slug": "mcp-blueprint-macros",
+      "translationKey": "doc:mcp-blueprint:macros",
+      "title": "创建与使用宏",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-blueprint",
+        "group": "features",
+        "slug": "macros",
+        "order": 14
+      },
+      "mediaOccurrences": [
+        {
+          "id": "doc:mcp-blueprint:macros:media:1",
+          "ordinal": 1,
+          "state": "public",
+          "websiteUrl": "/media/manuals/e1f14244c63b3c2c7661.png",
+          "publicSha256": "e1f14244c63b3c2c76615113d9b6d40151821bbe06580932c25f7286ed8c18da"
+        },
+        {
+          "id": "doc:mcp-blueprint:macros:media:2",
+          "ordinal": 2,
+          "state": "public",
+          "websiteUrl": "/media/manuals/b795931cf26821a7638b.png",
+          "publicSha256": "b795931cf26821a7638b19ad86ef231a69b134dd43f7e2b8a60021f9d695c762"
+        }
+      ]
+    },
+    {
+      "id": "doc:mcp-blueprint:find-references",
+      "type": "doc",
+      "slug": "mcp-blueprint-find-references",
+      "translationKey": "doc:mcp-blueprint:find-references",
+      "title": "在蓝图内查找引用",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-blueprint",
+        "group": "features",
+        "slug": "find-references",
+        "order": 15
+      },
+      "mediaOccurrences": []
+    },
+    {
+      "id": "doc:mcp-blueprint:tool-reference",
+      "type": "doc",
+      "slug": "mcp-blueprint-tool-reference",
+      "translationKey": "doc:mcp-blueprint:tool-reference",
+      "title": "工具总表与参数速查",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-blueprint",
+        "group": "reference",
+        "slug": "tool-reference",
+        "order": 1
+      },
+      "mediaOccurrences": []
+    },
+    {
+      "id": "doc:mcp-blueprint:limits-troubleshooting",
+      "type": "doc",
+      "slug": "mcp-blueprint-limits-troubleshooting",
+      "translationKey": "doc:mcp-blueprint:limits-troubleshooting",
+      "title": "当前限制与故障排查",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-blueprint",
+        "group": "reference",
+        "slug": "limits-troubleshooting",
+        "order": 2
       },
       "mediaOccurrences": []
     },
@@ -19333,6 +19393,14 @@
         "titles": {
           "zh": "功能说明",
           "en": "Features"
+        }
+      },
+      {
+        "id": "reference",
+        "order": 3,
+        "titles": {
+          "zh": "参考",
+          "en": "Reference"
         }
       }
     ],

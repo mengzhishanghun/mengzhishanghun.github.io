@@ -13,9 +13,9 @@ documentKind: product-manual
 websiteRoute: /en/works/mcp-blueprint/docs/connect/
 lang: en
 translationKey: doc:mcp-blueprint:connect
-sourceHash: 2649e8c9615f9a0ce8d1129d2da1ab4ab5e8fef83377d0fea5756c8aea617c94
+sourceHash: de612df4e0127b24dcc6173f1976d242e16b886a8419b405c27e8436afd68b11
 translationStatus: translated
-generatedBodyHash: ec658aa2f0a978ef9fbe89b6b37ad0b542584596fb62f6e60c6b361fb51c2d4b
+generatedBodyHash: 94ebde7477462110da814754f2e22112d5d5dfffa0be03735625c0dc9ca7fc7b
 docPage:
   work: mcp-blueprint
   group: getting-started
@@ -25,53 +25,41 @@ docPage:
 
 ## Requirements and installation
 
-- Unreal Engine 5.2+ Editor on Windows, macOS, or Linux.
+- The source targets Unreal Engine 5.2+ Editor, and the module declares Windows, macOS, and Linux as target platforms. For the version range of each feature, see the ["Features and UE versions" table on the work page](/en/works/mcp-blueprint/). For specific limits, see the relevant section.
 - An MCP client that supports a local HTTP server.
-- A package matching the exact Unreal Engine minor version.
+- The plugin package must match the exact Unreal Engine minor version.
 
-Install once per engine:
+Install: install MCPBlueprint for the target UE version through the Epic Games Launcher. The plugin package must match the engine minor version.
 
-```text
-<UE_5.x>/Engine/Plugins/Marketplace/MCPBlueprint/
-```
-
-MCPBlueprint is an optional editor tool installed with the engine. Its `.uplugin` uses `Installed=true` and `EnabledByDefault=true`. Do not copy it into every project or add MCPBlueprint to a project's `.uproject`. Restart the editor for the corresponding engine version after replacing the plugin package.
+Enable: after you restart the editor for the target version, MCP Blueprint is enabled by default and starts its server. You can check the enabled state under "Edit → Plugins". Install it once per engine. You do not need to add a plugin declaration to any project.
 
 ## Connect an AI client
 
-MCPBlueprint enables itself automatically. With Auto Start enabled, its local MCP server starts with the editor. You do not need to enable it manually in each project or add a plugin declaration to the project's `.uproject`.
+MCPBlueprint enables itself automatically and starts its local MCP server when the editor starts. You do not need to enable the plugin manually in each project or add a plugin declaration to the project's `.uproject`.
 
-Add a local HTTP service in your AI client’s MCP settings, using the endpoint in the plugin toolbar. The default endpoint is `http://127.0.0.1:8766/mcp`. If the configured port is occupied, MCPBlueprint tries up to nine subsequent ports. Use the configuration format your client expects.
+Have your AI client connect to MCPBlueprint through its own MCP configuration process, and give it the endpoint shown in the plugin toolbar. The unified endpoint is `http://127.0.0.1:8760/mcp`. It can reach the tools of any plugin in the same series that is connected to the unified entry point and has started. Blueprint tools use the `BP_` prefix, for example `BP_ListBlueprints`. To connect only the Blueprint plugin, use `http://127.0.0.1:8760/mcp/blueprint`. The tool names stay the same. If the configured port is occupied, the plugin tries up to 20 candidate ports starting from that port. It does not wrap around and does not rewrite the configuration. Newer plugins of the same series in the same editor share the actual port. Each AI client uses a different configuration format, so use the actual address shown in the toolbar when you connect.
 
-The MCP client normally handles `initialize` and `tools/list` automatically. `ping` is for troubleshooting and does not need to be run manually for every session.
+When you run several editors, call `MZSH_ListInstances` (with empty arguments) on the aggregate endpoint to read the project path, PID, port, and address of each local instance, then connect to the instance you need. After connecting, run `initialize` again. The direct-connection identity is in `result._meta.mzshContext`, and the aggregate identity is in `result._meta.mzshContexts.blueprint`. In a call, you can carry the target `SessionId` in `params._meta.MZSHExpectedSessionId`. If you omit it, calls work as before. A wrong or mistyped value is rejected before the tool runs. This is a guard against misdirected calls, not identity authentication. Instance records are written to `%LOCALAPPDATA%\MZSH\MCP\Instances` and are cleaned up on normal exit.
 
-The server binds only to the local machine. Browser-style `Origin` values are limited to `localhost`, `127.0.0.1`, and `[::1]`; ordinary non-browser MCP clients can omit `Origin`.
+Steps for connecting when you run several editors: first connect to the aggregate endpoint `http://127.0.0.1:8760/mcp`, call `MZSH_ListInstances` to find the port of the target project, then reconnect through that port and check the project path in `mzshContext`. For the complete real-project verification procedure, see the real-project test plan.
+
+If you are not sure how to configure it, you can tell the AI: "The client I use is [client name]. Connect to http://127.0.0.1:8760/mcp/blueprint using that client's MCP configuration method, and list the available tools." Replace the client name with the one you actually use.
+
+String `enum` and `const` values are case-sensitive. Use the spelling given by `tools/list`.
+
+The server binds only to the local machine. Browser-style `Origin` values are limited to `localhost`, `127.0.0.1`, and `[::1]`. Ordinary non-browser MCP clients can omit `Origin`.
+
+## Quick start
+
+Prepare the path of an existing Blueprint asset, for example `/Game/Blueprints/BP_Player`. You can tell the AI: "Read the overview of this Blueprint and list its functions, member variables, and components. Do not modify the asset." The AI uses `GetBlueprintOverview` with `BlueprintPath`. If you are not sure of the path, find it first with `ListBlueprints`. On success, it returns an overview of the parent class, graphs, declarations, and components.
 
 ## Settings
 
 Open **Project Settings → Plugins → MCP Blueprint**:
 
-- **Port**: defaults to `8766`; if occupied, tries up to nine subsequent ports.
-- **Auto Start**: starts the server with the editor.
-- **Auto Compile After Modify**: compiles automatically after supported writes.
-- **Request Timeout Seconds**: timeout for ordinary tools.
-- **Compile Timeout Seconds**: separate timeout for compilation tools.
-
-## Read and edit your first Blueprint
-
-After connecting, find an asset with `ListBlueprints` and pass its exact `BlueprintPath` to `GetBlueprintOverview`. To change logic, identify the target graph and follow the [graph editing workflow](/en/works/mcp-blueprint/docs/graphs/) to preview the edit. Ordinary edits mark the asset dirty. Compilation does not save the asset. Address any compiler diagnostics, then call `SaveAsset` to keep the changes.
-
-## Choose the tool for the object you want to edit
-
-- For declaration defaults, see [variables](/en/works/mcp-blueprint/docs/variables/). For literals on node input pins, see [graph editing](/en/works/mcp-blueprint/docs/graphs/). For Entry and Result parameters, see [function signatures](/en/works/mcp-blueprint/docs/members-and-types/).
-- For Actor Blueprint component templates or attachments, see [components](/en/works/mcp-blueprint/docs/components-and-inheritance/). For generated-class defaults, see [class defaults](/en/works/mcp-blueprint/docs/class-defaults/). To change the Blueprint parent class, see [class inheritance](/en/works/mcp-blueprint/docs/class-inheritance/).
-
-## Troubleshoot connections and plugin loading
-
-- **Cannot connect:** use the actual endpoint in the toolbar; the configured port may be occupied.
-- **Missing tool:** refresh `tools/list` instead of relying on an old cache.
-- **Plugin requests a rebuild:** install a package matching the exact engine minor version.
-- **Plugin missing from the project:** check that it is installed under that engine's `Engine/Plugins/Marketplace`. Do not work around this by adding a project dependency.
-- **UE 5.5 reports an outdated project file because the installed MCPBlueprint is absent from the project descriptor:** choose **Not Now**. The engine plugin still loads automatically. **Update** adds MCPBlueprint to the project's `.uproject`, creating the project-side dependency this installation model explicitly avoids.
-
-- Supports Windows, macOS, and Linux Editor; no Runtime/Shipping module is provided.
+- **Port** — defaults to `8760` and is shared by all MZSH MCP plugins. It is saved in `[MZSH.MCP] Port`. After you change it, the running server picks the actual port again. If the whole candidate range is unavailable, the original endpoint is kept.
+- **Actual Port / Server Status** — read-only display of the actual listening port and the Running/Stopped state. It is not written to the configuration.
+- **Auto Start** — starts the server with the editor.
+- **Auto Compile After Modify** — compiles automatically after supported writes.
+- **Request Timeout Seconds** — timeout for ordinary tools.
+- **Compile Timeout Seconds** — separate timeout for compilation tools.

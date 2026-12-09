@@ -1086,6 +1086,30 @@
       "translationKey": "doc:mcp-blueprint:class-inheritance"
     },
     {
+      "id": "doc:mcp-blueprint:workflow",
+      "translationKey": "doc:mcp-blueprint:workflow"
+    },
+    {
+      "id": "doc:mcp-blueprint:timelines",
+      "translationKey": "doc:mcp-blueprint:timelines"
+    },
+    {
+      "id": "doc:mcp-blueprint:macros",
+      "translationKey": "doc:mcp-blueprint:macros"
+    },
+    {
+      "id": "doc:mcp-blueprint:find-references",
+      "translationKey": "doc:mcp-blueprint:find-references"
+    },
+    {
+      "id": "doc:mcp-blueprint:tool-reference",
+      "translationKey": "doc:mcp-blueprint:tool-reference"
+    },
+    {
+      "id": "doc:mcp-blueprint:limits-troubleshooting",
+      "translationKey": "doc:mcp-blueprint:limits-troubleshooting"
+    },
+    {
       "id": "doc:mcp-world-editor:save-level-packages",
       "translationKey": "doc:mcp-world-editor:save-level-packages"
     },

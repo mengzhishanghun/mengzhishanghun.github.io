@@ -911,6 +911,48 @@
           }
         }
       ]
+    },
+    {
+      "entryId": "work:mcp-blueprint",
+      "items": [
+        {
+          "id": "ob-video",
+          "grantId": "work:mcp-blueprint:ob:video:1",
+          "alt": {
+            "zh": "项目视频",
+            "en": "Project video"
+          },
+          "poster": {
+            "grantId": "work:mcp-blueprint:ob:videoPoster:1",
+            "width": 1920,
+            "height": 786,
+            "alt": {
+              "zh": "项目图片",
+              "en": "Project image"
+            }
+          }
+        },
+        {
+          "id": "ob-gallery-76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
+          "grantId": "work:mcp-blueprint:ob:gallery:76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
+          "width": 1920,
+          "height": 786,
+          "alt": {
+            "zh": "项目图片",
+            "en": "Project image"
+          }
+        },
+        {
+          "id": "ob-gallery-2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35",
+          "grantId": "work:mcp-blueprint:ob:gallery:2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35",
+          "width": 1920,
+          "height": 786,
+          "alt": {
+            "zh": "项目图片",
+            "en": "Project image"
+          }
+        }
+      ]
     }
   ]
 }
