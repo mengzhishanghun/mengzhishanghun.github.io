@@ -20,7 +20,8 @@ const icon={
   heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
 };
 const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works-index','works'],['page:blog-index','blog']];
-export const handles=entry=>entry.id==='page:works-index'||entry.type==='work'||Boolean(entry.docPage);
+// 先只换中文页，英文页继续用旧模板，正式上线后再改。
+export const handles=(entry,locale)=>locale==='zh'&&(entry.id==='page:works-index'||entry.type==='work'||Boolean(entry.docPage));
 
 function asset(ctx,url){const v=ctx.versions.get(url);return url+(v?'?v='+v:'');}
 function route(ctx,id){const target=ctx.entries.find(item=>item.id===id);if(!target)throw Error('新版外壳目标缺失: '+id);return ctx.localeRoute(target,ctx.locale);}

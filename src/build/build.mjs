@@ -587,7 +587,7 @@ export async function buildSite(options) {
     if (result.headings.length!==other.headings.length) throw new Error('章节映射歧义: '+entry.id);
     const slots=copy[locale].shellSlots?.[entry.shellId || entry.id], dict=translationDictionary(copy,entries,locale,primary);
     if (!slots) throw new Error('外壳译文缺失: '+entry.id+' '+locale);
-    if(!entry.original&&siteRenderer.handles(entry)){
+    if(!entry.original&&siteRenderer.handles(entry,locale)){
       const urls=Object.fromEntries(pageConfig.languages.map(l=>[l.code,localeRoute(entry,l.code)]));
       const anchors=Object.fromEntries(pageCodes.map(l=>[l,Object.fromEntries(result.headings.map((h,i)=>[h.slug,rendered.get(entry.id+':'+l).headings[i].slug]))]));
       const article=articleTypes.has(entry.type),neutral=article&&!entry.docPage?shareRoute(entry,locale,urls[locale]):urls[locale];
