@@ -25,6 +25,37 @@
     "series": {"mcp": "MCP 系列", "ai": "AI 系列", "simple": "Simple 系列", "tools": "开发工具"},
     "search": "搜索作品"
   },
+  "cases": {
+    "title": "项目案例",
+    "description": "查看六轴三屏驾驶模拟器、飞行仿真、虚拟拍摄、AI 数字人、机器人与中医药可视化展示项目，了解我负责的工作和实现成果。",
+    "eyebrow": "Cases",
+    "h1": "项目案例",
+    "lead": "参与过的 UE 项目，以及我在其中负责的工作：模拟仿真、智能交互与数字陈展。",
+    "search": "搜索案例",
+    "view": "查看案例 →",
+    "unit": "个",
+    "groups": [
+      {"id": "simulation", "name": "模拟仿真", "sub": "驾驶、飞行与虚拟拍摄", "color": "#2f8ab0", "topics": ["simulation-control"]},
+      {"id": "interaction", "name": "智能交互", "sub": "AI 数字人与机器人控制", "color": "#7a7ad0", "topics": ["digital-human", "motion-capture"]},
+      {"id": "exhibition", "name": "数字陈展", "sub": "展馆与科普展示", "color": "#4fae86", "topics": ["interactive-exhibition"]}
+    ]
+  },
+  "blog": {
+    "title": "UE、C++、Python 与 Perforce 技术博客",
+    "description": "小毛的 UE、C++、Python 与 Perforce 开发笔记，记录蓝图、网络通信、资产处理、自动化与实际排障过程。",
+    "eyebrow": "Blog",
+    "h1": "博客",
+    "lead": "记录开发中的技术思考，整理遇到的问题和解决过程。留下实践经验，方便自己回顾，也供有需要的人参考。",
+    "search": "搜索文章",
+    "read": "阅读全文 →",
+    "unit": "篇",
+    "groups": {
+      "UE开发": {"name": "UE 开发", "sub": "引擎、蓝图、渲染、打包与编辑器工具", "color": "#4fae86"},
+      "Perforce": {"sub": "Stream、TypeMap 与客户端协作", "color": "#2f8ab0"},
+      "Python": {"sub": "自动化脚本与环境配置", "color": "#c9a24a"},
+      "C++": {"sub": "语言基础与常用选择", "color": "#7a7ad0"}
+    }
+  },
   "docs": {"title": "使用文档", "search": "搜索文档", "menu": "文档目录", "previous": "上一篇", "next": "下一篇", "empty": "没有匹配的章节"},
   "copied": "已复制",
   "copy": "复制",

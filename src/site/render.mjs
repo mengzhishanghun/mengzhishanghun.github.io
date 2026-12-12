@@ -21,7 +21,9 @@ const icon={
 };
 const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works-index','works'],['page:blog-index','blog']];
 // 先只换中文页，英文页继续用旧模板，正式上线后再改。
-export const handles=(entry,locale)=>locale==='zh'&&(entry.id==='page:works-index'||entry.type==='work'||Boolean(entry.docPage));
+const listPages=['page:works-index','page:cases-index','page:blog-index'];
+export const handles=(entry,locale)=>locale==='zh'&&(listPages.includes(entry.id)||entry.type==='work'||Boolean(entry.docPage));
+const caseTopics=JSON.parse(fs.readFileSync(path.join(here,'../cases/topics.json'),'utf8')).articles;
 
 function asset(ctx,url){const v=ctx.versions.get(url);return url+(v?'?v='+v:'');}
 function route(ctx,id){const target=ctx.entries.find(item=>item.id===id);if(!target)throw Error('新版外壳目标缺失: '+id);return ctx.localeRoute(target,ctx.locale);}
@@ -103,6 +105,39 @@ export function worksIndex(ctx){
   return layout(ctx,{title:t.works.title+' · '+t.siteName,description:t.works.description,main,cta:'works',bodyClass:'p-works'});
 }
 
+// 案例、博客列表共用：标题区、分类按钮与搜索、分组卡片；筛选交互与作品列表相同（site.js initList）。
+function listPage(ctx,{copy,groups,card,cta,bodyClass}){
+  const t=ui[ctx.locale],index=ctx.entry;
+  const chips=`<button type="button" class="fchip on" data-filter="">${esc(t.all)}</button>`+groups.map(g=>`<button type="button" class="fchip" data-filter="${esc(g.id)}">${esc(g.name)}</button>`).join('');
+  const body=groups.map(g=>`<div class="grp" data-group="${esc(g.id)}"><div class="gh"><i class="dot" style="background:${esc(g.color)}"></i><h2>${esc(g.name)}</h2><span>${g.sub?esc(g.sub)+' · ':''}<em class="cnt">${g.items.length}</em> ${esc(copy.unit)}</span></div><div class="${g.grid}">${g.items.map(item=>card(item,g)).join('')}</div></div>`).join('');
+  const legacy=Object.fromEntries(Object.entries(index.taxonomy?.legacyQueries||{}).map(([id,q])=>[id,q.slugs]));
+  const main=`<section class="phero"><div class="wrap"><div class="eyebrow">${esc(copy.eyebrow)}</div><h1>${esc(copy.h1)}</h1><p class="lead">${esc(copy.lead)}</p></div></section><div class="bar"><div class="wrap">${chips}<label class="search"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="${esc(copy.search)}" aria-label="${esc(copy.search)}"></label></div></div><section class="blk" data-list data-legacy="${esc(json(legacy))}"><div class="wrap">${body}<p class="empty" data-empty hidden>${esc(t.empty)}</p></div></section>`;
+  return layout(ctx,{title:copy.title+' · '+t.siteName,description:copy.description,main,cta,bodyClass});
+}
+function itemAttrs(ctx,item,group){
+  const data=item.sources[ctx.locale].data,tags=ctx.contentTags(item,ctx.locale);
+  const search=[data.title,data.description,...tags.searchTags].join(' ').toLowerCase();
+  return `href="${esc(ctx.localeRoute(item,ctx.locale))}" data-item data-slug="${esc(item.slug)}" data-category="${esc(group.id)}" data-taxon="${esc(item.projectedCategory?.[ctx.locale].id||'')}" data-search="${esc(search)}"`;
+}
+function ordered(ctx,type){const order=ctx.entry.taxonomy.entityOrder;return ctx.entries.filter(e=>e.type===type).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));}
+
+// 案例按效果图分三组，组别由案例的首个主题决定。
+export function casesIndex(ctx){
+  const copy=ui[ctx.locale].cases,cases=ordered(ctx,'case');
+  const groupOf=item=>{const first=caseTopics[item.id]?.topics[0],g=copy.groups.find(g=>g.topics.includes(first));if(!g)throw Error('案例未归入展示分组: '+item.id);return g.id;};
+  const groups=copy.groups.map(g=>({...g,grid:'cases3',items:cases.filter(c=>groupOf(c)===g.id)})).filter(g=>g.items.length);
+  const card=(item,g)=>{const data=item.sources[ctx.locale].data,tags=ctx.contentTags(item,ctx.locale).tags;return `<a class="case it content-card" ${itemAttrs(ctx,item,g)}>${data.websiteCoverUrl?`<img src="${esc(data.websiteCoverUrl)}" alt="" loading="lazy" decoding="async">`:''}${tags.length?`<div class="meta2">${esc(tags.slice(0,2).join(' · '))}</div>`:''}<h3>${esc(data.title)}</h3><p>${esc(data.description||'')}</p><div class="rowx"><b>${esc(copy.view)}</b></div></a>`;};
+  return listPage(ctx,{copy,groups,card,cta:'case',bodyClass:'p-cases'});
+}
+
+// 博客按分类快照分组，篇数多的分组在前。
+export function blogIndex(ctx){
+  const copy=ui[ctx.locale].blog,posts=ordered(ctx,'blog');
+  const groups=ctx.entry.taxonomy.categories.map(c=>{const extra=copy.groups[c.name]||{};return {id:c.id,name:extra.name||c.labels[ctx.locale],sub:extra.sub||'',color:extra.color||'#5ea0c8',grid:'posts3',items:posts.filter(p=>p.projectedCategory?.[ctx.locale].id===c.id)};}).filter(g=>g.items.length).sort((a,b)=>b.items.length-a.items.length);
+  const card=(item,g)=>{const data=item.sources[ctx.locale].data,tags=ctx.contentTags(item,ctx.locale).tags;return `<a class="post2 it content-card" ${itemAttrs(ctx,item,g)}><h3>${esc(data.title)}</h3><p>${esc(data.description||'')}</p><div class="row"><b>${esc(copy.read)}</b>${tags.length?`<span class="st">${esc(tags.slice(0,2).join(' · '))}</span>`:''}</div></a>`;};
+  return listPage(ctx,{copy,groups,card,cta:'post',bodyClass:'p-blog'});
+}
+
 export function workDetail(ctx){
   const t=ui[ctx.locale],entry=ctx.entry,data=entry.sources[ctx.locale].data,info=data.workInfo||{channels:[]};
   const tags=ctx.contentTags(entry,ctx.locale).tags,st=statuses(data,ctx.locale);
@@ -144,6 +179,8 @@ export function docPage(ctx){
 export function renderPage(ctx){
   if(ctx.entry.docPage)return docPage(ctx);
   if(ctx.entry.id==='page:works-index')return worksIndex(ctx);
+  if(ctx.entry.id==='page:cases-index')return casesIndex(ctx);
+  if(ctx.entry.id==='page:blog-index')return blogIndex(ctx);
   if(ctx.entry.type==='work')return workDetail(ctx);
   return null;
 }
