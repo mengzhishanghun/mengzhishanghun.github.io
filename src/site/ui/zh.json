@@ -137,7 +137,7 @@
     "wechat": {"label": "个人微信（推荐）", "hint": "扫码或搜索微信号添加", "copy": "复制微信号", "alt": "小毛的个人微信二维码"},
     "mail": {"label": "邮箱", "hint": "适合发送需求文档与附件", "copy": "复制邮箱"},
     "other": "其他渠道",
-    "channels": [["B站", "bilibili"], ["小红书", "xhs"], ["GitHub", "github"], ["X", "x"]],
+    "channels": [["B站", "bilibili"], ["小红书", "xhs"], ["GitHub", "github"]],
     "ask": "你想找我做什么？",
     "entries": [
       {
