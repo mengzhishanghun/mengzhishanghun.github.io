@@ -123,7 +123,7 @@
       "more": "查看全部 {n} 个",
       "items": ["driving-simulation", "digital-human-interaction", "herbal-exhibition"]
     },
-    "works": {"h": "作品", "p": "{n} 件 UE 插件与工具", "more": "查看全部 {n} 件", "items": ["mcp-blueprint", "mcp-umg", "ai-data-asset", "ue-quick-start", "simple-level-seq-smooth", "simple-asset-cleaner", "simple-tcp-server", "simple-input-simulator"]},
+    "works": {"h": "精选作品", "p": "{n} 件 UE 插件与工具", "more": "查看全部 {n} 件", "items": ["mcp-blueprint", "mcp-umg", "ai-data-asset"]},
     "posts": {
       "h": "精选博客",
       "p": "{n} 篇开发笔记",

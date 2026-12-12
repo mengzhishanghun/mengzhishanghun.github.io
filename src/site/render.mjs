@@ -106,8 +106,8 @@ export function worksIndex(ctx){
   const groups=seriesOrder.map((id,i)=>{
     const members=works.filter(w=>workSeries(w)===id);
     if(!members.length)return '';
-    const fold=members.length>8;
-    return `<div class="grp${fold?' fold':''}" data-group="${id}"><div class="gh"><i class="dot" style="background:${dots[i%dots.length]}"></i><h2>${esc(series[id])}</h2><span><em class="cnt">${members.length}</em>${t.unit?' '+esc(t.unit):''}</span></div><div class="works">${members.map((w,n)=>n>=8?workCard(ctx,w).replace(/^<a class="/,'<a class="more '):workCard(ctx,w)).join('')}</div>${fold?`<button type="button" class="grp-more" data-more="${esc(t.expand)}" data-less="${esc(t.less)}">${esc(t.expand.replace('{n}',members.length))}</button>`:''}</div>`;
+    const fold=members.length>6;
+    return `<div class="grp${fold?' fold':''}" data-group="${id}"><div class="gh"><i class="dot" style="background:${dots[i%dots.length]}"></i><h2>${esc(series[id])}</h2><span><em class="cnt">${members.length}</em>${t.unit?' '+esc(t.unit):''}</span></div><div class="works">${members.map((w,n)=>n>=6?workCard(ctx,w).replace(/^<a class="/,'<a class="more '):workCard(ctx,w)).join('')}</div>${fold?`<button type="button" class="grp-more" data-more="${esc(t.expand)}" data-less="${esc(t.less)}">${esc(t.expand.replace('{n}',members.length))}</button>`:''}</div>`;
   }).join('');
   const legacy=Object.fromEntries(Object.entries(index.taxonomy.legacyQueries||{}).map(([id,q])=>[id,q.slugs]));
   const main=`<section class="phero"><div class="wrap"><div class="eyebrow">${esc(t.works.eyebrow)}</div><h1>${esc(t.works.h1)}</h1><p class="lead">${esc(t.works.lead)}</p></div></section><div class="bar"><div class="wrap">${chips}<label class="search"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="${esc(t.works.search)}" aria-label="${esc(t.works.search)}"></label></div></div><section class="blk" data-list data-legacy="${esc(json(legacy))}"><div class="wrap">${groups}<p class="empty" data-empty hidden>${esc(t.empty)}</p></div></section>`;

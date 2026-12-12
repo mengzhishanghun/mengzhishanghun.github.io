@@ -59,7 +59,7 @@ test('home shows the featured cases, works and posts',()=>{
   const html=read('zh/index.html');
   for(const selector of ['class="cases"','class="works"','class="posts3"','data-reel'])assert.ok(html.includes(selector),selector);
   const cards=attr(html,'href').filter(url=>/^\/zh\/(cases|works|blog)\/[^/]+\/$/.test(url));
-  assert.ok(new Set(cards).size>=14,'3 cases + 8 works + 3 posts');
+  assert.ok(new Set(cards).size>=9,'3 cases + 3 works + 3 posts');
 });
 
 test('contact copies the WeChat ID and email, support switches between both QR codes',()=>{
