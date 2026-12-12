@@ -623,3 +623,10 @@ button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 .ct-flow{margin:28px 0 0;text-align:center;font-size:14px;color:var(--mut,#8b8f9c)}
 .ct-flow i{font-style:normal;margin:0 8px;opacity:.6}
 .ft.ft-bare{padding-top:0}.ft-bare .ft-bot{border-top:0;padding-top:24px}
+
+/* 作品详情与案例统一：通栏大展示框；没有封面和视频时不显示 */
+.d-video:has(figure:empty){display:none}
+.p-work .d-video img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.d-video>figure{margin:0}
+@media (max-width:760px){.p-work .d-act{flex-wrap:nowrap;gap:8px}.p-work .d-act .btn{padding-left:14px;padding-right:14px;white-space:nowrap}}
+.p-work .d-video .project-gallery-panel:first-child img{object-fit:cover}
