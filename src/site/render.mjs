@@ -75,13 +75,15 @@ function engagementBlock(ctx,data){
   const l=ctx.engagementLabels;
   return `<section class="eng" data-article-engagement aria-label="${esc(l.group)}"><div class="eng-a"><button type="button" class="d-ic" data-engagement-share aria-label="${esc(l.share)}" title="${esc(l.share)}">${icon.share}</button><button type="button" class="d-ic like" data-engagement-like aria-pressed="false">${icon.heart}<span class="sr" data-engagement-like-label>${esc(l.like)}</span><em data-engagement-count aria-label="${esc(l.count)}">0</em></button></div><p class="eng-s" data-engagement-status aria-live="polite" role="status"></p><label class="eng-m" data-engagement-manual hidden>${esc(l.manualLabel)}<input type="url" data-engagement-url readonly value="${esc(data.url)}"></label><script type="application/json" data-engagement-config>${json(data)}</script></section>`;
 }
-function tocLinks(headings,depths=[2,3]){
-  return headings.filter(h=>depths.includes(h.depth)).map(h=>`<a href="#${encodeURIComponent(h.slug)}" class="l${h.depth}">${esc(h.text)}</a>`).join('');
+// 大纲取正文实际最高的两级标题（有的文章只有三、四级），统一排成一级、二级。
+function tocDepths(headings){return [...new Set(headings.map(h=>h.depth).filter(d=>d>=2&&d<=4))].sort((a,b)=>a-b).slice(0,2);}
+function tocLinks(headings,depths=tocDepths(headings)){
+  return headings.filter(h=>depths.includes(h.depth)).map(h=>`<a href="#${encodeURIComponent(h.slug)}" class="l${depths.indexOf(h.depth)+2}">${esc(h.text)}</a>`).join('');
 }
 // 详情右栏：大纲 + 功能区（返回/分享/点赞），整体在视口内垂直居中跟随
 export function sidebar(ctx,{headings,back}){
   const t=ui[ctx.locale];
-  const toc=headings.some(h=>[2,3].includes(h.depth))?`<div class="toc" role="navigation" aria-label="${esc(t.toc)}" data-toc><div class="toc-t">${esc(t.toc)}</div><div class="toc-l">${tocLinks(headings)}</div></div>`:'';
+  const toc=tocDepths(headings).length?`<div class="toc" role="navigation" aria-label="${esc(t.toc)}" data-toc><div class="toc-t">${esc(t.toc)}</div><div class="toc-l">${tocLinks(headings)}</div></div>`:'';
   const policy=back.policy?` data-return-policy="${esc(json(back.policy))}"`:'';
   return `<aside class="side"><div class="side-in"><div class="t-act"><a class="d-ic back article-back" href="${esc(back.href)}"${policy} title="${esc(t.back)}">${icon.back}<span>${esc(t.back)}</span></a>${ctx.engagement?engagementBlock(ctx,ctx.engagement):''}</div>${toc}</div></aside>`;
 }
