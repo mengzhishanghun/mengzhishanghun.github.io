@@ -24,7 +24,10 @@ const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works
 const listPages=['page:works-index','page:cases-index','page:blog-index','page:home','page:contact','page:support'];
 // Umami 统计：旧模板里写死在 head，新外壳沿用同一站点与写法（analytics/inject.mjs 按这个标签识别）。
 const analytics='<script defer src="/assets/analytics.js" data-mzsh-analytics data-website-id="9cca2387-fae9-4a77-8e5e-40dfd9897fce"></script>';
-export const handles=(entry,locale)=>locale==='zh'&&(listPages.includes(entry.id)||['work','blog','case'].includes(entry.type)||Boolean(entry.docPage));
+// 站点缺少外壳依赖的固定页面（如测试用的精简站点）时整站回落旧模板。
+const readyCache=new WeakMap();
+const ready=entries=>{if(!entries)return true;if(!readyCache.has(entries))readyCache.set(entries,listPages.every(id=>entries.some(item=>item.id===id)));return readyCache.get(entries);};
+export const handles=(entry,locale,entries)=>locale==='zh'&&ready(entries)&&(listPages.includes(entry.id)||['work','blog','case'].includes(entry.type)||Boolean(entry.docPage));
 const caseTopics=JSON.parse(fs.readFileSync(path.join(here,'../cases/topics.json'),'utf8')).articles;
 
 function asset(ctx,url){const v=ctx.versions.get(url);return url+(v?'?v='+v:'');}
@@ -52,11 +55,11 @@ function footer(ctx,kind='default'){
   return `<footer class="ft site-footer"><div class="wrap"><div class="ft-cta"><div><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></div><div class="cta">${ctaLink(ctx,c.a,'btn-b')}${ctaLink(ctx,c.b,'btn-g')}</div></div><div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${esc(t.footer.icp)}</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">${esc(t.footer.police)}</a></div></div></footer>`;
 }
 
-export function layout(ctx,{title,description,main,cta,article=false,bodyClass=''}){
+export function layout(ctx,{title,description,main,cta,article=false,bodyClass='',noindex=false}){
   const t=ui[ctx.locale],lang=ctx.config.languages.find(l=>l.code===ctx.locale).htmlLang,url=ctx.urls[ctx.locale];
   const alternates=ctx.config.languages.map(l=>`<link rel="alternate" hreflang="${l.code}" href="https://mzsh.me${esc(ctx.urls[l.code])}">`).join('');
   const engagement=article?`<link rel="stylesheet" href="${asset(ctx,'/assets/site-ui/engagement.css')}"><script defer src="${asset(ctx,'/assets/site-ui/engagement.js')}"></script>`:'';
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0d0e12"><link rel="canonical" href="https://mzsh.me${esc(url)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(t.rss)}" href="/${ctx.locale}/blog/rss.xml">${alternates}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="https://mzsh.me${esc(url)}"><link rel="stylesheet" href="${asset(ctx,'/assets/site/site.css')}"><script defer src="${asset(ctx,'/assets/site/site.js')}"></script>${analytics}${engagement}</head><body class="${esc(bodyClass)}">${header(ctx)}<main id="main" class="pg">${main}</main>${footer(ctx,cta)}<script type="application/json" data-site-language>${json(ctx.runtime)}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0d0e12">${noindex?'<meta name="robots" content="noindex">':''}<link rel="canonical" href="https://mzsh.me${esc(url)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(t.rss)}" href="/${ctx.locale}/blog/rss.xml">${alternates}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="https://mzsh.me${esc(url)}"><link rel="stylesheet" href="${asset(ctx,'/assets/site/site.css')}"><script defer src="${asset(ctx,'/assets/site/site.js')}"></script>${analytics}${engagement}</head><body class="${esc(bodyClass)}">${header(ctx)}<main id="main" class="pg">${main}</main>${footer(ctx,cta)}<script type="application/json" data-site-language>${json(ctx.runtime)}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>`;
 }
 
 // 状态胶囊：在售/开源渠道按域名区分 Fab、GitHub。
@@ -162,7 +165,7 @@ function mobileActions(ctx){
   const l=ctx.engagementLabels;
   return `<button type="button" class="d-ic m-only" data-proxy="[data-engagement-share]" aria-label="${esc(l.share)}">${icon.share}</button><button type="button" class="d-ic like m-only" data-proxy="[data-engagement-like]" aria-label="${esc(l.like)}">${icon.heart}<em data-proxy-count>—</em></button>`;
 }
-function readingMinutes(entry,locale){const text=entry.searchBodies?.[locale]||'';return Math.max(1,Math.round(weight(text)/400));}
+function readingMinutes(entry,locale,code=''){const text=entry.searchBodies?.[locale]||code.replace(/<[^>]+>/g,'');return Math.max(1,Math.round(weight(text)/400));}
 const weight=text=>[...text].reduce((sum,ch)=>sum+(/[　-鿿＀-￯]/.test(ch)?1:0.4),0);
 function postCard(ctx,item){
   const t=ui[ctx.locale],data=item.sources[ctx.locale].data,tags=ctx.contentTags(item,ctx.locale).tags;
@@ -176,11 +179,11 @@ function relatedPosts(ctx,entry,limit=3){
     .filter(x=>x.score>1).sort((a,b)=>b.score-a.score||order.indexOf(a.e.id)-order.indexOf(b.e.id)).slice(0,limit).map(x=>x.e);
 }
 
-// 博文正文开头常有一个重复标题的 h2（如“Perforce：Stream实战指南”），标题区已显示，这里去掉它和对应的大纲项。
+// 博文正文开头常有一个重复标题的 h2（如“Perforce：Stream实战指南”），转载原文则是 h1；标题区已显示，这里去掉它和对应的大纲项。
 function dropTitleHeading(body,title){
-  const first=body.headings[0],match=/^\s*<h2\b[^>]*>[\s\S]*?<\/h2>/.exec(body.code);
+  const first=body.headings[0],match=/^\s*<h([12])\b[^>]*>[\s\S]*?<\/h\1>/.exec(body.code);
   const norm=value=>String(value||'').replace(/\s+/g,'').toLowerCase();
-  if(!first||first.depth!==2||!match||!norm(first.text).includes(norm(title)))return body;
+  if(!first||first.depth>2||!match||!norm(first.text).includes(norm(title)))return body;
   return {code:body.code.slice(match[0].length),headings:body.headings.slice(1)};
 }
 
@@ -188,13 +191,16 @@ export function postDetail(ctx){
   const t=ui[ctx.locale],entry=ctx.entry,data=entry.sources[ctx.locale].data,tags=ctx.contentTags(entry,ctx.locale).tags;
   const indexHref=route(ctx,'page:blog-index'),back=ctx.articleReturnTarget(entry,indexHref,ctx.locale,ctx.entries);
   const groupName=t.blog.groups[entry.projectedCategory?.zh.name]?.name||entry.projectedCategory?.[ctx.locale].name||'';
-  const meta=[...tags.map(tag=>`<span>${esc(tag)}</span>`),data.date?`<i></i>${esc(String(data.date instanceof Date?data.date.toISOString().slice(0,10):data.date).slice(0,10))}`:'',`<i></i>${esc(t.blog.minutes.replace('{n}',readingMinutes(entry,ctx.locale)))}`].join('');
+  const {code,headings}=dropTitleHeading(ctx.body,data.title);
+  // 转载文章（entry.original）没有主题与日期，改为标出转载、原作者和原文链接。
+  const source=entry.original&&/^https?:\/\//.test(data.source||'')?`<a href="${esc(data.source)}" target="_blank" rel="noopener">${esc(t.blog.source)} ↗</a>`:'';
+  const date=data.date?String(data.date instanceof Date?data.date.toISOString().slice(0,10):data.date).slice(0,10):'';
+  const meta=[tags.map(tag=>`<span>${esc(tag)}</span>`).join('')||(entry.original?`<span>${esc(t.blog.reprint)}</span>`:''),entry.original&&data.author?esc(t.blog.author.replace('{name}',data.author)):'',source,esc(date),esc(t.blog.minutes.replace('{n}',readingMinutes(entry,ctx.locale,code)))].filter(Boolean).join('<i></i>');
   const hero=`<section class="d-hero"><div class="wrap narrow"><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.blog)}</a>${groupName?`<i>/</i>${esc(groupName)}`:''}</div><h1>${esc(data.title)}</h1>${data.description?`<p class="lead">${esc(data.description)}</p>`:''}<div class="d-meta">${meta}</div><div class="d-act">${mobileActions(ctx)}</div></div></section>`;
   const related=relatedPosts(ctx,entry);
   const rel=related.length?`<div class="rel" data-pagefind-ignore><h2 class="rel-h">${esc(t.blog.related)}</h2><div class="posts3">${related.map(item=>postCard(ctx,item)).join('')}</div></div>`:'';
-  const {code,headings}=dropTitleHeading(ctx.body,data.title);
-  const main=hero+`<div class="wrap d-body"><article class="prose" data-pagefind-body>${code}${rel}</article>${sidebar(ctx,{headings,back})}</div>`;
-  return layout(ctx,{title:data.title+' · '+t.siteName,description:data.description||'',main,cta:'post',article:true,bodyClass:'p-post'});
+  const main=hero+`<div class="wrap d-body"><article class="prose"${entry.original?'':' data-pagefind-body'}>${code}${rel}</article>${sidebar(ctx,{headings,back})}</div>`;
+  return layout(ctx,{title:data.title+' · '+t.siteName,description:data.description||'',main,cta:'post',article:true,bodyClass:'p-post',noindex:Boolean(entry.original)});
 }
 
 export function caseDetail(ctx){

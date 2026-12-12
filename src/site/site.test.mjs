@@ -1,0 +1,75 @@
+// 中文新外壳页面的产物契约：读取已构建的站点（默认 dist/site，可用 SITE_OUTPUT 指定）。
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root=fileURLToPath(new URL('../../'+(process.env.SITE_OUTPUT||'dist/site')+'/',import.meta.url));
+const read=relative=>fs.readFileSync(path.join(root,relative),'utf8');
+const pages=(function walk(dir){return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(item=>item.isDirectory()?walk(dir+'/'+item.name):item.name==='index.html'?[dir+'/index.html']:[]);})('zh');
+const shell=pages.filter(page=>read(page).includes('<header class="site-header">'));
+const details=type=>fs.readdirSync(path.join(root,'zh',type),{withFileTypes:true}).filter(item=>item.isDirectory()&&fs.existsSync(path.join(root,'zh',type,item.name,'index.html'))).map(item=>`/zh/${type}/${item.name}/`);
+const exists=url=>{const clean=decodeURIComponent(url.split(/[?#]/)[0]);const file=path.join(root,clean.endsWith('/')?clean+'index.html':clean);return fs.existsSync(file)||fs.existsSync(file+'/index.html');};
+const attr=(html,name)=>[...html.matchAll(new RegExp(`\\s${name}="([^"]*)"`,'g'))].map(match=>match[1].replaceAll('&amp;','&'));
+
+test('every zh page uses the new shell',()=>{
+  assert.ok(shell.length>0);
+  assert.deepEqual(pages.filter(page=>!shell.includes(page)),[]);
+});
+
+test('new shell pages carry one h1, the analytics tag and the shared client files',()=>{
+  for(const page of shell){
+    const html=read(page);
+    assert.equal(html.match(/<h1[\s>]/g)?.length,1,page+' h1');
+    assert.equal(html.match(/data-mzsh-analytics/g)?.length,1,page+' analytics');
+    assert.match(html,/<html[^>]*lang="zh-CN"/,page+' lang');
+    for(const asset of ['/assets/site/site.css','/assets/site/site.js'])assert.ok(html.includes(asset+'?v='),page+' '+asset);
+  }
+});
+
+test('internal links and media in new shell pages resolve to published files',()=>{
+  const missing=new Set();
+  for(const page of shell){
+    const html=read(page);
+    for(const url of [...attr(html,'href'),...attr(html,'src'),...attr(html,'poster'),...attr(html,'data-qr-src')])
+      if(url.startsWith('/')&&!url.startsWith('//')&&!exists(url))missing.add(page+' -> '+url);
+  }
+  assert.deepEqual([...missing],[]);
+});
+
+for(const type of ['works','cases','blog'])test(`zh/${type} index links every published detail page`,()=>{
+  const html=read(`zh/${type}/index.html`),links=new Set(attr(html,'href').map(url=>url.split(/[?#]/)[0]));
+  const expected=details(type);
+  assert.ok(expected.length>0);
+  assert.deepEqual(expected.filter(url=>!links.has(url)),[]);
+});
+
+test('outline links on detail pages point at headings on the same page',()=>{
+  const broken=[];
+  for(const page of shell.filter(page=>/^zh\/(works|cases|blog)\/[^/]+\//.test(page))){
+    const html=read(page),ids=new Set(attr(html,'id'));
+    const toc=html.match(/<nav[^>]*class="[^"]*\btoc\b[^"]*"[\s\S]*?<\/nav>/)?.[0]||'';
+    for(const href of attr(toc,'href'))if(href.startsWith('#')&&!ids.has(decodeURIComponent(href.slice(1))))broken.push(page+' '+href);
+  }
+  assert.deepEqual(broken,[]);
+});
+
+test('home shows the featured cases, works and posts',()=>{
+  const html=read('zh/index.html');
+  for(const selector of ['class="cases"','class="works"','class="posts3"','data-reel'])assert.ok(html.includes(selector),selector);
+  const cards=attr(html,'href').filter(url=>/^\/zh\/(cases|works|blog)\/[^/]+\/$/.test(url));
+  assert.ok(new Set(cards).size>=14,'3 cases + 8 works + 3 posts');
+});
+
+test('contact copies the WeChat ID and email, support switches between both QR codes',()=>{
+  const contact=read('zh/contact/index.html');
+  const copies=attr(contact,'data-copy');
+  assert.ok(copies.includes('mengzhishanghun'),'wechat');
+  assert.ok(copies.some(value=>/^[^@\s]+@[^@\s]+$/.test(value)),'email');
+  const support=read('zh/support/index.html');
+  const sources=attr(support,'data-qr-src');
+  assert.equal(sources.length,2);
+  assert.ok(attr(support,'src').includes(sources[0]),'first QR shown by default');
+  for(const source of sources)assert.ok(exists(source),source);
+});

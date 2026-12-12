@@ -587,12 +587,12 @@ export async function buildSite(options) {
     if (result.headings.length!==other.headings.length) throw new Error('章节映射歧义: '+entry.id);
     const slots=copy[locale].shellSlots?.[entry.shellId || entry.id], dict=translationDictionary(copy,entries,locale,primary);
     if (!slots) throw new Error('外壳译文缺失: '+entry.id+' '+locale);
-    if(!entry.original&&siteRenderer.handles(entry,locale)){
+    if(siteRenderer.handles(entry,locale,entries)){
       const urls=Object.fromEntries(pageConfig.languages.map(l=>[l.code,localeRoute(entry,l.code)]));
       const anchors=Object.fromEntries(pageCodes.map(l=>[l,Object.fromEntries(result.headings.map((h,i)=>[h.slug,rendered.get(entry.id+':'+l).headings[i].slug]))]));
-      const article=articleTypes.has(entry.type),neutral=article&&!entry.docPage?shareRoute(entry,locale,urls[locale]):urls[locale];
-      if(article&&!entry.docPage&&![...entry.legacyRoutes,...(config.shareAliases||[])].includes(neutral))throw new Error('通用分享入口未登记: '+neutral);
-      const engagement=article?{id:entry.id,origin:'https://mzsh.me',url:'https://mzsh.me'+neutral,title:entry.sources[entry.docPage?locale:config.fallback].data.title,labels:copy[locale].engagementLabels}:null;
+      const article=articleTypes.has(entry.type),neutral=article&&!entry.docPage?(entry.original?entry.route:shareRoute(entry,locale,urls[locale])):urls[locale];
+      if(article&&!entry.docPage&&!entry.original&&![...entry.legacyRoutes,...(config.shareAliases||[])].includes(neutral))throw new Error('通用分享入口未登记: '+neutral);
+      const engagement=article&&!entry.original?{id:entry.id,origin:'https://mzsh.me',url:'https://mzsh.me'+neutral,title:(entry.sources[entry.docPage?locale:config.fallback]||entry.sources[locale]).data.title,labels:copy[locale].engagementLabels}:null;
       const docLayout=entry.docPage?documentLayout(entry,locale,entries,documents,localeRoute):null;
       let html=siteRenderer.renderPage({entry,locale,entries,config:pageConfig,urls,docLayout,versions:resourceVersions,localeRoute,contentTags,articleReturnTarget,body:result,engagement,engagementLabels:copy[locale].engagementLabels,
         runtime:{...publicLanguages(pageConfig),locale,urls,anchors,anchorAliases:documentAnchorAliases.get(entry.id),labels:copy[locale].languageLabels}});
