@@ -52,7 +52,8 @@ function ctaLink(ctx,[label,target],cls){
 }
 function footer(ctx,kind='default'){
   const t=ui[ctx.locale],c=t.cta[kind]||t.cta.default;
-  return `<footer class="ft site-footer"><div class="wrap"><div class="ft-cta"><div><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></div><div class="cta">${ctaLink(ctx,c.a,'btn-b')}${ctaLink(ctx,c.b,'btn-g')}</div></div><div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${esc(t.footer.icp)}</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">${esc(t.footer.police)}</a></div></div></footer>`;
+  // 联系页、赞赏页本身就是联系入口，不再放底部引流。
+  return `<footer class="ft site-footer${kind==='none'?' ft-bare':''}"><div class="wrap">${kind==='none'?'':`<div class="ft-cta"><div><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></div><div class="cta">${ctaLink(ctx,c.a,'btn-b')}${ctaLink(ctx,c.b,'btn-g')}</div></div>`}<div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${esc(t.footer.icp)}</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">${esc(t.footer.police)}</a></div></div></footer>`;
 }
 
 export function layout(ctx,{title,description,main,cta,article=false,bodyClass='',noindex=false}){
@@ -284,7 +285,7 @@ export function contactPage(ctx){
   const chk=`<div class="ct-chk"><h4>${esc(c.check.h.join(''))}</h4><ol>${c.check.items.map((i,n)=>`<li><i>${String(n+1).padStart(2,'0')}</i>${esc(i)}</li>`).join('')}</ol><p>${esc(c.check.p)}</p></div>`;
   const steps=`<p class="ct-flow">${esc(c.flow)}：${c.steps.map(([h])=>esc(h)).join("<i>→</i>")}</p>`;
   const main=`<section class="phero sp-hero"><div class="wrap"><div class="eyebrow">${esc(c.eyebrow)}</div><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p></div></section><section class="blk sp-b"><div class="wrap"><div class="sp-main ct-main"><div class="sp-use"><h3>${esc(c.ask)}</h3>${ent}${chk}</div>${way}</div>${steps}</div></section>`;
-  return layout(ctx,{title:c.title+' · '+t.siteName,description:c.description,main,cta:'contact',bodyClass:'p-contact'});
+  return layout(ctx,{title:c.title+' · '+t.siteName,description:c.description,main,cta:'none',bodyClass:'p-contact'});
 }
 
 export function supportPage(ctx){
@@ -294,7 +295,7 @@ export function supportPage(ctx){
   const site='https://mzsh.me'+route(ctx,'page:home');
   const free=`<div class="sub">${esc(s.freeH)}</div><div class="free">${s.free.map(([i,h,p,to])=>{const inner=`${svg(i)}<h3>${esc(h)}</h3><p>${esc(p)}</p>`;return to==='share'?`<button type="button" class="fr" data-copy="${esc(site)}" data-copied="${esc(s.shareCopied)}">${inner}</button>`:`<a class="fr" href="${esc(t.links[to])}" target="_blank" rel="noopener noreferrer">${inner}</a>`;}).join('')}</div>`;
   const main=`<section class="phero sp-hero"><div class="wrap"><div class="eyebrow">${esc(s.eyebrow)}</div><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)}</p></div></section><section class="blk sp-b"><div class="wrap"><div class="sp-main">${qr}${uses}</div>${free}<p class="sp-thanks">${esc(s.thanks)}</p></div></section>`;
-  return layout(ctx,{title:s.title+' · '+t.siteName,description:s.description,main,cta:'support',bodyClass:'p-support'});
+  return layout(ctx,{title:s.title+' · '+t.siteName,description:s.description,main,cta:'none',bodyClass:'p-support'});
 }
 
 export function renderPage(ctx){
