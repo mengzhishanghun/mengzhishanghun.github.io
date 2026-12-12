@@ -72,7 +72,7 @@ function statuses(data,locale){
 }
 function engagementBlock(ctx,data){
   const l=ctx.engagementLabels;
-  return `<section class="eng" data-article-engagement aria-label="${esc(l.group)}"><div class="eng-a"><button type="button" class="d-ic" data-engagement-share aria-label="${esc(l.share)}" title="${esc(l.share)}">${icon.share}</button><button type="button" class="d-ic like" data-engagement-like aria-pressed="false" hidden>${icon.heart}<span class="sr" data-engagement-like-label>${esc(l.like)}</span><em data-engagement-count aria-label="${esc(l.count)}">—</em></button></div><p class="eng-s" data-engagement-status aria-live="polite" role="status"></p><label class="eng-m" data-engagement-manual hidden>${esc(l.manualLabel)}<input type="url" data-engagement-url readonly value="${esc(data.url)}"></label><script type="application/json" data-engagement-config>${json(data)}</script></section>`;
+  return `<section class="eng" data-article-engagement aria-label="${esc(l.group)}"><div class="eng-a"><button type="button" class="d-ic" data-engagement-share aria-label="${esc(l.share)}" title="${esc(l.share)}">${icon.share}</button><button type="button" class="d-ic like" data-engagement-like aria-pressed="false">${icon.heart}<span class="sr" data-engagement-like-label>${esc(l.like)}</span><em data-engagement-count aria-label="${esc(l.count)}">0</em></button></div><p class="eng-s" data-engagement-status aria-live="polite" role="status"></p><label class="eng-m" data-engagement-manual hidden>${esc(l.manualLabel)}<input type="url" data-engagement-url readonly value="${esc(data.url)}"></label><script type="application/json" data-engagement-config>${json(data)}</script></section>`;
 }
 function tocLinks(headings,depths=[2,3]){
   return headings.filter(h=>depths.includes(h.depth)).map(h=>`<a href="#${encodeURIComponent(h.slug)}" class="l${h.depth}">${esc(h.text)}</a>`).join('');
@@ -83,7 +83,7 @@ export function sidebar(ctx,{headings,back}){
   const toc=headings.some(h=>[2,3].includes(h.depth))?`<div class="toc" role="navigation" aria-label="${esc(t.toc)}" data-toc><div class="toc-t">${esc(t.toc)}</div><div class="toc-l">${tocLinks(headings)}</div></div>`:'';
   const policy=back.policy?` data-return-policy="${esc(json(back.policy))}"`:'';
   const link=(id,label,name)=>`<a class="d-ic" href="${route(ctx,id)}" aria-label="${esc(label)}" title="${esc(label)}">${svg(name)}</a>`;
-  return `<aside class="side"><div class="side-in">${toc}<div class="t-act"><a class="d-ic back article-back" href="${esc(back.href)}"${policy} title="${esc(t.back)}">${icon.back}<span>${esc(t.back)}</span></a>${ctx.engagement?engagementBlock(ctx,ctx.engagement):''}<i class="t-sep" aria-hidden="true"></i>${link('page:contact',t.contact,'chat')}${link('page:support',t.support,'gift')}</div></div></aside>`;
+  return `<aside class="side"><div class="side-in"><div class="t-act"><a class="d-ic back article-back" href="${esc(back.href)}"${policy} title="${esc(t.back)}">${icon.back}<span>${esc(t.back)}</span></a>${ctx.engagement?engagementBlock(ctx,ctx.engagement):''}<i class="t-sep" aria-hidden="true"></i>${link('page:contact',t.contact,'chat')}${link('page:support',t.support,'gift')}</div>${toc}</div></aside>`;
 }
 
 function workCover(data){return data.websiteCoverUrl||'';}
@@ -164,7 +164,7 @@ export function workDetail(ctx){
 function mobileActions(ctx){
   if(!ctx.engagement)return '';
   const l=ctx.engagementLabels;
-  return `<button type="button" class="d-ic m-only" data-proxy="[data-engagement-share]" aria-label="${esc(l.share)}">${icon.share}</button><button type="button" class="d-ic like m-only" data-proxy="[data-engagement-like]" aria-label="${esc(l.like)}">${icon.heart}<em data-proxy-count>—</em></button>`;
+  return `<button type="button" class="d-ic m-only" data-proxy="[data-engagement-share]" aria-label="${esc(l.share)}">${icon.share}</button><button type="button" class="d-ic like m-only" data-proxy="[data-engagement-like]" aria-label="${esc(l.like)}">${icon.heart}<em data-proxy-count>0</em></button>`;
 }
 function readingMinutes(entry,locale,code=''){const text=entry.searchBodies?.[locale]||code.replace(/<[^>]+>/g,'');return Math.max(1,Math.round(weight(text)/400));}
 const weight=text=>[...text].reduce((sum,ch)=>sum+(/[　-鿿＀-￯]/.test(ch)?1:0.4),0);

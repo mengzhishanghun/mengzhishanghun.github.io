@@ -593,3 +593,4 @@ button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 .ct-chk>p{font-size:12.5px;color:var(--muted);margin-top:10px}
 .p-contact .sp-gh.social{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center}
 @media (max-width:760px){.ct-chk ol{grid-template-columns:1fr}.ct-ent .use span{display:block;margin:2px 0 0}}
+@media (min-width:761px){.side .t-act{flex-wrap:nowrap;margin-left:0}.side .t-act .d-ic{padding:0 8px}.side .t-act .back{gap:4px}}
