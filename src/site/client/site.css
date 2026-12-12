@@ -439,7 +439,7 @@ h2{font-size:26px!important}
 @media (max-width:1100px){.docs{grid-template-columns:220px minmax(0,1fr)}.docs>.side{display:none}}
 @media (max-width:760px){
 .d-hero{padding:32px 0}.d-hero h1{font-size:32px}
-.d-head,.d-head2{grid-template-columns:1fr;display:grid;gap:24px}
+.d-head,.d-head2{grid-template-columns:minmax(0,1fr);display:grid;gap:24px}.d-head>*{min-width:0}
 .facts{grid-template-columns:1fr 1fr}.facts div{border-left:0;border-top:1px solid var(--line)}.facts div:nth-child(-n+2){border-top:0}.facts div:nth-child(even){border-left:1px solid var(--line)}.facts div:last-child{grid-column:1/-1;border-left:0}
 .d-body,.docs{grid-template-columns:1fr;gap:0;padding-top:32px}
 .side,.dnav{display:none}.m-only{display:inline-flex}.d-act:empty{display:flex}
@@ -558,3 +558,4 @@ button.fchip.on{background:#fff}
 .sp-b .sub{margin-top:72px}
 button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 .sp-thanks{text-align:center;color:var(--muted);margin-top:56px}
+.prose :not(pre)>code{overflow-wrap:anywhere}
