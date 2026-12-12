@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {enhanceWorkBody,enhanceCaseBody} from './enhance.mjs';
+import {enhanceWorkBody,enhanceCaseBody,enhanceProse} from './enhance.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 export const ui=Object.fromEntries(['zh','en'].map(code=>[code,JSON.parse(fs.readFileSync(path.join(here,'ui',code+'.json'),'utf8'))]));
@@ -157,7 +157,7 @@ export function workDetail(ctx){
   const buttons=info.channels.map((c,i)=>{const kind=c.kind==='docs'?'docs':channelKind(c),external=/^https?:/.test(c.href);return `<a class="btn ${i===0?'btn-b':'btn-g'}" href="${esc(c.href)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${esc(t.actions[kind]||t.actions[c.kind])}</a>`;}).join('');
   const cover=workCover(data);
   const hero=`<section class="d-hero"><div class="wrap d-head"><div><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.works)}</a><i>/</i>${esc(t.works.series[seriesId])}</div><h1>${esc(data.title)}</h1>${tags[0]?`<p class="d-sub">${esc(tags[0])}</p>`:''}<p class="lead">${esc(data.description||'')}</p><div class="d-tags">${st.map(([kind,label])=>`<span class="d-st d-st-${esc(kind)}">● ${esc(label)}</span>`).join('')}${tags.slice(1).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${spec.length?`<div class="d-meta d-spec">${spec.map(v=>`<span>${esc(v)}</span>`).join('<i></i>')}</div>`:''}<div class="d-act">${buttons}${mobileActions(ctx)}</div></div><div class="d-cover"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure></div></div></section>`;
-  const main=hero+`<div class="wrap d-body"><article class="prose" data-pagefind-body>${enhanceWorkBody(ctx.body.code)}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
+  const main=hero+`<div class="wrap d-body"><article class="prose" data-pagefind-body>${enhanceProse(enhanceWorkBody(ctx.body.code))}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+(tags[0]?' · '+tags[0]:'')+' · '+t.siteName,description:data.description||'',main,cta:'work',article:true,bodyClass:'p-work'});
 }
 
@@ -201,7 +201,7 @@ export function postDetail(ctx){
   const hero=`<section class="d-hero"><div class="wrap narrow"><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.blog)}</a>${groupName?`<i>/</i>${esc(groupName)}`:''}</div><h1>${esc(data.title)}</h1>${data.description?`<p class="lead">${esc(data.description)}</p>`:''}<div class="d-meta">${meta}</div><div class="d-act">${mobileActions(ctx)}</div></div></section>`;
   const related=relatedPosts(ctx,entry);
   const rel=related.length?`<div class="rel" data-pagefind-ignore><h2 class="rel-h">${esc(t.blog.related)}</h2><div class="posts3">${related.map(item=>postCard(ctx,item)).join('')}</div></div>`:'';
-  const main=hero+`<div class="wrap d-body"><article class="prose"${entry.original?'':' data-pagefind-body'}>${code}${rel}</article>${sidebar(ctx,{headings,back})}</div>`;
+  const main=hero+`<div class="wrap d-body"><article class="prose"${entry.original?'':' data-pagefind-body'}>${enhanceProse(code)}${rel}</article>${sidebar(ctx,{headings,back})}</div>`;
   return layout(ctx,{title:data.title+' · '+t.siteName,description:data.description||'',main,cta:'post',article:true,bodyClass:'p-post',noindex:Boolean(entry.original)});
 }
 
@@ -234,7 +234,7 @@ export function docPage(ctx){
   const crumb=`<div class="crumb"><a href="${esc(doc.back.href)}">${esc(workTitle)}</a><i>/</i>${esc(d.title)}${group?`<i>/</i>${esc(group.title)}`:''}</div>`;
   const pnItem=(item,label,rel,cls)=>item?`<a class="pn-n ${cls}" href="${esc(item.href)}" rel="${rel}"><small>${esc(label)}</small>${rel==='prev'?'← ':''}${esc(item.title)}${rel==='next'?' →':''}</a>`:'<span></span>';
   const pn=doc.previous||doc.next?`<nav class="pn" aria-label="${esc(d.title)}">${pnItem(doc.previous,d.previous,'prev','pn-p')}${pnItem(doc.next,d.next,'next','pn-x')}</nav>`:'';
-  const article=`<article class="prose doc-body" data-pagefind-body>${crumb}${hasTitle?'':`<h1 class="d-h1">${esc(data.title)}</h1>`}<details class="dn-m"><summary>${esc(d.menu)}</summary>${tree}</details>${ctx.body.code}${pn}</article>`;
+  const article=`<article class="prose doc-body" data-pagefind-body>${crumb}${hasTitle?'':`<h1 class="d-h1">${esc(data.title)}</h1>`}<details class="dn-m"><summary>${esc(d.menu)}</summary>${tree}</details>${enhanceProse(ctx.body.code)}${pn}</article>`;
   const back={href:doc.back.href};
   const main=`<div class="wrap docs">${nav}${article}${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+' · '+workTitle+' '+d.title+' · '+t.siteName,description:docDescription(data,ctx.body.code),main,cta:'docs',article:true,bodyClass:'p-doc'});

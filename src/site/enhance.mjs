@@ -79,3 +79,37 @@ export function enhanceWorkBody(html){
   }
   return edits.length?applyEdits(html,edits):html;
 }
+
+// 通用正文（博客、作品、文档）：沿用案例“负责的实现 / 难点与处理”的排法。
+// 二级标题按意思分三种语气：问题类（金色）、解决类（青色）、环境说明类（中性）；
+// 小节短且没有图片、代码、表格时，正文放进同色提示块，否则只给标题加色标。
+// 引用块以“注意 / 警告 / 提示”开头时分别上色；文档里的版本号标题排成版本标签。
+const tones=[
+  ['warn',/^(具体问题|问题现象|问题描述|已知问题|常见问题|难点|注意事项|注意|适用范围与边界|适用范围|限制|边界)/],
+  ['ok',/^(解决方案|解决办法|解决方法|处理方法|处理办法|结论|总结)/],
+  ['info',/^(复现环境|环境|运行环境|兼容性|开发状态|开发方向|前提条件|准备工作)/],
+];
+const addClass=(tag,cls)=>/\sclass="/.test(tag)?tag.replace(/\sclass="/,` class="${cls} `):tag.replace(/^<(\w+)/,`<$1 class="${cls}"`);
+export function enhanceProse(html){
+  const fragment=parseFragment(html,{sourceCodeLocationInfo:true});
+  const nodes=fragment.childNodes.filter(n=>n.tagName),edits=[],slice=n=>html.slice(n.sourceCodeLocation.startOffset,n.sourceCodeLocation.endOffset);
+  const openTag=n=>{const l=n.sourceCodeLocation.startTag;return [l.startOffset,l.endOffset];};
+  nodes.forEach((node,i)=>{
+    if(node.tagName==='h2'){
+      const text=textOf(node).trim();
+      if(/^v?\d+\.\d+(\.\d+)?\b/i.test(text)){const [a,b]=openTag(node);edits.push([a,b,addClass(html.slice(a,b),'h-ver')]);return;}
+      const tone=tones.find(([,re])=>re.test(text))?.[0];
+      if(!tone)return;
+      const body=[];for(let k=i+1;k<nodes.length&&!['h1','h2'].includes(nodes[k].tagName);k++)body.push(nodes[k]);
+      const [a,b]=openTag(node);
+      edits.push([a,b,addClass(html.slice(a,b),'h-tone h-'+tone)]);
+      const light=body.length&&body.every(n=>['p','ul','ol','h3','h4'].includes(n.tagName)&&!hasTag(n,heavyTags))&&weight(textOf({childNodes:body}))<=520;
+      if(light)edits.push([body[0].sourceCodeLocation.startOffset,body.at(-1).sourceCodeLocation.endOffset,`<div class="co co-${tone}">${body.map(slice).join('')}</div>`]);
+    }
+    if(node.tagName==='blockquote'){
+      const text=textOf(node).trim(),tone=/^(注意|警告|重要|Warning|Caution)/i.test(text)?'warn':/^(提示|说明|Tip|Note)/i.test(text)?'ok':'';
+      if(tone){const [a,b]=openTag(node);edits.push([a,b,addClass(html.slice(a,b),'q-'+tone)]);}
+    }
+  });
+  return edits.length?applyEdits(html,edits.sort((a,b)=>a[0]-b[0])):html;
+}
