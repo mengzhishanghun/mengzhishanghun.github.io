@@ -1,0 +1,169 @@
+/* 新版网站交互：语言菜单、大纲、列表筛选与搜索、返回列表、复制、大图查看。 */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const languageData = () => { try { return JSON.parse($('script[data-site-language]')?.textContent || 'null'); } catch (_) { return null; } };
+  const storeKey = 'mzsh-list:';
+
+  function toast(text) {
+    const node = document.createElement('div');
+    node.className = 'toast'; node.textContent = text; node.setAttribute('role', 'status');
+    document.body.append(node); setTimeout(() => node.remove(), 1600);
+  }
+
+  // 语言菜单：切换时保留同篇章节锚点，并记住选择。
+  function initLanguage() {
+    const menu = $('[data-lang-menu]');
+    if (!menu) return;
+    const button = $('.lng-b', menu);
+    const close = () => { menu.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); };
+    button.addEventListener('click', (event) => { event.stopPropagation(); button.setAttribute('aria-expanded', String(menu.classList.toggle('open'))); });
+    document.addEventListener('click', (event) => { if (!menu.contains(event.target)) close(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+    for (const link of $$('a[data-site-locale]', menu)) link.addEventListener('click', (event) => {
+      const api = window.SiteLanguage, data = languageData(), code = link.dataset.siteLocale;
+      if (!api || !data) return;
+      const target = api.targetUrl(data, code, window.location.href);
+      if (!target) return;
+      event.preventDefault(); api.savePreference(code, data); window.location.assign(target);
+    });
+  }
+
+  // 右侧大纲：点击平滑跳转，滚动时高亮当前章节。
+  function initToc() {
+    const toc = $('[data-toc]');
+    if (!toc) return;
+    const links = $$('a[href^="#"]', toc);
+    const idOf = (link) => decodeURIComponent(link.hash.slice(1));
+    const targets = links.map((link) => document.getElementById(idOf(link))).filter(Boolean);
+    const mark = (id) => links.forEach((link) => link.classList.toggle('on', idOf(link) === id));
+    for (const link of links) link.addEventListener('click', (event) => {
+      const target = document.getElementById(idOf(link));
+      if (!target) return;
+      event.preventDefault();
+      locked = target.id; clearTimeout(unlockTimer); unlockTimer = setTimeout(() => { locked = ''; }, 1200);
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(history.state, '', link.hash); mark(target.id);
+    });
+    // 点击跳转的平滑滚动期间保持点中的项，滚动结束后再按位置计算。
+    let ticking = false, locked = '', unlockTimer = 0;
+    window.addEventListener('scrollend', () => { if (locked) { clearTimeout(unlockTimer); unlockTimer = setTimeout(() => { locked = ''; }, 50); } });
+    const update = () => {
+      ticking = false;
+      if (locked) { mark(locked); return; }
+      let current = targets[0];
+      for (const target of targets) if (target.getBoundingClientRect().top <= 120) current = target;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = targets.at(-1);
+      if (current) mark(current.id);
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  // 列表：分类筛选、搜索、URL 同步；进入详情前记下位置。
+  function initList() {
+    const list = $('[data-list]');
+    if (!list) return;
+    const chips = $$('[data-filter]'), input = $('[data-search]'), items = $$('[data-item]', list), groups = $$('[data-group]', list), empty = $('[data-empty]', list);
+    let legacy = {};
+    try { legacy = JSON.parse(list.dataset.legacy || '{}'); } catch (_) { /* 忽略 */ }
+    const params = new URLSearchParams(window.location.search);
+    let category = params.get('category') || '', legacySlugs = null;
+    if (category && !chips.some((chip) => chip.dataset.filter === category)) {
+      legacySlugs = legacy[category] || null;
+      if (!legacySlugs) category = '';
+    }
+    const initialQuery = params.get('q') || params.get('tag');
+    if (input && initialQuery) input.value = initialQuery;
+    const apply = (sync) => {
+      const query = (input?.value || '').trim().toLowerCase();
+      let shown = 0;
+      for (const item of items) {
+        const inCategory = legacySlugs ? legacySlugs.includes(item.dataset.slug) : (!category || item.dataset.category === category);
+        const ok = inCategory && (!query || query.split(/\s+/).every((word) => item.dataset.search.includes(word)));
+        item.classList.toggle('hide', !ok);
+        if (ok) shown++;
+      }
+      for (const group of groups) {
+        const visible = $$('[data-item]:not(.hide)', group).length;
+        group.classList.toggle('hide', !visible);
+        const count = $('.cnt', group);
+        if (count) count.textContent = visible;
+      }
+      chips.forEach((chip) => chip.classList.toggle('on', !legacySlugs && chip.dataset.filter === category));
+      if (empty) empty.hidden = shown > 0;
+      if (sync) {
+        const url = new URL(window.location.href);
+        if (category) url.searchParams.set('category', category); else url.searchParams.delete('category');
+        if (query) url.searchParams.set('q', input.value.trim()); else url.searchParams.delete('q');
+        url.searchParams.delete('tag');
+        history.replaceState(history.state, '', url);
+      }
+    };
+    chips.forEach((chip) => chip.addEventListener('click', () => { category = chip.dataset.filter; legacySlugs = null; apply(true); }));
+    input?.addEventListener('input', () => apply(true));
+    apply(false);
+    // 通过“返回”链接回到列表时恢复滚动位置；浏览器后退由浏览器自己恢复。
+    const key = storeKey + window.location.pathname;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (saved && saved.search === window.location.search && !window.location.hash) requestAnimationFrame(() => window.scrollTo(0, saved.y));
+    } catch (_) { /* 存储不可用时跳过 */ }
+    list.addEventListener('click', (event) => {
+      if (!event.target.closest('[data-item]')) return;
+      try { sessionStorage.setItem(key, JSON.stringify({ search: window.location.search, y: window.scrollY })); } catch (_) { /* 忽略 */ }
+    });
+  }
+
+  // 详情页“返回”：上一页就是同一个列表时直接后退，保留筛选和滚动。
+  function initBack() {
+    for (const link of $$('a.article-back')) link.addEventListener('click', (event) => {
+      let policy = null;
+      try { policy = JSON.parse(link.dataset.returnPolicy || 'null'); } catch (_) { /* 忽略 */ }
+      const path = policy?.path || new URL(link.href).pathname;
+      let previous = null;
+      try { previous = document.referrer ? new URL(document.referrer) : null; } catch (_) { /* 忽略 */ }
+      if (previous && previous.origin === window.location.origin && previous.pathname === path && history.length > 1) {
+        event.preventDefault(); history.back();
+      }
+    });
+  }
+
+  function initCopy() {
+    document.addEventListener('click', async (event) => {
+      const button = event.target.closest('[data-copy]');
+      if (!button) return;
+      try { await navigator.clipboard.writeText(button.dataset.copy); toast(button.dataset.copied || 'OK'); }
+      catch (_) { toast(button.dataset.copy); }
+    });
+  }
+
+  // 正文图片：点击放大，大图可再点看原尺寸，Esc 或点背景关闭。
+  function initViewer() {
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('a[data-media-image]');
+      if (!trigger || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const box = document.createElement('div');
+      box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', trigger.dataset.mediaAlt || '');
+      const image = document.createElement('img');
+      image.src = trigger.dataset.mediaSrc || trigger.href; image.alt = trigger.dataset.mediaAlt || '';
+      const closeButton = document.createElement('button');
+      closeButton.type = 'button'; closeButton.className = 'lb-x'; closeButton.textContent = '×'; closeButton.setAttribute('aria-label', 'Close');
+      box.append(image, closeButton); document.body.append(box); document.body.style.overflow = 'hidden'; closeButton.focus();
+      const onKey = (e) => { if (e.key === 'Escape') close(); };
+      const close = () => { box.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); trigger.focus(); };
+      document.addEventListener('keydown', onKey);
+      box.addEventListener('click', (e) => {
+        if (e.target === image && (box.classList.contains('zoom') || image.naturalWidth > image.clientWidth)) { box.classList.toggle('zoom'); return; }
+        close();
+      });
+    });
+  }
+
+  const start = () => { initLanguage(); initToc(); initList(); initBack(); initCopy(); initViewer(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+})();

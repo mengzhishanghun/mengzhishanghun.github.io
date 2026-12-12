@@ -1,0 +1,40 @@
+{
+  "siteName": "小毛",
+  "rss": "小毛博客 RSS",
+  "nav": {"home": "首页", "cases": "案例", "works": "作品", "blog": "博客"},
+  "contact": "联系合作",
+  "support": "支持创作",
+  "language": "切换语言",
+  "languageNames": {"zh": "简体中文", "en": "English"},
+  "skip": "跳到正文",
+  "toc": "本页大纲",
+  "back": "返回",
+  "all": "全部",
+  "viewDetail": "查看详情 →",
+  "unit": "件",
+  "expand": "展开全部 {n} 件",
+  "empty": "没有找到匹配的内容，换个关键词试试。",
+  "status": {"fab": "Fab 在售", "sale": "在售", "github": "GitHub 开源", "open-source": "开源", "developing": "开发中"},
+  "actions": {"fab": "在 Fab 购买 ↗", "sale": "前往购买 ↗", "github": "GitHub 源码 ↗", "open-source": "查看源码 ↗", "docs": "使用文档", "noDocs": "暂无文档"},
+  "works": {
+    "title": "UE 插件与开发工具作品",
+    "description": "浏览小毛开发的 UE 插件、桌面工具与 Obsidian 插件，查看功能说明、使用文档及销售或开源入口。",
+    "eyebrow": "Works",
+    "h1": "作品",
+    "lead": "UE 插件与开发工具。插件在 Fab 在售，支持 UE 5.2 及以上；购买后可进交流群直接售后。",
+    "search": "搜索作品"
+  },
+  "copied": "已复制",
+  "copy": "复制",
+  "email": "mzsh.me@icloud.com",
+  "fabStore": "https://www.fab.com/sellers/MZSH",
+  "cta": {
+    "default": {"h": "有想法？聊聊。", "p": "UE 项目外包、插件定制与工具开发，完整项目或单个模块都可以。", "a": ["联系合作", "contact"], "b": ["看看案例", "cases"]},
+    "works": {"h": "需要定制插件？", "p": "插件改造、新增工具、适配其他引擎版本，都可以定制。", "a": ["联系合作", "contact"], "b": ["前往 Fab 店铺", "fab"]},
+    "work": {"h": "想要不一样的功能？", "p": "插件改造、新增工具、适配其他引擎版本，都可以定制。", "a": ["联系合作", "contact"], "b": ["看看其他作品", "works"]},
+    "docs": {"h": "文档里没找到答案？", "p": "把报错、引擎版本和操作步骤发给我，买过的插件直接售后。", "a": ["联系我", "contact"], "b": ["复制邮箱", "email"]},
+    "post": {"h": "遇到类似的问题？", "p": "文章没覆盖到的情况，把报错和工程情况发给我。", "a": ["发给我看看", "contact"], "b": ["更多文章", "blog"]},
+    "case": {"h": "有类似的项目？", "p": "驾驶、飞行、运动平台、多屏仿真，完整项目或单个模块都可以聊。", "a": ["聊聊你的项目", "contact"], "b": ["更多案例", "cases"]}
+  },
+  "footer": {"icp": "晋ICP备2026011728号-2", "police": "晋公网安备14082502000144号"}
+}

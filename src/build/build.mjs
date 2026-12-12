@@ -19,6 +19,7 @@ import {loadProjectGalleries,projectGallery} from './project-gallery.mjs';
 import {projectPublication,filterPublicationHTML} from './publication.mjs';
 import {documentCatalog,documentChrome,documentLayout,projectDocumentAnchorAliases,renderDocumentSlots,resolveDocumentAlias,validateDocumentSource} from './work-documents.mjs';
 import {renderFeaturedCategories} from '../home/featured.mjs';
+import * as siteRenderer from '../site/render.mjs';
 const require = createRequire(new URL('../../package.json',import.meta.url));
 const YAML = require('yaml');
 const {parse,parseFragment,serialize} = require('parse5');
@@ -535,6 +536,7 @@ export async function buildSite(options) {
   const resources = !options.templateRoot?loadResources({site}):new Map(), files=new Map(), rendered = new Map();
   const resourceVersions=new Map([...resources].filter(([file])=>/\.(css|js)$/.test(file)).map(([file,bytes])=>['/'+file,hash(bytes).slice(0,12)]));
   const imageDimensions=mediaDimensions(entries,resources);
+  for(const [target,source] of Object.entries(siteRenderer.clientFiles)){const bytes=fs.readFileSync(source);files.set(target,bytes);resourceVersions.set('/'+target,hash(bytes).slice(0,12));}
   let chapterChrome;
   if(documents.size){
     files.set('assets/site-ui/work-documents.css',fs.readFileSync(regularPath(path.join(site,'src'),'docs/client/work-documents.css')));
@@ -585,6 +587,21 @@ export async function buildSite(options) {
     if (result.headings.length!==other.headings.length) throw new Error('章节映射歧义: '+entry.id);
     const slots=copy[locale].shellSlots?.[entry.shellId || entry.id], dict=translationDictionary(copy,entries,locale,primary);
     if (!slots) throw new Error('外壳译文缺失: '+entry.id+' '+locale);
+    if(!entry.original&&siteRenderer.handles(entry)){
+      const urls=Object.fromEntries(pageConfig.languages.map(l=>[l.code,localeRoute(entry,l.code)]));
+      const anchors=Object.fromEntries(pageCodes.map(l=>[l,Object.fromEntries(result.headings.map((h,i)=>[h.slug,rendered.get(entry.id+':'+l).headings[i].slug]))]));
+      const article=articleTypes.has(entry.type),neutral=article&&!entry.docPage?shareRoute(entry,locale,urls[locale]):urls[locale];
+      if(article&&!entry.docPage&&![...entry.legacyRoutes,...(config.shareAliases||[])].includes(neutral))throw new Error('通用分享入口未登记: '+neutral);
+      const engagement=article?{id:entry.id,origin:'https://mzsh.me',url:'https://mzsh.me'+neutral,title:entry.sources[entry.docPage?locale:config.fallback].data.title,labels:copy[locale].engagementLabels}:null;
+      let html=siteRenderer.renderPage({entry,locale,entries,config:pageConfig,urls,versions:resourceVersions,localeRoute,contentTags,articleReturnTarget,body:result,engagement,engagementLabels:copy[locale].engagementLabels,
+        runtime:{...publicLanguages(pageConfig),locale,urls,anchors,anchorAliases:documentAnchorAliases.get(entry.id),labels:copy[locale].languageLabels}});
+      html=html.replace(/(<a\b[^>]*?\bhref=")([^"]*)"/g,(all,head,value)=>{const raw=value.replaceAll('&amp;','&'),mapped=mapURL(raw,locale,entries,config.documentRedirects);return mapped===raw?all:head+escapeHTML(mapped)+'"';});
+      html=projectGallery(html,entry,locale,galleries);
+      html=projectImageViewers(html,locale,imageDimensions);
+      html=filterPublicationHTML(html,publication);
+      files.set(routeFile(localeRoute(entry,locale)),Buffer.from(html));
+      continue;
+    }
     const file=regularPath(options.templateRoot || options.sourceRoot || path.join(site,'src'),entry.template);
     let html=fs.readFileSync(file,'utf8').replaceAll('/blog-search/',`/${locale}/blog-search/`);
     if(entry.original)html=reprintTemplate(html,entry,escapeHTML);

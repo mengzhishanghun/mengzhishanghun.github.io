@@ -1,0 +1,40 @@
+{
+  "siteName": "Xiao Mao",
+  "rss": "Xiao Mao's Blog RSS",
+  "nav": {"home": "Home", "cases": "Cases", "works": "Works", "blog": "Blog"},
+  "contact": "Work with me",
+  "support": "Support",
+  "language": "Change language",
+  "languageNames": {"zh": "简体中文", "en": "English"},
+  "skip": "Skip to content",
+  "toc": "On this page",
+  "back": "Back",
+  "all": "All",
+  "viewDetail": "View details →",
+  "unit": "",
+  "expand": "Show all {n}",
+  "empty": "Nothing matched. Try another keyword.",
+  "status": {"fab": "On Fab", "sale": "For sale", "github": "Open source", "open-source": "Open source", "developing": "In development"},
+  "actions": {"fab": "Buy on Fab ↗", "sale": "Buy ↗", "github": "Source on GitHub ↗", "open-source": "View source ↗", "docs": "Documentation", "noDocs": "No docs yet"},
+  "works": {
+    "title": "Unreal Engine Plugins & Developer Tools",
+    "description": "Browse Xiao Mao's Unreal Engine plugins, desktop tools and Obsidian plugin, with feature descriptions, user guides and links to sales or source code.",
+    "eyebrow": "Works",
+    "h1": "Works",
+    "lead": "Unreal Engine plugins and developer tools. Plugins are sold on Fab and support UE 5.2 and later; buyers get direct support in the community group.",
+    "search": "Search works"
+  },
+  "copied": "Copied",
+  "copy": "Copy",
+  "email": "mzsh.me@icloud.com",
+  "fabStore": "https://www.fab.com/sellers/MZSH",
+  "cta": {
+    "default": {"h": "Got an idea? Let's talk.", "p": "Unreal Engine outsourcing, custom plugins and tooling, from full projects to single modules.", "a": ["Work with me", "contact"], "b": ["See cases", "cases"]},
+    "works": {"h": "Need a custom plugin?", "p": "Plugin changes, new tools, or support for other engine versions can all be built to order.", "a": ["Work with me", "contact"], "b": ["Visit the Fab store", "fab"]},
+    "work": {"h": "Need something different?", "p": "Plugin changes, new tools, or support for other engine versions can all be built to order.", "a": ["Work with me", "contact"], "b": ["Other works", "works"]},
+    "docs": {"h": "Didn't find the answer?", "p": "Send me the error, engine version and steps. Buyers get direct support.", "a": ["Contact me", "contact"], "b": ["Copy email", "email"]},
+    "post": {"h": "Running into something similar?", "p": "If the article doesn't cover your case, send me the error and project details.", "a": ["Send it over", "contact"], "b": ["More articles", "blog"]},
+    "case": {"h": "Have a similar project?", "p": "Driving, flight, motion platforms, multi-screen simulation: full projects or single modules.", "a": ["Talk about your project", "contact"], "b": ["More cases", "cases"]}
+  },
+  "footer": {"icp": "晋ICP备2026011728号-2", "police": "晋公网安备14082502000144号"}
+}

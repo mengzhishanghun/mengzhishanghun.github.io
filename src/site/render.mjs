@@ -1,0 +1,114 @@
+// 新版展示层：按页面类型直接生成 HTML，不再读取冻结模板。
+// 正文仍由 build.mjs 的 renderBody 产出；这里只负责外壳、列表和详情页结构。
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const here=path.dirname(fileURLToPath(import.meta.url));
+export const ui=Object.fromEntries(['zh','en'].map(code=>[code,JSON.parse(fs.readFileSync(path.join(here,'ui',code+'.json'),'utf8'))]));
+export const clientFiles={'assets/site/site.css':path.join(here,'client/site.css'),'assets/site/site.js':path.join(here,'client/site.js')};
+
+const esc=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
+const icon={
+  globe:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  chevron:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  back:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  share:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
+};
+const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works-index','works'],['page:blog-index','blog']];
+export const handles=entry=>entry.id==='page:works-index'||entry.type==='work';
+
+function asset(ctx,url){const v=ctx.versions.get(url);return url+(v?'?v='+v:'');}
+function route(ctx,id){const target=ctx.entries.find(item=>item.id===id);if(!target)throw Error('新版外壳目标缺失: '+id);return ctx.localeRoute(target,ctx.locale);}
+
+function header(ctx){
+  const t=ui[ctx.locale],current=ctx.urls[ctx.locale];
+  const links=navigation.map(([id,key])=>{const href=route(ctx,id),on=current===href||id!=='page:home'&&current.startsWith(href);return `<a href="${href}"${on?' class="on" aria-current="page"':''}>${esc(t.nav[key])}</a>`;}).join('');
+  const langs=ctx.config.languages.map(l=>`<a href="${esc(ctx.urls[l.code])}" data-site-locale="${l.code}" hreflang="${l.code}" lang="${l.htmlLang}"${l.code===ctx.locale?' class="on" aria-current="true"':''}><b>${esc(l.label)}</b><small>${esc(t.languageNames[l.code]||l.label)}</small><i>✓</i></a>`).join('');
+  const label=ctx.config.languages.find(l=>l.code===ctx.locale).label;
+  return `<a class="skip" href="#main">${esc(t.skip)}</a><header class="site-header"><div class="wrap"><a class="logo" href="${route(ctx,'page:home')}">MZSH<i>·</i></a><nav id="main-navigation" class="main-nav">${links}</nav><div class="hd-r"><div class="lng" data-lang-menu><button type="button" class="lng-b" aria-haspopup="true" aria-expanded="false" aria-label="${esc(t.language)}">${icon.globe}<span>${esc(label)}</span>${icon.chevron}</button><div class="lng-m" role="menu">${langs}</div></div><a class="btn btn-b" href="${route(ctx,'page:contact')}">${esc(t.contact)}</a><a class="btn btn-o" href="${route(ctx,'page:support')}">${esc(t.support)}</a></div></div></header>`;
+}
+
+function ctaLink(ctx,[label,target],cls){
+  const t=ui[ctx.locale];
+  if(target==='email')return `<button type="button" class="btn ${cls}" data-copy="${esc(t.email)}" data-copied="${esc(t.copied)}">${esc(label)}</button>`;
+  if(target==='fab')return `<a class="btn ${cls}" href="${esc(t.fabStore)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+  const ids={contact:'page:contact',cases:'page:cases-index',works:'page:works-index',blog:'page:blog-index'};
+  return `<a class="btn ${cls}" href="${route(ctx,ids[target])}">${esc(label)}</a>`;
+}
+function footer(ctx,kind='default'){
+  const t=ui[ctx.locale],c=t.cta[kind]||t.cta.default;
+  return `<footer class="ft site-footer"><div class="wrap"><div class="ft-cta"><div><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></div><div class="cta">${ctaLink(ctx,c.a,'btn-b')}${ctaLink(ctx,c.b,'btn-g')}</div></div><div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${esc(t.footer.icp)}</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">${esc(t.footer.police)}</a></div></div></footer>`;
+}
+
+export function layout(ctx,{title,description,main,cta,article=false,bodyClass=''}){
+  const t=ui[ctx.locale],lang=ctx.config.languages.find(l=>l.code===ctx.locale).htmlLang,url=ctx.urls[ctx.locale];
+  const alternates=ctx.config.languages.map(l=>`<link rel="alternate" hreflang="${l.code}" href="https://mzsh.me${esc(ctx.urls[l.code])}">`).join('');
+  const engagement=article?`<link rel="stylesheet" href="${asset(ctx,'/assets/site-ui/engagement.css')}"><script defer src="${asset(ctx,'/assets/site-ui/engagement.js')}"></script>`:'';
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0d0e12"><link rel="canonical" href="https://mzsh.me${esc(url)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(t.rss)}" href="/${ctx.locale}/blog/rss.xml">${alternates}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="https://mzsh.me${esc(url)}"><link rel="stylesheet" href="${asset(ctx,'/assets/site/site.css')}"><script defer src="${asset(ctx,'/assets/site/site.js')}"></script>${engagement}</head><body class="${esc(bodyClass)}">${header(ctx)}<main id="main" class="pg">${main}</main>${footer(ctx,cta)}<script type="application/json" data-site-language>${json(ctx.runtime)}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>`;
+}
+
+// 状态胶囊：在售/开源渠道按域名区分 Fab、GitHub。
+function channelKind(channel){if(channel.kind==='sale'&&/fab\.com/.test(channel.href))return 'fab';if(channel.kind==='open-source'&&/github\.com/.test(channel.href))return 'github';return channel.kind;}
+function statuses(data,locale){
+  const info=data.workInfo;if(!info)return [];
+  const list=info.stage?[[info.stage,ui[locale].status[info.stage]]]:[];
+  for(const channel of info.channels.filter(c=>c.kind!=='docs'))list.push([channel.kind,ui[locale].status[channelKind(channel)]]);
+  return list.filter(([,label])=>label);
+}
+function engagementBlock(ctx,data){
+  const l=ctx.engagementLabels;
+  return `<section class="eng" data-article-engagement aria-label="${esc(l.group)}"><div class="eng-a"><button type="button" class="d-ic" data-engagement-share aria-label="${esc(l.share)}" title="${esc(l.share)}">${icon.share}</button><button type="button" class="d-ic like" data-engagement-like aria-pressed="false" hidden>${icon.heart}<span class="sr" data-engagement-like-label>${esc(l.like)}</span><em data-engagement-count aria-label="${esc(l.count)}">—</em></button></div><p class="eng-s" data-engagement-status aria-live="polite" role="status"></p><label class="eng-m" data-engagement-manual hidden>${esc(l.manualLabel)}<input type="url" data-engagement-url readonly value="${esc(data.url)}"></label><script type="application/json" data-engagement-config>${json(data)}</script></section>`;
+}
+function tocLinks(headings,depths=[2,3]){
+  return headings.filter(h=>depths.includes(h.depth)).map(h=>`<a href="#${encodeURIComponent(h.slug)}" class="l${h.depth}">${esc(h.text)}</a>`).join('');
+}
+// 详情右栏：大纲 + 返回/分享/点赞
+export function sidebar(ctx,{headings,back}){
+  const t=ui[ctx.locale];
+  const toc=headings.some(h=>[2,3].includes(h.depth))?`<div class="toc" role="navigation" aria-label="${esc(t.toc)}" data-toc><div class="toc-t">${esc(t.toc)}</div>${tocLinks(headings)}</div>`:'';
+  const policy=back.policy?` data-return-policy="${esc(json(back.policy))}"`:'';
+  return `<aside class="side">${toc}<div class="t-act"><a class="d-ic back article-back" href="${esc(back.href)}"${policy}>${icon.back}<span>${esc(t.back)}</span></a>${ctx.engagement?engagementBlock(ctx,ctx.engagement):''}</div></aside>`;
+}
+
+function workCover(data){return data.websiteCoverUrl||'';}
+function workCard(ctx,work){
+  const t=ui[ctx.locale],data=work.sources[ctx.locale].data,st=statuses(data,ctx.locale),tags=ctx.contentTags(work,ctx.locale);
+  const search=[data.title,data.description,...tags.searchTags].join(' ');
+  const cover=workCover(data);
+  return `<a class="work it content-card" href="${esc(ctx.localeRoute(work,ctx.locale))}" data-item data-slug="${esc(work.slug)}" data-category="${esc(work.projectedCategory[ctx.locale].id)}" data-search="${esc(search.toLowerCase())}"><div class="thumb">${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:''}</div><h3>${esc(data.title)}</h3>${tags.tags[0]?`<p class="sub">${esc(tags.tags[0])}</p>`:''}<p>${esc(data.description||'')}</p><div class="row"><b>${esc(t.viewDetail)}</b>${st.map(([kind,label])=>`<span class="st st-${esc(kind)}">${esc(label)}</span>`).join('')}</div></a>`;
+}
+const dots=['#2f8ab0','#7a7ad0','#4fae86','#c79a3c','#c0607a','#5ea0c8'];
+
+export function worksIndex(ctx){
+  const t=ui[ctx.locale],index=ctx.entry,categories=index.taxonomy.categories;
+  const works=ctx.entries.filter(e=>e.type==='work').sort((a,b)=>a.cardOrder-b.cardOrder);
+  const chips=`<button type="button" class="fchip on" data-filter="">${esc(t.all)}</button>`+categories.map(c=>`<button type="button" class="fchip" data-filter="${esc(c.id)}">${esc(c.labels[ctx.locale])}</button>`).join('');
+  const groups=categories.map((c,i)=>{
+    const members=works.filter(w=>w.projectedCategory[ctx.locale].id===c.id);
+    if(!members.length)return '';
+    return `<div class="grp" data-group="${esc(c.id)}"><div class="gh"><i class="dot" style="background:${dots[i%dots.length]}"></i><h2>${esc(c.labels[ctx.locale])}</h2><span><em class="cnt">${members.length}</em>${t.unit?' '+esc(t.unit):''}</span></div><div class="works">${members.map(w=>workCard(ctx,w)).join('')}</div></div>`;
+  }).join('');
+  const legacy=Object.fromEntries(Object.entries(index.taxonomy.legacyQueries||{}).map(([id,q])=>[id,q.slugs]));
+  const main=`<section class="phero"><div class="wrap"><div class="eyebrow">${esc(t.works.eyebrow)}</div><h1>${esc(t.works.h1)}</h1><p class="lead">${esc(t.works.lead)}</p></div></section><div class="bar"><div class="wrap">${chips}<label class="search"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="${esc(t.works.search)}" aria-label="${esc(t.works.search)}"></label></div></div><section class="blk" data-list data-legacy="${esc(json(legacy))}"><div class="wrap">${groups}<p class="empty" data-empty hidden>${esc(t.empty)}</p></div></section>`;
+  return layout(ctx,{title:t.works.title+' · '+t.siteName,description:t.works.description,main,cta:'works',bodyClass:'p-works'});
+}
+
+export function workDetail(ctx){
+  const t=ui[ctx.locale],entry=ctx.entry,data=entry.sources[ctx.locale].data,info=data.workInfo||{channels:[]};
+  const tags=ctx.contentTags(entry,ctx.locale).tags,st=statuses(data,ctx.locale);
+  const indexHref=route(ctx,'page:works-index'),back=ctx.articleReturnTarget(entry,indexHref,ctx.locale,ctx.entries);
+  const buttons=info.channels.map((c,i)=>{const kind=c.kind==='docs'?'docs':channelKind(c),external=/^https?:/.test(c.href);return `<a class="btn ${i===0?'btn-b':'btn-g'}" href="${esc(c.href)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${esc(t.actions[kind]||t.actions[c.kind])}</a>`;}).join('');
+  const cover=workCover(data);
+  const hero=`<section class="d-hero"><div class="wrap d-head"><div><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.works)}</a><i>/</i>${esc(entry.projectedCategory[ctx.locale].name)}</div><h1>${esc(data.title)}</h1>${tags[0]?`<p class="d-sub">${esc(tags[0])}</p>`:''}<p class="lead">${esc(data.description||'')}</p><div class="d-tags">${st.map(([kind,label])=>`<span class="d-st d-st-${esc(kind)}">● ${esc(label)}</span>`).join('')}${tags.slice(1).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${buttons?`<div class="d-act">${buttons}</div>`:''}</div><div class="d-cover"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure></div></div></section>`;
+  const main=hero+`<div class="wrap d-body"><article class="prose" data-pagefind-body>${ctx.body.code}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
+  return layout(ctx,{title:data.title+(tags[0]?' · '+tags[0]:'')+' · '+t.siteName,description:data.description||'',main,cta:'work',article:true,bodyClass:'p-work'});
+}
+
+export function renderPage(ctx){
+  if(ctx.entry.id==='page:works-index')return worksIndex(ctx);
+  if(ctx.entry.type==='work')return workDetail(ctx);
+  return null;
+}
