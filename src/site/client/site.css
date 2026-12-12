@@ -625,8 +625,33 @@ button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 .ft.ft-bare{padding-top:0}.ft-bare .ft-bot{border-top:0;padding-top:24px}
 
 /* 作品详情与案例统一：通栏大展示框；没有封面和视频时不显示 */
-.d-video:has(figure:empty){display:none}
-.p-work .d-video img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.d-video>figure{margin:0}
+.d-cover:has(figure:empty){display:none}
 @media (max-width:760px){.p-work .d-act{flex-wrap:nowrap;gap:8px}.p-work .d-act .btn{padding-left:14px;padding-right:14px;white-space:nowrap}}
-.p-work .d-video .project-gallery-panel:first-child img{object-fit:cover}
+.d-cover .project-gallery-panel:first-child img{object-fit:cover}
+/* 工具栏：返回靠左，分享与点赞靠右，各自成组 */
+.side .t-act{width:100%;max-width:none;justify-content:space-between;padding:0;border:0;background:none;gap:12px}
+.side .t-act>.back,.side .t-act .eng-a{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:4px}
+.side .t-act>.back{padding:4px 12px 4px 10px;height:auto;min-height:42px}
+.side .t-act .eng-a{display:flex;gap:2px;margin-left:auto}
+
+/* 案例与作品详情：左文右图 */
+.d-head .d-act{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.d-cover .d-note{margin-top:10px}
+@media (max-width:760px){.d-head .d-act{flex-wrap:nowrap;gap:8px}.d-head .d-act .btn{padding-left:14px;padding-right:14px;white-space:nowrap}}
+/* 案例正文：负责的实现按正文排，难点与处理为通栏提示块；不再左右两栏 */
+.prose .dif,.prose .dif.dif-s{display:block;margin:12px 0 0}
+.prose .dif>div{background:none;border:0;border-radius:0;padding:0}
+.prose .dif>div>h4{display:inline-flex;align-items:center;gap:8px;margin:0 0 4px;font-size:13px;letter-spacing:.04em}
+.prose .dif>div>h4::before{content:"";width:3px;height:13px;border-radius:2px;background:currentColor}
+.prose .dif>div>p,.prose .dif>div>ul{font-size:inherit;line-height:inherit;margin:10px 0 0}
+.prose .dif>div>table{margin:16px 0 0;font-size:14.5px}
+.prose .dif>div+div{margin-top:22px;padding:18px 22px;background:rgba(224,184,90,.05);border:1px solid rgba(224,184,90,.18);border-left:3px solid #e0b85a;border-radius:4px 14px 14px 4px}
+.prose .dif>div+div>p{font-size:15px;line-height:1.85}
+.prose .dif>div+div>p:first-of-type{margin-top:6px}
+/* 相关博客：一张卡片，每条一行 */
+.prose ul.rel-l{display:block;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.prose ul.rel-l li{border:0;border-radius:0;background:none;padding:13px 18px;font-size:14px;line-height:1.7}
+.prose ul.rel-l li+li{border-top:1px solid var(--line)}
+.prose ul.rel-l li a{color:var(--accent);font-weight:600;text-decoration:none}
+.prose ul.rel-l li a::after{content:" →";font-weight:400}
+.prose ul.rel-l li a:hover{text-decoration:underline}
