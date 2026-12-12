@@ -513,3 +513,12 @@ button.fchip.on{background:#fff}
 .t-act{padding-left:0}
 }
 .prose th{white-space:nowrap}.prose td:first-child{min-width:7.5em}
+/* 正文功能卡片与步骤（由 enhance.mjs 按 md 结构生成） */
+.prose .fgrid{margin:18px 0 8px}
+.prose .fcard p{flex:0 0 auto}
+.prose .fcard p+p{margin-top:8px!important}
+.prose .fcard ul{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.prose .fcard .fcard-l{margin-top:auto!important;padding-top:12px;font-size:12.5px!important;color:var(--accent)!important}
+.prose .fcard .fcard-l a{color:var(--accent)}
+.prose .steps-v li>b:first-child{margin-bottom:2px}
+.prose ol.steps-v{padding:0;margin-left:0}
