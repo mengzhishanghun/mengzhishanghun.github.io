@@ -47,13 +47,13 @@ function ctaLink(ctx,[label,target],cls){
   if(target==='wechat')return `<button type="button" class="btn ${cls}" data-copy="${esc(t.wechat)}" data-copied="${esc(t.copied)}">${esc(label)}</button>`;
   if(target==='fab')return `<a class="btn ${cls}" href="${esc(t.fabStore)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
   if(t.links[target])return `<a class="btn ${cls}" href="${esc(t.links[target])}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
-  const ids={contact:'page:contact',cases:'page:cases-index',works:'page:works-index',blog:'page:blog-index'};
+  const ids={contact:'page:contact',cases:'page:cases-index',works:'page:works-index',blog:'page:blog-index',support:'page:support'};
   return `<a class="btn ${cls}" href="${route(ctx,ids[target])}">${esc(label)}</a>`;
 }
 function footer(ctx,kind='default'){
   const t=ui[ctx.locale],c=t.cta[kind]||t.cta.default;
   // 联系页、赞赏页本身就是联系入口，不再放底部引流。
-  return `<footer class="ft site-footer${kind==='none'?' ft-bare':''}"><div class="wrap">${kind==='none'?'':`<div class="ft-cta"><div><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></div><div class="cta">${ctaLink(ctx,c.a,'btn-b')}${ctaLink(ctx,c.b,'btn-g')}</div></div>`}<div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${esc(t.footer.icp)}</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">${esc(t.footer.police)}</a></div></div></footer>`;
+  return `<footer class="ft site-footer${kind==='none'?' ft-bare':''}"><div class="wrap">${kind==='none'?'':`<div class="ft-cta"><div><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></div><div class="cta">${ctaLink(ctx,c.a,'btn-b')}${c.b?ctaLink(ctx,c.b,'btn-g'):''}</div></div>`}<div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${esc(t.footer.icp)}</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">${esc(t.footer.police)}</a></div></div></footer>`;
 }
 
 export function layout(ctx,{title,description,main,cta,article=false,bodyClass='',noindex=false}){
@@ -137,7 +137,7 @@ export function casesIndex(ctx){
   const groupOf=item=>caseGroup(ctx.locale,item).id;
   const groups=copy.groups.map(g=>({...g,grid:'cases3',items:cases.filter(c=>groupOf(c)===g.id)})).filter(g=>g.items.length);
   const card=(item,g)=>{const data=item.sources[ctx.locale].data,tags=ctx.contentTags(item,ctx.locale).tags;return `<a class="case it content-card" ${itemAttrs(ctx,item,g)}>${data.websiteCoverUrl?`<img src="${esc(data.websiteCoverUrl)}" alt="" loading="lazy" decoding="async">`:''}${tags.length?`<div class="meta2">${esc(tags.slice(0,2).join(' · '))}</div>`:''}<h3>${esc(data.title)}</h3><p>${esc(data.description||'')}</p><div class="rowx"><b>${esc(copy.view)}</b></div></a>`;};
-  return listPage(ctx,{copy,groups,card,cta:'case',bodyClass:'p-cases'});
+  return listPage(ctx,{copy,groups,card,cta:'cases',bodyClass:'p-cases'});
 }
 
 // 博客按分类快照分组，篇数多的分组在前。
