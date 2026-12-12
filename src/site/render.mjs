@@ -278,12 +278,12 @@ export function homePage(ctx){
 export function contactPage(ctx){
   const t=ui[ctx.locale],c=t.contactPage;
   const copyBtn=(value,label,cls)=>`<button type="button" class="btn ${cls}" data-copy="${esc(value)}" data-copied="${esc(t.copied)}">${esc(label)}</button>`;
-  const way=`<div class="sp-qr ct-way"><img src="/assets/contact/wechat-personal-qr.webp" width="424" height="424" alt="${esc(c.wechat.alt)}"><small>${esc(c.wechat.label)}</small><b>${esc(t.wechat)}</b>${copyBtn(t.wechat,c.wechat.copy,'btn-b')}<div class="ct-mail"><small>${esc(c.mail.label)} · ${esc(c.mail.hint)}</small><b>${esc(t.email)}</b>${copyBtn(t.email,c.mail.copy,'btn-g')}</div></div>`;
+  const social=`<div class="ct-soc"><small>${esc(c.other)}</small><div>${c.channels.map(([label,key])=>`<a href="${esc(t.links[key])}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div></div>`;
+  const way=`<div class="sp-qr ct-way"><img src="/assets/contact/wechat-personal-qr.webp" width="424" height="424" alt="${esc(c.wechat.alt)}"><small>${esc(c.wechat.label)}</small><b>${esc(t.wechat)}</b>${copyBtn(t.wechat,c.wechat.copy,'btn-b')}<div class="ct-mail"><small>${esc(c.mail.label)} · ${esc(c.mail.hint)}</small><b>${esc(t.email)}</b>${copyBtn(t.email,c.mail.copy,'btn-g')}</div>${social}</div>`;
   const ent=`<div class="ct-ent">${c.entries.map(e=>`<div class="use">${svg(e.icon)}<div><b>${esc(e.h)}</b><span>${esc(e.p)}</span><p>${e.items.map(esc).join(' · ')}</p></div></div>`).join('')}</div>`;
   const chk=`<div class="ct-chk"><h4>${esc(c.check.h.join(''))}</h4><ol>${c.check.items.map((i,n)=>`<li><i>${String(n+1).padStart(2,'0')}</i>${esc(i)}</li>`).join('')}</ol><p>${esc(c.check.p)}</p></div>`;
-  const social=`<div class="sp-gh social">${esc(c.other)}${c.channels.map(([label,key])=>`<a href="${esc(t.links[key])}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div>`;
   const steps=`<div class="sub">${esc(c.flow)}</div><div class="steps">${c.steps.map(([h,p],n)=>`<div class="step"><div class="n">${String(n+1).padStart(2,'0')}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>`;
-  const main=`<section class="phero sp-hero"><div class="wrap"><div class="eyebrow">${esc(c.eyebrow)}</div><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p></div></section><section class="blk sp-b"><div class="wrap"><div class="sp-main">${way}<div class="sp-use"><h3>${esc(c.ask)}</h3>${ent}${chk}${social}</div></div>${steps}</div></section>`;
+  const main=`<section class="phero sp-hero"><div class="wrap"><div class="eyebrow">${esc(c.eyebrow)}</div><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p></div></section><section class="blk sp-b"><div class="wrap"><div class="sp-main ct-main"><div class="sp-use"><h3>${esc(c.ask)}</h3>${ent}${chk}</div>${way}</div>${steps}</div></section>`;
   return layout(ctx,{title:c.title+' · '+t.siteName,description:c.description,main,cta:'contact',bodyClass:'p-contact'});
 }
 

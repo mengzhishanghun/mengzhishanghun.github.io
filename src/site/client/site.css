@@ -594,3 +594,23 @@ button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 .p-contact .sp-gh.social{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center}
 @media (max-width:760px){.ct-chk ol{grid-template-columns:1fr}.ct-ent .use span{display:block;margin:2px 0 0}}
 @media (min-width:761px){.side .t-act{flex-wrap:nowrap;margin-left:0}.side .t-act .d-ic{padding:0 8px}.side .t-act .back{gap:4px}}
+/* 联系页：左侧合作内容，右侧联系方式，字号放大 */
+.ct-main{grid-template-columns:1fr auto}
+.ct-main .ct-way{border-right:0;border-left:1px solid var(--line);background:radial-gradient(90% 90% at 100% 0%,rgba(94,224,216,.10),transparent 70%);min-width:320px}
+.ct-main .sp-use h3{font-size:24px}
+.ct-ent .use{padding:18px 20px}
+.ct-ent .use svg{width:24px;height:24px}
+.ct-ent .use b{font-size:17px}
+.ct-ent .use span{font-size:15px}
+.ct-ent .use p{font-size:14.5px;line-height:1.7;margin-top:8px}
+.ct-chk h4{font-size:17px}
+.ct-chk li{font-size:15px;padding:12px 14px}
+.ct-chk li i{font-size:12.5px}
+.ct-chk>p{font-size:14px}
+.ct-way small{font-size:14px}
+.ct-way b{font-size:19px}
+.ct-soc{margin-top:22px;padding-top:22px;border-top:1px solid var(--line);width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ct-soc>div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ct-soc a{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:#d7d9e0}
+.ct-soc a:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:760px){.ct-main{grid-template-columns:1fr}.ct-main .ct-way{border-left:0;border-top:1px solid var(--line);min-width:0}}
