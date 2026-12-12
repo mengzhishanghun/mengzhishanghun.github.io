@@ -25,6 +25,7 @@
     "series": {"mcp": "MCP Series", "ai": "AI Series", "simple": "Simple Series", "tools": "Dev Tools"},
     "search": "Search works"
   },
+  "docs": {"title": "Documentation", "search": "Search docs", "menu": "Contents", "previous": "Previous", "next": "Next", "empty": "No matching chapters"},
   "copied": "Copied",
   "copy": "Copy",
   "email": "mzsh.me@icloud.com",

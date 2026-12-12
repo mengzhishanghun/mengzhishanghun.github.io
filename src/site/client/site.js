@@ -165,7 +165,24 @@
     });
   }
 
-  const start = () => { initLanguage(); initToc(); initList(); initBack(); initCopy(); initViewer(); };
+  // 文档章节树：按标题筛选，没有命中的分组整组隐藏。
+  function initDocSearch() {
+    const input = $('[data-doc-search]'), tree = $('[data-doc-tree]');
+    if (!input || !tree) return;
+    const empty = $('[data-doc-empty]', tree);
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const group of $$('[data-doc-group]', tree)) {
+        let hits = 0;
+        for (const link of $$('[data-doc-link]', group)) { const hit = !q || link.textContent.toLowerCase().includes(q); link.hidden = !hit; if (hit) hits++; }
+        group.hidden = !hits; shown += hits;
+      }
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
+
+  const start = () => { initLanguage(); initToc(); initList(); initBack(); initCopy(); initViewer(); initDocSearch(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();

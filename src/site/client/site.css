@@ -522,3 +522,8 @@ button.fchip.on{background:#fff}
 .prose .fcard .fcard-l a{color:var(--accent)}
 .prose .steps-v li>b:first-child{margin-bottom:2px}
 .prose ol.steps-v{padding:0;margin-left:0}
+/* 文档章节页补充 */
+.dn-empty{font-size:13px;color:var(--muted);padding:7px 10px}
+.pn{gap:16px}.pn-n{max-width:48%}.pn-n.pn-p{text-align:left}
+.doc-body>.crumb{margin-bottom:4px}
+@media (max-width:760px){.docs{padding-top:24px!important;padding-bottom:64px!important}.pn{flex-direction:column}.pn-n{max-width:none}}

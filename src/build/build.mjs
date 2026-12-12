@@ -593,7 +593,8 @@ export async function buildSite(options) {
       const article=articleTypes.has(entry.type),neutral=article&&!entry.docPage?shareRoute(entry,locale,urls[locale]):urls[locale];
       if(article&&!entry.docPage&&![...entry.legacyRoutes,...(config.shareAliases||[])].includes(neutral))throw new Error('通用分享入口未登记: '+neutral);
       const engagement=article?{id:entry.id,origin:'https://mzsh.me',url:'https://mzsh.me'+neutral,title:entry.sources[entry.docPage?locale:config.fallback].data.title,labels:copy[locale].engagementLabels}:null;
-      let html=siteRenderer.renderPage({entry,locale,entries,config:pageConfig,urls,versions:resourceVersions,localeRoute,contentTags,articleReturnTarget,body:result,engagement,engagementLabels:copy[locale].engagementLabels,
+      const docLayout=entry.docPage?documentLayout(entry,locale,entries,documents,localeRoute):null;
+      let html=siteRenderer.renderPage({entry,locale,entries,config:pageConfig,urls,docLayout,versions:resourceVersions,localeRoute,contentTags,articleReturnTarget,body:result,engagement,engagementLabels:copy[locale].engagementLabels,
         runtime:{...publicLanguages(pageConfig),locale,urls,anchors,anchorAliases:documentAnchorAliases.get(entry.id),labels:copy[locale].languageLabels}});
       html=html.replace(/(<a\b[^>]*?\bhref=")([^"]*)"/g,(all,head,value)=>{const raw=value.replaceAll('&amp;','&'),mapped=mapURL(raw,locale,entries,config.documentRedirects);return mapped===raw?all:head+escapeHTML(mapped)+'"';});
       html=projectGallery(html,entry,locale,galleries);

@@ -20,7 +20,7 @@ const icon={
   heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
 };
 const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works-index','works'],['page:blog-index','blog']];
-export const handles=entry=>entry.id==='page:works-index'||entry.type==='work';
+export const handles=entry=>entry.id==='page:works-index'||entry.type==='work'||Boolean(entry.docPage);
 
 function asset(ctx,url){const v=ctx.versions.get(url);return url+(v?'?v='+v:'');}
 function route(ctx,id){const target=ctx.entries.find(item=>item.id===id);if(!target)throw Error('新版外壳目标缺失: '+id);return ctx.localeRoute(target,ctx.locale);}
@@ -115,7 +115,33 @@ export function workDetail(ctx){
   return layout(ctx,{title:data.title+(tags[0]?' · '+tags[0]:'')+' · '+t.siteName,description:data.description||'',main,cta:'work',article:true,bodyClass:'p-work'});
 }
 
+// 作品文档章节：左侧章节树（含标题筛选），中间正文与上一篇/下一篇，右侧大纲。
+function docDescription(data,body){
+  const own=data.description?.trim();if(own)return own;
+  const first=/<p\b[^>]*>([\s\S]*?)<\/p>/.exec(body.replace(/<(script|style|pre)\b[\s\S]*?<\/\1>/g,''))?.[1]||'';
+  const plain=first.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\s+/gu,' ').trim();
+  return [...(plain||data.title)].slice(0,160).join('');
+}
+function docTree(layout){
+  return layout.groups.map(group=>`<div class="dn-grp" data-doc-group><div class="dn-g">${esc(group.title)}</div>${group.chapters.map(c=>`<a href="${esc(c.href)}"${c.current?' class="on" aria-current="page"':''} data-doc-link>${esc(c.title)}</a>`).join('')}</div>`).join('');
+}
+export function docPage(ctx){
+  const t=ui[ctx.locale],d=t.docs,entry=ctx.entry,data=entry.sources[ctx.locale].data,doc=ctx.docLayout;
+  const workTitle=doc.back.title||t.nav.works,group=doc.groups.find(g=>g.chapters.some(c=>c.current));
+  const tree=docTree(doc);
+  const nav=`<aside class="dnav" aria-label="${esc(d.title)}"><a class="dn-back" href="${esc(doc.back.href)}">← ${esc(workTitle)}</a><div class="dn-t">${esc(d.title)}</div><label class="dn-s"><span aria-hidden="true">⌕</span><input type="search" data-doc-search placeholder="${esc(d.search)}" aria-label="${esc(d.search)}"></label><nav data-doc-tree>${tree}<p class="dn-empty" data-doc-empty hidden>${esc(d.empty)}</p></nav></aside>`;
+  const hasTitle=ctx.body.headings.some(h=>h.depth===1);
+  const crumb=`<div class="crumb"><a href="${esc(doc.back.href)}">${esc(workTitle)}</a><i>/</i>${esc(d.title)}${group?`<i>/</i>${esc(group.title)}`:''}</div>`;
+  const pnItem=(item,label,rel,cls)=>item?`<a class="pn-n ${cls}" href="${esc(item.href)}" rel="${rel}"><small>${esc(label)}</small>${rel==='prev'?'← ':''}${esc(item.title)}${rel==='next'?' →':''}</a>`:'<span></span>';
+  const pn=doc.previous||doc.next?`<nav class="pn" aria-label="${esc(d.title)}">${pnItem(doc.previous,d.previous,'prev','pn-p')}${pnItem(doc.next,d.next,'next','pn-x')}</nav>`:'';
+  const article=`<article class="prose doc-body" data-pagefind-body>${crumb}${hasTitle?'':`<h1 class="d-h1">${esc(data.title)}</h1>`}<details class="dn-m"><summary>${esc(d.menu)}</summary>${tree}</details>${ctx.body.code}${pn}</article>`;
+  const back={href:doc.back.href};
+  const main=`<div class="wrap docs">${nav}${article}${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
+  return layout(ctx,{title:data.title+' · '+workTitle+' '+d.title+' · '+t.siteName,description:docDescription(data,ctx.body.code),main,cta:'docs',article:true,bodyClass:'p-doc'});
+}
+
 export function renderPage(ctx){
+  if(ctx.entry.docPage)return docPage(ctx);
   if(ctx.entry.id==='page:works-index')return worksIndex(ctx);
   if(ctx.entry.type==='work')return workDetail(ctx);
   return null;
