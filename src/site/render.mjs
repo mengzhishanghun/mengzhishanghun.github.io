@@ -282,7 +282,7 @@ export function contactPage(ctx){
   const way=`<div class="sp-qr ct-way"><img src="/assets/contact/wechat-personal-qr.webp" width="424" height="424" alt="${esc(c.wechat.alt)}"><small>${esc(c.wechat.label)}</small><b>${esc(t.wechat)}</b>${copyBtn(t.wechat,c.wechat.copy,'btn-b')}<div class="ct-mail"><small>${esc(c.mail.label)} · ${esc(c.mail.hint)}</small><b>${esc(t.email)}</b>${copyBtn(t.email,c.mail.copy,'btn-g')}</div>${social}</div>`;
   const ent=`<div class="ct-ent">${c.entries.map(e=>`<div class="use">${svg(e.icon)}<div><b>${esc(e.h)}</b><span>${esc(e.p)}</span><p>${e.items.map(esc).join(' · ')}</p></div></div>`).join('')}</div>`;
   const chk=`<div class="ct-chk"><h4>${esc(c.check.h.join(''))}</h4><ol>${c.check.items.map((i,n)=>`<li><i>${String(n+1).padStart(2,'0')}</i>${esc(i)}</li>`).join('')}</ol><p>${esc(c.check.p)}</p></div>`;
-  const steps=`<div class="sub">${esc(c.flow)}</div><div class="steps">${c.steps.map(([h,p],n)=>`<div class="step"><div class="n">${String(n+1).padStart(2,'0')}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>`;
+  const steps=`<p class="ct-flow">${esc(c.flow)}：${c.steps.map(([h])=>esc(h)).join("<i>→</i>")}</p>`;
   const main=`<section class="phero sp-hero"><div class="wrap"><div class="eyebrow">${esc(c.eyebrow)}</div><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p></div></section><section class="blk sp-b"><div class="wrap"><div class="sp-main ct-main"><div class="sp-use"><h3>${esc(c.ask)}</h3>${ent}${chk}</div>${way}</div>${steps}</div></section>`;
   return layout(ctx,{title:c.title+' · '+t.siteName,description:c.description,main,cta:'contact',bodyClass:'p-contact'});
 }

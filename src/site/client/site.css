@@ -621,3 +621,5 @@ button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 [data-list].filtering .grp-more{display:none}
 .grp-more{display:block;margin:18px auto 0;padding:9px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#d7d9e0;font:inherit;font-size:14px;cursor:pointer}
 .grp-more:hover{border-color:var(--accent);color:var(--accent)}
+.ct-flow{margin:28px 0 0;text-align:center;font-size:14px;color:var(--mut,#8b8f9c)}
+.ct-flow i{font-style:normal;margin:0 8px;opacity:.6}
