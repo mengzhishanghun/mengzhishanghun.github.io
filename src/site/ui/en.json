@@ -22,6 +22,7 @@
     "eyebrow": "Works",
     "h1": "Works",
     "lead": "Unreal Engine plugins and developer tools. Plugins are sold on Fab and support UE 5.2 and later; buyers get direct support in the community group.",
+    "series": {"mcp": "MCP Series", "ai": "AI Series", "simple": "Simple Series", "tools": "Dev Tools"},
     "search": "Search works"
   },
   "copied": "Copied",

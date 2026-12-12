@@ -22,6 +22,7 @@
     "eyebrow": "Works",
     "h1": "作品",
     "lead": "UE 插件与开发工具。插件在 Fab 在售，支持 UE 5.2 及以上；购买后可进交流群直接售后。",
+    "series": {"mcp": "MCP 系列", "ai": "AI 系列", "simple": "Simple 系列", "tools": "开发工具"},
     "search": "搜索作品"
   },
   "copied": "已复制",

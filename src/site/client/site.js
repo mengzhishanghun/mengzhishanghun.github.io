@@ -70,8 +70,10 @@
     try { legacy = JSON.parse(list.dataset.legacy || '{}'); } catch (_) { /* 忽略 */ }
     const params = new URLSearchParams(window.location.search);
     let category = params.get('category') || '', legacySlugs = null;
+    // 旧链接里的分类 id（按作品类型分类）或更早的分类 slug，换算成作品清单筛选。
     if (category && !chips.some((chip) => chip.dataset.filter === category)) {
-      legacySlugs = legacy[category] || null;
+      const taxon = items.filter((item) => item.dataset.taxon === category).map((item) => item.dataset.slug);
+      legacySlugs = taxon.length ? taxon : (legacy[category] || null);
       if (!legacySlugs) category = '';
     }
     const initialQuery = params.get('q') || params.get('tag');

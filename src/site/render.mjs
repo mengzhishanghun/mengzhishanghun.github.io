@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 export const ui=Object.fromEntries(['zh','en'].map(code=>[code,JSON.parse(fs.readFileSync(path.join(here,'ui',code+'.json'),'utf8'))]));
+const workFacts=JSON.parse(fs.readFileSync(path.join(here,'works.json'),'utf8'));
 export const clientFiles={'assets/site/site.css':path.join(here,'client/site.css'),'assets/site/site.js':path.join(here,'client/site.js')};
 
 const esc=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -74,22 +75,26 @@ export function sidebar(ctx,{headings,back}){
 }
 
 function workCover(data){return data.websiteCoverUrl||'';}
+// 作品列表按效果图的系列分组，系列取自主语言标签，其余归入开发工具。
+const seriesOrder=['mcp','ai','simple','tools'];
+const seriesTags={'MCP 系列':'mcp','AI 系列':'ai','Simple 系列':'simple'};
+function workSeries(work){for(const tag of work.sources.zh?.data.tags||[])if(seriesTags[tag])return seriesTags[tag];return 'tools';}
 function workCard(ctx,work){
   const t=ui[ctx.locale],data=work.sources[ctx.locale].data,st=statuses(data,ctx.locale),tags=ctx.contentTags(work,ctx.locale);
   const search=[data.title,data.description,...tags.searchTags].join(' ');
   const cover=workCover(data);
-  return `<a class="work it content-card" href="${esc(ctx.localeRoute(work,ctx.locale))}" data-item data-slug="${esc(work.slug)}" data-category="${esc(work.projectedCategory[ctx.locale].id)}" data-search="${esc(search.toLowerCase())}"><div class="thumb">${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:''}</div><h3>${esc(data.title)}</h3>${tags.tags[0]?`<p class="sub">${esc(tags.tags[0])}</p>`:''}<p>${esc(data.description||'')}</p><div class="row"><b>${esc(t.viewDetail)}</b>${st.map(([kind,label])=>`<span class="st st-${esc(kind)}">${esc(label)}</span>`).join('')}</div></a>`;
+  return `<a class="work it content-card" href="${esc(ctx.localeRoute(work,ctx.locale))}" data-item data-slug="${esc(work.slug)}" data-category="${workSeries(work)}" data-taxon="${esc(work.projectedCategory[ctx.locale].id)}" data-search="${esc(search.toLowerCase())}"><div class="thumb">${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:''}</div><h3>${esc(data.title)}</h3>${tags.tags[0]?`<p class="sub">${esc(tags.tags[0])}</p>`:''}<p>${esc(data.description||'')}</p><div class="row"><b>${esc(t.viewDetail)}</b>${st.map(([kind,label])=>`<span class="st st-${esc(kind)}">${esc(label)}</span>`).join('')}</div></a>`;
 }
 const dots=['#2f8ab0','#7a7ad0','#4fae86','#c79a3c','#c0607a','#5ea0c8'];
 
 export function worksIndex(ctx){
-  const t=ui[ctx.locale],index=ctx.entry,categories=index.taxonomy.categories;
+  const t=ui[ctx.locale],index=ctx.entry,series=t.works.series;
   const works=ctx.entries.filter(e=>e.type==='work').sort((a,b)=>a.cardOrder-b.cardOrder);
-  const chips=`<button type="button" class="fchip on" data-filter="">${esc(t.all)}</button>`+categories.map(c=>`<button type="button" class="fchip" data-filter="${esc(c.id)}">${esc(c.labels[ctx.locale])}</button>`).join('');
-  const groups=categories.map((c,i)=>{
-    const members=works.filter(w=>w.projectedCategory[ctx.locale].id===c.id);
+  const chips=`<button type="button" class="fchip on" data-filter="">${esc(t.all)}</button>`+seriesOrder.map(id=>`<button type="button" class="fchip" data-filter="${id}">${esc(series[id])}</button>`).join('');
+  const groups=seriesOrder.map((id,i)=>{
+    const members=works.filter(w=>workSeries(w)===id);
     if(!members.length)return '';
-    return `<div class="grp" data-group="${esc(c.id)}"><div class="gh"><i class="dot" style="background:${dots[i%dots.length]}"></i><h2>${esc(c.labels[ctx.locale])}</h2><span><em class="cnt">${members.length}</em>${t.unit?' '+esc(t.unit):''}</span></div><div class="works">${members.map(w=>workCard(ctx,w)).join('')}</div></div>`;
+    return `<div class="grp" data-group="${id}"><div class="gh"><i class="dot" style="background:${dots[i%dots.length]}"></i><h2>${esc(series[id])}</h2><span><em class="cnt">${members.length}</em>${t.unit?' '+esc(t.unit):''}</span></div><div class="works">${members.map(w=>workCard(ctx,w)).join('')}</div></div>`;
   }).join('');
   const legacy=Object.fromEntries(Object.entries(index.taxonomy.legacyQueries||{}).map(([id,q])=>[id,q.slugs]));
   const main=`<section class="phero"><div class="wrap"><div class="eyebrow">${esc(t.works.eyebrow)}</div><h1>${esc(t.works.h1)}</h1><p class="lead">${esc(t.works.lead)}</p></div></section><div class="bar"><div class="wrap">${chips}<label class="search"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="${esc(t.works.search)}" aria-label="${esc(t.works.search)}"></label></div></div><section class="blk" data-list data-legacy="${esc(json(legacy))}"><div class="wrap">${groups}<p class="empty" data-empty hidden>${esc(t.empty)}</p></div></section>`;
@@ -99,10 +104,12 @@ export function worksIndex(ctx){
 export function workDetail(ctx){
   const t=ui[ctx.locale],entry=ctx.entry,data=entry.sources[ctx.locale].data,info=data.workInfo||{channels:[]};
   const tags=ctx.contentTags(entry,ctx.locale).tags,st=statuses(data,ctx.locale);
-  const indexHref=route(ctx,'page:works-index'),back=ctx.articleReturnTarget(entry,indexHref,ctx.locale,ctx.entries);
+  const indexHref=route(ctx,'page:works-index'),seriesId=workSeries(entry);
+  const back={...ctx.articleReturnTarget(entry,indexHref,ctx.locale,ctx.entries),href:indexHref+'?category='+seriesId};
+  const facts=workFacts[entry.slug]||{},spec=[facts.engines,facts.platforms?.join(' · ')].filter(Boolean);
   const buttons=info.channels.map((c,i)=>{const kind=c.kind==='docs'?'docs':channelKind(c),external=/^https?:/.test(c.href);return `<a class="btn ${i===0?'btn-b':'btn-g'}" href="${esc(c.href)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${esc(t.actions[kind]||t.actions[c.kind])}</a>`;}).join('');
   const cover=workCover(data);
-  const hero=`<section class="d-hero"><div class="wrap d-head"><div><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.works)}</a><i>/</i>${esc(entry.projectedCategory[ctx.locale].name)}</div><h1>${esc(data.title)}</h1>${tags[0]?`<p class="d-sub">${esc(tags[0])}</p>`:''}<p class="lead">${esc(data.description||'')}</p><div class="d-tags">${st.map(([kind,label])=>`<span class="d-st d-st-${esc(kind)}">● ${esc(label)}</span>`).join('')}${tags.slice(1).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${buttons?`<div class="d-act">${buttons}</div>`:''}</div><div class="d-cover"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure></div></div></section>`;
+  const hero=`<section class="d-hero"><div class="wrap d-head"><div><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.works)}</a><i>/</i>${esc(t.works.series[seriesId])}</div><h1>${esc(data.title)}</h1>${tags[0]?`<p class="d-sub">${esc(tags[0])}</p>`:''}<p class="lead">${esc(data.description||'')}</p><div class="d-tags">${st.map(([kind,label])=>`<span class="d-st d-st-${esc(kind)}">● ${esc(label)}</span>`).join('')}${tags.slice(1).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${spec.length?`<div class="d-meta d-spec">${spec.map(v=>`<span>${esc(v)}</span>`).join('<i></i>')}</div>`:''}${buttons?`<div class="d-act">${buttons}</div>`:''}</div><div class="d-cover"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure></div></div></section>`;
   const main=hero+`<div class="wrap d-body"><article class="prose" data-pagefind-body>${ctx.body.code}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+(tags[0]?' · '+tags[0]:'')+' · '+t.siteName,description:data.description||'',main,cta:'work',article:true,bodyClass:'p-work'});
 }

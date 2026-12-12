@@ -1,0 +1,5 @@
+{
+  "说明": "作品详情标题区的引擎版本与平台。只填作品正文或 .uplugin 已写明的数据；没有数据的作品不显示这一行。",
+  "mcp-blueprint": {"engines": "UE 5.2 – 5.8", "platforms": ["Win64", "Mac", "Linux"]},
+  "mcp-umg": {"engines": "UE 5.2 – 5.8"}
+}
