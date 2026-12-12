@@ -3,6 +3,13 @@
   if (!domains.includes(window.location.hostname)) return;
   // 自动化浏览器不统计
   if (window.navigator?.webdriver) return;
+  // 站长排除：网址带 #notrack 后本浏览器不再统计，#track 恢复
+  try {
+    const storage = window.localStorage;
+    if (window.location.hash === '#notrack') storage.setItem('umami.disabled', '1');
+    else if (window.location.hash === '#track') storage.removeItem('umami.disabled');
+    if (storage.getItem('umami.disabled')) return;
+  } catch {}
   if (window.__mzshAnalytics) return;
   window.__mzshAnalytics = true;
 
@@ -15,9 +22,9 @@
   let ready = false;
   let failed = false;
   let sending = false;
-  // 首次真人交互前只排队不上报，过滤不操作页面的无头爬虫
+  // 首次真人输入前只排队不上报；scroll 可由脚本滚动触发，不算真人
   let human = false;
-  const humanEvents = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'];
+  const humanEvents = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
   const listenerOptions = { capture: true, passive: true };
 
   function cleanUrl(value) {
@@ -59,8 +66,9 @@
     void flush();
   }
 
-  function markHuman() {
-    if (human) return;
+  function markHuman(event) {
+    // 脚本派发的合成事件不算真人
+    if (human || event?.isTrusted === false) return;
     human = true;
     for (const type of humanEvents) window.removeEventListener(type, markHuman, listenerOptions);
     void flush();
