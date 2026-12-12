@@ -616,8 +616,7 @@ button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 @media (max-width:760px){.ct-main{grid-template-columns:1fr}.ct-main .ct-way{border-left:0;border-top:1px solid var(--line);min-width:0}}
 
 /* 博客列表：每组默认只显示前几篇，筛选或搜索时全部显示 */
-.grp.fold:not(.open) [data-item].more{display:none}
-[data-list].filtering .grp.fold [data-item].more:not(.hide){display:flex}
+[data-list]:not(.filtering) .grp.fold:not(.open) [data-item].more{display:none}
 [data-list].filtering .grp-more{display:none}
 .grp-more{display:block;margin:18px auto 0;padding:9px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#d7d9e0;font:inherit;font-size:14px;cursor:pointer}
 .grp-more:hover{border-color:var(--accent);color:var(--accent)}
