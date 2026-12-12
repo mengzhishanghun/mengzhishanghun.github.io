@@ -655,3 +655,17 @@ button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 .prose ul.rel-l li a{color:var(--accent);font-weight:600;text-decoration:none}
 .prose ul.rel-l li a::after{content:" →";font-weight:400}
 .prose ul.rel-l li a:hover{text-decoration:underline}
+
+/* 首页“从这里开始”：标题行同其他区块，四个入口一排，卡片底部写明去向 */
+.start .wrap{display:block}
+.start .sh{margin-bottom:24px}
+.qgrid{grid-template-columns:repeat(4,1fr)}
+.q{display:flex;flex-direction:column;padding:24px 22px}
+.q svg{width:26px;height:26px;stroke:var(--accent)}
+.q h3{margin-top:18px;font-size:18px}
+.q h3::after{content:none}
+.q p{flex:1}
+.q .q-go{margin-top:18px;font-size:13.5px;font-weight:600;color:var(--accent)}
+.q:hover .q-go{text-decoration:underline}
+@media (max-width:1100px){.qgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.qgrid{grid-template-columns:1fr}.q{padding:20px}}
