@@ -77,12 +77,13 @@ function engagementBlock(ctx,data){
 function tocLinks(headings,depths=[2,3]){
   return headings.filter(h=>depths.includes(h.depth)).map(h=>`<a href="#${encodeURIComponent(h.slug)}" class="l${h.depth}">${esc(h.text)}</a>`).join('');
 }
-// 详情右栏：大纲 + 返回/分享/点赞
+// 详情右栏：大纲 + 功能区（返回/分享/点赞/联系/赞赏），整体在视口内垂直居中跟随
 export function sidebar(ctx,{headings,back}){
   const t=ui[ctx.locale];
-  const toc=headings.some(h=>[2,3].includes(h.depth))?`<div class="toc" role="navigation" aria-label="${esc(t.toc)}" data-toc><div class="toc-t">${esc(t.toc)}</div>${tocLinks(headings)}</div>`:'';
+  const toc=headings.some(h=>[2,3].includes(h.depth))?`<div class="toc" role="navigation" aria-label="${esc(t.toc)}" data-toc><div class="toc-t">${esc(t.toc)}</div><div class="toc-l">${tocLinks(headings)}</div></div>`:'';
   const policy=back.policy?` data-return-policy="${esc(json(back.policy))}"`:'';
-  return `<aside class="side">${toc}<div class="t-act"><a class="d-ic back article-back" href="${esc(back.href)}"${policy}>${icon.back}<span>${esc(t.back)}</span></a>${ctx.engagement?engagementBlock(ctx,ctx.engagement):''}</div></aside>`;
+  const link=(id,label,name)=>`<a class="d-ic" href="${route(ctx,id)}" aria-label="${esc(label)}" title="${esc(label)}">${svg(name)}</a>`;
+  return `<aside class="side"><div class="side-in">${toc}<div class="t-act"><a class="d-ic back article-back" href="${esc(back.href)}"${policy} title="${esc(t.back)}">${icon.back}<span>${esc(t.back)}</span></a>${ctx.engagement?engagementBlock(ctx,ctx.engagement):''}<i class="t-sep" aria-hidden="true"></i>${link('page:contact',t.contact,'chat')}${link('page:support',t.support,'gift')}</div></div></aside>`;
 }
 
 function workCover(data){return data.websiteCoverUrl||'';}
@@ -252,6 +253,8 @@ const glyph={
   star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
   tv:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M8 3l3 3M16 3l-3 3M9 12v2M15 12v2"/>',
   heart:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 0 0 0 4M12 8s1.5-4 4-4a2 2 0 0 1 0 4"/>',
+  ai:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
   share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11 15.7 7M8.3 13l7.4 4"/>'
 };
 const svg=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${glyph[name]}</svg>`;
@@ -276,12 +279,12 @@ export function homePage(ctx){
 export function contactPage(ctx){
   const t=ui[ctx.locale],c=t.contactPage;
   const copyBtn=(value,label,cls)=>`<button type="button" class="btn ${cls}" data-copy="${esc(value)}" data-copied="${esc(t.copied)}">${esc(label)}</button>`;
-  const ways=`<div class="c-hero"><div class="way"><img src="/assets/contact/wechat-personal-qr.webp" width="424" height="424" alt="${esc(c.wechat.alt)}"><div class="t"><small>${esc(c.wechat.label)}</small><b>${esc(t.wechat)}</b><p>${esc(c.wechat.hint)}</p>${copyBtn(t.wechat,c.wechat.copy,'btn-b')}</div></div><div class="way"><div class="ib">${svg('mail')}</div><div class="t"><small>${esc(c.mail.label)}</small><b>${esc(t.email)}</b><p>${esc(c.mail.hint)}</p>${copyBtn(t.email,c.mail.copy,'btn-g')}</div></div></div>`;
-  const social=`<div class="social"><span>${esc(c.other)}</span>${c.channels.map(([label,key])=>`<a class="fchip" href="${esc(t.links[key])}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div>`;
-  const ent=`<div class="sub">${esc(c.ask)}</div><div class="ent">${c.entries.map(e=>`<div class="en"><div class="k">${esc(e.k)}</div><h3>${esc(e.h)}</h3><p>${esc(e.p)}</p><ul>${e.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>`;
-  const chk=`<div class="chk"><div><h3>${esc(c.check.h[0])}<br>${esc(c.check.h[1])}</h3><p>${esc(c.check.p)}</p></div><ol>${c.check.items.map((i,n)=>`<li><i>${String(n+1).padStart(2,'0')}</i>${esc(i)}</li>`).join('')}</ol></div>`;
+  const way=`<div class="sp-qr ct-way"><img src="/assets/contact/wechat-personal-qr.webp" width="424" height="424" alt="${esc(c.wechat.alt)}"><small>${esc(c.wechat.label)}</small><b>${esc(t.wechat)}</b>${copyBtn(t.wechat,c.wechat.copy,'btn-b')}<div class="ct-mail"><small>${esc(c.mail.label)} · ${esc(c.mail.hint)}</small><b>${esc(t.email)}</b>${copyBtn(t.email,c.mail.copy,'btn-g')}</div></div>`;
+  const ent=`<div class="ct-ent">${c.entries.map(e=>`<div class="use">${svg(e.icon)}<div><b>${esc(e.h)}</b><span>${esc(e.p)}</span><p>${e.items.map(esc).join(' · ')}</p></div></div>`).join('')}</div>`;
+  const chk=`<div class="ct-chk"><h4>${esc(c.check.h.join(''))}</h4><ol>${c.check.items.map((i,n)=>`<li><i>${String(n+1).padStart(2,'0')}</i>${esc(i)}</li>`).join('')}</ol><p>${esc(c.check.p)}</p></div>`;
+  const social=`<div class="sp-gh social">${esc(c.other)}${c.channels.map(([label,key])=>`<a href="${esc(t.links[key])}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div>`;
   const steps=`<div class="sub">${esc(c.flow)}</div><div class="steps">${c.steps.map(([h,p],n)=>`<div class="step"><div class="n">${String(n+1).padStart(2,'0')}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>`;
-  const main=`<section class="phero"><div class="wrap"><div class="eyebrow">${esc(c.eyebrow)}</div><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p>${ways}${social}</div></section><section class="blk p-contact-b"><div class="wrap">${ent}${chk}${steps}</div></section>`;
+  const main=`<section class="phero sp-hero"><div class="wrap"><div class="eyebrow">${esc(c.eyebrow)}</div><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p></div></section><section class="blk sp-b"><div class="wrap"><div class="sp-main">${way}<div class="sp-use"><h3>${esc(c.ask)}</h3>${ent}${chk}${social}</div></div>${steps}</div></section>`;
   return layout(ctx,{title:c.title+' · '+t.siteName,description:c.description,main,cta:'contact',bodyClass:'p-contact'});
 }
 
