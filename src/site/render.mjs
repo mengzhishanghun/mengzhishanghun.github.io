@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {enhanceWorkBody} from './enhance.mjs';
+import {enhanceWorkBody,enhanceCaseBody} from './enhance.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 export const ui=Object.fromEntries(['zh','en'].map(code=>[code,JSON.parse(fs.readFileSync(path.join(here,'ui',code+'.json'),'utf8'))]));
@@ -22,7 +22,7 @@ const icon={
 const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works-index','works'],['page:blog-index','blog']];
 // 先只换中文页，英文页继续用旧模板，正式上线后再改。
 const listPages=['page:works-index','page:cases-index','page:blog-index'];
-export const handles=(entry,locale)=>locale==='zh'&&(listPages.includes(entry.id)||entry.type==='work'||Boolean(entry.docPage));
+export const handles=(entry,locale)=>locale==='zh'&&(listPages.includes(entry.id)||['work','blog','case'].includes(entry.type)||Boolean(entry.docPage));
 const caseTopics=JSON.parse(fs.readFileSync(path.join(here,'../cases/topics.json'),'utf8')).articles;
 
 function asset(ctx,url){const v=ctx.versions.get(url);return url+(v?'?v='+v:'');}
@@ -121,10 +121,11 @@ function itemAttrs(ctx,item,group){
 }
 function ordered(ctx,type){const order=ctx.entry.taxonomy.entityOrder;return ctx.entries.filter(e=>e.type===type).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));}
 
+function caseGroup(locale,item){const first=caseTopics[item.id]?.topics[0],g=ui[locale].cases.groups.find(g=>g.topics.includes(first));if(!g)throw Error('案例未归入展示分组: '+item.id);return g;}
 // 案例按效果图分三组，组别由案例的首个主题决定。
 export function casesIndex(ctx){
   const copy=ui[ctx.locale].cases,cases=ordered(ctx,'case');
-  const groupOf=item=>{const first=caseTopics[item.id]?.topics[0],g=copy.groups.find(g=>g.topics.includes(first));if(!g)throw Error('案例未归入展示分组: '+item.id);return g.id;};
+  const groupOf=item=>caseGroup(ctx.locale,item).id;
   const groups=copy.groups.map(g=>({...g,grid:'cases3',items:cases.filter(c=>groupOf(c)===g.id)})).filter(g=>g.items.length);
   const card=(item,g)=>{const data=item.sources[ctx.locale].data,tags=ctx.contentTags(item,ctx.locale).tags;return `<a class="case it content-card" ${itemAttrs(ctx,item,g)}>${data.websiteCoverUrl?`<img src="${esc(data.websiteCoverUrl)}" alt="" loading="lazy" decoding="async">`:''}${tags.length?`<div class="meta2">${esc(tags.slice(0,2).join(' · '))}</div>`:''}<h3>${esc(data.title)}</h3><p>${esc(data.description||'')}</p><div class="rowx"><b>${esc(copy.view)}</b></div></a>`;};
   return listPage(ctx,{copy,groups,card,cta:'case',bodyClass:'p-cases'});
@@ -149,6 +150,57 @@ export function workDetail(ctx){
   const hero=`<section class="d-hero"><div class="wrap d-head"><div><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.works)}</a><i>/</i>${esc(t.works.series[seriesId])}</div><h1>${esc(data.title)}</h1>${tags[0]?`<p class="d-sub">${esc(tags[0])}</p>`:''}<p class="lead">${esc(data.description||'')}</p><div class="d-tags">${st.map(([kind,label])=>`<span class="d-st d-st-${esc(kind)}">● ${esc(label)}</span>`).join('')}${tags.slice(1).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${spec.length?`<div class="d-meta d-spec">${spec.map(v=>`<span>${esc(v)}</span>`).join('<i></i>')}</div>`:''}${buttons?`<div class="d-act">${buttons}</div>`:''}</div><div class="d-cover"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure></div></div></section>`;
   const main=hero+`<div class="wrap d-body"><article class="prose" data-pagefind-body>${enhanceWorkBody(ctx.body.code)}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+(tags[0]?' · '+tags[0]:'')+' · '+t.siteName,description:data.description||'',main,cta:'work',article:true,bodyClass:'p-work'});
+}
+
+// 手机端标题区的分享、点赞：点按后转交给右栏互动区（engagement.js 只绑定一处）。
+function mobileActions(ctx){
+  if(!ctx.engagement)return '';
+  const l=ctx.engagementLabels;
+  return `<button type="button" class="d-ic m-only" data-proxy="[data-engagement-share]" aria-label="${esc(l.share)}">${icon.share}</button><button type="button" class="d-ic like m-only" data-proxy="[data-engagement-like]" aria-label="${esc(l.like)}">${icon.heart}<em data-proxy-count>—</em></button>`;
+}
+function readingMinutes(entry,locale){const text=entry.searchBodies?.[locale]||'';return Math.max(1,Math.round(weight(text)/400));}
+const weight=text=>[...text].reduce((sum,ch)=>sum+(/[　-鿿＀-￯]/.test(ch)?1:0.4),0);
+function postCard(ctx,item){
+  const t=ui[ctx.locale],data=item.sources[ctx.locale].data,tags=ctx.contentTags(item,ctx.locale).tags;
+  return `<a class="post2 content-card" href="${esc(ctx.localeRoute(item,ctx.locale))}"><h3>${esc(data.title)}</h3><p>${esc(data.description||'')}</p><div class="row"><b>${esc(t.blog.read)}</b>${tags.length?`<span class="st">${esc(tags.slice(0,2).join(' · '))}</span>`:''}</div></a>`;
+}
+// 同类文章：同分类加分、共有主题越多越靠前，取 3 篇。
+function relatedPosts(ctx,entry,limit=3){
+  const own=new Set(ctx.contentTags(entry,ctx.locale).tags),category=entry.projectedCategory?.[ctx.locale].id,order=ctx.entries.find(e=>e.id==='page:blog-index')?.taxonomy?.entityOrder||[];
+  return ctx.entries.filter(e=>e.type==='blog'&&e.id!==entry.id&&e.sources[ctx.locale])
+    .map(e=>({e,score:ctx.contentTags(e,ctx.locale).tags.filter(tag=>own.has(tag)).length*2+(e.projectedCategory?.[ctx.locale].id===category?1:0)}))
+    .filter(x=>x.score>1).sort((a,b)=>b.score-a.score||order.indexOf(a.e.id)-order.indexOf(b.e.id)).slice(0,limit).map(x=>x.e);
+}
+
+// 博文正文开头常有一个重复标题的 h2（如“Perforce：Stream实战指南”），标题区已显示，这里去掉它和对应的大纲项。
+function dropTitleHeading(body,title){
+  const first=body.headings[0],match=/^\s*<h2\b[^>]*>[\s\S]*?<\/h2>/.exec(body.code);
+  const norm=value=>String(value||'').replace(/\s+/g,'').toLowerCase();
+  if(!first||first.depth!==2||!match||!norm(first.text).includes(norm(title)))return body;
+  return {code:body.code.slice(match[0].length),headings:body.headings.slice(1)};
+}
+
+export function postDetail(ctx){
+  const t=ui[ctx.locale],entry=ctx.entry,data=entry.sources[ctx.locale].data,tags=ctx.contentTags(entry,ctx.locale).tags;
+  const indexHref=route(ctx,'page:blog-index'),back=ctx.articleReturnTarget(entry,indexHref,ctx.locale,ctx.entries);
+  const groupName=t.blog.groups[entry.projectedCategory?.zh.name]?.name||entry.projectedCategory?.[ctx.locale].name||'';
+  const meta=[...tags.map(tag=>`<span>${esc(tag)}</span>`),data.date?`<i></i>${esc(String(data.date instanceof Date?data.date.toISOString().slice(0,10):data.date).slice(0,10))}`:'',`<i></i>${esc(t.blog.minutes.replace('{n}',readingMinutes(entry,ctx.locale)))}`].join('');
+  const hero=`<section class="d-hero"><div class="wrap narrow"><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.blog)}</a>${groupName?`<i>/</i>${esc(groupName)}`:''}</div><h1>${esc(data.title)}</h1>${data.description?`<p class="lead">${esc(data.description)}</p>`:''}<div class="d-meta">${meta}</div><div class="d-act">${mobileActions(ctx)}</div></div></section>`;
+  const related=relatedPosts(ctx,entry);
+  const rel=related.length?`<div class="rel" data-pagefind-ignore><h2 class="rel-h">${esc(t.blog.related)}</h2><div class="posts3">${related.map(item=>postCard(ctx,item)).join('')}</div></div>`:'';
+  const {code,headings}=dropTitleHeading(ctx.body,data.title);
+  const main=hero+`<div class="wrap d-body"><article class="prose" data-pagefind-body>${code}${rel}</article>${sidebar(ctx,{headings,back})}</div>`;
+  return layout(ctx,{title:data.title+' · '+t.siteName,description:data.description||'',main,cta:'post',article:true,bodyClass:'p-post'});
+}
+
+export function caseDetail(ctx){
+  const t=ui[ctx.locale],entry=ctx.entry,data=entry.sources[ctx.locale].data,tags=ctx.contentTags(entry,ctx.locale).tags,group=caseGroup(ctx.locale,entry);
+  const indexHref=route(ctx,'page:cases-index'),back={...ctx.articleReturnTarget(entry,indexHref,ctx.locale,ctx.entries),href:indexHref+'?category='+group.id};
+  const {note,body}=enhanceCaseBody(ctx.body.code);
+  const cover=data.websiteCoverUrl;
+  const hero=`<section class="d-hero"><div class="wrap"><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.cases)}</a><i>/</i>${esc(group.name)}</div><div class="d-head2"><div><h1>${esc(data.title)}</h1>${data.description?`<p class="lead">${esc(data.description)}</p>`:''}${tags.length?`<div class="d-tags">${tags.map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>`:''}</div><div class="d-act"><a class="btn btn-b" href="${route(ctx,'page:contact')}">${esc(t.cases.talk)}</a>${mobileActions(ctx)}</div></div><div class="d-video"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure></div>${note?`<p class="d-note">${note}</p>`:''}</div></section>`;
+  const main=hero+`<div class="wrap d-body"><article class="prose" data-pagefind-body>${body}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
+  return layout(ctx,{title:data.title+' · '+t.cases.title+' · '+t.siteName,description:data.description||'',main,cta:'case',article:true,bodyClass:'p-case'});
 }
 
 // 作品文档章节：左侧章节树（含标题筛选），中间正文与上一篇/下一篇，右侧大纲。
@@ -182,5 +234,7 @@ export function renderPage(ctx){
   if(ctx.entry.id==='page:cases-index')return casesIndex(ctx);
   if(ctx.entry.id==='page:blog-index')return blogIndex(ctx);
   if(ctx.entry.type==='work')return workDetail(ctx);
+  if(ctx.entry.type==='blog')return postDetail(ctx);
+  if(ctx.entry.type==='case')return caseDetail(ctx);
   return null;
 }

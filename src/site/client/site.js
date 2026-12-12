@@ -48,7 +48,17 @@
     });
     // 点击跳转的平滑滚动期间保持点中的项，滚动结束后再按位置计算。
     let ticking = false, locked = '', unlockTimer = 0;
-    window.addEventListener('scrollend', () => { if (locked) { clearTimeout(unlockTimer); unlockTimer = setTimeout(() => { locked = ''; }, 50); } });
+    // 滚动途中上方图片加载会让目标偏离，结束时按标题的 scroll-margin 再对齐一次。
+    window.addEventListener('scrollend', () => {
+      if (!locked) return;
+      const target = document.getElementById(locked);
+      if (target) {
+        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (!atBottom && Math.abs(target.getBoundingClientRect().top - margin) > 8) { target.scrollIntoView({ block: 'start' }); return; }
+      }
+      clearTimeout(unlockTimer); unlockTimer = setTimeout(() => { locked = ''; }, 50);
+    });
     const update = () => {
       ticking = false;
       if (locked) { mark(locked); return; }
@@ -182,7 +192,24 @@
     });
   }
 
-  const start = () => { initLanguage(); initToc(); initList(); initBack(); initCopy(); initViewer(); initDocSearch(); };
+  // 手机端标题区的分享、点赞按钮转交给右栏互动区，并同步点赞数与状态。
+  function initProxy() {
+    const proxies = $$('[data-proxy]');
+    if (!proxies.length) return;
+    for (const proxy of proxies) proxy.addEventListener('click', () => $(proxy.dataset.proxy)?.click());
+    const like = $('[data-engagement-like]'), count = $('[data-engagement-count]'), mirror = $('[data-proxy="[data-engagement-like]"]');
+    if (!like || !mirror) return;
+    const sync = () => {
+      mirror.hidden = like.hidden;
+      mirror.setAttribute('aria-pressed', like.getAttribute('aria-pressed') || 'false');
+      const target = $('[data-proxy-count]', mirror);
+      if (target && count) target.textContent = count.textContent;
+    };
+    new MutationObserver(sync).observe(like, { attributes: true, childList: true, subtree: true, characterData: true });
+    sync();
+  }
+
+  const start = () => { initLanguage(); initToc(); initList(); initBack(); initCopy(); initViewer(); initDocSearch(); initProxy(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();
