@@ -15,7 +15,14 @@
   "expand": "展开全部 {n} 件",
   "empty": "没有找到匹配的内容，换个关键词试试。",
   "status": {"fab": "Fab 在售", "sale": "在售", "github": "GitHub 开源", "open-source": "开源", "developing": "开发中"},
-  "actions": {"fab": "在 Fab 购买 ↗", "sale": "前往购买 ↗", "github": "GitHub 源码 ↗", "open-source": "查看源码 ↗", "docs": "使用文档", "noDocs": "暂无文档"},
+  "actions": {
+    "fab": "在 Fab 购买 ↗",
+    "sale": "前往购买 ↗",
+    "github": "GitHub 源码 ↗",
+    "open-source": "查看源码 ↗",
+    "docs": "使用文档",
+    "noDocs": "暂无文档"
+  },
   "works": {
     "title": "UE 插件与开发工具作品",
     "description": "浏览小毛开发的 UE 插件、桌面工具与 Obsidian 插件，查看功能说明、使用文档及销售或开源入口。",
@@ -37,7 +44,13 @@
     "unit": "个",
     "groups": [
       {"id": "simulation", "name": "模拟仿真", "sub": "驾驶、飞行与虚拟拍摄", "color": "#2f8ab0", "topics": ["simulation-control"]},
-      {"id": "interaction", "name": "智能交互", "sub": "AI 数字人与机器人控制", "color": "#7a7ad0", "topics": ["digital-human", "motion-capture"]},
+      {
+        "id": "interaction",
+        "name": "智能交互",
+        "sub": "AI 数字人与机器人控制",
+        "color": "#7a7ad0",
+        "topics": ["digital-human", "motion-capture"]
+      },
       {"id": "exhibition", "name": "数字陈展", "sub": "展馆与科普展示", "color": "#4fae86", "topics": ["interactive-exhibition"]}
     ]
   },
@@ -70,7 +83,120 @@
     "work": {"h": "想要不一样的功能？", "p": "插件改造、新增工具、适配其他引擎版本，都可以定制。", "a": ["联系合作", "contact"], "b": ["看看其他作品", "works"]},
     "docs": {"h": "文档里没找到答案？", "p": "把报错、引擎版本和操作步骤发给我，买过的插件直接售后。", "a": ["联系我", "contact"], "b": ["复制邮箱", "email"]},
     "post": {"h": "遇到类似的问题？", "p": "文章没覆盖到的情况，把报错和工程情况发给我。", "a": ["发给我看看", "contact"], "b": ["更多文章", "blog"]},
-    "case": {"h": "有类似的项目？", "p": "驾驶、飞行、运动平台、多屏仿真，完整项目或单个模块都可以聊。", "a": ["聊聊你的项目", "contact"], "b": ["更多案例", "cases"]}
+    "case": {"h": "有类似的项目？", "p": "驾驶、飞行、运动平台、多屏仿真，完整项目或单个模块都可以聊。", "a": ["聊聊你的项目", "contact"], "b": ["更多案例", "cases"]},
+    "home": {"h": "有 UE 项目要做？", "p": "游戏、仿真、数字人、插件定制，聊聊需求，不收费。", "a": ["联系合作", "contact"], "b": ["复制邮箱", "email"]},
+    "contact": {"h": "想先看看我做过什么？", "p": "过往的项目案例和在售插件，看完再决定怎么合作。", "a": ["查看案例", "cases"], "b": ["查看作品", "works"]},
+    "support": {"h": "喜欢这些内容？", "p": "文章和工具会持续更新，关注一下，更新第一时间能看到。", "a": ["B站关注", "bilibili"], "b": ["小红书关注", "xhs"]}
   },
-  "footer": {"icp": "晋ICP备2026011728号-2", "police": "晋公网安备14082502000144号"}
+  "footer": {"icp": "晋ICP备2026011728号-2", "police": "晋公网安备14082502000144号"},
+  "wechat": "mengzhishanghun",
+  "links": {
+    "bilibili": "https://space.bilibili.com/189167598",
+    "xhs": "https://www.xiaohongshu.com/user/profile/5fdc77320000000001005771",
+    "github": "https://github.com/mengzhishanghun",
+    "x": "https://x.com/mengzhishanghun",
+    "sponsors": "https://github.com/sponsors/mengzhishanghun"
+  },
+  "home": {
+    "title": "UE 开发、插件工具与项目案例",
+    "description": "小毛的 UE 开发作品与技术记录，涵盖插件工具、多屏仿真、数字人和自动化流程，可查看项目案例并联系开发合作。",
+    "eyebrow": "Freelance UE Developer · Since 2018",
+    "h1": ["所有复杂，皆可封装；", "所有重复，皆可自动化。"],
+    "lead": "你好，我是小毛，一名自由职业开发者。2018 年起做 UE 开发，做过游戏、驾驶与飞行模拟、数字人、AI 交互、数字孪生和 VR 项目，也开发工具、插件和自动化流程。",
+    "primary": "联系合作",
+    "secondary": "看看案例",
+    "start": "从这里开始",
+    "quick": [
+      {"icon": "project", "h": "项目外包", "p": "游戏、仿真、数字人、数字孪生与 VR 的完整项目与功能定制。", "to": "cases"},
+      {"icon": "plugin", "h": "UE 插件", "p": "Fab 在售的 Simple、MCP、AI 三个系列，支持 UE 5.2+。", "to": "works"},
+      {"icon": "chat", "h": "交流与售后", "p": "加入 UE 开发者交流群，插件售后直接在群里处理。", "to": "contact"}
+    ],
+    "cases": {
+      "h": "精选案例",
+      "p": "参与过的项目，以及在其中负责的工作。",
+      "more": "查看全部 {n} 个",
+      "items": ["driving-simulation", "digital-human-interaction", "herbal-exhibition"]
+    },
+    "works": {"h": "作品", "p": "{n} 件 UE 插件与工具", "more": "查看全部 {n} 件", "items": ["mcp-blueprint", "mcp-umg", "ai-data-asset", "ue-quick-start", "simple-level-seq-smooth", "simple-asset-cleaner", "simple-tcp-server", "simple-input-simulator"]},
+    "posts": {
+      "h": "精选博客",
+      "p": "{n} 篇开发笔记",
+      "more": "查看全部",
+      "items": ["motion-capture-robot-control", "six-dof-motion-platform", "cnblogs-19165561"]
+    }
+  },
+  "contactPage": {
+    "title": "联系合作",
+    "description": "UE 项目合作、技术服务与小型定制，支持外包、全职和兼职合作，通过邮箱或微信联系。",
+    "eyebrow": "Contact",
+    "h1": "联系合作",
+    "lead": "有项目合作、技术服务或工具定制需求，欢迎联系我聊聊。支持外包、全职和兼职合作，具体范围与参与方式可沟通。",
+    "wechat": {"label": "个人微信（推荐）", "hint": "扫码或搜索微信号添加", "copy": "复制微信号", "alt": "小毛的个人微信二维码"},
+    "mail": {"label": "邮箱", "hint": "适合发送需求文档与附件", "copy": "复制邮箱"},
+    "other": "其他渠道",
+    "channels": [["B站", "bilibili"], ["小红书", "xhs"], ["GitHub", "github"], ["X", "x"]],
+    "ask": "你想找我做什么？",
+    "entries": [
+      {
+        "k": "PROJECT",
+        "h": "项目外包",
+        "p": "完整项目或独立模块，从原型到交付。",
+        "items": ["UE 项目与交互开发：游戏、仿真、数字孪生、VR", "数字人与 AI 应用接入：语音识别、AI 对话", "工具、插件与自动化流程建设", "接手已有工程：功能补充、接口接入与维护"]
+      },
+      {
+        "k": "SERVICE",
+        "h": "技术服务",
+        "p": "按问题计费，适合卡住的具体问题。",
+        "items": ["报错、崩溃与功能异常的定位修复", "编译打包、开发环境、SDK 与依赖", "UE 版本升级、插件适配与迁移", "蓝图 / C++ 小功能与 Python 自动化", "AI 生成代码的适配、排错与工程接入"]
+      },
+      {
+        "k": "PLUGIN",
+        "h": "插件售后",
+        "p": "Fab 上购买的插件，问题直接找我。",
+        "items": ["使用问题与功能咨询", "Bug 反馈与版本适配", "基于现有插件的定制改造", "加入 UE 开发者交流群"]
+      }
+    ],
+    "check": {
+      "h": ["发需求时附上这些，", "评估和报价会更快"],
+      "p": "不确定的项写“待定”就行，我会在评估时一起帮你理清。",
+      "items": ["要做什么、做到什么程度", "UE 版本与目标平台", "期望时间节点", "预算范围", "参考视频、图片或竞品", "现有工程或资料（如有）"]
+    },
+    "flow": "合作流程",
+    "steps": [
+      ["沟通需求", "通过微信或邮件说明要做什么、时间和预算范围。"],
+      ["评估报价", "看完需求后给出实现方案、工期和报价。"],
+      ["开发同步", "开发过程中定期同步进度，有调整及时沟通。"],
+      ["交付维护", "交付成果，后续遇到问题可以继续找我。"]
+    ]
+  },
+  "supportPage": {
+    "title": "支持创作",
+    "description": "如果文章、工具或作品对你有帮助，欢迎自愿赞赏，支持后续更新与维护。",
+    "eyebrow": "Support",
+    "h1": "支持创作",
+    "lead": "如果这里的文章、工具或作品对你有帮助，欢迎自愿赞赏。支持后续内容更新、作品开发，以及网站的日常维护。",
+    "qr": [
+      {"id": "wechat", "label": "微信", "src": "/assets/support/wechat-pay-qr.webp", "alt": "小毛的微信支付收款二维码"},
+      {"id": "alipay", "label": "支付宝", "src": "/assets/support/alipay-qr.webp", "alt": "梦之殇魂的支付宝收款二维码"}
+    ],
+    "qrHint": "扫码赞赏，金额随意",
+    "usesH": "赞赏会用在这些地方",
+    "uses": [
+      ["tools", "作品与工具", "问题修复、版本适配、文档补充与新工具。"],
+      ["game", "游戏与创作", "玩法原型与个人游戏项目的持续开发。"],
+      ["book", "文章与教程", "整理项目经验，分享可复用的方法。"],
+      ["video", "视频与翻译", "AI 翻译整理海外教学视频，转载至 B 站。"],
+      ["globe", "网站与维护", "域名、服务器与日常维护。"]
+    ],
+    "sponsors": ["在海外？也可以通过 ", "GitHub Sponsors", " 支持。"],
+    "freeH": "不花钱也能支持",
+    "free": [
+      ["star", "GitHub 点 Star", "给用得上的开源工具点个 Star，让更多人看到。", "github"],
+      ["tv", "B站关注", "海外 UE 教程的中文翻译会持续更新。", "bilibili"],
+      ["heart", "小红书关注", "UE 开发技巧和插件更新会同步发在这里。", "xhs"],
+      ["share", "分享给需要的人", "觉得哪篇文章有用，转给正在踩坑的朋友。", "share"]
+    ],
+    "shareCopied": "已复制网站链接",
+    "thanks": "感谢你支持我继续分享、维护工具和尝试新的创作。"
+  }
 }

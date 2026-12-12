@@ -209,7 +209,24 @@
     sync();
   }
 
-  const start = () => { initLanguage(); initToc(); initList(); initBack(); initCopy(); initViewer(); initDocSearch(); initProxy(); };
+  // 支持页：微信 / 支付宝收款码切换。
+  function initQr() {
+    for (const box of $$('[data-qr]')) {
+      const image = $('[data-qr-img]', box), tabs = $$('[data-qr-src]', box);
+      for (const tab of tabs) tab.addEventListener('click', () => {
+        for (const other of tabs) { other.classList.toggle('on', other === tab); other.setAttribute('aria-selected', String(other === tab)); }
+        image.src = tab.dataset.qrSrc; image.alt = tab.dataset.qrAlt || '';
+      });
+    }
+  }
+
+  // 首页循环视频：系统要求减少动态效果时停在封面帧。
+  function initReel() {
+    const video = $('[data-reel]');
+    if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
+  }
+
+  const start = () => { initLanguage(); initToc(); initList(); initBack(); initCopy(); initViewer(); initDocSearch(); initProxy(); initQr(); initReel(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();

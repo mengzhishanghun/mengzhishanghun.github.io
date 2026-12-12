@@ -21,7 +21,9 @@ const icon={
 };
 const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works-index','works'],['page:blog-index','blog']];
 // 先只换中文页，英文页继续用旧模板，正式上线后再改。
-const listPages=['page:works-index','page:cases-index','page:blog-index'];
+const listPages=['page:works-index','page:cases-index','page:blog-index','page:home','page:contact','page:support'];
+// Umami 统计：旧模板里写死在 head，新外壳沿用同一站点与写法（analytics/inject.mjs 按这个标签识别）。
+const analytics='<script defer src="/assets/analytics.js" data-mzsh-analytics data-website-id="9cca2387-fae9-4a77-8e5e-40dfd9897fce"></script>';
 export const handles=(entry,locale)=>locale==='zh'&&(listPages.includes(entry.id)||['work','blog','case'].includes(entry.type)||Boolean(entry.docPage));
 const caseTopics=JSON.parse(fs.readFileSync(path.join(here,'../cases/topics.json'),'utf8')).articles;
 
@@ -39,7 +41,9 @@ function header(ctx){
 function ctaLink(ctx,[label,target],cls){
   const t=ui[ctx.locale];
   if(target==='email')return `<button type="button" class="btn ${cls}" data-copy="${esc(t.email)}" data-copied="${esc(t.copied)}">${esc(label)}</button>`;
+  if(target==='wechat')return `<button type="button" class="btn ${cls}" data-copy="${esc(t.wechat)}" data-copied="${esc(t.copied)}">${esc(label)}</button>`;
   if(target==='fab')return `<a class="btn ${cls}" href="${esc(t.fabStore)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+  if(t.links[target])return `<a class="btn ${cls}" href="${esc(t.links[target])}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
   const ids={contact:'page:contact',cases:'page:cases-index',works:'page:works-index',blog:'page:blog-index'};
   return `<a class="btn ${cls}" href="${route(ctx,ids[target])}">${esc(label)}</a>`;
 }
@@ -52,7 +56,7 @@ export function layout(ctx,{title,description,main,cta,article=false,bodyClass='
   const t=ui[ctx.locale],lang=ctx.config.languages.find(l=>l.code===ctx.locale).htmlLang,url=ctx.urls[ctx.locale];
   const alternates=ctx.config.languages.map(l=>`<link rel="alternate" hreflang="${l.code}" href="https://mzsh.me${esc(ctx.urls[l.code])}">`).join('');
   const engagement=article?`<link rel="stylesheet" href="${asset(ctx,'/assets/site-ui/engagement.css')}"><script defer src="${asset(ctx,'/assets/site-ui/engagement.js')}"></script>`:'';
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0d0e12"><link rel="canonical" href="https://mzsh.me${esc(url)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(t.rss)}" href="/${ctx.locale}/blog/rss.xml">${alternates}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="https://mzsh.me${esc(url)}"><link rel="stylesheet" href="${asset(ctx,'/assets/site/site.css')}"><script defer src="${asset(ctx,'/assets/site/site.js')}"></script>${engagement}</head><body class="${esc(bodyClass)}">${header(ctx)}<main id="main" class="pg">${main}</main>${footer(ctx,cta)}<script type="application/json" data-site-language>${json(ctx.runtime)}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0d0e12"><link rel="canonical" href="https://mzsh.me${esc(url)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(t.rss)}" href="/${ctx.locale}/blog/rss.xml">${alternates}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="https://mzsh.me${esc(url)}"><link rel="stylesheet" href="${asset(ctx,'/assets/site/site.css')}"><script defer src="${asset(ctx,'/assets/site/site.js')}"></script>${analytics}${engagement}</head><body class="${esc(bodyClass)}">${header(ctx)}<main id="main" class="pg">${main}</main>${footer(ctx,cta)}<script type="application/json" data-site-language>${json(ctx.runtime)}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>`;
 }
 
 // 状态胶囊：在售/开源渠道按域名区分 Fab、GitHub。
@@ -228,7 +232,67 @@ export function docPage(ctx){
   return layout(ctx,{title:data.title+' · '+workTitle+' '+d.title+' · '+t.siteName,description:docDescription(data,ctx.body.code),main,cta:'docs',article:true,bodyClass:'p-doc'});
 }
 
+// 首页、联系、支持页的图标（取自效果图）。
+const glyph={
+  project:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/>',
+  plugin:'<path d="M9 3v4M15 3v4M7 7h10v5a5 5 0 0 1-10 0z"/><path d="M12 17v4"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  tools:'<path d="M14 6a4 4 0 0 0-5 5L4 16v4h4l5-5a4 4 0 0 0 5-5l-3 1-2-2z"/>',
+  game:'<rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 14h.01"/>',
+  book:'<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-3 3"/>',
+  video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  tv:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M8 3l3 3M16 3l-3 3M9 12v2M15 12v2"/>',
+  heart:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',
+  share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11 15.7 7M8.3 13l7.4 4"/>'
+};
+const svg=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${glyph[name]}</svg>`;
+const ids={contact:'page:contact',cases:'page:cases-index',works:'page:works-index',blog:'page:blog-index',support:'page:support'};
+function bySlug(ctx,type,slug){const item=ctx.entries.find(e=>e.type===type&&e.slug===slug);if(!item)throw Error('首页精选内容缺失: '+type+' '+slug);return item;}
+function section(h,p,more,href,body,alt){return `<section class="blk${alt?' alt':''}"><div class="wrap"><div class="sh"><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div><a class="more" href="${esc(href)}">${esc(more)}</a></div>${body}</div></section>`;}
+
+export function homePage(ctx){
+  const t=ui[ctx.locale],h=t.home,count=type=>ctx.entries.filter(e=>e.type===type).length;
+  const hero=`<section class="hero"><div class="wrap"><div><div class="eyebrow">${esc(h.eyebrow)}</div><h1>${esc(h.h1[0])}<br><span class="grad">${esc(h.h1[1])}</span></h1><p class="lead">${esc(h.lead)}</p><div class="cta"><a class="btn btn-b" href="${route(ctx,'page:contact')}">${esc(h.primary)}</a><a class="btn btn-g" href="${route(ctx,'page:cases-index')}">${esc(h.secondary)}</a></div></div><div class="reel"><video autoplay muted loop playsinline preload="metadata" poster="/assets/home/hero-reel.jpg" aria-hidden="true" data-reel><source media="(max-width:760px)" src="/assets/home/hero-reel-m.mp4" type="video/mp4"><source src="/assets/home/hero-reel.mp4" type="video/mp4"></video></div></div></section>`;
+  const start=`<section class="start"><div class="wrap"><h2>${esc(h.start)}</h2><div class="qgrid">${h.quick.map(q=>`<a class="q" href="${route(ctx,ids[q.to])}">${svg(q.icon)}<h3>${esc(q.h)}</h3><p>${esc(q.p)}</p></a>`).join('')}</div></div></section>`;
+  const caseCard=item=>{const data=item.sources[ctx.locale].data,tags=ctx.contentTags(item,ctx.locale).tags;return `<a class="case content-card" href="${esc(ctx.localeRoute(item,ctx.locale))}">${data.websiteCoverUrl?`<img src="${esc(data.websiteCoverUrl)}" alt="" loading="lazy" decoding="async">`:''}${tags.slice(0,2).map(tag=>`<span class="tag">${esc(tag)}</span>`).join('')}<h3>${esc(data.title)}</h3><p>${esc(data.description||'')}</p></a>`;};
+  const works=ctx.entries.filter(e=>e.type==='work').sort((a,b)=>a.cardOrder-b.cardOrder);
+  const n=(text,value)=>text.replace('{n}',value);
+  const main=hero+start
+    +section(h.cases.h,h.cases.p,n(h.cases.more,count('case')),route(ctx,'page:cases-index'),`<div class="cases">${h.cases.items.map(slug=>caseCard(bySlug(ctx,'case',slug))).join('')}</div>`,true)
+    +section(h.works.h,n(h.works.p,works.length),n(h.works.more,works.length),route(ctx,'page:works-index'),`<div class="works">${h.works.items.map(slug=>workCard(ctx,bySlug(ctx,'work',slug))).join('')}</div>`)
+    +section(h.posts.h,n(h.posts.p,count('blog')),h.posts.more,route(ctx,'page:blog-index'),`<div class="posts3">${h.posts.items.map(slug=>postCard(ctx,bySlug(ctx,'blog',slug))).join('')}</div>`,true);
+  return layout(ctx,{title:h.title+' · '+t.siteName,description:h.description,main,cta:'home',bodyClass:'p-home'});
+}
+
+export function contactPage(ctx){
+  const t=ui[ctx.locale],c=t.contactPage;
+  const copyBtn=(value,label,cls)=>`<button type="button" class="btn ${cls}" data-copy="${esc(value)}" data-copied="${esc(t.copied)}">${esc(label)}</button>`;
+  const ways=`<div class="c-hero"><div class="way"><img src="/assets/contact/wechat-personal-qr.webp" width="424" height="424" alt="${esc(c.wechat.alt)}"><div class="t"><small>${esc(c.wechat.label)}</small><b>${esc(t.wechat)}</b><p>${esc(c.wechat.hint)}</p>${copyBtn(t.wechat,c.wechat.copy,'btn-b')}</div></div><div class="way"><div class="ib">${svg('mail')}</div><div class="t"><small>${esc(c.mail.label)}</small><b>${esc(t.email)}</b><p>${esc(c.mail.hint)}</p>${copyBtn(t.email,c.mail.copy,'btn-g')}</div></div></div>`;
+  const social=`<div class="social"><span>${esc(c.other)}</span>${c.channels.map(([label,key])=>`<a class="fchip" href="${esc(t.links[key])}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div>`;
+  const ent=`<div class="sub">${esc(c.ask)}</div><div class="ent">${c.entries.map(e=>`<div class="en"><div class="k">${esc(e.k)}</div><h3>${esc(e.h)}</h3><p>${esc(e.p)}</p><ul>${e.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  const chk=`<div class="chk"><div><h3>${esc(c.check.h[0])}<br>${esc(c.check.h[1])}</h3><p>${esc(c.check.p)}</p></div><ol>${c.check.items.map((i,n)=>`<li><i>${String(n+1).padStart(2,'0')}</i>${esc(i)}</li>`).join('')}</ol></div>`;
+  const steps=`<div class="sub">${esc(c.flow)}</div><div class="steps">${c.steps.map(([h,p],n)=>`<div class="step"><div class="n">${String(n+1).padStart(2,'0')}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>`;
+  const main=`<section class="phero"><div class="wrap"><div class="eyebrow">${esc(c.eyebrow)}</div><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p>${ways}${social}</div></section><section class="blk p-contact-b"><div class="wrap">${ent}${chk}${steps}</div></section>`;
+  return layout(ctx,{title:c.title+' · '+t.siteName,description:c.description,main,cta:'contact',bodyClass:'p-contact'});
+}
+
+export function supportPage(ctx){
+  const t=ui[ctx.locale],s=t.supportPage,first=s.qr[0];
+  const qr=`<div class="sp-qr" data-qr><div class="seg" role="tablist">${s.qr.map((q,i)=>`<button type="button" role="tab" aria-selected="${i===0}"${i===0?' class="on"':''} data-qr-src="${esc(q.src)}" data-qr-alt="${esc(q.alt)}">${esc(q.label)}</button>`).join('')}</div><img src="${esc(first.src)}" width="424" height="424" alt="${esc(first.alt)}" data-qr-img><p>${esc(s.qrHint)}</p></div>`;
+  const uses=`<div class="sp-use"><h3>${esc(s.usesH)}</h3><div class="uses">${s.uses.map(([i,b,p])=>`<div class="use">${svg(i)}<div><b>${esc(b)}</b><p>${esc(p)}</p></div></div>`).join('')}</div><div class="sp-gh">${esc(s.sponsors[0])}<a href="${esc(t.links.sponsors)}" target="_blank" rel="noopener noreferrer">${esc(s.sponsors[1])} ↗</a>${esc(s.sponsors[2])}</div></div>`;
+  const site='https://mzsh.me'+route(ctx,'page:home');
+  const free=`<div class="sub">${esc(s.freeH)}</div><div class="free">${s.free.map(([i,h,p,to])=>{const inner=`${svg(i)}<h3>${esc(h)}</h3><p>${esc(p)}</p>`;return to==='share'?`<button type="button" class="fr" data-copy="${esc(site)}" data-copied="${esc(s.shareCopied)}">${inner}</button>`:`<a class="fr" href="${esc(t.links[to])}" target="_blank" rel="noopener noreferrer">${inner}</a>`;}).join('')}</div>`;
+  const main=`<section class="phero sp-hero"><div class="wrap"><div class="eyebrow">${esc(s.eyebrow)}</div><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)}</p></div></section><section class="blk sp-b"><div class="wrap"><div class="sp-main">${qr}${uses}</div>${free}<p class="sp-thanks">${esc(s.thanks)}</p></div></section>`;
+  return layout(ctx,{title:s.title+' · '+t.siteName,description:s.description,main,cta:'support',bodyClass:'p-support'});
+}
+
 export function renderPage(ctx){
+  if(ctx.entry.id==='page:home')return homePage(ctx);
+  if(ctx.entry.id==='page:contact')return contactPage(ctx);
+  if(ctx.entry.id==='page:support')return supportPage(ctx);
   if(ctx.entry.docPage)return docPage(ctx);
   if(ctx.entry.id==='page:works-index')return worksIndex(ctx);
   if(ctx.entry.id==='page:cases-index')return casesIndex(ctx);
