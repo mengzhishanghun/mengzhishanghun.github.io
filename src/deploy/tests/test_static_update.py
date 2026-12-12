@@ -569,3 +569,17 @@ m.download_entries(json.loads(sys.argv[4]),Path(sys.argv[5]),m.DownloadControl()
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PruneReleasesTest(unittest.TestCase):
+    def test_keeps_only_active_release(self):
+        m = load()
+        with tempfile.TemporaryDirectory() as tmp:
+            m.ROOT = Path(tmp).resolve() / 'releases'
+            m.ROOT.mkdir()
+            active, old, staging = m.ROOT / ('a' * 40), m.ROOT / ('b' * 40), m.ROOT / '.staging-x'
+            for path in (active, old, staging):
+                path.mkdir()
+            with patch.object(m, 'say'):
+                self.assertEqual(m.prune_releases(active), 1)
+            self.assertEqual(sorted(p.name for p in m.ROOT.iterdir()), sorted([active.name, staging.name]))
