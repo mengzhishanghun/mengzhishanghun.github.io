@@ -68,6 +68,8 @@
     "author": "作者 {name}",
     "source": "原文",
     "unit": "篇",
+    "more": "展开全部 {n} 篇",
+    "less": "收起",
     "groups": {
       "UE开发": {"name": "UE 开发", "sub": "引擎、蓝图、渲染、打包与编辑器工具", "color": "#4fae86"},
       "Perforce": {"sub": "Stream、TypeMap 与客户端协作", "color": "#2f8ab0"},

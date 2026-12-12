@@ -103,6 +103,8 @@
         const count = $('.cnt', group);
         if (count) count.textContent = visible;
       }
+      // 有筛选或搜索时不折叠，结果全部显示。
+      list.classList.toggle('filtering', Boolean(category || legacySlugs || query));
       chips.forEach((chip) => chip.classList.toggle('on', !legacySlugs && chip.dataset.filter === category));
       if (empty) empty.hidden = shown > 0;
       if (sync) {
@@ -113,6 +115,11 @@
         history.replaceState(history.state, '', url);
       }
     };
+    $$('.grp-more', list).forEach((button) => button.addEventListener('click', () => {
+      const group = button.closest('[data-group]'), open = group.classList.toggle('open');
+      button.textContent = open ? button.dataset.less : button.dataset.more.replace('{n}', $$('[data-item]', group).length);
+      if (!open) group.scrollIntoView({ block: 'start' });
+    }));
     chips.forEach((chip) => chip.addEventListener('click', () => { category = chip.dataset.filter; legacySlugs = null; apply(true); }));
     input?.addEventListener('input', () => apply(true));
     apply(false);

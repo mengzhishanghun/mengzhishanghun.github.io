@@ -113,10 +113,10 @@ export function worksIndex(ctx){
 }
 
 // 案例、博客列表共用：标题区、分类按钮与搜索、分组卡片；筛选交互与作品列表相同（site.js initList）。
-function listPage(ctx,{copy,groups,card,cta,bodyClass}){
+function listPage(ctx,{copy,groups,card,cta,bodyClass,fold=0}){
   const t=ui[ctx.locale],index=ctx.entry;
   const chips=`<button type="button" class="fchip on" data-filter="">${esc(t.all)}</button>`+groups.map(g=>`<button type="button" class="fchip" data-filter="${esc(g.id)}">${esc(g.name)}</button>`).join('');
-  const body=groups.map(g=>`<div class="grp" data-group="${esc(g.id)}"><div class="gh"><i class="dot" style="background:${esc(g.color)}"></i><h2>${esc(g.name)}</h2><span>${g.sub?esc(g.sub)+' · ':''}<em class="cnt">${g.items.length}</em> ${esc(copy.unit)}</span></div><div class="${g.grid}">${g.items.map(item=>card(item,g)).join('')}</div></div>`).join('');
+  const body=groups.map(g=>`<div class="grp${fold&&g.items.length>fold?' fold':''}" data-group="${esc(g.id)}"><div class="gh"><i class="dot" style="background:${esc(g.color)}"></i><h2>${esc(g.name)}</h2><span>${g.sub?esc(g.sub)+' · ':''}<em class="cnt">${g.items.length}</em> ${esc(copy.unit)}</span></div><div class="${g.grid}">${g.items.map((item,i)=>fold&&i>=fold?card(item,g).replace(/^<a class="/,'<a class="more '):card(item,g)).join('')}</div>${fold&&g.items.length>fold?`<button type="button" class="grp-more" data-more="${esc(copy.more)}" data-less="${esc(copy.less)}">${esc(copy.more.replace('{n}',g.items.length))}</button>`:''}</div>`).join('');
   const legacy=Object.fromEntries(Object.entries(index.taxonomy?.legacyQueries||{}).map(([id,q])=>[id,q.slugs]));
   const main=`<section class="phero"><div class="wrap"><div class="eyebrow">${esc(copy.eyebrow)}</div><h1>${esc(copy.h1)}</h1><p class="lead">${esc(copy.lead)}</p></div></section><div class="bar"><div class="wrap">${chips}<label class="search"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="${esc(copy.search)}" aria-label="${esc(copy.search)}"></label></div></div><section class="blk" data-list data-legacy="${esc(json(legacy))}"><div class="wrap">${body}<p class="empty" data-empty hidden>${esc(t.empty)}</p></div></section>`;
   return layout(ctx,{title:copy.title+' · '+t.siteName,description:copy.description,main,cta,bodyClass});
@@ -143,7 +143,7 @@ export function blogIndex(ctx){
   const copy=ui[ctx.locale].blog,posts=ordered(ctx,'blog');
   const groups=ctx.entry.taxonomy.categories.map(c=>{const extra=copy.groups[c.name]||{};return {id:c.id,name:extra.name||c.labels[ctx.locale],sub:extra.sub||'',color:extra.color||'#5ea0c8',grid:'posts3',items:posts.filter(p=>p.projectedCategory?.[ctx.locale].id===c.id)};}).filter(g=>g.items.length).sort((a,b)=>b.items.length-a.items.length);
   const card=(item,g)=>{const data=item.sources[ctx.locale].data,tags=ctx.contentTags(item,ctx.locale).tags;return `<a class="post2 it content-card" ${itemAttrs(ctx,item,g)}><h3>${esc(data.title)}</h3><p>${esc(data.description||'')}</p><div class="row"><b>${esc(copy.read)}</b>${tags.length?`<span class="st">${esc(tags.slice(0,2).join(' · '))}</span>`:''}</div></a>`;};
-  return listPage(ctx,{copy,groups,card,cta:'post',bodyClass:'p-blog'});
+  return listPage(ctx,{copy,groups,card,cta:'post',bodyClass:'p-blog',fold:6});
 }
 
 export function workDetail(ctx){
