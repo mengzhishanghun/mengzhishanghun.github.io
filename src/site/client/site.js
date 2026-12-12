@@ -156,6 +156,17 @@
       try { await navigator.clipboard.writeText(button.dataset.copy); toast(button.dataset.copied || 'OK'); }
       catch (_) { toast(button.dataset.copy); }
     });
+    // 博客代码块加复制按钮（文档代码块自带）。
+    const zh = (document.documentElement.lang || '').startsWith('zh');
+    document.querySelectorAll('.prose pre.astro-code').forEach((pre) => {
+      const wrap = document.createElement('div'); wrap.className = 'code-wrap';
+      pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'code-copy'; btn.textContent = zh ? '复制' : 'Copy';
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(pre.innerText); toast(zh ? '已复制' : 'Copied'); } catch (_) { toast(zh ? '复制失败' : 'Copy failed'); }
+      });
+      wrap.appendChild(btn);
+    });
   }
 
   // 正文图片：点击放大，大图可再点看原尺寸，Esc 或点背景关闭。

@@ -232,7 +232,7 @@ export async function renderBody(entry,locale,processor,site) {
   let body = entry.original?source.body:withoutSourceAttribution(source);
   if(!entry.original&&!entry.docPage)body=body.replace(/^\s*# [^\n]+\n/,'');
   if(entry.type==='page' && entry.slug==='not-found')body=source.body.trim().split(/\n\s*\n/).at(-1);
-  if(entry.type==='blog')body=body.replace(/^(`{3,})C\+\+\s*$/gm,'$1plaintext');
+  if(entry.type==='blog')body=body.replace(/^(`{3,})C\+\+\s*$/gm,'$1cpp');
   if(entry.type==='blog'&&!entry.original)body=body.replace(/\n原文于 \d{4}-\d{2}-\d{2} 发表于\[[^\]]+\]\([^\n]+\)\。?\s*$/,'');
   if(entry.supplements?.length) {
     const headingRecords=JSON.parse(fs.readFileSync(path.join(here,'heading-scaffolds.json'),'utf8'))[entry.id];

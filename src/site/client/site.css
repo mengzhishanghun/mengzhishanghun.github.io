@@ -687,3 +687,12 @@ button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 .prose>h2.h-ver{padding-left:0;font-size:18px!important;margin-top:36px}
 .prose>h2.h-ver::before{display:none}
 .prose>h2.h-ver{display:inline-block;padding:3px 12px;border:1px solid rgba(94,224,216,.35);border-radius:999px;color:var(--accent);background:rgba(94,224,216,.06);font-family:ui-monospace,Consolas,monospace;letter-spacing:0}
+
+/* 代码块：统一圆角边框；文件名标题贴在代码块顶部作标签 */
+.prose pre.astro-code{border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.7}
+.prose h3.h-file,.prose h4.h-file{display:inline-block;margin:28px 0 0;padding:6px 14px;font:600 13px/1.4 ui-monospace,Consolas,monospace;color:var(--accent);background:#24292e;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+.prose .h-file+pre,.prose .h-file+.code-wrap>pre{margin-top:0;border-top-left-radius:0}
+.prose .code-wrap{position:relative}
+.prose .code-copy{position:absolute;top:8px;right:8px;padding:3px 10px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;opacity:0;transition:.15s;cursor:pointer}
+.prose .code-wrap:hover .code-copy,.prose .code-copy:focus{opacity:1}
+@media (hover:none){.prose .code-copy{opacity:1}}

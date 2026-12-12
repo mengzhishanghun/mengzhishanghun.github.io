@@ -106,6 +106,8 @@ export function enhanceProse(html){
       const light=body.length&&body.every(n=>['p','ul','ol','h3','h4'].includes(n.tagName)&&!hasTag(n,heavyTags))&&weight(textOf({childNodes:body}))<=520;
       if(light)edits.push([body[0].sourceCodeLocation.startOffset,body.at(-1).sourceCodeLocation.endOffset,`<div class="co co-${tone}">${body.map(slice).join('')}</div>`]);
     }
+    // 代码前紧跟的文件名标题（如 .h、.cpp、Foo.json）排成代码块的文件名标签。
+    if(['h3','h4'].includes(node.tagName)&&nodes[i+1]?.tagName==='pre'&&/^[\w\-./]*\.[A-Za-z]{1,5}$/.test(textOf(node).trim())){const [a,b]=openTag(node);edits.push([a,b,addClass(html.slice(a,b),'h-file')]);return;}
     if(node.tagName==='blockquote'){
       const text=textOf(node).trim(),tone=/^(注意|警告|重要|Warning|Caution)/i.test(text)?'warn':/^(提示|说明|Tip|Note)/i.test(text)?'ok':'';
       if(tone){const [a,b]=openTag(node);edits.push([a,b,addClass(html.slice(a,b),'q-'+tone)]);}
