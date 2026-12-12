@@ -77,13 +77,12 @@ function engagementBlock(ctx,data){
 function tocLinks(headings,depths=[2,3]){
   return headings.filter(h=>depths.includes(h.depth)).map(h=>`<a href="#${encodeURIComponent(h.slug)}" class="l${h.depth}">${esc(h.text)}</a>`).join('');
 }
-// 详情右栏：大纲 + 功能区（返回/分享/点赞/联系/赞赏），整体在视口内垂直居中跟随
+// 详情右栏：大纲 + 功能区（返回/分享/点赞），整体在视口内垂直居中跟随
 export function sidebar(ctx,{headings,back}){
   const t=ui[ctx.locale];
   const toc=headings.some(h=>[2,3].includes(h.depth))?`<div class="toc" role="navigation" aria-label="${esc(t.toc)}" data-toc><div class="toc-t">${esc(t.toc)}</div><div class="toc-l">${tocLinks(headings)}</div></div>`:'';
   const policy=back.policy?` data-return-policy="${esc(json(back.policy))}"`:'';
-  const link=(id,label,name)=>`<a class="d-ic" href="${route(ctx,id)}" aria-label="${esc(label)}" title="${esc(label)}">${svg(name)}</a>`;
-  return `<aside class="side"><div class="side-in"><div class="t-act"><a class="d-ic back article-back" href="${esc(back.href)}"${policy} title="${esc(t.back)}">${icon.back}<span>${esc(t.back)}</span></a>${ctx.engagement?engagementBlock(ctx,ctx.engagement):''}<i class="t-sep" aria-hidden="true"></i>${link('page:contact',t.contact,'chat')}${link('page:support',t.support,'gift')}</div>${toc}</div></aside>`;
+  return `<aside class="side"><div class="side-in"><div class="t-act"><a class="d-ic back article-back" href="${esc(back.href)}"${policy} title="${esc(t.back)}">${icon.back}<span>${esc(t.back)}</span></a>${ctx.engagement?engagementBlock(ctx,ctx.engagement):''}</div>${toc}</div></aside>`;
 }
 
 function workCover(data){return data.websiteCoverUrl||'';}
