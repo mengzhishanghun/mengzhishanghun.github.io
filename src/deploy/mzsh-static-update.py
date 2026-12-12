@@ -763,6 +763,21 @@ def validate_caddy():
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
     return hashlib.sha256(data).hexdigest()
 
+def prune_releases(active):
+    # Keep only the live release; old versions are not kept for rollback.
+    removed = 0
+    if not ROOT.is_absolute() or ROOT.is_symlink() or ROOT.resolve() != ROOT or active.parent != ROOT:
+        return removed
+    for child in ROOT.iterdir():
+        if child.name.startswith('.') or child == active or child.is_symlink() or not child.is_dir():
+            continue
+        try:
+            shutil.rmtree(child)
+            removed += 1
+        except OSError as error:
+            say('prune failed', child.name, error)
+    return removed
+
 def health(expected_home_sha):
     p = subprocess.run(['curl', '--fail', '--silent', '--show-error', '--max-time', '15',
                         '--resolve', 'mzsh.me:443:127.0.0.1', 'https://mzsh.me/index.html'],
@@ -882,6 +897,11 @@ def update(control):
         state_write({'last_sha': static_sha, 'failed_sha': None, 'failures': 0})
         say('deployed', static_sha, 'files', deployed_count,
             'historical_assets', added, 'previous', old_target)
+        try:
+            if POINTER.is_symlink() and POINTER.resolve() == release:
+                say('pruned old releases', prune_releases(release))
+        except Exception as error:
+            say('prune skipped', error)
     except Exception:
         try:
             # Only discard our own never-activated directory. A switched release is
