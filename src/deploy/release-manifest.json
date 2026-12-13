@@ -9,6 +9,13 @@
       "target": "both"
     },
     {
+      "path": "404.html",
+      "size": 914,
+      "gitBlob": "8838c9706f28097b62faba26e31b01aa19b999eb",
+      "sha256": "b565af4e51f01f1fe1f7b25ad744ab7e80cd60265bd42660839ee806655d07f6",
+      "target": "both"
+    },
+    {
       "path": "_astro/Base.2d1c2dc5.css",
       "size": 71091,
       "gitBlob": "bc21ae9e428047d44a8306fcd8d75c2cd7af4cc0",
@@ -1144,9 +1151,9 @@
     },
     {
       "path": "assets/site-ui/language-switch.js",
-      "size": 8886,
-      "gitBlob": "3b4d2338bcd50ca69c6f3dfcc59f16cd22f42b4f",
-      "sha256": "9cc3e16dd37c8e494740e2fef5dedefe6e683643499146bc63eb687372d5c72f",
+      "size": 10828,
+      "gitBlob": "f3cc689c6e5600597e4361f856c15c5590c6bba4",
+      "sha256": "512c86c010e9dddf09fdad597a9126bcc938d12e733eb1c3758bfecf400fea74",
       "target": "both"
     },
     {
@@ -9550,6 +9557,13 @@
       "target": "both"
     },
     {
+      "path": "r/index.html",
+      "size": 797,
+      "gitBlob": "2db452a31d12e9af7a24969364ccc4eff4b22bf0",
+      "sha256": "b9fc49c14bd105fa549215f60b2f0bce9ddab47c2d20fcbcf2f7eb90fc52cafe",
+      "target": "both"
+    },
+    {
       "path": "robots.txt",
       "size": 60,
       "gitBlob": "b933fb78b402f715184785addb096e2a8ec7e1fa",
@@ -9771,6 +9785,13 @@
       "size": 1489,
       "gitBlob": "ded30fa31b201e55652ea1b0b9bc0ca2e8f6c63f",
       "sha256": "522271a6e1d6966086d1c83fcdc68cac58b2feff8eeeb46d5e563e87c4ee5281",
+      "target": "both"
+    },
+    {
+      "path": "x/index.html",
+      "size": 806,
+      "gitBlob": "6afbd8b84624acf0223e037f186eea3a541d4c82",
+      "sha256": "535b29c191d3647d197e905517da2bc76204b202b83eead489fb8e7bccb391af",
       "target": "both"
     },
     {
