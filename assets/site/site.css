@@ -343,7 +343,7 @@ h2{font-size:26px!important}
 .d-hero{position:relative;overflow:hidden;padding:56px 0 48px;border-bottom:1px solid var(--line)}
 .d-hero::before{content:"";position:absolute;left:-10%;top:-60%;width:70%;height:160%;background:radial-gradient(closest-side,rgba(94,224,216,.10),transparent 75%);pointer-events:none}
 .d-hero .wrap{position:relative}
-.narrow{max-width:960px!important}
+.narrow>*{max-width:960px}
 .crumb{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;margin-bottom:22px}
 .crumb a{color:#c9cbd3;cursor:pointer}.crumb a:hover{color:var(--accent)}.crumb i{font-style:normal;opacity:.5}
 .d-hero h1{font-size:48px;white-space:normal}
