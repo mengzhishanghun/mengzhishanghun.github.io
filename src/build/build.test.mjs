@@ -218,6 +218,23 @@ test('explicit alias runtime redirects with query and mapped hash once despite o
   assert.deepEqual(navigations,['https://example.com/en/works/tool/?a=1#use-cases']);
   window.location={...window.location,href:navigations[0],pathname:'/en/works/tool/'};window.SiteLanguage.init();assert.equal(navigations.length,1);
 });
+test('404 runtime turns platform short links into language routes with source and sends other paths to not-found',()=>{
+  const data={languages:[{code:'zh',browserTags:['zh','zh-*']},{code:'en',browserTags:['en','en-*']}],fallback:'en',urls:{zh:'/zh/docs/404.html',en:'/en/docs/404.html'},notFound:{shortLinks:{f:'https://fab.com/'}}};
+  const run=(href,{language='zh-CN',referrer=''}={})=>{
+    const navigations=[],session=new Map(),url=new URL(href);
+    const window={location:{href,pathname:url.pathname,replace:value=>navigations.push(value)},localStorage:{getItem:()=>null},sessionStorage:{setItem:(k,v)=>session.set(k,v)}};
+    const document={readyState:'complete',referrer,querySelector:()=>({textContent:JSON.stringify(data)}),querySelectorAll:()=>[],addEventListener:()=>{}};
+    vm.runInNewContext(fs.readFileSync(new URL('../shared/i18n/client/language-switch.js',import.meta.url),'utf8'),{window,document,navigator:{language},URL});
+    return {navigations,source:session.get('mzsh-source')};
+  };
+  assert.deepEqual(run('https://mzsh.me/f/works/tool/docs/connect/?a=1#top'),{navigations:['https://mzsh.me/zh/works/tool/docs/connect/?a=1#top'],source:'https://fab.com/'});
+  assert.deepEqual(run('https://mzsh.me/f/works/tool/',{language:'en-US',referrer:'https://www.fab.com/listings/abc?x=1'}),{navigations:['https://mzsh.me/en/works/tool/'],source:'https://www.fab.com/listings/abc'});
+  assert.deepEqual(run('https://mzsh.me/f/zh/works/tool/',{language:'en-US'}).navigations,['https://mzsh.me/zh/works/tool/']);
+  assert.deepEqual(run('https://mzsh.me/f//evil.example/x').navigations,['https://mzsh.me/zh//evil.example/x']);
+  assert.deepEqual(run('https://mzsh.me/nope/'),{navigations:['https://mzsh.me/zh/docs/404.html'],source:undefined});
+  assert.deepEqual(run('https://mzsh.me/en/missing/').navigations,['https://mzsh.me/en/docs/404.html']);
+  assert.deepEqual(run('https://mzsh.me/q/works/').navigations,['https://mzsh.me/zh/docs/404.html']);
+});
 for(const [name,anchorOverrides,expected]of [['disabled locale',{xx:{old:'chapter'}},/旧链锚点/],['non-object map',{en:[]},/旧链锚点/],['empty old ID',{en:{'':'chapter'}},/旧链锚点/],['missing target ID',{en:{old:'missing'}},/旧链锚点/]])test(`alias override rejects ${name} before publication`,async t=>{
   const {x}=threeLanguages(t);x.manifest.redirects=[{route:'/old/',id:'page:home',anchorOverrides}];await assert.rejects(()=>buildSite({...x,indexSearch:false}),expected);assert.deepEqual(fs.readdirSync(x.output),['sentinel']);
 });

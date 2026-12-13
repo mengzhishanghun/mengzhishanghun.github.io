@@ -1,0 +1,12 @@
+[Unit]
+Description=Check mzsh.me static release daily at 06:00 Asia/Shanghai
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=0
+AccuracySec=1min
+Unit=mzsh-static-update.service
+
+[Install]
+WantedBy=timers.target

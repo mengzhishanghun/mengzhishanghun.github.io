@@ -135,9 +135,46 @@
     }
   }
 
+  // 全站 404：/字母/原路径 是平台短链接，按语言跳到原路径并把来源交给统计；其余地址转到“页面不存在”。
+  function handleNotFound(data) {
+    const current = new URL(window.location.href);
+    const parts = current.pathname.split('/');
+    const platform = data.notFound.shortLinks?.[parts[1]];
+    let target = null;
+    if (typeof platform === 'string') {
+      let rest = '/' + parts.slice(2).join('/');
+      const explicit = currentLocale(rest, data);
+      if (!explicit) rest = '/' + preferredLocale(data) + rest;
+      let source = platform;
+      try {
+        const referrer = new URL(document.referrer);
+        if (/^https?:$/.test(referrer.protocol) && referrer.origin !== current.origin) source = referrer.origin + referrer.pathname;
+      } catch (_) { /* 没有来源网址就记平台。 */ }
+      try {
+        const candidate = new URL(rest, current);
+        if (candidate.origin === current.origin) {
+          candidate.search = current.search;
+          candidate.hash = current.hash;
+          target = candidate;
+          try { window.sessionStorage.setItem('mzsh-source', source); } catch (_) { /* 不阻止跳转。 */ }
+        }
+      } catch (_) { /* 非法路径按页面不存在处理。 */ }
+    }
+    if (!target) {
+      const locale = currentLocale(current.pathname, data) || preferredLocale(data);
+      const route = data.urls?.[locale];
+      if (typeof route === 'string') target = new URL(route, current);
+    }
+    if (target && target.origin === current.origin && target.pathname !== current.pathname) window.location.replace(target.href);
+  }
+
   function init() {
     const data = pageData();
     if (!data) return;
+    if (data.notFound) {
+      handleNotFound(data);
+      return;
+    }
     const explicit = currentLocale(window.location.pathname, data);
     const redirect = data.redirect || (data.root === true ? { pathname: '/', locale: null } : null);
     if (redirect && window.location.pathname === redirect.pathname) {

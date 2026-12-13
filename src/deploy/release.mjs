@@ -7,7 +7,7 @@ import {publicLanguageCodes} from '../analytics/inject.mjs';
 const manifestPath='src/deploy/release-manifest.json',provenancePath='release-provenance.json';
 const previews=new Set(['design-preview/index.html','design-preview/docs/index.html']);
 const roots=new Set(['_astro','assets','blog-search','blog','cases','contact','docs','en','licenses','media','support','works','zh']);
-const rootFiles=new Set(['.nojekyll','favicon.svg','index.html','site-router.js','sitemap.xml','robots.txt','site-languages.json','about/index.html']);
+const rootFiles=new Set(['.nojekyll','favicon.svg','index.html','404.html','site-router.js','sitemap.xml','robots.txt','site-languages.json','about/index.html']);
 // 平台短链接只放行各自的 index.html
 const shortLinksFile=new URL('../build/short-links.json',import.meta.url);
 if(fs.existsSync(shortLinksFile))for(const code of Object.keys(JSON.parse(fs.readFileSync(shortLinksFile,'utf8'))))if(/^[a-z]$/.test(code))rootFiles.add(code+'/index.html');

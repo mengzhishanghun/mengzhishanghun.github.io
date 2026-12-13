@@ -46,7 +46,7 @@ ALLOWED_SUFFIX = {'.html', '.css', '.js', '.json', '.xml', '.svg', '.png', '.jpg
 SKIP = {'.nojekyll'}
 PUBLIC_ROOTS = {'_astro', 'assets', 'blog-search', 'blog', 'cases', 'contact', 'docs',
                 'en', 'licenses', 'media', 'support', 'works', 'zh'}
-PUBLIC_ROOT_FILES = {'.nojekyll', 'favicon.svg', 'index.html', 'site-router.js',
+PUBLIC_ROOT_FILES = {'.nojekyll', 'favicon.svg', 'index.html', '404.html', 'site-router.js',
                      'sitemap.xml', 'robots.txt', 'site-languages.json', 'about/index.html'}
 # 平台短链接：单个小写字母目录只公开其 index.html
 SHORT_LINK_FILE = re.compile(r'[a-z]/index\.html')

@@ -670,11 +670,18 @@ export async function buildSite(options) {
   }
   files.set('index.html',Buffer.from(redirect({pathname:'/',config,labels:copy[primary].languageLabels})));
   // 平台短链接：/b/ 等按浏览器语言跳到首页，并把平台记为统计来源。
-  const shortLinksFile=path.join(site,'src/build/short-links.json');
+  const shortLinksFile=path.join(site,'src/build/short-links.json'),shortLinks={};
   for(const [code,domain] of Object.entries(fs.existsSync(shortLinksFile)?JSON.parse(fs.readFileSync(shortLinksFile,'utf8')):{})){
-    if(!/^[a-z]$/.test(code)||!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain))throw new Error('短链接配置无效: '+code);
+    if(!/^[a-z]$/.test(code)||!/^[a-z0-9-]+(\.[a-z0-9-]+)*$/.test(domain))throw new Error('短链接配置无效: '+code);
+    shortLinks[code]='https://'+domain+'/';
     if(files.has(code+'/index.html'))throw new Error('短链接与已有路径冲突: '+code);
-    files.set(code+'/index.html',Buffer.from(redirect({pathname:'/'+code+'/',config,labels:copy[primary].languageLabels,source:'https://'+domain+'/'})));
+    files.set(code+'/index.html',Buffer.from(redirect({pathname:'/'+code+'/',config,labels:copy[primary].languageLabels,source:shortLinks[code]})));
+  }
+  // 全站 404：/字母/原路径 的短链接按语言跳到原路径并记来源，其余地址转到对应语言的“页面不存在”。
+  {
+    const locale=config.languages.find(l=>l.code===primary),urls=Object.fromEntries(config.languages.map(l=>[l.code,'/'+l.code+'/docs/404.html']));
+    const runtime={...publicLanguages(config),urls,anchors:{},labels:copy[primary].languageLabels,notFound:{shortLinks}};
+    files.set('404.html',Buffer.from('<!DOCTYPE html><html lang="'+locale.htmlLang+'"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>404</title></head><body><a href="'+urls[primary]+'">404</a><script type="application/json" data-site-language>'+safeJSON(runtime)+'</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>'));
   }
   files.set('site-languages.json',Buffer.from(safeJSON(publicLanguages(config))+'\n'));
   files.set('robots.txt',Buffer.from('User-agent: *\nAllow: /\nSitemap: https://mzsh.me/sitemap.xml\n'));

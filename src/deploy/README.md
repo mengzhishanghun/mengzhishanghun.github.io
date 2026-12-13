@@ -57,3 +57,36 @@ conda run -n MZSHWebsiteDeploy python -m unittest discover -s src/deploy/tests -
 维护者先在远端仍为 S0/S0 时将 Pages 来源切到 `production-static:/` 并验证原字节，再在既有维护锁内备份、安装新版更新器并通过 S0 只读检查。之后以普通快进提交一次 atomic push 两个分支。原子推送不可用或 refs 改变就停止，不拆成两次推送。
 
 新产物的 Pages 字节通过后才调用既有发布服务。推送后保持新校验器和旧活跃目录；健康失败沿原原子指针回滚。恢复发布使用新的正常源码/产物提交，不把 Pages 改回源码 main，不恢复仅认同 SHA 的旧脚本，也不 reset 或 force push。
+
+## 服务器配置（受管源）
+
+服务器上与网站相关的配置都以本目录为准，改动先改这里，再安装到服务器：
+
+| 仓库文件 | 服务器位置 | 作用 |
+|---|---|---|
+| `caddy/mzsh.me.caddy` | `/etc/caddy/mzsh.me.caddy` | mzsh.me 网站、www 跳转、stats.mzsh.me 统计回源；找不到的地址交给全站 `404.html` |
+| `mzsh-static-update.py` | `/usr/local/libexec/mzsh-static-update.py`（root，755） | 校验并切换静态发布 |
+| `systemd/mzsh-static-update.service`、`.timer` | `/etc/systemd/system/` | 更新入口，每天 06:00 检查一次 |
+
+`/etc/caddy/Caddyfile` 只保留全局设置和与网站无关的其它站点，用 `import /etc/caddy/mzsh.me.caddy` 引入网站配置。
+
+新服务器安装：
+
+```bash
+sudo install -m 644 caddy/mzsh.me.caddy /etc/caddy/mzsh.me.caddy
+# Caddyfile 加入：import /etc/caddy/mzsh.me.caddy
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile && sudo systemctl reload caddy
+sudo install -m 755 -o root -g root mzsh-static-update.py /usr/local/libexec/mzsh-static-update.py
+sudo install -m 644 systemd/mzsh-static-update.service systemd/mzsh-static-update.timer /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now mzsh-static-update.timer
+```
+
+## 平台短链接
+
+`src/build/short-links.json` 配置“字母 → 来源”，例如 `"f": "fab.com"`。
+
+- `/f/`：跳到首页（按浏览器语言选择中文或英文），来源记为 fab.com。
+- `/f/works/mcp-blueprint/docs/connect/`：跳到对应语言的这一页；已经写明 `/f/en/...` 的保持该语言。
+- 来源网站带了来源网址时（如 Fab 商品页），记录这个网址（不含参数），否则记录平台。
+
+这些跳转由根目录 `404.html` 加 `language-switch.js` 完成，GitHub Pages 和 Caddy 都会把找不到的地址交给 `404.html`。

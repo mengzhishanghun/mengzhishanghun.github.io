@@ -1,0 +1,12 @@
+[Unit]
+Description=Verify and publish mzsh.me static GitHub release
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flock -n /run/lock/mzsh-static-update.lock /usr/bin/timeout --signal=TERM 20m /usr/bin/python3 /usr/local/libexec/mzsh-static-update.py
+TimeoutStartSec=22min
+StandardOutput=journal
+StandardError=journal
+

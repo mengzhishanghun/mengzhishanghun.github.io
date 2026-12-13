@@ -1,0 +1,52 @@
+# mzsh.me 网站与统计的 Caddy 站点配置（受管源）。服务器上安装到 /etc/caddy/mzsh.me.caddy，由 /etc/caddy/Caddyfile 用 import 引入。
+
+mzsh.me {
+	@articleEngagement path /api/engagement/*
+	reverse_proxy @articleEngagement 127.0.0.1:3010 {
+		lb_try_duration 0s
+		header_up -Cookie
+		header_up -Authorization
+		header_up -X-Forwarded-For
+		header_up -X-Real-IP
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 10s
+		}
+	}
+	root * /srv/www/mzsh-current
+	encode zstd gzip
+	file_server
+	@htmlRevalidate path_regexp ^/(?:$|.*/$|.*\.html$)
+	header @htmlRevalidate {
+		Cache-Control "no-cache, must-revalidate"
+		match status 2xx
+	}
+	@hashedAstro path_regexp ^/(?:docs/)?_astro/[^/]+\.[A-Za-z0-9_-]{8}\.(?:css|js)$
+	header @hashedAstro {
+		Cache-Control "public, max-age=31536000, immutable"
+		match status 2xx
+	}
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+	}
+	# 找不到的地址交给全站 404 页：处理 /字母/原路径 的平台短链接，其余转到“页面不存在”。
+	handle_errors {
+		@notFound expression {err.status_code} == 404
+		handle @notFound {
+			rewrite * /404.html
+			file_server
+		}
+	}
+}
+
+www.mzsh.me {
+	redir https://mzsh.me{uri} permanent
+}
+
+stats.mzsh.me {
+    reverse_proxy 127.0.0.1:3000 {
+        header_up X-Real-IP {remote_host}
+    }
+}
