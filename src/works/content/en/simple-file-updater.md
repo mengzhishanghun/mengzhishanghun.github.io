@@ -19,9 +19,9 @@ links:
     href: https://github.com/MZSH-Tools/SimpleFileUpdater
 lang: en
 translationKey: simple-file-updater
-sourceHash: 11332be099317f4e7a050b32a6fc5b78b432ba2b283f094f93072b98a857d250
+sourceHash: 8b3c114e86c98bac0e615e6518d82c70ae339f216ba6dd5c138b1482e7521d97
 translationStatus: translated
-generatedBodyHash: 38911eeaa79319f231e84496a0b075c1d67ed8b4c22283bf1000a2465edbd0d3
+generatedBodyHash: a3aaa90f0ef6a71739e5fa504532e28e25227db8159e6aa68b94dbe74f772146
 workInfo:
   channels:
     - kind: open-source
@@ -77,8 +77,4 @@ See the [usage guide](/en/works/simple-file-updater/docs/update-files/) for step
 
 ## License
 
-The project includes the following license:
-
-```
-(The following content is read automatically from LICENSE. Please refer to the LICENSE file in the project root.)
-```
+This project is licensed under the MIT License. See the LICENSE file in the repository root.
