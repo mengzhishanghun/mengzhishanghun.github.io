@@ -111,7 +111,7 @@ export function createTaxonomy({site,vault,config,manifest,parseSource,previous}
   }
   for(const source of pending)if(!mapped.delete(source))throw Error('待发布来源未在分类扫描中登记');
   for(const source of hiddenSources)if(!mapped.delete(source))throw Error('隐藏转载来源未在博客扫描中登记');
-  const seen=new Set(),workRoots=new Set();
+  const seen=new Set(),workRoots=new Set(),sourceFiles=new Map();
   for(const record of config.records){
     const chapter=chapters.get(record.source);
     if(chapter){
@@ -129,7 +129,7 @@ export function createTaxonomy({site,vault,config,manifest,parseSource,previous}
     if(record.kind!=='supplement'){
       if(!entity||entity.type!==type||entity.slug!==record.slug||source.data.slug!==record.slug||seen.has(record.id))throw Error('分类主实体身份不符或重复');
       if(source.data.translationKey!==undefined&&source.data.translationKey!==record.translationKey)throw Error('分类翻译身份不符');
-      seen.add(record.id);category.entities.push(record.id);
+      seen.add(record.id);category.entities.push(record.id);sourceFiles.set(record.id,parts.at(-1));
       if(workReadme)workRoots.add(parts.slice(0,-1).join('/'));
     }else{
       const owner=config.records.find(r=>r.kind==='doc'&&r.supplements?.includes(record.output));
@@ -141,6 +141,8 @@ export function createTaxonomy({site,vault,config,manifest,parseSource,previous}
       if(data.categoryId){section.legacyQueries[data.categoryId]||={name:data.categoryName||data.categoryId,entities:[]};section.legacyQueries[data.categoryId].entities.push(record.id);}
     }
   }
+  // 博客顺序跟 ob 一致：先按分类编号，分类内按文件名（编号）排。
+  if(sections.blog){const file=id=>sourceFiles.get(id)||'';for(const c of sections.blog.categories)c.entities.sort((x,y)=>file(x)<file(y)?-1:file(x)>file(y)?1:0);sections.blog.entityOrder=sections.blog.categories.flatMap(c=>c.entities);}
   for(const source of mapped){
     const parts=source.split('/');
     if(!workRoots.has(parts.slice(0,4).join('/')))continue;
