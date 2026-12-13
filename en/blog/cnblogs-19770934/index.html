@@ -112,21 +112,21 @@
 <h3 id="2-use-cases">2. Use Cases</h3>
 <h4 id="scenario-1-udptcp-network-communication">Scenario 1: UDP/TCP Network Communication</h4>
 <p>When sending data with SimpleUDP or SimpleTCPClient, you need to encode structured data as a byte array:</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>1. 定义一个结构体（如 FPlayerState：位置、血量、状态）</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>1. 定义一个结构体（如 FPlayerState：位置、血量、状态）</span></span>
 <span class="line"><span>2. 使用 StructToBytes 将结构体转为 TArray&lt;uint8&gt;</span></span>
 <span class="line"><span>3. 通过 UDP/TCP 发送字节数组</span></span>
 <span class="line"><span>4. 接收端使用 BytesToStruct 还原为结构体</span></span>
 <span class="line"><span></span></span></code></pre>
 <h4 id="scenario-2-exchanging-data-with-python-programs">Scenario 2: Exchanging Data with Python Programs</h4>
 <p>Use JSON for cross-language data exchange:</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>1. UE 端：StructToJsonString 将游戏数据转为 JSON 字符串</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>1. UE 端：StructToJsonString 将游戏数据转为 JSON 字符串</span></span>
 <span class="line"><span>2. 通过 TCP/WebSocket 发送给 Python 程序</span></span>
 <span class="line"><span>3. Python 端：json.loads() 直接解析</span></span>
 <span class="line"><span>4. 反向同理：Python json.dumps() → UE JsonStringToStruct</span></span>
 <span class="line"><span></span></span></code></pre>
 <h4 id="scenario-3-data-persistence">Scenario 3: Data Persistence</h4>
 <p>Serialize game saves into binary files:</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>1. 将存档结构体通过 StructToBytes 转为字节数组</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>1. 将存档结构体通过 StructToBytes 转为字节数组</span></span>
 <span class="line"><span>2. 使用 FFileHelper::SaveArrayToFile 写入磁盘</span></span>
 <span class="line"><span>3. 读取时 FFileHelper::LoadFileToArray 加载字节数组</span></span>
 <span class="line"><span>4. BytesToStruct 还原为存档结构体</span></span>

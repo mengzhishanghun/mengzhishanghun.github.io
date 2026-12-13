@@ -127,16 +127,16 @@
 <h3 id="4-use-cases">4. Use Cases</h3>
 <h4 id="scenario-1-exclude-debug-configuration">Scenario 1: Exclude Debug Configuration</h4>
 <p>The project has a <code>DefaultDebug.ini</code> file storing debug parameters that are not needed in production:</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>DefaultDebug.ini → Disallowed</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>DefaultDebug.ini → Disallowed</span></span>
 <span class="line"><span></span></span></code></pre>
 <h4 id="scenario-2-deploy-to-multiple-environments">Scenario 2: Deploy to Multiple Environments</h4>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>1. 将测试环境配置标记为 Disallowed</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>1. 将测试环境配置标记为 Disallowed</span></span>
 <span class="line"><span>2. 打包得到干净的基础版本</span></span>
 <span class="line"><span>3. 用 Copy 功能将排除的配置复制到测试环境部署目录</span></span>
 <span class="line"><span>4. 生产环境使用打包后的默认配置</span></span>
 <span class="line"><span></span></span></code></pre>
 <h4 id="scenario-3-protect-sensitive-configuration">Scenario 3: Protect Sensitive Configuration</h4>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>DefaultEncryption.ini → Disallowed  // 密钥配置不随包发布</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>DefaultEncryption.ini → Disallowed  // 密钥配置不随包发布</span></span>
 <span class="line"><span>DefaultServer.ini → Disallowed      // 服务器配置通过运维单独部署</span></span>
 <span class="line"><span></span></span></code></pre>
 <hr>

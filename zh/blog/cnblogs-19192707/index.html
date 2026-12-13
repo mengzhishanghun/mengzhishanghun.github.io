@@ -2,13 +2,13 @@
 <p>本文介绍如何在C++中建立简单可用的MVVM对象，以下操作在UE5.5中测试</p>
 <h2 id="插件模块声明">插件模块声明</h2>
 <p>要想在C++中使用MVVM，需要先声明使用插件</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>"Plugins": [  </span></span>
-<span class="line"><span>    {  </span></span>
-<span class="line"><span>       "Name": "ModelViewViewModel",  </span></span>
-<span class="line"><span>       "Enabled": true  </span></span>
-<span class="line"><span>    }  </span></span>
-<span class="line"><span>]</span></span>
-</code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#9ECBFF">"Plugins"</span><span style="color:#E1E4E8">: [  </span></span>
+<span class="line"><span style="color:#E1E4E8">    {  </span></span>
+<span class="line"><span style="color:#79B8FF">       "Name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"ModelViewViewModel"</span><span style="color:#E1E4E8">,  </span></span>
+<span class="line"><span style="color:#79B8FF">       "Enabled"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#E1E4E8">    }  </span></span>
+<span class="line"><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span></code></pre>
 <p>随后在build.cs中声明，使用模块<strong>ModelViewViewModel</strong></p>
 <h2 id="类定义">类定义</h2>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#B392F0">UCLASS</span><span style="color:#E1E4E8">(BlueprintType)</span></span>
@@ -28,49 +28,48 @@
 <span class="line"></span></code></pre>
 <h3 id="private属性">private属性</h3>
 <p>private中定义的属性注意需要添加<strong>meta=(AllowPrivateAccess=“true”)</strong></p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>private:</span></span>
-<span class="line"><span>	/** 运营商名称 */</span></span>
-<span class="line"><span>	UPROPERTY(BlueprintReadWrite, FieldNotify, Setter, Getter, meta=(AllowPrivateAccess="true"))</span></span>
-<span class="line"><span>	FText CarrierName;</span></span>
-</code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">private:</span></span>
+<span class="line"><span style="color:#6A737D">	/** 运营商名称 */</span></span>
+<span class="line"><span style="color:#B392F0">	UPROPERTY</span><span style="color:#E1E4E8">(BlueprintReadWrite, FieldNotify, Setter, Getter, meta</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">(AllowPrivateAccess</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"true"</span><span style="color:#E1E4E8">))</span></span>
+<span class="line"><span style="color:#E1E4E8">	FText CarrierName;</span></span>
+<span class="line"></span></code></pre>
 <h3 id="getter函数实现">Getter函数实现</h3>
 <p>Getter函数是Get+属性名的形式，或者可以通过<strong>Getter=函数名</strong>来自定义函数，注意不需要<strong>UFUNCTION</strong>标记</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>public:  </span></span>
-<span class="line"><span>    /** 获取当前时间文本（格式：HH:MM） */   </span></span>
-<span class="line"><span>    FText GetCurrentTime() const { return CurrentTime; }  </span></span>
-<span class="line"><span>  </span></span>
-<span class="line"><span>    /** 获取运营商名称 */    </span></span>
-<span class="line"><span>    FText GetCarrierName() const { return CarrierName; }  </span></span>
-<span class="line"><span>  </span></span>
-</code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">public:</span><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">    /** 获取当前时间文本（格式：</span><span style="color:#F97583">HH:</span><span style="color:#6A737D">MM） */</span><span style="color:#E1E4E8">   </span></span>
+<span class="line"><span style="color:#B392F0">    FText</span><span style="color:#B392F0"> GetCurrentTime</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">const</span><span style="color:#E1E4E8"> { </span><span style="color:#F97583">return</span><span style="color:#E1E4E8"> CurrentTime; }  </span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">    /** 获取运营商名称 */</span><span style="color:#E1E4E8">    </span></span>
+<span class="line"><span style="color:#B392F0">    FText</span><span style="color:#B392F0"> GetCarrierName</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">const</span><span style="color:#E1E4E8"> { </span><span style="color:#F97583">return</span><span style="color:#E1E4E8"> CarrierName; }  </span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"></span></code></pre>
 <h3 id="setter-函数实现">Setter 函数实现</h3>
 <p>Setter函数是Set+属性名的形式，或者可以通过<strong>Setter=函数名</strong>来自定义函数，注意不需要<strong>UFUNCTION</strong>标记</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code>
-<span class="line"><span>public:</span></span>
-<span class="line"><span>	/** 设置当前时间 */</span></span>
-<span class="line"><span>	void SetCurrentTime(const FText&amp; NewTime);</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>	/** 设置运营商名称 */</span></span>
-<span class="line"><span>	void SetCarrierName(const FText&amp; NewName);</span></span>
-<span class="line"><span></span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">public:</span></span>
+<span class="line"><span style="color:#6A737D">	/** 设置当前时间 */</span></span>
+<span class="line"><span style="color:#F97583">	void</span><span style="color:#B392F0"> SetCurrentTime</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">const</span><span style="color:#B392F0"> FText</span><span style="color:#F97583">&amp;</span><span style="color:#FFAB70"> NewTime</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	/** 设置运营商名称 */</span></span>
+<span class="line"><span style="color:#F97583">	void</span><span style="color:#B392F0"> SetCarrierName</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">const</span><span style="color:#B392F0"> FText</span><span style="color:#F97583">&amp;</span><span style="color:#FFAB70"> NewName</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span></code></pre>
 <p>与Get不同的是,set实现需要手动触发通知宏</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>void UPhoneHomeViewModel::SetCurrentTime(const FText&amp; NewTime)</span></span>
-<span class="line"><span>{</span></span>
-<span class="line"><span>	if (UE_MVVM_SET_PROPERTY_VALUE(CurrentTime, NewTime))</span></span>
-<span class="line"><span>	{</span></span>
-<span class="line"><span>		UE_LOG(LogTemp, Log, TEXT("[PhoneHomeViewModel] 时间已更新: %s"), *NewTime.ToString());</span></span>
-<span class="line"><span>	}</span></span>
-<span class="line"><span>}</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>void UPhoneHomeViewModel::SetCarrierName(const FText&amp; NewName)</span></span>
-<span class="line"><span>{</span></span>
-<span class="line"><span>	if (UE_MVVM_SET_PROPERTY_VALUE(CarrierName, NewName))</span></span>
-<span class="line"><span>	{</span></span>
-<span class="line"><span>		UE_LOG(LogTemp, Log, TEXT("[PhoneHomeViewModel] 运营商已更新: %s"), *NewName.ToString());</span></span>
-<span class="line"><span>	}</span></span>
-<span class="line"><span>}</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span></span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> UPhoneHomeViewModel</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">SetCurrentTime</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">const</span><span style="color:#B392F0"> FText</span><span style="color:#F97583">&amp;</span><span style="color:#FFAB70"> NewTime</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#F97583">	if</span><span style="color:#E1E4E8"> (</span><span style="color:#B392F0">UE_MVVM_SET_PROPERTY_VALUE</span><span style="color:#E1E4E8">(CurrentTime, NewTime))</span></span>
+<span class="line"><span style="color:#E1E4E8">	{</span></span>
+<span class="line"><span style="color:#B392F0">		UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Log, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"[PhoneHomeViewModel] 时间已更新: </span><span style="color:#79B8FF">%s</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">), </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">NewTime.</span><span style="color:#B392F0">ToString</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#E1E4E8">	}</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> UPhoneHomeViewModel</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">SetCarrierName</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">const</span><span style="color:#B392F0"> FText</span><span style="color:#F97583">&amp;</span><span style="color:#FFAB70"> NewName</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#F97583">	if</span><span style="color:#E1E4E8"> (</span><span style="color:#B392F0">UE_MVVM_SET_PROPERTY_VALUE</span><span style="color:#E1E4E8">(CarrierName, NewName))</span></span>
+<span class="line"><span style="color:#E1E4E8">	{</span></span>
+<span class="line"><span style="color:#B392F0">		UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Log, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"[PhoneHomeViewModel] 运营商已更新: </span><span style="color:#79B8FF">%s</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">), </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">NewName.</span><span style="color:#B392F0">ToString</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#E1E4E8">	}</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
 <h2 id="蓝图绑定">蓝图绑定</h2>
 <h3 id="设置模型">设置模型</h3>
 <p><a class="media-image-trigger" data-astro-reload data-media-image data-media-src="/media/imported/blog/73432fc5b3f98189213c.png" data-media-alt="插件模块声明" aria-label="放大查看图片：插件模块声明" href="/media/imported/blog/73432fc5b3f98189213c.png" data-media-width="3840" data-media-height="2111"><img src="/media/imported/blog/73432fc5b3f98189213c.png" alt=""></a></p>
@@ -80,38 +79,38 @@
 <h3 id="蓝图">蓝图</h3>
 <p><a class="media-image-trigger" data-astro-reload data-media-image data-media-src="/media/imported/blog/da95477e483bb1a970ce.png" data-media-alt="插件模块声明" aria-label="放大查看图片：插件模块声明" href="/media/imported/blog/da95477e483bb1a970ce.png" data-media-width="2133" data-media-height="939"><img src="/media/imported/blog/da95477e483bb1a970ce.png" alt=""></a></p>
 <h3 id="c">C++</h3>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>void AMyHUD::BeginPlay()</span></span>
-<span class="line"><span>{</span></span>
-<span class="line"><span>    Super::BeginPlay();</span></span>
-<span class="line"><span>    </span></span>
-<span class="line"><span>    // 1. 创建ViewModel</span></span>
-<span class="line"><span>    PhoneHomeVM = NewObject&#x3C;UPhoneHomeViewModel>(this);</span></span>
-<span class="line"><span>    </span></span>
-<span class="line"><span>    // 2. 初始化数据</span></span>
-<span class="line"><span>    PhoneHomeVM->SetCarrierName(FText::FromString("中国移动"));</span></span>
-<span class="line"><span>    PhoneHomeVM->SetBatteryLevel(85);</span></span>
-<span class="line"><span>    PhoneHomeVM->SetCurrentTime(FText::FromString("12:00"));</span></span>
-<span class="line"><span>    </span></span>
-<span class="line"><span>    // 3. 创建Widget</span></span>
-<span class="line"><span>    UUserWidget* PhoneWidget = CreateWidget&#x3C;UUserWidget>(GetWorld(), PhoneWidgetClass);</span></span>
-<span class="line"><span>    </span></span>
-<span class="line"><span>    // 4. 设置ViewModel（关键）</span></span>
-<span class="line"><span>    if (PhoneWidget)</span></span>
-<span class="line"><span>    {</span></span>
-<span class="line"><span>        UMVVMSubsystem* MVVMSubsystem = GEngine->GetEngineSubsystem&#x3C;UMVVMSubsystem>();</span></span>
-<span class="line"><span>        if (MVVMSubsystem)</span></span>
-<span class="line"><span>        {</span></span>
-<span class="line"><span>            // 方法A：通过View获取并设置</span></span>
-<span class="line"><span>            if (UMVVMView* View = MVVMSubsystem->GetViewFromUserWidget(PhoneWidget))</span></span>
-<span class="line"><span>            {</span></span>
-<span class="line"><span>                View->SetViewModel(FName("PhoneHomeViewModel"), PhoneHomeVM);</span></span>
-<span class="line"><span>            }</span></span>
-<span class="line"><span>        }</span></span>
-<span class="line"><span>        </span></span>
-<span class="line"><span>        PhoneWidget->AddToViewport();</span></span>
-<span class="line"><span>    }</span></span>
-<span class="line"><span>}</span></span>
-</code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> AMyHUD</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">BeginPlay</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#B392F0">    Super</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">BeginPlay</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">    </span></span>
+<span class="line"><span style="color:#6A737D">    // 1. 创建ViewModel</span></span>
+<span class="line"><span style="color:#E1E4E8">    PhoneHomeVM </span><span style="color:#F97583">=</span><span style="color:#B392F0"> NewObject</span><span style="color:#E1E4E8">&lt;</span><span style="color:#B392F0">UPhoneHomeViewModel</span><span style="color:#E1E4E8">&gt;(</span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">    </span></span>
+<span class="line"><span style="color:#6A737D">    // 2. 初始化数据</span></span>
+<span class="line"><span style="color:#E1E4E8">    PhoneHomeVM-&gt;</span><span style="color:#B392F0">SetCarrierName</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FText</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">FromString</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"中国移动"</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#E1E4E8">    PhoneHomeVM-&gt;</span><span style="color:#B392F0">SetBatteryLevel</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">85</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">    PhoneHomeVM-&gt;</span><span style="color:#B392F0">SetCurrentTime</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FText</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">FromString</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"12:00"</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#E1E4E8">    </span></span>
+<span class="line"><span style="color:#6A737D">    // 3. 创建Widget</span></span>
+<span class="line"><span style="color:#B392F0">    UUserWidget</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> PhoneWidget </span><span style="color:#F97583">=</span><span style="color:#B392F0"> CreateWidget</span><span style="color:#E1E4E8">&lt;</span><span style="color:#B392F0">UUserWidget</span><span style="color:#E1E4E8">&gt;(</span><span style="color:#B392F0">GetWorld</span><span style="color:#E1E4E8">(), PhoneWidgetClass);</span></span>
+<span class="line"><span style="color:#E1E4E8">    </span></span>
+<span class="line"><span style="color:#6A737D">    // 4. 设置ViewModel（关键）</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (PhoneWidget)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#B392F0">        UMVVMSubsystem</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> MVVMSubsystem </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> GEngine-&gt;GetEngineSubsystem</span><span style="color:#F97583">&lt;</span><span style="color:#E1E4E8">UMVVMSubsystem</span><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#E1E4E8"> (MVVMSubsystem)</span></span>
+<span class="line"><span style="color:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#6A737D">            // 方法A：通过View获取并设置</span></span>
+<span class="line"><span style="color:#F97583">            if</span><span style="color:#E1E4E8"> (UMVVMView</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> View </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> MVVMSubsystem-&gt;</span><span style="color:#B392F0">GetViewFromUserWidget</span><span style="color:#E1E4E8">(PhoneWidget))</span></span>
+<span class="line"><span style="color:#E1E4E8">            {</span></span>
+<span class="line"><span style="color:#E1E4E8">                View-&gt;</span><span style="color:#B392F0">SetViewModel</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FName</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"PhoneHomeViewModel"</span><span style="color:#E1E4E8">), PhoneHomeVM);</span></span>
+<span class="line"><span style="color:#E1E4E8">            }</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#E1E4E8">        </span></span>
+<span class="line"><span style="color:#E1E4E8">        PhoneWidget-&gt;</span><span style="color:#B392F0">AddToViewport</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
 <h2 id="效果展示">效果展示</h2>
 <p><a class="media-image-trigger" data-astro-reload data-media-image data-media-src="/media/imported/blog/347a49e227ba5361722c.png" data-media-alt="插件模块声明" aria-label="放大查看图片：插件模块声明" href="/media/imported/blog/347a49e227ba5361722c.png" data-media-width="3840" data-media-height="2111"><img src="/media/imported/blog/347a49e227ba5361722c.png" alt=""></a></p>
 <h2 id="参考文档">参考文档</h2>
