@@ -10,7 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const script = path.join(here, 'client/analytics.js');
 const id = '123e4567-e89b-42d3-a456-426614174000';
 const defaults = { screen: '1440x900', language: 'zh-CN', hostname: 'mzsh.me', url: '/ignored', referrer: 'ignored' };
-const humanEvents = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'];
+const humanEvents = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
 
 test('public language metadata admits configured future routes without exposing source directories',()=>{
   const config={version:1,primary:'zh',fallback:'en',languages:['zh','en','fr'].map(code=>({code,label:code,htmlLang:code,searchLanguage:code,browserTags:[code]}))};
@@ -27,6 +27,7 @@ function browser(url = 'https://mzsh.me/a/?q=1#top', options = {}) {
   const scripts = [];
   const calls = [];
   const location = new URL(url);
+  const storage = options.storage ?? new Map();
   const document = {
     title: 'A', referrer: options.referrer ?? 'https://search.example/results?q=private',
     currentScript: { dataset: { websiteId: options.websiteId ?? id } },
@@ -45,6 +46,7 @@ function browser(url = 'https://mzsh.me/a/?q=1#top', options = {}) {
   };
   const window = {
     location, document, umami: options.umami, URL,
+    localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, String(v)), removeItem: k => storage.delete(k) },
     navigator: { webdriver: options.webdriver ?? false },
     addEventListener(type, fn) { windowListeners.set(type, fn); },
     removeEventListener(type, fn) { if (windowListeners.get(type) === fn) windowListeners.delete(type); },
@@ -52,7 +54,7 @@ function browser(url = 'https://mzsh.me/a/?q=1#top', options = {}) {
   vm.runInNewContext(fs.readFileSync(script, 'utf8'), { window, document, URL, Promise });
   const page = {
     calls, window, document, scripts, windowListeners,
-    interact(type = 'pointermove') { windowListeners.get(type)?.(); },
+    interact(type = 'pointermove', isTrusted = true) { windowListeners.get(type)?.({ type, isTrusted }); },
     emit(type) { listeners.get(type)?.(); },
     load() { scripts[0]?.emit('load'); },
     fail() { scripts[0]?.emit('error'); },
@@ -180,7 +182,7 @@ test('pageviews wait for the first human interaction and keep default screen and
   page.navigate('/b/', 'B');
   page.setTracker(); page.load(); await new Promise(setImmediate);
   assert.equal(page.calls.length, 0);
-  page.interact('scroll'); await new Promise(setImmediate);
+  page.interact('wheel'); await new Promise(setImmediate);
   assert.deepEqual(page.calls.map(value => value.url), ['https://mzsh.me/a/', 'https://mzsh.me/b/']);
   for (const value of page.calls) {
     assert.equal(value.screen, defaults.screen);
@@ -202,6 +204,30 @@ test('every listed interaction counts as human and none fires without it', async
   for (let i = 0; i < 5; i++) idle.navigate(`/p${i}/`, `P${i}`);
   await new Promise(setImmediate);
   assert.equal(idle.calls.length, 0);
+});
+
+test('script scrolling and synthetic events do not count as human', async () => {
+  const page = browser(undefined, { human: false }); page.setTracker(); page.load();
+  page.interact('scroll');
+  for (const type of humanEvents) page.interact(type, false);
+  await new Promise(setImmediate);
+  assert.equal(page.calls.length, 0);
+  page.interact('pointerdown'); await new Promise(setImmediate);
+  assert.equal(page.calls.length, 1);
+});
+
+test('#notrack opts this browser out until #track restores it', async () => {
+  const storage = new Map();
+  const off = browser('https://mzsh.me/a/#notrack', { storage });
+  assert.equal(storage.get('umami.disabled'), '1');
+  assert.equal(off.scripts.length, 0);
+  const later = browser('https://mzsh.me/b/', { storage });
+  later.setTracker(); later.load(); await new Promise(setImmediate);
+  assert.equal(later.scripts.length, 0);
+  assert.equal(later.calls.length, 0);
+  const on = browser('https://mzsh.me/c/#track', { storage });
+  assert.equal(storage.has('umami.disabled'), false);
+  assert.equal(on.scripts.length, 1);
 });
 
 test('automated browsers neither load the tracker nor record pageviews', async () => {
