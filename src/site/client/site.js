@@ -30,13 +30,13 @@
     });
   }
 
-  // 详情页（博文/作品/案例）：右栏从标题区顶部起算，进页面时大纲就在视口中间。
-  function initSideLift() {
-    const hero = $('.d-hero'), body = hero?.nextElementSibling;
-    if (!hero?.firstElementChild || !body?.classList.contains('d-body') || !body.querySelector(':scope > .side')) return;
-    const set = () => body.style.setProperty('--hero-h', hero.offsetHeight + 'px');
-    set(); body.classList.add('lift'); hero.firstElementChild.classList.add('lift');
-    if ('ResizeObserver' in window) new ResizeObserver(set).observe(hero);
+  // 详情页右栏：起始位置与正文顶部对齐，滚动后停在视口垂直居中处（吸顶距离按右栏实际高度计算）。
+  function initSideCenter() {
+    const side = $('.d-body > .side');
+    if (!side) return;
+    const set = () => side.style.setProperty('--side-top', Math.max(72, Math.round((innerHeight + 72 - side.offsetHeight) / 2)) + 'px');
+    set(); addEventListener('resize', set);
+    if ('ResizeObserver' in window) new ResizeObserver(set).observe(side);
   }
 
   // 右侧大纲：点击平滑跳转，滚动时高亮当前章节。
@@ -253,7 +253,7 @@
     if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
   }
 
-  const start = () => { initLanguage(); initSideLift(); initToc(); initList(); initBack(); initCopy(); initViewer(); initDocSearch(); initProxy(); initQr(); initReel(); };
+  const start = () => { initLanguage(); initSideCenter(); initToc(); initList(); initBack(); initCopy(); initViewer(); initDocSearch(); initProxy(); initQr(); initReel(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();
