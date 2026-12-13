@@ -279,6 +279,7 @@ export async function renderBody(entry,locale,processor,site) {
       const record=codeScaffolds[ordinal++],lines=[];
       walk(content,n=>{if((attrs(n).class || '').split(/\s+/).includes('ec-line'))lines.push(text(n));});
       if(!record || normalized(record.code)!==normalized(lines.length?lines.join('\n'):text(content)))return;
+      if((record.markup.match(/data-language="([^"]*)"/)?.[1]||'plaintext')!==(attrs(node)['data-language']||'plaintext'))return;
       let root=node;
       if(node.parentNode?.tagName==='figure' && (attrs(node.parentNode.parentNode).class || '').split(/\s+/).includes('expressive-code'))root=node.parentNode.parentNode;
       const loc=root.sourceCodeLocation;edits.push([loc.startOffset,loc.endOffset,record.markup]);

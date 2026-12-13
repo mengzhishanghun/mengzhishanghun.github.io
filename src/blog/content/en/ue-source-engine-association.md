@@ -19,8 +19,8 @@ docIds: []
 lang: en
 translationKey: ue-source-engine-association
 publishedAt: 2026-10-13
-sourceHash: "ed22fcede0f52bd9e68cd4dc5d18e7bbe518ff29d79cd3d3b72238c8d2478ab0"
-generatedBodyHash: "95837c4a7b5df66d3871b5caab176e02666e0f6c1f808674fe06c34a021ecfa1"
+sourceHash: cd1da88cbd6a4329b5cdebe1e0ebaf5654078bacdaa807c1d85f6ea3d0674a36
+generatedBodyHash: f7c9d369064c62ba7444cbb7d849950bb857ad174d1a6c4037dbdcd9e7218d47
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/ue-source-engine-association-20261101.webp"
 coverAlt: "Source-built Unreal on Windows: a shared engine association cover"
@@ -31,7 +31,7 @@ Modifying Registry Entries for a Source-Built Unreal Engine
 
 # BAT Commands
 Create a BAT file and enter the following commands
-```
+```bat
 set str=%~dp0
 set name=%~n0
 REG ADD "HKCU\SOFTWARE\Epic Games\Unreal Engine\Builds" /v "%name%" /t REG_SZ  /f /d "%str:~0,-1%"

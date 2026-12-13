@@ -28,7 +28,7 @@ Unreal源码版注册表修改
 
 # bat指令
 创建一个bat文件，输入以下指令
-```
+```bat
 set str=%~dp0
 set name=%~n0
 REG ADD "HKCU\SOFTWARE\Epic Games\Unreal Engine\Builds" /v "%name%" /t REG_SZ  /f /d "%str:~0,-1%"

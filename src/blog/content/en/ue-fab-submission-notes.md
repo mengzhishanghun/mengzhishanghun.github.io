@@ -19,8 +19,8 @@ docIds: []
 lang: en
 translationKey: ue-fab-submission-notes
 publishedAt: 2026-10-13
-sourceHash: "6717ac7465cc0bbe8971fa90fb3063611a1c7ca442e3c938afbc749fefbba9d1"
-generatedBodyHash: "458b387abdafb4df331422ca7b108d931a0718e63ac4cbbd7172c74b47213a4b"
+sourceHash: 47cd855649bf072cf71e02bc318010258ce0b8fb8ebb6b8cc2c130d53bc57359
+generatedBodyHash: 8c29256eb2701062950066452de3cbbb1509abe45af871641933dd179d38045d
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/ue-fab-submission-notes-20261101.webp"
 coverAlt: "Fab submission notes: review the package and instructions together cover"
@@ -31,7 +31,7 @@ Notes on Submitting to Fab
 
 # Plugin Structure Template
 Through testing, I have put together a plugin structure template that works best for me.
-```
+```text
 MyPlugin/
 		Binaries/
 		Config/
@@ -49,7 +49,7 @@ MyPlugin/
 It serves both as the introduction displayed in the GitHub repository and as the plugin description. When submitting to Fab, copy it into the product description, keeping it within 1,900 characters.
 
 # Example .uplugin File
-```
+```json
 {
 	"FileVersion": 3,
 	"Version": 1,
@@ -85,14 +85,14 @@ It serves both as the introduction displayed in the GitHub repository and as the
 Usually, you need to delete folders that can be generated again, such as Binaries and Intermediate.
 ## Compilation in Blueprint-Only Projects
 The plugin must be able to compile itself in a Blueprint-only project. Otherwise, you need to include Binaries and set the following in .uplugin:```
-```
+```json
 "Installed": true
 ```
 
 ## Write Config/FilterPlugin.ini
 
 If other files need to be included, place them in a folder and specify them in Config/FilterPlugin.ini, as follows:```
-```
+```ini
 [FilterPlugin]
 
 Docs/...
@@ -106,7 +106,7 @@ Here, I put LICENSE.md (license), README.md (plugin tutorial), and CHANGLOG.md (
 ## Notes on the .uplugin File
 
 ### Restrict Platforms
-```
+```json
 "SupportedTargetPlatforms": [
 		"Win64"
 	],
@@ -114,13 +114,13 @@ Here, I put LICENSE.md (license), README.md (plugin tutorial), and CHANGLOG.md (
 This tells Fab which platforms my plugin can be packaged for. Otherwise, the submission may fail review.
 
 ### Specify Documentation
-```
+```json
 "DocsURL": "See Docs/README.md included in plugin folder.",
 ```
 If there is no online documentation, write it like this to specify documentation within the plugin. This entry is required; otherwise, the submission will fail review.
 
 ### Add FabURL
-```
+```json
 	"MarketplaceURL": "com.epicgames.launcher://ue/Fab/5a9111a1-2699-4ba9-bb00-7cb34a9f0ef7/",
 	"FabURL": "com.epicgames.launcher://ue/Fab/5a9111a1-2699-4ba9-bb00-7cb34a9f0ef7/",
 ```
