@@ -6733,6 +6733,7 @@ scriptSlots:
   category:软件环境: Environment Setup
   category:项目实践: Project Practice
   category:随笔杂谈: Notes & Essays
+  category:项目经验: Project Notes
   category:产品手册: Product Manuals
   viewport:return-previous: Back
   work-topic:editor-assets: Editor & Asset Tools
