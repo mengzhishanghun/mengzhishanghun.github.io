@@ -30,10 +30,10 @@
     });
   }
 
-  // 博文详情：右栏从标题区顶部起算，进页面时大纲就在视口中间。
+  // 详情页（博文/作品/案例）：右栏从标题区顶部起算，进页面时大纲就在视口中间。
   function initSideLift() {
     const hero = $('.d-hero'), body = hero?.nextElementSibling;
-    if (!hero?.firstElementChild?.classList.contains('narrow') || !body?.classList.contains('d-body')) return;
+    if (!hero?.firstElementChild || !body?.classList.contains('d-body') || !body.querySelector(':scope > .side')) return;
     const set = () => body.style.setProperty('--hero-h', hero.offsetHeight + 'px');
     set(); body.classList.add('lift'); hero.firstElementChild.classList.add('lift');
     if ('ResizeObserver' in window) new ResizeObserver(set).observe(hero);
