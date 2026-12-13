@@ -143,6 +143,17 @@ class PublicTreeTests(unittest.TestCase):
                         'size': len(body), 'sha': self.m.git_blob_hash(body)})
         self.assertIn('fr/article/index.html', self.tree(entries, bodies))
 
+    def test_short_link_index_is_public_but_other_files_are_not(self):
+        entries, bodies = fixture(self.m)
+        for path in ('b/index.html', 'b/extra.html', 'bb/index.html'):
+            body = b'<html>short</html>'
+            entries.append({'path': path, 'type': 'blob', 'mode': '100644',
+                            'size': len(body), 'sha': self.m.git_blob_hash(body)})
+        public = self.tree(entries, bodies)
+        self.assertIn('b/index.html', public)
+        self.assertNotIn('b/extra.html', public)
+        self.assertNotIn('bb/index.html', public)
+
     def test_invalid_registry_is_rejected(self):
         for config in [registry(('zh', 'en', '../src')), registry(('zh', 'en', 'src')),
                        registry(('zh', 'en', 'en')), {**registry(), 'privateRoot': 'content'},

@@ -48,6 +48,8 @@ PUBLIC_ROOTS = {'_astro', 'assets', 'blog-search', 'blog', 'cases', 'contact', '
                 'en', 'licenses', 'media', 'support', 'works', 'zh'}
 PUBLIC_ROOT_FILES = {'.nojekyll', 'favicon.svg', 'index.html', 'site-router.js',
                      'sitemap.xml', 'robots.txt', 'site-languages.json', 'about/index.html'}
+# 平台短链接：单个小写字母目录只公开其 index.html
+SHORT_LINK_FILE = re.compile(r'[a-z]/index\.html')
 PRIVATE_ROOTS = {'src', 'tools', 'content', 'ob', 'obsidian', 'website-next'}
 MAX_LANGUAGES = 32
 MAX_FILE_BYTES = 100_000_000
@@ -412,7 +414,8 @@ def tree_for(sha, *, history=False):
         path = item['path']
         # 私有/源码树不参与公开容量与类型门禁；可疑公开路径仍按原值拒绝。
         candidate_root = path.replace('\\', '/').lstrip('/').split('/')[0]
-        if path not in PUBLIC_ROOT_FILES and candidate_root not in roots:
+        if (path not in PUBLIC_ROOT_FILES and not SHORT_LINK_FILE.fullmatch(path)
+                and candidate_root not in roots):
             continue
         if not validate_public_item(item):
             continue
