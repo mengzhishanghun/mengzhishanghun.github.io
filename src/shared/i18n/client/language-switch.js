@@ -144,6 +144,8 @@
       const languages = enabledLanguages(data);
       const locale = explicit || (languages.some((language) => language.code === redirect.locale) ? redirect.locale : preferredLocale(data));
       const target = targetUrl(data, locale, window.location.href);
+      // 平台短链接把来源交给落地页的统计脚本。
+      if (typeof redirect.source === 'string') { try { window.sessionStorage.setItem('mzsh-source', redirect.source); } catch (_) { /* 不阻止跳转。 */ } }
       if (target && new URL(target).pathname !== window.location.pathname) window.location.replace(target);
       return;
     }

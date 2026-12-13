@@ -59,7 +59,15 @@
     if (failed) return;
     const url = cleanUrl(window.location.href);
     if (!url || url === lastUrl) return;
-    const referrer = lastUrl || cleanUrl(document.referrer);
+    // 首次上报优先用平台短链接留下的来源（只用一次）
+    let source = '';
+    if (!lastUrl) {
+      try {
+        source = cleanUrl(window.sessionStorage.getItem('mzsh-source'));
+        window.sessionStorage.removeItem('mzsh-source');
+      } catch {}
+    }
+    const referrer = lastUrl || source || cleanUrl(document.referrer);
     lastUrl = url;
     if (pending.length === maxPending) pending.shift();
     pending.push({ website, url, title: document.title, referrer });

@@ -47,6 +47,7 @@ function browser(url = 'https://mzsh.me/a/?q=1#top', options = {}) {
   const window = {
     location, document, umami: options.umami, URL,
     localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, String(v)), removeItem: k => storage.delete(k) },
+    ...(options.session ? { sessionStorage: { getItem: k => options.session.get(k) ?? null, setItem: (k, v) => options.session.set(k, String(v)), removeItem: k => options.session.delete(k) } } : {}),
     navigator: { webdriver: options.webdriver ?? false },
     addEventListener(type, fn) { windowListeners.set(type, fn); },
     removeEventListener(type, fn) { if (windowListeners.get(type) === fn) windowListeners.delete(type); },
@@ -214,6 +215,15 @@ test('script scrolling and synthetic events do not count as human', async () => 
   assert.equal(page.calls.length, 0);
   page.interact('pointerdown'); await new Promise(setImmediate);
   assert.equal(page.calls.length, 1);
+});
+
+test('short link source becomes the first referrer only once', async () => {
+  const session = new Map([['mzsh-source', 'https://bilibili.com/']]);
+  const page = browser('https://mzsh.me/zh/', { session });
+  page.setTracker(); page.load(); page.interact();
+  page.navigate('/zh/blog/', 'B'); await new Promise(setImmediate);
+  assert.deepEqual(page.calls.map(value => value.referrer), ['https://bilibili.com/', 'https://mzsh.me/zh/']);
+  assert.equal(session.has('mzsh-source'), false);
 });
 
 test('#notrack opts this browser out until #track restores it', async () => {

@@ -500,10 +500,10 @@ const shortNavigation={'作品展示':'作品','项目案例':'案例','个人�
 export function mainNavigation(html){
   return html.replace(/<nav id="main-navigation"[\s\S]*?<\/nav>/,nav=>nav.replace(/>(作品展示|项目案例|个人博客|联系合作|支持创作)</g,(_,word)=>'>'+shortNavigation[word]+'<').replace(/(<a [^>]*href="(?:\/[a-z-]+)?\/works\/"[^>]*>[^<]*<\/a>)(<a [^>]*href="(?:\/[a-z-]+)?\/cases\/"[^>]*>[^<]*<\/a>)/,'$2$1'));
 }
-function redirect({pathname,entry,explicitLocale=null,anchors={},config,labels}) {
+function redirect({pathname,entry,explicitLocale=null,anchors={},config,labels,source}) {
   const locale=config.languages.find(l=>l.code===(explicitLocale || config.primary));
   const urls=Object.fromEntries(config.languages.map(l=>[l.code,entry?localeRoute(entry,l.code):'/'+l.code+'/']));
-  const target=urls[locale.code],runtime={...publicLanguages(config),urls,anchors,labels,redirect:{pathname,locale:explicitLocale}};
+  const target=urls[locale.code],runtime={...publicLanguages(config),urls,anchors,labels,redirect:{pathname,locale:explicitLocale,...(source?{source}:{})}};
   return '<!DOCTYPE html><html lang="'+locale.htmlLang+'"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://mzsh.me'+target+'"><title>'+escapeHTML(labels.group)+'</title></head><body><a href="'+target+'">'+escapeHTML(locale.label)+'</a><script type="application/json" data-site-language>'+safeJSON(runtime)+'</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>';
 }
 export function normalizeScriptEntries(entries) {
@@ -669,6 +669,13 @@ export async function buildSite(options) {
     files.set(routeFile(pathname),Buffer.from(redirect({pathname,entry,explicitLocale,anchors,config,labels:copy[explicitLocale || primary].languageLabels})));
   }
   files.set('index.html',Buffer.from(redirect({pathname:'/',config,labels:copy[primary].languageLabels})));
+  // 平台短链接：/b/ 等按浏览器语言跳到首页，并把平台记为统计来源。
+  const shortLinksFile=path.join(site,'src/build/short-links.json');
+  for(const [code,domain] of Object.entries(fs.existsSync(shortLinksFile)?JSON.parse(fs.readFileSync(shortLinksFile,'utf8')):{})){
+    if(!/^[a-z]$/.test(code)||!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain))throw new Error('短链接配置无效: '+code);
+    if(files.has(code+'/index.html'))throw new Error('短链接与已有路径冲突: '+code);
+    files.set(code+'/index.html',Buffer.from(redirect({pathname:'/'+code+'/',config,labels:copy[primary].languageLabels,source:'https://'+domain+'/'})));
+  }
   files.set('site-languages.json',Buffer.from(safeJSON(publicLanguages(config))+'\n'));
   files.set('robots.txt',Buffer.from('User-agent: *\nAllow: /\nSitemap: https://mzsh.me/sitemap.xml\n'));
   files.set('sitemap.xml',Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+entries.filter(e=>e.slug!=='not-found').flatMap(e=>codes.map(l=>'<url><loc>https://mzsh.me'+localeRoute(e,l)+'</loc>'+codes.map(a=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="https://mzsh.me'+localeRoute(e,a)+'"/>').join('')+'</url>')).join('')+'</urlset>\n'));
