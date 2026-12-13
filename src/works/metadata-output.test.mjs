@@ -5,9 +5,11 @@ import {attrs,walk} from '../build/extract-dom.mjs';import {parseSource} from '.
 const manifest=JSON.parse(fs.readFileSync(new URL('../build/manifest.json',import.meta.url),'utf8'));
 const publishedWorks=manifest.entries.filter(e=>e.type==='work').filter(e=>!isDeveloping({...e,sources:{zh:{data:parseSource(fs.readFileSync(new URL('./content/zh/'+e.slug+'.md',import.meta.url),'utf8')).data}}}));
 const text=node=>node.nodeName==='#text'?node.value:(node.childNodes||[]).map(text).join('');
-test('all manifest work pages expose verified channels, title statuses and localized documentation routes',()=>{
+// 改版模板目前只接管中文页（src/site/render.mjs 的 handles），英文页仍走旧模板；英文改版后把 en 移到 restyledLocales。
+const restyledLocales=['zh'],legacyLocales=['en'];
+test('legacy-template work pages expose verified channels, title statuses and localized documentation routes',()=>{
  let pages=0;
- for(const entry of publishedWorks)for(const lang of ['zh','en']){
+ for(const entry of publishedWorks)for(const lang of legacyLocales){
   const source=parseSource(fs.readFileSync(new URL(`./content/${lang}/${entry.slug}.md`,import.meta.url),'utf8')).data;
   const file=path.resolve(process.env.SITE_OUTPUT||'dist/site',lang,'works',entry.slug,'index.html'),doc=parse(fs.readFileSync(file,'utf8'));
   const badges=[],actions=[];let compatibility,titleLine;
@@ -23,11 +25,11 @@ test('all manifest work pages expose verified channels, title statuses and local
   if(['plugin-manager','ue-quick-start','p4-stream-switcher'].includes(entry.slug)){assert.deepEqual(badges,[lang==='zh'?'开源':'Open source']);assert.ok(actions.some(a=>a.href.startsWith('https://github.com/')));}
   pages++;
  }
- assert.equal(pages,publishedWorks.length*2);
+ assert.equal(pages,publishedWorks.length*legacyLocales.length);
 });
 
-test('both work indexes show statuses on all manifest work cards without adding badges to other indexes',()=>{
- for(const lang of ['zh','en']){
+test('legacy-template work indexes show statuses on all manifest work cards without adding badges to other indexes',()=>{
+ for(const lang of legacyLocales){
   const root=path.resolve(process.env.SITE_OUTPUT||'dist/site',lang),doc=parse(fs.readFileSync(path.join(root,'works/index.html'),'utf8'));
   let count=0,stylesheet=false;
   walk(doc,card=>{
@@ -41,6 +43,52 @@ test('both work indexes show statuses on all manifest work cards without adding 
   assert.equal(count,publishedWorks.length);assert.equal(stylesheet,true);
   for(const relative of ['index.html','cases/index.html','blog/index.html']){
    const other=parse(fs.readFileSync(path.join(root,relative),'utf8')),badges=[];walk(other,node=>{if((attrs(node).class||'').split(/\s+/).includes('work-status'))badges.push(node);});assert.equal(badges.length,0,lang+'/'+relative);
+  }
+ }
+});
+
+// 作品状态与按钮的期望值直接从作品源数据和界面文案推出，不复用渲染代码。
+const ui=Object.fromEntries(['zh','en'].map(lang=>[lang,JSON.parse(fs.readFileSync(new URL('../site/ui/'+lang+'.json',import.meta.url),'utf8'))]));
+const channelKind=channel=>channel.kind==='sale'&&/fab\.com/.test(channel.href)?'fab':channel.kind==='open-source'&&/github\.com/.test(channel.href)?'github':channel.kind;
+const expectedStatuses=(info,lang)=>[...(info.stage?[[info.stage,ui[lang].status[info.stage]]]:[]),...info.channels.filter(c=>c.kind!=='docs').map(c=>[c.kind,ui[lang].status[channelKind(c)]])].filter(([,label])=>label);
+const classesOf=node=>(attrs(node).class||'').split(/\s+/);
+test('restyled work pages show source statuses and one action per channel with working documentation routes',()=>{
+ let pages=0;
+ for(const entry of publishedWorks)for(const lang of restyledLocales){
+  const info=parseSource(fs.readFileSync(new URL(`./content/${lang}/${entry.slug}.md`,import.meta.url),'utf8')).data.workInfo;
+  const file=path.resolve(process.env.SITE_OUTPUT||'dist/site',lang,'works',entry.slug,'index.html'),doc=parse(fs.readFileSync(file,'utf8'));
+  const badges=[],actions=[];
+  walk(doc,node=>{const classes=classesOf(node);
+   if(classes.includes('d-st'))badges.push([classes.find(c=>c.startsWith('d-st-')).slice(5),text(node).replace(/^●\s*/,'')]);
+   if(node.tagName==='a'&&classes.includes('btn')&&classesOf(node.parentNode).includes('d-act'))actions.push({href:attrs(node).href,text:text(node),target:attrs(node).target});
+  });
+  assert.ok(info,file);
+  assert.deepEqual(badges,expectedStatuses(info,lang),file);
+  assert.equal(actions.length,info.channels.length,file);
+  info.channels.forEach((channel,i)=>{
+   const action=actions[i],label=ui[lang].actions[channel.kind==='docs'?'docs':channelKind(channel)]||ui[lang].actions[channel.kind];
+   assert.deepEqual([action.href,action.text],[channel.href,label],file);
+   if(/^https?:/.test(channel.href))assert.equal(action.target,'_blank',file);
+   else assert.ok(fs.existsSync(path.resolve(process.env.SITE_OUTPUT||'dist/site',channel.href.slice(1),'index.html')),file+' documentation target '+channel.href);
+  });
+  pages++;
+ }
+ assert.equal(pages,publishedWorks.length*restyledLocales.length);
+});
+
+test('restyled work indexes show statuses on every published work card while other indexes show none',()=>{
+ for(const lang of restyledLocales){
+  const root=path.resolve(process.env.SITE_OUTPUT||'dist/site',lang),doc=parse(fs.readFileSync(path.join(root,'works/index.html'),'utf8'));
+  const seen=[];
+  walk(doc,card=>{
+   if(!classesOf(card).includes('content-card')||!classesOf(card).includes('work'))return;
+   const slug=attrs(card)['data-slug'],info=parseSource(fs.readFileSync(new URL('./content/'+lang+'/'+slug+'.md',import.meta.url),'utf8')).data.workInfo;
+   const badges=[];walk(card,node=>{const classes=classesOf(node);if(classes.includes('st'))badges.push([classes.find(c=>c.startsWith('st-')).slice(3),text(node)]);});
+   assert.deepEqual(badges,expectedStatuses(info,lang),slug+' '+lang);seen.push(slug);
+  });
+  assert.deepEqual(seen.sort(),publishedWorks.map(e=>e.slug).sort(),lang);
+  for(const relative of ['cases/index.html','blog/index.html']){
+   const other=parse(fs.readFileSync(path.join(root,relative),'utf8')),badges=[];walk(other,node=>{if(classesOf(node).includes('st'))badges.push(node);});assert.equal(badges.length,0,lang+' '+relative);
   }
  }
 });
