@@ -240,10 +240,12 @@ class DeploymentTests(unittest.TestCase):
         os.symlink(self.old, self.m.POINTER, target_is_directory=True)
         self.m.CONFIG = root / 'Caddyfile'
         self.m.CONFIG.write_bytes(b'config')
+        self.m.SITE_CONFIG = root / 'mzsh.me.caddy'
+        self.m.SITE_CONFIG.write_bytes(b'site')
         self.m.STATE = root / 'state' / 'state.json'
         self.entries, self.bodies = fixture(self.m, files=110, html=100)
         self.state = {}
-        self.patches = [patch.object(self.m, 'validate_caddy', return_value=self.m.hashlib.sha256(b'config').hexdigest()),
+        self.patches = [patch.object(self.m, 'validate_caddy', side_effect=lambda: self.m.config_digest()),
                         patch.object(self.m, 'branch_sha', return_value=SHA),
                         patch.object(self.m, 'state_read', side_effect=lambda: dict(self.state)),
                         patch.object(self.m, 'state_write', side_effect=lambda s: self.state.update(s)),
@@ -581,6 +583,41 @@ m.download_entries(json.loads(sys.argv[4]),Path(sys.argv[5]),m.DownloadControl()
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CaddyConfigTests(unittest.TestCase):
+    ROOT = b'\troot * /srv/www/mzsh-current\n'
+
+    def validate(self, main_body, site, crlf=False):
+        m = load()
+        with tempfile.TemporaryDirectory() as tmp:
+            m.CONFIG, m.SITE_CONFIG = Path(tmp) / 'Caddyfile', Path(tmp) / 'mzsh.me.caddy'
+            main = main_body.replace(b'IMPORT', b'import ' + str(m.SITE_CONFIG).encode())
+            if crlf:
+                main, site = main.replace(b'\n', b'\r\n'), site.replace(b'\n', b'\r\n')
+            m.CONFIG.write_bytes(main)
+            m.SITE_CONFIG.write_bytes(site)
+            with patch.object(m.subprocess, 'run') as run:
+                digest = m.validate_caddy()
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(digest, m.config_digest())
+            m.SITE_CONFIG.write_bytes(site + b'# changed\n')
+            self.assertNotEqual(digest, m.config_digest())
+
+    def test_root_must_live_only_in_imported_site_config(self):
+        self.validate(b'{\n}\n\nIMPORT\n\nmedia.mzsh.me {\n}\n', b'mzsh.me {\n' + self.ROOT + b'}\n')
+        self.validate(b'IMPORT\n', b'mzsh.me {\n' + self.ROOT + b'}\n', crlf=True)
+        bad = [
+            (b'media.mzsh.me {\n}\n', b'mzsh.me {\n' + self.ROOT + b'}\n'),
+            (b'IMPORT\nIMPORT\n', b'mzsh.me {\n' + self.ROOT + b'}\n'),
+            (b'IMPORT\nimport /tmp/other.caddy\n', b'mzsh.me {\n' + self.ROOT + b'}\n'),
+            (b'IMPORT\nx {\n' + self.ROOT + b'}\n', b'mzsh.me {\n' + self.ROOT + b'}\n'),
+            (b'IMPORT\n', b'mzsh.me {\n}\n'),
+            (b'IMPORT\n', b'mzsh.me {\n' + self.ROOT + self.ROOT + b'}\n'),
+        ]
+        for main, site in bad:
+            with self.subTest(main=main, site=site), self.assertRaises(ValueError):
+                self.validate(main, site)
 
 
 class PruneReleasesTest(unittest.TestCase):

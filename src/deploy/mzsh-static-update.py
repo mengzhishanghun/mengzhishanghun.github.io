@@ -25,6 +25,8 @@ PAGES = 'https://mengzhishanghun.github.io/'
 ROOT = Path('/srv/www/mzsh-releases')
 POINTER = Path('/srv/www/mzsh-current')
 CONFIG = Path('/etc/caddy/Caddyfile')
+# 网站站点配置单独放在仓库受管的 mzsh.me.caddy，由 Caddyfile import 引入
+SITE_CONFIG = Path('/etc/caddy/mzsh.me.caddy')
 STATE = Path('/var/lib/mzsh-static-update/state.json')
 ASTRO_ARCHIVE = Path('/srv/www/mzsh-astro-archive')
 ASTRO_MANIFEST = ASTRO_ARCHIVE / 'manifest.json'
@@ -758,13 +760,22 @@ def assert_refs(source_sha, artifact_sha):
     if branch_sha('main') != source_sha or branch_sha('production-static') != artifact_sha:
         raise ValueError('release refs changed during verification')
 
+def config_digest():
+    # 两个文件任一变化都算配置变了
+    digest = hashlib.sha256(CONFIG.read_bytes())
+    digest.update(b'\0' + SITE_CONFIG.read_bytes())
+    return digest.hexdigest()
+
 def validate_caddy():
-    data = CONFIG.read_bytes()
-    if data.count(b'\troot * /srv/www/mzsh-current\n') != 1:
+    main = CONFIG.read_bytes().replace(b'\r\n', b'\n')
+    site = SITE_CONFIG.read_bytes().replace(b'\r\n', b'\n')
+    root = b'\troot * /srv/www/mzsh-current\n'
+    imports = [line.strip() for line in main.split(b'\n') if line.strip().startswith(b'import ')]
+    if imports != [b'import ' + str(SITE_CONFIG).encode()] or root in main or site.count(root) != 1:
         raise ValueError('mzsh.me pointer is no longer the unique Caddy root')
     subprocess.run(['caddy', 'validate', '--config', str(CONFIG), '--adapter', 'caddyfile'],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
-    return hashlib.sha256(data).hexdigest()
+    return config_digest()
 
 def prune_releases(active):
     # Keep only the live release; old versions are not kept for rollback.
@@ -818,7 +829,7 @@ def update(control):
             raise ValueError('active release pointer invalid')
         verify_archive_in_release(manifest, active)
         download_entries(entries, None, control, cache=False)
-        if POINTER.resolve() != active or hashlib.sha256(CONFIG.read_bytes()).hexdigest() != config_hash:
+        if POINTER.resolve() != active or config_digest() != config_hash:
             raise ValueError('production pointer or Caddyfile changed during preflight')
         assert_refs(main_sha, static_sha)
         say('preflight passed', static_sha, 'public files', len(entries) - len(SKIP & entries.keys()))
@@ -861,7 +872,7 @@ def update(control):
             if sum(p.is_file() for p in stage.rglob('*')) != deployed_count + added:
                 raise ValueError('staging historical asset count mismatch')
             verify_archive_in_release(manifest, stage)
-            if hashlib.sha256(CONFIG.read_bytes()).hexdigest() != config_hash:
+            if config_digest() != config_hash:
                 raise ValueError('Caddyfile changed during staging')
             control.check()
             info = stage.lstat()
@@ -878,7 +889,7 @@ def update(control):
         os.symlink(release, temp)
         try:
             validate_caddy()
-            if POINTER.resolve() != old_target or hashlib.sha256(CONFIG.read_bytes()).hexdigest() != config_hash:
+            if POINTER.resolve() != old_target or config_digest() != config_hash:
                 raise ValueError('production pointer or Caddyfile changed before switch')
             assert_refs(main_sha, static_sha)
             # Once the switch starts, cancellation cannot interrupt health/rollback.
