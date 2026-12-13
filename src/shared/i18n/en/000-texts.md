@@ -6716,6 +6716,23 @@ scriptSlots:
   category:Python: Python
   category:随笔: Notes
   category:C++: C++
+  category:MCP系列: MCP Series
+  category:Simple系列: Simple Series
+  category:AI系列: AI Series
+  category:开发工具: Dev Tools
+  category:模拟仿真: Simulation
+  category:智能交互: Intelligent Interaction
+  category:数字陈展: Digital Exhibition
+  category:引擎编程: Engine Programming
+  category:渲染画面: Rendering
+  category:玩法内容: Gameplay
+  category:工程发布: Build & Release
+  category:版本控制: Version Control
+  category:编程语言: Languages
+  category:人工智能: AI
+  category:软件环境: Environment Setup
+  category:项目实践: Project Practice
+  category:随笔杂谈: Notes & Essays
   category:产品手册: Product Manuals
   viewport:return-previous: Back
   work-topic:editor-assets: Editor & Asset Tools
