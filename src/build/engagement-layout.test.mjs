@@ -32,14 +32,14 @@ function store(){const data=new Map();return {getItem:key=>data.get(key)||null,s
 test('share precedes like in both layouts and successful copying shows no message',async()=>{
   let copied;const x=fixture({copy:async value=>{copied=value;}});
   assert.equal(x.status.textContent,'');await x.share.click();
-  assert.equal(copied,'https://mzsh.me/blog/ue53-multiview-gi/');assert.equal(x.status.textContent,'');
+  assert.equal(copied,'https://mzsh.me/p/blog/ue53-multiview-gi/');assert.equal(x.status.textContent,'');
   const like=x.root.querySelector('[data-engagement-like]');
   assert.ok(like.previousSibling===x.share,'share must precede like in keyboard and visual order');
   assert.ok(x.status.parentNode===x.root,'error feedback must remain outside the unbroken action row');
   x.setMobile(true);assert.ok(like.previousSibling===x.share);assert.ok(x.root.parent===x.controls);
   assert.equal(x.status.getAttribute('aria-live'),'polite');assert.equal(x.status.getAttribute('role'),'status');assert.equal(x.manual.hidden,true);
 });
-test('clipboard failure exposes the selectable canonical link without scrolling its focus',async()=>{const x=fixture({copy:async()=>{throw Error('denied');}});await x.share.click();assert.equal(x.manual.hidden,false);assert.equal(x.link.value,'https://mzsh.me/blog/ue53-multiview-gi/');assert.equal(x.link.selected,true);assert.equal(x.link.focusCalls[0]?.preventScroll,true);assert.equal(x.status.textContent,'Select and copy the link below.');});
+test('clipboard failure exposes the selectable share link without scrolling its focus',async()=>{const x=fixture({copy:async()=>{throw Error('denied');}});await x.share.click();assert.equal(x.manual.hidden,false);assert.equal(x.link.value,'https://mzsh.me/p/blog/ue53-multiview-gi/');assert.equal(x.link.selected,true);assert.equal(x.link.focusCalls[0]?.preventScroll,true);assert.equal(x.status.textContent,'Select and copy the link below.');});
 test('successful copy after a clipboard failure clears the fallback without a success message',async()=>{
   let calls=0;const x=fixture({copy:async()=>{if(++calls===1)throw Error('denied');}});
   await x.share.click();assert.equal(x.manual.hidden,false);
