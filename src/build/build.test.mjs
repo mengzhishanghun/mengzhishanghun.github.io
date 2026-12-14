@@ -11,9 +11,21 @@ import {buildSite,localeRoute,preflight,sourceTags} from './build.mjs';
 import * as builder from './build.mjs';
 import {validateRuntime} from './validate-runtime.mjs';
 const hash = value => createHash('sha256').update(value).digest('hex');
-test('generated shared image viewer imports resolve to published files',()=>{
-  const page=generatedPage('zh/contact/index.html'),viewer=page.nodes.find(node=>node.tagName==='script' && page.attrs(node).src?.includes('/ImageViewer.'));
-  assert.ok(viewer,'the generated contact page must load the shared image viewer');
+// 改版模板目前只接管中文页，英文页仍用旧的共享看图组件；英文改版后改查 site.js。
+test('restyled pages load the built-in image viewer and every enlargeable image is published',()=>{
+  const root=new URL('../../'+(process.env.SITE_OUTPUT||'dist/site')+'/',import.meta.url);
+  const page=generatedPage('zh/works/mcp-umg/index.html'),script=page.nodes.find(node=>node.tagName==='script' && page.attrs(node).src?.startsWith('/assets/site/site.js'));
+  assert.ok(script,'restyled pages must load site.js');
+  const code=fs.readFileSync(new URL(new URL(page.attrs(script).src,'https://mzsh.me').pathname.slice(1),root),'utf8');
+  assert.match(code,/closest\('a\[data-media-image\]'\)/,'site.js must handle enlargeable images');
+  assert.doesNotMatch(code,/\bimport\s*\(/,'the built-in viewer must not depend on lazily loaded modules');
+  const images=page.nodes.filter(node=>node.tagName==='a' && page.attrs(node)['data-media-image']!==undefined);
+  assert.ok(images.length>0,'the sample work page must contain enlargeable images');
+  for(const node of images){const src=page.attrs(node)['data-media-src']||page.attrs(node).href;assert.ok(src.startsWith('/'),src);assert.ok(fs.existsSync(new URL(src.slice(1),root)),src+' must exist in the generated site');}
+});
+test('legacy-template image viewer imports resolve to published files',()=>{
+  const page=generatedPage('en/contact/index.html'),viewer=page.nodes.find(node=>node.tagName==='script' && page.attrs(node).src?.includes('/ImageViewer.'));
+  assert.ok(viewer,'the legacy contact page must load the shared image viewer');
   const root=new URL('../../'+(process.env.SITE_OUTPUT||'dist/site')+'/',import.meta.url),url=new URL(page.attrs(viewer).src,'https://mzsh.me');
   const acorn=createRequire(import.meta.url)('acorn'),code=fs.readFileSync(new URL(url.pathname.slice(1),root),'utf8'),imports=[];
   const visit=node=>{
@@ -111,7 +123,7 @@ test('builds both locale pages and check detects changes without modifying outpu
 
 for(const attribution of [false,true])test(`source attribution cleanup preserves exact source bytes (${attribution?'matching tail':'no matching tail'})`,()=>{
   const implementation=fs.readFileSync(new URL('./build.mjs',import.meta.url),'utf8');
-  const start=implementation.indexOf('function withoutSourceAttribution(source) {'),end=implementation.search(/\n(?:export )?async function renderBody\(/);
+  const start=implementation.indexOf('function withoutSourceAttribution(source) {'),end=implementation.indexOf('\n}\n',start)+2;
   assert.ok(start>=0&&end>start);
   const cleanup=vm.runInNewContext('('+implementation.slice(start,end)+')');
   const code='first  \n\n\nthird\t \n',sourceUrl='https://example.com/original',date='2026-10-20';
