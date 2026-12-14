@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/foliage/
 lang: en
 translationKey: doc:mcp-world-editor:foliage
-sourceHash: 7e4cadedce3c51d4f43c4e82659aaddaa1d05a9631b951052ac44fc2807e9af0
+sourceHash: c5b615818865f4744207ab34c53369e697ad8ebc9d4357fbe4911e243ed8b85d
 translationStatus: translated
 generatedBodyHash: 3efa24334d335b60a291ee0a916852f8c8f64ff46950c0699ea4d9780253cc7c
 docPage:

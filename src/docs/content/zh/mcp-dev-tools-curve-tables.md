@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: curve-tables
   order: 7
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-dev-tools/docs/curve-tables/
 lang: zh
 translationKey: doc:mcp-dev-tools:curve-tables
 ---

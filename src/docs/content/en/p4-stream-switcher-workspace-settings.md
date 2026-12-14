@@ -9,11 +9,9 @@ tags:
   - Version control
 workIds:
   - p4-stream-switcher
-documentKind: product-manual
-websiteRoute: /en/works/p4-stream-switcher/docs/workspace-settings/
 lang: en
 translationKey: doc:p4-stream-switcher:workspace-settings
-sourceHash: 1460e61c2e6173ce90ef37eafd3411cb1aa4f2d4d994d25573c99ff735ccee67
+sourceHash: ab1c94e1e2a5158fb5dfb10e4bffe758941efd94f44ab76818dbc94c8f7b398e
 translationStatus: translated
 generatedBodyHash: 01efd74b89aa2a2a391104cf5127542648e07d2ba137a192c3868847c9fce943
 docPage:

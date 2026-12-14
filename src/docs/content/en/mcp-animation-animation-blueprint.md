@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-animation
-documentKind: product-manual
-websiteRoute: /en/works/mcp-animation/docs/animation-blueprint/
 lang: en
 translationKey: doc:mcp-animation:animation-blueprint
-sourceHash: 7fa42b3cb1c281b748b09f123c35599080113edc10cc329c47d372ef2a0b2bbb
+sourceHash: 9a9fbc7d54e0ff6c3294199ca77cfc1011aa04562d986e7862c3b43786b5c121
 translationStatus: translated
 generatedBodyHash: 7386320e5bed2f56e7894b0d1b6c47dc1b0d806f3934b18ff930004625ab05b4
 docPage:

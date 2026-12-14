@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: primitive-bytes
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-byte-conversion/docs/primitive-bytes/
 lang: zh
 translationKey: doc:simple-byte-conversion:primitive-bytes
 ---

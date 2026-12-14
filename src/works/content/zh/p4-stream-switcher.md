@@ -20,22 +20,6 @@ sitePublish: true
 tags:
   - Perforce
   - 版本控制
-links:
-  - label: 公开源码仓库
-    href: https://github.com/MZSH-Tools/P4StreamSwitcher
-docIds:
-  - p4-stream-switcher-install-and-connect
-  - p4-stream-switcher-normal-switch
-  - p4-stream-switcher-offline-switch
-  - p4-stream-switcher-workspace-settings
-  - p4-stream-switcher-recycle-workspace
-  - p4-stream-switcher-updates-2026-03-23
-  - p4-stream-switcher-updates-2026-02-10
-  - p4-stream-switcher-updates-2026-01-31
-  - p4-stream-switcher-updates-2026-01-30
-  - p4-stream-switcher-updates-2026-01-16
-  - p4-stream-switcher-updates-2026-01-13
-  - p4-stream-switcher-updates-2026-01-09
 coverAlt: P4StreamSwitcher封面
 websiteCoverUrl: /media/covers/works/p4-stream-switcher-20261101.webp
 lang: zh

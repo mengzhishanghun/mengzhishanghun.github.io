@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: instance-parameters
   order: 4
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-material/docs/instance-parameters/
 lang: zh
 translationKey: doc:mcp-material:instance-parameters
 ---

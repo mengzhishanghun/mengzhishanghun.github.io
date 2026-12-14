@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/layout-inspection/
 lang: en
 translationKey: doc:mcp-umg:layout-inspection
-sourceHash: 7707e059e0bcd17178383d9c6399642d6d0d9efdbd92cfc474e978deac7601bd
+sourceHash: b4b48cba3a3e80df59f08699cdd2cf22c81946514ad85e82cd4a4989c24faabe
 translationStatus: translated
 generatedBodyHash: 53269030bcca6a4c9d6ec4059c75322170c7531cdd5a6ea7c8e7172921fb116e
 docPage:

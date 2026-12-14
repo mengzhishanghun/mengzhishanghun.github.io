@@ -10,11 +10,9 @@ tags:
   - Dependency Analysis
 workIds:
   - plugin-manager
-documentKind: product-manual
-websiteRoute: /en/works/plugin-manager/docs/enable-disable/
 lang: en
 translationKey: doc:plugin-manager:enable-disable
-sourceHash: 859b25caf7b08177a688fff1e31709fa490dc7b792f5decf73e1c9f139daa5d0
+sourceHash: 4713bc7734043a87f5ef07a9539f10c17ea57eec610e5d9d3bf77c218fc7caa7
 translationStatus: translated
 generatedBodyHash: d44b64133fbc697908379af0cc652a581702d51cee6d46f7b819511911322bf4
 docPage:

@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: clean-old-packages
   order: 4
-documentKind: product-manual
-websiteRoute: /zh/works/ue-package-manager/docs/clean-old-packages/
 lang: zh
 translationKey: doc:ue-package-manager:clean-old-packages
 ---

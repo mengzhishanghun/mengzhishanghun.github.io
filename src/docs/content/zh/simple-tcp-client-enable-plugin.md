@@ -13,8 +13,6 @@ docPage:
   group: getting-started
   slug: enable-plugin
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-tcp-client/docs/enable-plugin/
 lang: zh
 translationKey: doc:simple-tcp-client:enable-plugin
 ---

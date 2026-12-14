@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: manage-tunnels
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-ssh-tunnel/docs/manage-tunnels/
 lang: zh
 translationKey: doc:simple-ssh-tunnel:manage-tunnels
 ---

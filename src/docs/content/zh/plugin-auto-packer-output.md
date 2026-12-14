@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: output
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/plugin-auto-packer/docs/output/
 lang: zh
 translationKey: doc:plugin-auto-packer:output
 ---

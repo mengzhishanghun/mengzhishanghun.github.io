@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: repair-components
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-bp-inherit-fix/docs/repair-components/
 lang: zh
 translationKey: doc:simple-bp-inherit-fix:repair-components
 ---

@@ -13,13 +13,10 @@ date: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 lang: en
 translationKey: python-directory-diff-report
-publishedAt: 2026-10-13
-sourceHash: "aab1e28e682a21a2358d2f1f5a688f9e19f0bd955aa3c99ca40c5ccd2621f8bd"
+sourceHash: "ee0a0bacd58dc0f59d8ea344ec25b15a7737471e286b325dcd8c40c998341954"
 generatedBodyHash: "742be2f97bc48ff3b38dda55773a42d4a9ca72a07aa138d30c3ccef248796d5e"
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/python-directory-diff-report-20261101.webp"

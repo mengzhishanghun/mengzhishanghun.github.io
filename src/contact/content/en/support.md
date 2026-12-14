@@ -4,11 +4,10 @@ type: page
 slug: support
 draft: false
 sitePublish: true
-websiteRoute: /support/
 template: support/index.html
 lang: en
 translationKey: support
-sourceHash: cb31b9cb50f022d81eb0200bf5647bd7c9aad80a48fe629e03c87cc08aee303c
+sourceHash: 9746ad188d0792e8305b87028be8b7765e1d8168c061dc38b67af2a0cf5c919b
 translationStatus: translated
 generatedBodyHash: 8fe36ab383aeb6c270cbc75d2500044339d83da83dafdcd9973647c6811f084a
 ---

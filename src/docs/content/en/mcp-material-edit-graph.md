@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-material
-documentKind: product-manual
-websiteRoute: /en/works/mcp-material/docs/edit-graph/
 lang: en
 translationKey: doc:mcp-material:edit-graph
-sourceHash: 08e1ebc8ba09296f8d73338f43490824ec76b2f30a0c34f9fd8c27ea261c9426
+sourceHash: ef00add48e1bff0082df84531d7003382d86ce15e14baae1ec64df9a87441b28
 translationStatus: translated
 generatedBodyHash: f6c06d7342efe27d4eaefe602cbb923b20b080180d4bc0b39ed69c047261a34e
 docPage:

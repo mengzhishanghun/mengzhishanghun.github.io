@@ -8,11 +8,9 @@ tags:
   - TCP
 workIds:
   - simple-tcp-client
-documentKind: product-manual
-websiteRoute: /en/works/simple-tcp-client/docs/enable-plugin/
 lang: en
 translationKey: doc:simple-tcp-client:enable-plugin
-sourceHash: 97dd525f9d298e1ff6ac9aec65f1f10d881dceab9cc3d675e495babc47c15eca
+sourceHash: c12c27e9226f268687d0624ed6a22db68908f0a7e2501465a5898f6393f44ebe
 translationStatus: translated
 generatedBodyHash: 729676dc385049e4585e00d57f4aa023c66ad031dab49aa41fae0e4b941278b4
 docPage:

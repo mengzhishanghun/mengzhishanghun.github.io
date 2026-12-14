@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: sequence-assets
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-level-sequence/docs/sequence-assets/
 lang: zh
 translationKey: doc:mcp-level-sequence:sequence-assets
 ---

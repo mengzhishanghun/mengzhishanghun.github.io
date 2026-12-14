@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: landscape-paint-layers
   order: 17
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/landscape-paint-layers/
 lang: zh
 translationKey: doc:mcp-world-editor:landscape-paint-layers
 ---

@@ -21,15 +21,11 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-behavior-tree
-sourceHash: 61067886dbd38862932ae708b323f923afe1263049e40c1bfe1bddfe1f44340e
+sourceHash: 1e99ed8f98d2d383de3cdfb40725f9b4f92af8b5ade23fc53c02b806fbed45d8
 generatedBodyHash: 7faf0ca6a1c56d06946d2f036f8ff470aba8db70216b7cda0d258965f5900c5f
 translationStatus: translated
 coverAlt: MCPBehaviorTree cover
 websiteCoverUrl: /media/covers/works/mcp-behavior-tree-20261101.webp
-docIds:
-  - mcp-behavior-tree-connect-and-inspect
-  - mcp-behavior-tree-edit-tree
-  - mcp-behavior-tree-blackboard-keys
 ---
 
 ## About this work

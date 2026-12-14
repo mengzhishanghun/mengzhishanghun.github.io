@@ -21,19 +21,11 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-niagara
-sourceHash: 23f1e4bd1ec5b1a4db04b9f896a342b3b4ae4adfcdaa51ac2c3b785057f8bb41
+sourceHash: caa576f079d4bbf6775e3fc8f4cdb330bbae763ec0fc86acd04ae705b5cc7c7d
 generatedBodyHash: 931ad45d5acc12c8b3ac306d500ab03076da13dfe6f1523bca2d96750ef35585
 translationStatus: translated
 coverAlt: MCPNiagara cover
 websiteCoverUrl: /media/covers/works/mcp-niagara-20261101.webp
-docIds:
-  - mcp-niagara-quickstart
-  - mcp-niagara-inspect
-  - mcp-niagara-niagara-system-assets
-  - mcp-niagara-niagara-preview
-  - mcp-niagara-edit-emitter
-  - mcp-niagara-niagara-renderers
-  - mcp-niagara-parameters-preview
 ---
 
 ## About this work

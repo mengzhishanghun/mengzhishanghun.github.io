@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-niagara
-documentKind: product-manual
-websiteRoute: /en/works/mcp-niagara/docs/edit-emitter/
 lang: en
 translationKey: doc:mcp-niagara:edit-emitter
-sourceHash: a2f7d85feecd9971dd1c737f64d0383de72ddb62802e8e56416a1ad857407cce
+sourceHash: 6c8f1200535af2361a4e1f5dfe66cbf347642767884e4e90449c5fdde73bdcbc
 translationStatus: translated
 generatedBodyHash: 14c658ac3408580bc83f2a8ec1591a51e981991629ef49917bb730269558e367
 docPage:

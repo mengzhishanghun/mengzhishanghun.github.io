@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/widget-performance/
 lang: en
 translationKey: doc:mcp-umg:widget-performance
-sourceHash: 97590740dbb486f8791f8663c1351b23a1c95876fe1f3ba4df7ef4dcdcdf9b94
+sourceHash: d784da8d85d7c0eb05c675fb529a32d54e1695f30b3982a86505b5043d6dfb5f
 translationStatus: translated
 generatedBodyHash: 7b476ca442d635c34d9f67cb311cb3c0f67029af9e9e8939cb8e62e775e69505
 docPage:

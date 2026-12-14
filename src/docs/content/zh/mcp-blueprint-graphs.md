@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: graphs
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/graphs/
 lang: zh
 translationKey: doc:mcp-blueprint:graphs
 ---

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-level-sequence
-documentKind: product-manual
-websiteRoute: /en/works/mcp-level-sequence/docs/sequence-timing/
 lang: en
 translationKey: doc:mcp-level-sequence:sequence-timing
-sourceHash: 39634b320bc7fcb0d8f699f738d8e25dfbe9886876ecb45fbab76eca7509c872
+sourceHash: 7c8f49167193d15bd6d383db9a833b90eb8bf39a0b33ece7c8828af093270c92
 translationStatus: translated
 generatedBodyHash: b9ec5ed76e1e2a6fceff00b4c7026ebc82d08db134db22407b7dbc8b416fe9f8
 docPage:

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: clean-assets
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-asset-cleaner/docs/clean-assets/
 lang: zh
 translationKey: doc:simple-asset-cleaner:clean-assets
 ---

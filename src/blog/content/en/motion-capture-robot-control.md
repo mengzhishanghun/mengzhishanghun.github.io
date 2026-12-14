@@ -18,8 +18,7 @@ websiteCoverUrl: "/media/covers/blog/motion-capture-robot-control-20261101.webp"
 lang: en
 translationKey: motion-capture-robot-control
 date: 2026-10-29
-publishedAt: 2026-10-29
-sourceHash: "51b7775ba193744f1d78a53511662efebc91713143d5beae003fce901293108d"
+sourceHash: "48a587da5a40914b1fb8e8fb50f79220626f679b922c0f5a4fdef169cb5ea86b"
 translationStatus: translated
 generatedBodyHash: da1ddb180801497cb6f0e98edbf223b710cf32d200c649ef0e33ec4b2a09aa34
 ---

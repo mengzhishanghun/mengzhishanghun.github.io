@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: edit-emitter
   order: 4
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-niagara/docs/edit-emitter/
 lang: zh
 translationKey: doc:mcp-niagara:edit-emitter
 ---

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: reuse-environment
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/p4-case-sync/docs/reuse-environment/
 lang: zh
 translationKey: doc:p4-case-sync:reuse-environment
 ---

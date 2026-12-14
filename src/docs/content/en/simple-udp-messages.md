@@ -8,11 +8,9 @@ tags:
   - UDP
 workIds:
   - simple-udp
-documentKind: product-manual
-websiteRoute: /en/works/simple-udp/docs/messages/
 lang: en
 translationKey: doc:simple-udp:messages
-sourceHash: fecb01eae143d72f6b8ee37925fb7023c513d8f24b97d58fdc5ee3539458f5cb
+sourceHash: 618df5fd424ca23a5662d30d564044e8948462100eee3a6799e55662a08fcfe9
 translationStatus: translated
 generatedBodyHash: e7e7f208628cb698f49d92aa9bf095804d3aedff6fb27cabe0e0d12b97aaf161
 docPage:

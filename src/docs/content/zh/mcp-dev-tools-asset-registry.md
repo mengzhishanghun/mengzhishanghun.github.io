@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: asset-registry
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-dev-tools/docs/asset-registry/
 lang: zh
 translationKey: doc:mcp-dev-tools:asset-registry
 ---

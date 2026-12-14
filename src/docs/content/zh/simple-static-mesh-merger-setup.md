@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-static-mesh-merger/docs/setup/
 lang: zh
 translationKey: doc:simple-static-mesh-merger:setup
 ---

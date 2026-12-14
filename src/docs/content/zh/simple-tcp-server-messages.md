@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: messages
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-tcp-server/docs/messages/
 lang: zh
 translationKey: doc:simple-tcp-server:messages
 ---

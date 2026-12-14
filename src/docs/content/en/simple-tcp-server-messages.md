@@ -8,11 +8,9 @@ tags:
   - TCP
 workIds:
   - simple-tcp-server
-documentKind: product-manual
-websiteRoute: /en/works/simple-tcp-server/docs/messages/
 lang: en
 translationKey: doc:simple-tcp-server:messages
-sourceHash: a16e66f25ff471eb98449d5c13db982896348bdb18bc6f65b138a945aaae2f5f
+sourceHash: ee1e356c30f6dd7a4073010dd7d7f82e230acebb9df25c743899ded1b34230ff
 translationStatus: translated
 generatedBodyHash: ad76ebf7f7eca1cf590cf6c3f4bb6afb2b09ea1996284ad4504a59392cb72442
 docPage:

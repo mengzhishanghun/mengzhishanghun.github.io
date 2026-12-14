@@ -18,8 +18,7 @@ websiteCoverUrl: "/media/covers/blog/six-dof-motion-platform-20261101.webp"
 lang: en
 translationKey: six-dof-motion-platform
 date: 2026-10-29
-publishedAt: 2026-10-29
-sourceHash: "be47ea622361813c6a3c951d2616d085bbd0a2d91788e2a2d36980b40deb683c"
+sourceHash: "daca579714f43837957d769b5d78aab48ecc4e04247c864a3c06e4d1e3b5701c"
 translationStatus: translated
 generatedBodyHash: f3f4c599d3ea782093ef75374d9f6bc8a0fdaa9a5dd849a92bb564255884eb7b
 ---

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/class-inheritance/
 lang: en
 translationKey: doc:mcp-blueprint:class-inheritance
-sourceHash: 4c23a3dc8400d37ee015c8cd26e58e3335a5e26a432fca24451a7f3d5a2d8a2a
+sourceHash: 0330be0e5ea647ad1e2ce0038643a796cf5cb2592b953daa143a57dfa3515f7a
 translationStatus: translated
 generatedBodyHash: e886d834b7c5a5f65fa916f07b5de1cd3ac9bfe298fb1ba63b7b15dd5b43755d
 docPage:

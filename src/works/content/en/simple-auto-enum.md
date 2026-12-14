@@ -15,19 +15,10 @@ tags:
   - Configuration management
   - Enums
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19136345
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19136345
-docIds:
-  - simple-auto-enum-quickstart
-  - simple-auto-enum-config-binding
-  - simple-auto-enum-blueprints-and-assets
-sourceDate: 2025-10-12
 lang: en
 translationKey: simple-auto-enum
-sourceHash: a5a96ab4a31a55b964ed17c1893eb4652196acc18b95f3e8729b3206df61c50a
+sourceHash: 5ed7b1b1951ea17e3f06b238dd58ff931ac7cfae6a8c4a4c7507ac6772a840a9
 translationStatus: translated
 generatedBodyHash: abbd332aadf33c2a4f274db9f0ffbd0b89d18a42e372b269a8f46f704af70fb2
 workInfo:

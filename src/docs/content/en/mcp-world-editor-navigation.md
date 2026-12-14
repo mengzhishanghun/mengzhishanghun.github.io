@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/navigation/
 lang: en
 translationKey: doc:mcp-world-editor:navigation
-sourceHash: 13afba00724ef36861f057fec882c15de9eb50d546ff151b7d761c212d4ef44e
+sourceHash: a9420ddea4da556ec6a2cce012cffdce7b09d4c67cffb5573e60bb26110ebdf0
 translationStatus: translated
 generatedBodyHash: 16414c82cf5e660ee3480f5e5bff61f47e25a5bb90bd0b63622e420e7d402286
 docPage:

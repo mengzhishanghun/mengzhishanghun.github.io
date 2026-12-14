@@ -14,15 +14,10 @@ sitePublish: false
 tags:
   - TCP
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165484
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19165484
-sourceDate: 2025-10-25
 lang: en
 translationKey: simple-tcp-client
-sourceHash: 6b8e79a24b00ec9be860819d657c1417902a1c57b6e46f6a3a8bd51f5167ffca
+sourceHash: c3fa925fc1c7e87a3c7da2b82003012bbe55bc24f5ed7dd0d6df5c1cf77b6d10
 translationStatus: translated
 generatedBodyHash: cd606e4222ca5ec8e60bf0b986608125e3ca15991034b96d04b1255136ecc057
 workInfo:
@@ -33,11 +28,6 @@ workInfo:
       href: /en/works/simple-tcp-client/docs/enable-plugin/
 websiteCoverUrl: /media/covers/works/simple-tcp-client-20261101.webp
 coverAlt: SimpleTCPClient cover
-docIds:
-  - simple-tcp-client-enable-plugin
-  - simple-tcp-client-connect
-  - simple-tcp-client-messages
-  - simple-tcp-client-native-client
 ---
 
 ## Overview

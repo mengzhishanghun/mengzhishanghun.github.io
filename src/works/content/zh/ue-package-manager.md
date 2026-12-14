@@ -21,17 +21,6 @@ tags:
   - UnrealEngine
   - 打包
   - 自动化
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/UEPackageManager
-docIds:
-  - ue-package-manager-install-and-detect
-  - ue-package-manager-package-project
-  - ue-package-manager-project-configuration
-  - ue-package-manager-deploy-additional-files
-  - ue-package-manager-clean-old-packages
-  - ue-package-manager-build-executable
-  - ue-package-manager-updates-2026-09-15
 coverAlt: UEPackageManager封面
 websiteCoverUrl: /media/imported/works/ue-package-manager-cover-v2.png
 lang: zh

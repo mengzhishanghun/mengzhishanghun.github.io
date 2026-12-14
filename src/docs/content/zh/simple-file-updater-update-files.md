@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: update-files
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-file-updater/docs/update-files/
 lang: zh
 translationKey: doc:simple-file-updater:update-files
 ---

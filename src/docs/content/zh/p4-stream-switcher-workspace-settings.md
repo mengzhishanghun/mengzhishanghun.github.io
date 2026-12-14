@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: workspace-settings
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/p4-stream-switcher/docs/workspace-settings/
 lang: zh
 translationKey: doc:p4-stream-switcher:workspace-settings
 ---

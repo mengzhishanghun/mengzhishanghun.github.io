@@ -9,11 +9,9 @@ tags:
   - Version Control
 workIds:
   - p4-case-sync
-documentKind: product-manual
-websiteRoute: /en/works/p4-case-sync/docs/reuse-environment/
 lang: en
 translationKey: doc:p4-case-sync:reuse-environment
-sourceHash: d38ecf752b5a99e281b3a69b32e5b751b957becf3594dae92efc2a49482c0a63
+sourceHash: ee6cefb5fb4272dee5f09926174aa1b8a4a45cf2b362f6940284086d0595acfa
 translationStatus: translated
 generatedBodyHash: 9c9223d53e62cdb26ad94198fbdc980c4b4be04adde71a580511423293d5143d
 docPage:

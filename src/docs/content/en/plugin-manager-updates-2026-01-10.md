@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2026-01-10
   order: 79739890
-documentKind: product-manual
-websiteRoute: /en/works/plugin-manager/docs/updates-2026-01-10/
 lang: en
 translationKey: doc:plugin-manager:updates-2026-01-10
-sourceHash: 8e066d8aa16942159731cfec0da9edf5e81ec3e011a4342b5a1792672fa213d5
+sourceHash: dfd7b0ac3f34cb415fb0e90aefb24292b14254e46420e2ada05a0d55e26cb7a0
 translationStatus: translated
 generatedBodyHash: a1abfc8e6bfa85d5442e337f74c7b2ef08dcf8d0303109935240264f5b32fdcd
 ---

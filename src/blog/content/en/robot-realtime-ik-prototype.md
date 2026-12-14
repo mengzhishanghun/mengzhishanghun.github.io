@@ -19,8 +19,7 @@ translationKey: robot-realtime-ik-prototype
 coverAlt: "Robot Realtime Data and Three-Axis IK Prototype cover"
 websiteCoverUrl: "/media/covers/blog/robot-realtime-ik-prototype-20261101.webp"
 date: 2026-10-29
-publishedAt: 2026-10-29
-sourceHash: "80d4c15dbb78ea9369a2a7cf6c7fbee26db7dc5042a0f909c059c0971f4ff62a"
+sourceHash: "f8ed9965de4a761f861dc4b15491217480b950a4ed11b42a701039999736302c"
 translationStatus: translated
 generatedBodyHash: 7863749efb185bb61257735713ae5d25c9790be5a0d5e435589f5294cc632bfb
 ---

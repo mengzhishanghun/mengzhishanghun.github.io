@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: cpp-tunnels
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-ssh-tunnel/docs/cpp-tunnels/
 lang: zh
 translationKey: doc:simple-ssh-tunnel:cpp-tunnels
 ---

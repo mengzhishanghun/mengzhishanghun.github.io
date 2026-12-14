@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: config-binding
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-auto-enum/docs/config-binding/
 lang: zh
 translationKey: doc:simple-auto-enum:config-binding
 ---

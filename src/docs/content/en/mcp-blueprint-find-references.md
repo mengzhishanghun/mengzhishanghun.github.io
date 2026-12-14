@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/find-references/
 lang: en
 translationKey: doc:mcp-blueprint:find-references
-sourceHash: 4fc94a51dc5fe97ad3f686b4e604c384fd5ebdd50d8521aee5011c0432101a3a
+sourceHash: 6e074dfb0e30f5cc96e2d5d57c71596044bced4d85209404a80da0d459038a7e
 translationStatus: translated
 generatedBodyHash: dc7602485fe1a712ffcb9cf43bcf68bf98f1b5a746f9fcd4b02e74160c6f39d2
 docPage:

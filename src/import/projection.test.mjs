@@ -52,7 +52,7 @@ test('flat minimal chapter imports public metadata and remains outside standalon
   const fixture=chapterFixture(t);
   await fixture.run({only:[fixture.record.id]});
   const raw=fixture.read(),{data,body}=parseSource(raw);
-  assert.deepEqual(data,{title:'Setup',type:'doc',...fixture.metadata,draft:false,workIds:['tool'],docPage:fixture.entry.docPage,documentKind:'product-manual',websiteRoute:'/zh/works/tool/docs/setup/',lang:'zh',translationKey:fixture.record.id});
+  assert.deepEqual(data,{title:'Setup',type:'doc',...fixture.metadata,draft:false,workIds:['tool'],docPage:fixture.entry.docPage,lang:'zh',translationKey:fixture.record.id});
   assert.equal(body,'Chapter\n');assert.doesNotMatch(raw,/sourceMetadata|private-image/);
   const taxonomy=await fixture.run({taxonomyOnly:true,check:true});
   assert.deepEqual(taxonomy.differences,['build/taxonomy.json']);
@@ -70,12 +70,12 @@ test('dated chapter imports its full date as the public title and keeps its rout
   const {data}=parseSource(fixture.read());
   assert.equal(data.title,'2024-02-29');
   assert.equal(data.docPage.order,79759771);
-  assert.equal(data.websiteRoute,'/zh/works/tool/docs/setup/');
+  assert.equal(data.websiteRoute,undefined);
 });
 
 test('chapter import and taxonomy refuse conflicting legacy fields and unpublished minimal sources',async t=>{
   const fixture=chapterFixture(t);
-  for(const [key,value] of Object.entries({title:'Other',type:'blog',documentKind:'other',draft:true,workIds:['other'],websiteRoute:'/zh/docs/wrong/',docPage:{...fixture.entry.docPage,order:2},lang:'en',translationKey:'other',slug:'other',sitePublish:false})){
+  for(const [key,value] of Object.entries({title:'Other',type:'blog',draft:true,workIds:['other'],docPage:{...fixture.entry.docPage,order:2},lang:'en',translationKey:'other',slug:'other',sitePublish:false})){
     fixture.writeChapter({...fixture.metadata,[key]:value});
     for(const options of [{only:[fixture.record.id],check:true},{taxonomyOnly:true,check:true}])await assert.rejects(()=>fixture.run(options),/章节同步发布权限或身份不符/,key);
   }
@@ -113,7 +113,7 @@ test('flat unregistered chapter requires both private draft flags',async t=>{
 
 test('frozen chapter allows its original projection and rejects changed projection in check and import',async t=>{
   const fixture=chapterFixture(t);
-  const data={title:'Setup',type:'doc',slug:fixture.record.slug,draft:false,sitePublish:true,tags:['Setup'],workIds:['tool'],docPage:fixture.entry.docPage,documentKind:'product-manual',websiteRoute:'/zh/works/tool/docs/setup/',lang:'zh',translationKey:fixture.record.id};
+  const data={title:'Setup',type:'doc',slug:fixture.record.slug,draft:false,sitePublish:true,tags:['Setup'],workIds:['tool'],docPage:fixture.entry.docPage,lang:'zh',translationKey:fixture.record.id};
   const frozen=sourceText(data,'Chapter\n');
   fixture.record.frozenProjectionSha256=canonicalTextHash(frozen);fixture.sync();
   await fixture.run({only:[fixture.record.id]});assert.equal(fixture.read(),frozen);

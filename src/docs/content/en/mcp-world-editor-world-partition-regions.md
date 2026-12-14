@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/world-partition-regions/
 lang: en
 translationKey: doc:mcp-world-editor:world-partition-regions
-sourceHash: f4cc5083468620c0618cb4ab281112c2312e68d4f36a691d02a9fcd26f3e0256
+sourceHash: dd57fc188095cdb2860e36305900a4b66a5a98095ea9bb167fbd54bd089b3c26
 translationStatus: translated
 generatedBodyHash: a3a5058875d4b860e99ff0c677a9ae33deb4a4e56199fa0f8494d535a3ae2c9f
 docPage:

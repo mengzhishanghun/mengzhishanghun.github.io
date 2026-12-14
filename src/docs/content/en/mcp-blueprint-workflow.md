@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/workflow/
 lang: en
 translationKey: doc:mcp-blueprint:workflow
-sourceHash: 7e7bccda28e9cd11d1d96bad1a86165a90e74df29c4ffd892bd4b9ca4f086cf2
+sourceHash: 4dbf81493b78ce69bcddbf04f70be6cf6201f275bff497792ef5ba52302016ef
 translationStatus: translated
 generatedBodyHash: fa7d127a4eb92e3358299c613079395e81648a907f9177679cae403bf60e607d
 docPage:

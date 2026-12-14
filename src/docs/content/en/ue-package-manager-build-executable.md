@@ -10,11 +10,9 @@ tags:
   - Automation
 workIds:
   - ue-package-manager
-documentKind: product-manual
-websiteRoute: /en/works/ue-package-manager/docs/build-executable/
 lang: en
 translationKey: doc:ue-package-manager:build-executable
-sourceHash: f3fd8eb83492dbc832172035132ffbc5c60be776c8e5945413659bd74933529e
+sourceHash: f726d6b94fa250100891557344335a26ffb50bf51ab6c8b1e66c0b50a7258bd2
 translationStatus: translated
 generatedBodyHash: 307cd27f8dbdfd39e992ba63ac6aaced1d9a884d3c8ff4bc746a4ba939a13e80
 docPage:

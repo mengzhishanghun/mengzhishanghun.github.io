@@ -13,8 +13,6 @@ docPage:
   group: changelog
   slug: updates-2025-10-16
   order: 79748984
-documentKind: product-manual
-websiteRoute: /zh/works/p4-case-sync/docs/updates-2025-10-16/
 lang: zh
 translationKey: doc:p4-case-sync:updates-2025-10-16
 ---

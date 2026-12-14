@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: navigation
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/navigation/
 lang: zh
 translationKey: doc:mcp-world-editor:navigation
 ---

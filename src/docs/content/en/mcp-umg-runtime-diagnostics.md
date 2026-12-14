@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/runtime-diagnostics/
 lang: en
 translationKey: doc:mcp-umg:runtime-diagnostics
-sourceHash: 7a972aefb34a0978dcb97e07abb6254ae0a8a5e10779a3c712841dc3d9975ace
+sourceHash: 637493122d56f0186659b0cf223e2d4a1a50f6fefa24c686ef4e771e82bdf65b
 translationStatus: translated
 generatedBodyHash: fdb7b29d8d7af5895a3fd62683f6171d18598ca8e259e7e9a0732986416d2f9b
 docPage:

@@ -21,19 +21,9 @@ tags:
   - 资产管理
   - 引用分析
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19183435
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19183435
-docIds:
-  - simple-asset-cleaner-setup
-  - simple-asset-cleaner-clean-assets
-  - simple-asset-cleaner-protect-assets
-  - simple-asset-cleaner-add-dependencies
 coverAlt: SimpleAssetCleaner封面
 websiteCoverUrl: /media/covers/works/simple-asset-cleaner-20261101.webp
-sourceDate: 2025-11-01
 lang: zh
 translationKey: simple-asset-cleaner
 ---

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/actor-components/
 lang: en
 translationKey: doc:mcp-world-editor:actor-components
-sourceHash: cd4a313f63db2599135e82e36fc226483f837db7242bb74ae4fc8660202ad5cf
+sourceHash: 721f683ba4e7b987a9c8a2bedb37db18653c0078ee4f233baf9367348f4e9e6e
 translationStatus: translated
 generatedBodyHash: 661277b366dd172c487c4887dc816fdd5984e8acf0be2752b0e11bec78588d3d
 docPage:

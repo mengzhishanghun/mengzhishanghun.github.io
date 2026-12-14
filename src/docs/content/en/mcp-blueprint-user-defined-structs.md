@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/user-defined-structs/
 lang: en
 translationKey: doc:mcp-blueprint:user-defined-structs
-sourceHash: c038f03204abf02dc191e381452aeb0bc4318478221ef152da2da2771d4bf539
+sourceHash: fd706fd290b236e7c4014dcf9c19ab449a780b5208944ec9bbe3590f7083598d
 translationStatus: translated
 generatedBodyHash: 91933166b2d841a9c291a49d8292c8a68a32b5c85cba636bf2915a2f0e22657d
 docPage:

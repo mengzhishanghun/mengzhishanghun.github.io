@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: actor-components
   order: 11
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/actor-components/
 lang: zh
 translationKey: doc:mcp-world-editor:actor-components
 ---

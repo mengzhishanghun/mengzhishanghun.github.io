@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: offline-switch
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/p4-stream-switcher/docs/offline-switch/
 lang: zh
 translationKey: doc:p4-stream-switcher:offline-switch
 ---

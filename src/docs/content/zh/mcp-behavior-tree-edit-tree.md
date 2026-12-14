@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: edit-tree
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-behavior-tree/docs/edit-tree/
 lang: zh
 translationKey: doc:mcp-behavior-tree:edit-tree
 ---

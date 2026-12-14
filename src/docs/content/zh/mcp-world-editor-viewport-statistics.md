@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: viewport-statistics
   order: 21
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/viewport-statistics/
 lang: zh
 translationKey: doc:mcp-world-editor:viewport-statistics
 ---

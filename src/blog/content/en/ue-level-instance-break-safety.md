@@ -13,13 +13,10 @@ date: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 lang: en
 translationKey: ue-level-instance-break-safety
-publishedAt: 2026-10-13
-sourceHash: "24db9d75aa1f4f15fdda454d7aed48ebf50de39d1ad4dbf234844c25f4dc240a"
+sourceHash: "db3c7ef77b57b40e7fc36a263b9b46c469f28bb257b854c78a645e36dc278e89"
 generatedBodyHash: "419af752b561a69ac513db660f75df48995cf1838aeabaa27dfb14c7c40fabb3"
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/ue-level-instance-break-safety-20261101.webp"

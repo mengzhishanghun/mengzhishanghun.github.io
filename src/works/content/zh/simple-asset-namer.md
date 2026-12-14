@@ -21,18 +21,9 @@ tags:
   - 资产管理
   - 命名规范
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770922
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19770922
-docIds:
-  - simple-asset-namer-setup
-  - simple-asset-namer-naming-rules
-  - simple-asset-namer-rename-assets
 coverAlt: SimpleAssetNamer封面
 websiteCoverUrl: /media/covers/works/simple-asset-namer-20261101.webp
-sourceDate: 2026-03-25
 lang: zh
 translationKey: simple-asset-namer
 ---

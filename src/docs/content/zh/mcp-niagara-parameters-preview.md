@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: parameters-preview
   order: 6
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-niagara/docs/parameters-preview/
 lang: zh
 translationKey: doc:mcp-niagara:parameters-preview
 ---

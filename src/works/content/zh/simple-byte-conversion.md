@@ -21,18 +21,9 @@ tags:
   - 蓝图
   - 序列化
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770934
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19770934
-docIds:
-  - simple-byte-conversion-setup
-  - simple-byte-conversion-primitive-bytes
-  - simple-byte-conversion-struct-and-json
 coverAlt: SimpleByteConversion封面
 websiteCoverUrl: /media/covers/works/simple-byte-conversion-20261101.webp
-sourceDate: 2026-03-25
 lang: zh
 translationKey: simple-byte-conversion
 ---

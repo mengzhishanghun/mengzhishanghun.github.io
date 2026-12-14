@@ -13,8 +13,6 @@ docPage:
   group: getting-started
   slug: listen
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-tcp-server/docs/listen/
 lang: zh
 translationKey: doc:simple-tcp-server:listen
 ---

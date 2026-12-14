@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: macros
   order: 14
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/macros/
 lang: zh
 translationKey: doc:mcp-blueprint:macros
 ---

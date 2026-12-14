@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: quickstart
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-bp-inherit-fix/docs/quickstart/
 lang: zh
 translationKey: doc:simple-bp-inherit-fix:quickstart
 ---

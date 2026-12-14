@@ -10,11 +10,9 @@ tags:
   - Dependency Analysis
 workIds:
   - plugin-manager
-documentKind: product-manual
-websiteRoute: /en/works/plugin-manager/docs/find/
 lang: en
 translationKey: doc:plugin-manager:find
-sourceHash: 88521a10ac7938ac1c47c28666e68e2b7b9f81743a18cf14884cce2ab8f6cad4
+sourceHash: e8abf4ecdd7573c8838b30d07accf966145cf527c4570aa49d77c287bc6fc0c9
 translationStatus: translated
 generatedBodyHash: a9f1b351fcdce8f1a161d4ce0d7615376d36e851452bf9f2fc6f41cf791c0267
 docPage:

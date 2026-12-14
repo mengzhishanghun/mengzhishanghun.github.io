@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: find
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/plugin-manager/docs/find/
 lang: zh
 translationKey: doc:plugin-manager:find
 ---

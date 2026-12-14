@@ -10,13 +10,10 @@ order: 0
 status: 已发布
 featured: false
 date: 2026-10-13
-publishedAt: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 coverAlt: UE DataTable 与 JSON：先验证，再替换封面
 websiteCoverUrl: /media/covers/blog/ue-datatable-json-import-export-20261101.webp
 lang: zh

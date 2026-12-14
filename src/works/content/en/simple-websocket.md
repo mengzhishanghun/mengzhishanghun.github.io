@@ -14,15 +14,10 @@ sitePublish: false
 tags:
   - WebSocket
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165484
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19165484
-sourceDate: 2025-10-25
 lang: en
 translationKey: simple-websocket
-sourceHash: 9460bb307b319268a175f066c4270ddd18679d47cd38b172f4715935e0aa8b89
+sourceHash: 7fc1e21435f97028d98001d864e1f78388995cf1908b438982eeb295591ea2f0
 translationStatus: translated
 generatedBodyHash: bc32a19bf7240b9d2939837c0b75c69404358ecc599fc2d087be8062b9e36ff1
 workInfo:
@@ -33,10 +28,6 @@ workInfo:
       href: /en/works/simple-websocket/docs/configure-connections/
 websiteCoverUrl: /media/covers/works/simple-websocket-20261101.webp
 coverAlt: SimpleWebSocket cover
-docIds:
-  - simple-websocket-configure-connections
-  - simple-websocket-connect-and-send
-  - simple-websocket-native-module
 ---
 
 ## Overview

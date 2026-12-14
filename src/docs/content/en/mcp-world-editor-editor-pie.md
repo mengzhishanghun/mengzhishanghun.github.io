@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/editor-pie/
 lang: en
 translationKey: doc:mcp-world-editor:editor-pie
-sourceHash: cbf4050ff052d1cbf47139891e5183795f0797743320389798f3bf71d87dfc2f
+sourceHash: a71c037a4cc2d7c8c87da2cb04786c53aa455dd76c572d0bb15daeac9760d9c4
 translationStatus: translated
 generatedBodyHash: 51d84e2fbfb068a188af5724bb7019ca4f5dc0e6e51a1b673b750532e643cdc0
 docPage:

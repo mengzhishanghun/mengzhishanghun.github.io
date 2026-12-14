@@ -10,11 +10,9 @@ tags:
   - Automation
 workIds:
   - ue-package-manager
-documentKind: product-manual
-websiteRoute: /en/works/ue-package-manager/docs/project-configuration/
 lang: en
 translationKey: doc:ue-package-manager:project-configuration
-sourceHash: 31a3048d24961ccea841aa154d86b6b8be51f8365d22da213b05f15e0859caa5
+sourceHash: e4b3f1923055ad328bc2fad859e2f99cd07ca662eee80ef087078bd38df10e44
 translationStatus: translated
 generatedBodyHash: cdac05fa937627be2dd4eb12b0dab6dd88ae7bdd18886da23c84de1d655c0164
 docPage:

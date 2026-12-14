@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: user-defined-enums
   order: 9
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/user-defined-enums/
 lang: zh
 translationKey: doc:mcp-blueprint:user-defined-enums
 ---

@@ -9,11 +9,9 @@ tags:
   - Version control
 workIds:
   - p4-stream-switcher
-documentKind: product-manual
-websiteRoute: /en/works/p4-stream-switcher/docs/offline-switch/
 lang: en
 translationKey: doc:p4-stream-switcher:offline-switch
-sourceHash: 319f851257e02ee826409777721b10b4d7f56ad3ceb4ba3f3578342eb88274f3
+sourceHash: 73b28a30b3df13c49f80a3c678e9d1afd9dddae28e60403c081755c7f2d6ce07
 translationStatus: translated
 generatedBodyHash: 2945972357672cdad1139bf0588cb4499ac0d23eebb71a60d467519e99ece0a0
 docPage:

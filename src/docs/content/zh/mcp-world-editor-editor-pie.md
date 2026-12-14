@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: editor-pie
   order: 20
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/editor-pie/
 lang: zh
 translationKey: doc:mcp-world-editor:editor-pie
 ---

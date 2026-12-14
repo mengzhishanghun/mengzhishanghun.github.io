@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: blueprints-and-assets
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-auto-enum/docs/blueprints-and-assets/
 lang: zh
 translationKey: doc:simple-auto-enum:blueprints-and-assets
 ---

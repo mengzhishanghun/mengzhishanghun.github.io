@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2025-10-16
   order: 79748984
-documentKind: product-manual
-websiteRoute: /en/works/p4-case-sync/docs/updates-2025-10-16/
 lang: en
 translationKey: doc:p4-case-sync:updates-2025-10-16
-sourceHash: c7e0bf7070e6f6f30d9b1936c1e590bd25cbc57e397d82b45d7d9d9bb2222103
+sourceHash: 31c45970796ce3bae21d65c29be20ab738d575aa5fd6e93704f21055f889c403
 translationStatus: translated
 generatedBodyHash: 718a84d5797e893264184e6b01c63f367d1d668095e8df1c5b587843cce15c34
 ---

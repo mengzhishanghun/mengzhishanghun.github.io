@@ -8,11 +8,9 @@ tags:
   - WebSocket
 workIds:
   - simple-websocket
-documentKind: product-manual
-websiteRoute: /en/works/simple-websocket/docs/connect-and-send/
 lang: en
 translationKey: doc:simple-websocket:connect-and-send
-sourceHash: 720505d493a2bb5c6d62298cb9c2d8827c247168e8376e8b28bca607ef3c84d5
+sourceHash: 7d8c44090ce77cd5c422d7ec49a81f690088882900c3ee9ae284ea19c988f13d
 translationStatus: translated
 generatedBodyHash: 6e3744edd6a6bf77dce44d04e94772ac1afa22b492661d44f90eba0e3822d8d3
 docPage:

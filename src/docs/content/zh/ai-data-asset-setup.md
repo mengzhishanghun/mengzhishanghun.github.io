@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/ai-data-asset/docs/setup/
 lang: zh
 translationKey: doc:ai-data-asset:setup
 ---

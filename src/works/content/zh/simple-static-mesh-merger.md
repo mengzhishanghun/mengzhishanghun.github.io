@@ -21,18 +21,9 @@ tags:
   - StaticMesh
   - 实例化
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19204715
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19204715
-docIds:
-  - simple-static-mesh-merger-setup
-  - simple-static-mesh-merger-merge-actors
-  - simple-static-mesh-merger-split-level-instance
 coverAlt: SimpleStaticMeshMerger封面
 websiteCoverUrl: /media/covers/works/simple-static-mesh-merger-20261101.webp
-sourceDate: 2025-11-09
 lang: zh
 translationKey: simple-static-mesh-merger
 ---

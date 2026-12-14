@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-material
-documentKind: product-manual
-websiteRoute: /en/works/mcp-material/docs/instance-parameters/
 lang: en
 translationKey: doc:mcp-material:instance-parameters
-sourceHash: 7b934e58485ac35a2eee70ef9c32991c1aa125bbd9a09c93ce44799e25df4c39
+sourceHash: bc806a00dec134279a98acc81f86246633873299fe95462429c1f6eca346f75d
 translationStatus: translated
 generatedBodyHash: 44bebed5f081dbbddf209a89d514d62cd6ceff4fbc0a3c4b31a66845a9d15fbe
 docPage:

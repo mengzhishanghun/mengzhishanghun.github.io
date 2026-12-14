@@ -13,13 +13,10 @@ date: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 lang: en
 translationKey: python-excel-column-update
-publishedAt: 2026-10-13
-sourceHash: "e42919f20f78b3956765ce4b819ec3455f7727d566a52d27a3f713dbae56ea0d"
+sourceHash: "9e2887b76828ae79dcd5bf8fbef2151ae47c39bcb17fd89d9a6582387b189b69"
 generatedBodyHash: "0f585d005a8c64015fcfe6b0446acfba315d4503c62af5db04a133a33c3e867f"
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/python-excel-column-update-20261101.webp"

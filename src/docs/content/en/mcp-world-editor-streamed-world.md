@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/streamed-world/
 lang: en
 translationKey: doc:mcp-world-editor:streamed-world
-sourceHash: 3fc39d85c02133e5cc30b9eb8a9a809afc1045ee8fd200e91f06b58652e9491f
+sourceHash: 7a676a419fb0f22c615c292d59d3a09b768504df987eb09ef774abd891a78c14
 translationStatus: translated
 generatedBodyHash: 11a701fac45d19f57b62644e80d5e97093141b7ada03e51f04cd6e1cc33ffabd
 docPage:

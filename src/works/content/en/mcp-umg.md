@@ -19,30 +19,11 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-umg
-sourceHash: fcd3bd1dbc3521977aba45a97c33f2f1d0f56899bf1fa685bae84382c66be377
+sourceHash: 0062535210c299f5b69f7db3c5975936947740f639b141729825a9d461318954
 generatedBodyHash: 6acb0f689982ac2e8aa6b37197cba1a505518ad080d01acd3a05b7ed619cbc1d
 translationStatus: translated
 coverAlt: MCPUMG cover
 websiteCoverUrl: /media/covers/works/mcp-umg-20261101.webp
-docIds:
-  - mcp-umg-connect
-  - mcp-umg-layout
-  - mcp-umg-image-to-umg
-  - mcp-umg-layout-inspection
-  - mcp-umg-batch-migration
-  - mcp-umg-components-styles
-  - mcp-umg-component-extraction
-  - mcp-umg-widget-styles
-  - mcp-umg-widget-themes
-  - mcp-umg-import-ui-fonts
-  - mcp-umg-events-navigation-animation
-  - mcp-umg-navigation
-  - mcp-umg-animation
-  - mcp-umg-commonui
-  - mcp-umg-mvvm
-  - mcp-umg-preview-runtime
-  - mcp-umg-runtime-diagnostics
-  - mcp-umg-widget-performance
 ---
 
 ## About this work

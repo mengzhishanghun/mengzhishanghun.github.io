@@ -9,11 +9,9 @@ tags:
   - Instancing
 workIds:
   - simple-static-mesh-merger
-documentKind: product-manual
-websiteRoute: /en/works/simple-static-mesh-merger/docs/merge-actors/
 lang: en
 translationKey: doc:simple-static-mesh-merger:merge-actors
-sourceHash: 4eef9c596897903abf49b15f8bbfc7d19011ea1a187a89441d1cdfbb6cbc497a
+sourceHash: c135a52b45c55a6ff160124244d27ecc1ce169bd7068d65183cd6c68f3f8c234
 translationStatus: translated
 generatedBodyHash: 3198cc463d3b6718865038ec174a0fe9be313e69117c67a634adbcc4ddaa97af
 docPage:

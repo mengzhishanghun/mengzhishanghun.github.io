@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: class-inheritance
   order: 12
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/class-inheritance/
 lang: zh
 translationKey: doc:mcp-blueprint:class-inheritance
 ---

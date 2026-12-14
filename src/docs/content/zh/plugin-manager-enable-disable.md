@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: enable-disable
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/plugin-manager/docs/enable-disable/
 lang: zh
 translationKey: doc:plugin-manager:enable-disable
 ---

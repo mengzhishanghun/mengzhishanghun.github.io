@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: install-and-connect
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/p4-stream-switcher/docs/install-and-connect/
 lang: zh
 translationKey: doc:p4-stream-switcher:install-and-connect
 ---

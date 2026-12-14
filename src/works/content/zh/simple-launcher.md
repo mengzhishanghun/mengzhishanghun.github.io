@@ -20,18 +20,9 @@ sitePublish: false
 tags:
   - 进程管理
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770928
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19770928
-docIds:
-  - simple-launcher-setup
-  - simple-launcher-presets
-  - simple-launcher-processes
 coverAlt: SimpleLauncher封面
 websiteCoverUrl: /media/covers/works/simple-launcher-20261101.webp
-sourceDate: 2026-03-25
 lang: zh
 translationKey: simple-launcher
 ---

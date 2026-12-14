@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: actor-hierarchy
   order: 10
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/actor-hierarchy/
 lang: zh
 translationKey: doc:mcp-world-editor:actor-hierarchy
 ---

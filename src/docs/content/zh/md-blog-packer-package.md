@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: package
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/md-blog-packer/docs/package/
 lang: zh
 translationKey: doc:md-blog-packer:package
 ---

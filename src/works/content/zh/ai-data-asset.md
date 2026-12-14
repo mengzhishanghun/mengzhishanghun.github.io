@@ -21,18 +21,9 @@ tags:
   - DataAsset
   - JSON
   - AI 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/20159718
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/20159718
-docIds:
-  - ai-data-asset-setup
-  - ai-data-asset-sync
-  - ai-data-asset-ai-edit
 coverAlt: AIDataAsset封面
 websiteCoverUrl: /media/covers/works/ai-data-asset-20261101.webp
-sourceDate: 2026-05-25
 lang: zh
 translationKey: ai-data-asset
 ---

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: rename-assets
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-asset-namer/docs/rename-assets/
 lang: zh
 translationKey: doc:simple-asset-namer:rename-assets
 ---

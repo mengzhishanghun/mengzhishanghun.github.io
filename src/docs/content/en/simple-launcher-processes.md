@@ -8,11 +8,9 @@ tags:
   - Process management
 workIds:
   - simple-launcher
-documentKind: product-manual
-websiteRoute: /en/works/simple-launcher/docs/processes/
 lang: en
 translationKey: doc:simple-launcher:processes
-sourceHash: 0fd8cdf733429bb59b4e449590d8ebe50bd2f39fae388845595969d97305f3ff
+sourceHash: 6ada154c0fc2177b54a5a9a36f42bc17434ec7258d156439cd9e164308e0fcc2
 translationStatus: translated
 generatedBodyHash: 919e11ca9d3146941b30ec31cd7be493cb55efafb7ae92a3a14471c55ee24082
 docPage:

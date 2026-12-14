@@ -15,15 +15,10 @@ tags:
   - DataAsset
   - JSON
   - AI series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/20159718
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/20159718
-sourceDate: 2026-05-25
 lang: en
 translationKey: ai-data-asset
-sourceHash: 0022bb205c5f93364b301db0bae9093ed57479bd77e1ab811fa91af75e6372f7
+sourceHash: 4f4a1290a4b8c0880cb340a3accbcc0329e7c5ab320b7aad66fce22da9555cbb
 translationStatus: translated
 generatedBodyHash: e12315e0f900afbf193dde632d2bb2f1f5070e8e8c9220c5ec66c4e596b121a9
 workInfo:
@@ -34,10 +29,6 @@ workInfo:
       href: /en/works/ai-data-asset/docs/setup/
 websiteCoverUrl: /media/covers/works/ai-data-asset-20261101.webp
 coverAlt: AIDataAsset cover
-docIds:
-  - ai-data-asset-setup
-  - ai-data-asset-sync
-  - ai-data-asset-ai-edit
 ---
 
 ## Overview

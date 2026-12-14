@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: members-and-types
   order: 5
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/members-and-types/
 lang: zh
 translationKey: doc:mcp-blueprint:members-and-types
 ---

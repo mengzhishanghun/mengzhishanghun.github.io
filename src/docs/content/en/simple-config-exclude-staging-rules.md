@@ -9,11 +9,9 @@ tags:
   - Configuration Management
 workIds:
   - simple-config-exclude
-documentKind: product-manual
-websiteRoute: /en/works/simple-config-exclude/docs/staging-rules/
 lang: en
 translationKey: doc:simple-config-exclude:staging-rules
-sourceHash: 99656de7cbc81200ba259e073ca939348eb3aa44b6ea2be2f0b0c077210b5288
+sourceHash: 4db0f5ed67156e8c08a26162a140b1970ef14915d1df39a3cf3870fd3e94d6da
 translationStatus: translated
 generatedBodyHash: d0b87d72beb826808513c423636c30372e077e4a4ac8dbf0c210e84b19f34900
 docPage:

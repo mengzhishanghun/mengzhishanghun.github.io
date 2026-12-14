@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: user-defined-structs
   order: 8
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/user-defined-structs/
 lang: zh
 translationKey: doc:mcp-blueprint:user-defined-structs
 ---

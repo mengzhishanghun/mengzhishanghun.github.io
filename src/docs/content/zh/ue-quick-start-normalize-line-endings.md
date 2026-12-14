@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: normalize-line-endings
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/ue-quick-start/docs/normalize-line-endings/
 lang: zh
 translationKey: doc:ue-quick-start:normalize-line-endings
 ---

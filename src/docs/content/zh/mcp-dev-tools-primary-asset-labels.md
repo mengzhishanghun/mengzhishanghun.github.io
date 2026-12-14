@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: primary-asset-labels
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-dev-tools/docs/primary-asset-labels/
 lang: zh
 translationKey: doc:mcp-dev-tools:primary-asset-labels
 ---

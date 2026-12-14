@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/events-dispatchers/
 lang: en
 translationKey: doc:mcp-blueprint:events-dispatchers
-sourceHash: 37cba4d3a6e98f86a7817ed094e9f6779be0c98fbd2dbd2ab34976ce5588ece6
+sourceHash: 86db7d8c7084bfaec845553ddc136107ea7761a9f87e6912a3faad167c5beddd
 translationStatus: translated
 generatedBodyHash: f9fb3a9b2630b87e11f9ac2db1873ea4d87775bf0da4898be62fa97a14c73636
 docPage:

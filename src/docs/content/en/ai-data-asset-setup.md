@@ -9,11 +9,9 @@ tags:
   - JSON
 workIds:
   - ai-data-asset
-documentKind: product-manual
-websiteRoute: /en/works/ai-data-asset/docs/setup/
 lang: en
 translationKey: doc:ai-data-asset:setup
-sourceHash: 2b5888f9f34c905ee82c041f1e30af4a409493b08a4921655e8a3a0690d9b6a2
+sourceHash: 0403fdaac6ff16b4068d77c0e22e4612d5b14049ac7a0c306233dae1df51571e
 translationStatus: translated
 generatedBodyHash: 102042bb98655125ddcefa736e815a04032a2c6b48310dcf87b857635d3e4867
 docPage:

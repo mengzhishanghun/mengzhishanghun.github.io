@@ -9,11 +9,9 @@ tags:
   - Serialization
 workIds:
   - simple-byte-conversion
-documentKind: product-manual
-websiteRoute: /en/works/simple-byte-conversion/docs/setup/
 lang: en
 translationKey: doc:simple-byte-conversion:setup
-sourceHash: c26c1fbdbe022ba52ea24fce0bb3409d1c9eaf9e82db0f7d58739527a2c56ac3
+sourceHash: 95112c807b7d3c217d60391b4e39e8131cb4d91c00a423325b19a8061d42d9ae
 translationStatus: translated
 generatedBodyHash: b70b04158248b0e93396c684ae1011e8baac991267cfae1258b4c1cdc467c3a3
 docPage:

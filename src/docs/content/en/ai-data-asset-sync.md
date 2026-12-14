@@ -9,11 +9,9 @@ tags:
   - JSON
 workIds:
   - ai-data-asset
-documentKind: product-manual
-websiteRoute: /en/works/ai-data-asset/docs/sync/
 lang: en
 translationKey: doc:ai-data-asset:sync
-sourceHash: 7f8a91455c9054e2a37a41ecd2c7f0ec97efee0e4e62a7d75d254cd9dec9b225
+sourceHash: a7d151fa32d04dcb9edae91ea1d1a979339f9b0b145165e236bdd9f94ec000d4
 translationStatus: translated
 generatedBodyHash: d9112dfe8a55017c69075e09ee54723f01ffadc1c7f4a5f5af0008b5d6cd7b22
 docPage:

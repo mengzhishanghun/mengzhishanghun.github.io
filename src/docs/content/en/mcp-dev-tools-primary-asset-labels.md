@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-dev-tools
-documentKind: product-manual
-websiteRoute: /en/works/mcp-dev-tools/docs/primary-asset-labels/
 lang: en
 translationKey: doc:mcp-dev-tools:primary-asset-labels
-sourceHash: 75958bc3663250cbef1579584754d2532013e42842608032f6694ac01348ba27
+sourceHash: d8c7092f509b4b75871ff893d46b1357efa44c270c38454a54e7b7162516d405
 translationStatus: translated
 generatedBodyHash: 84c20b8001cd2bedb13b93d2c6059e780d7fd9d0c4822c210f30cf9f4d49a392
 docPage:

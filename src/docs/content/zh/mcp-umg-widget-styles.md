@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: widget-styles
   order: 7
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/widget-styles/
 lang: zh
 translationKey: doc:mcp-umg:widget-styles
 ---

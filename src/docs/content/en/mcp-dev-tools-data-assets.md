@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-dev-tools
-documentKind: product-manual
-websiteRoute: /en/works/mcp-dev-tools/docs/data-assets/
 lang: en
 translationKey: doc:mcp-dev-tools:data-assets
-sourceHash: 0953820dd60c139aa32326a9cbb6487a10864e68f6d57b00fa157712615b9e85
+sourceHash: 927e8d1abd75beabc4f1ed57e2bb4b80f3aff0f4069dbc0cdbf599b1231c1e65
 translationStatus: translated
 generatedBodyHash: 65b1dc10cd28d93a5758ee1ac9a35bed5a47487cffe83c9c122b71b267ca4ae3
 docPage:

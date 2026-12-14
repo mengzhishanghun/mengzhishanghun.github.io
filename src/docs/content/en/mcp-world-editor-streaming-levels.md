@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/streaming-levels/
 lang: en
 translationKey: doc:mcp-world-editor:streaming-levels
-sourceHash: efe9179f4e3d432fa088a67f392d295a92dffa8e15ef02c325498c57bc3f305b
+sourceHash: 23133431a7210ad4d0e6d73a713aae10198780f627f04748e4f56efb8ae87ca5
 translationStatus: translated
 generatedBodyHash: 8243ab8b81f7d21ba7884cc3495b306a9c1ccbac6622fff9e8a0def20932612f
 docPage:

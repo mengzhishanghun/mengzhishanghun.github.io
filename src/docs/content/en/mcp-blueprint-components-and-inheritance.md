@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/components-and-inheritance/
 lang: en
 translationKey: doc:mcp-blueprint:components-and-inheritance
-sourceHash: 2f4a95b273ef10adb5e768b666084efcaaff0320c8dfeb77f175fc2b67b631c6
+sourceHash: 5df2cd96dc6dfd6168763fddb1e2f80a66e6fe9985bf58390363b3eb5fcaace5
 translationStatus: translated
 generatedBodyHash: 80e58b7cb96e6925c7f74782ec5174d43521861d79e46356680b299132934932
 docPage:

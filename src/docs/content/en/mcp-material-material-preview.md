@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-material
-documentKind: product-manual
-websiteRoute: /en/works/mcp-material/docs/material-preview/
 lang: en
 translationKey: doc:mcp-material:material-preview
-sourceHash: 4fff191c9ab90bd30d02397de66f5c71bdb63762c3ae361bb32aa5b517e5d5d4
+sourceHash: da32978f7d5585e29a4e90c63442948756a2462343dab285bff4f44be6d5e354
 translationStatus: translated
 generatedBodyHash: 12c1d8eca2919227e6ac829ac4a8a34bc919137ba0324ec2fd75c63bb4c23cd5
 docPage:

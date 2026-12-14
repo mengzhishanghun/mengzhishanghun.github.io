@@ -8,11 +8,9 @@ tags:
   - WebSocket
 workIds:
   - simple-websocket
-documentKind: product-manual
-websiteRoute: /en/works/simple-websocket/docs/native-module/
 lang: en
 translationKey: doc:simple-websocket:native-module
-sourceHash: b7f99b66af57951b5b8441e2f529c1107b9eef183cee2f55f50190b104cb0c63
+sourceHash: ea127afafb78ef624af2fa04b88d0b980847475e201559139b98b162b845fc37
 translationStatus: translated
 generatedBodyHash: c8f9c5c810d61c24916258d823a9649371e01964fe9e857d6614b9dbc5d5fe12
 docPage:

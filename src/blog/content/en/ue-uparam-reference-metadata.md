@@ -13,13 +13,10 @@ date: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 lang: en
 translationKey: ue-uparam-reference-metadata
-publishedAt: 2026-10-13
-sourceHash: "6e5bc0eb65051833c033af10bd0954267dc9f1eb86d9afee48efe602a7f8cd83"
+sourceHash: "48ff94e077679433cb442e54e404fef28b643d95dcda7739828d2a68b05a2b1f"
 generatedBodyHash: "1676ef8a5bc5ba4065e087ee9aed773a7911eece2b0cbdb81a3836fbd651c00f"
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/ue-uparam-reference-metadata-20261101.webp"

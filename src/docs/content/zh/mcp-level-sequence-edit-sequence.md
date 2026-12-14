@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: edit-sequence
   order: 4
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-level-sequence/docs/edit-sequence/
 lang: zh
 translationKey: doc:mcp-level-sequence:edit-sequence
 ---

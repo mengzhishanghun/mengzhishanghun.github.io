@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: layout
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/layout/
 lang: zh
 translationKey: doc:mcp-umg:layout
 ---

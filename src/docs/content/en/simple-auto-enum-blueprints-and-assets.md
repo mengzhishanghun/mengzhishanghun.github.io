@@ -9,11 +9,9 @@ tags:
   - Enums
 workIds:
   - simple-auto-enum
-documentKind: product-manual
-websiteRoute: /en/works/simple-auto-enum/docs/blueprints-and-assets/
 lang: en
 translationKey: doc:simple-auto-enum:blueprints-and-assets
-sourceHash: f3550791b03fc70c862cb9bfff454838d7b800963cdb0ccae3e512f0385de80a
+sourceHash: 6dfbf66d1e6db3bc52612a79b1173196bf56ea2881ff0ee561703094dfa75230
 translationStatus: translated
 generatedBodyHash: 6f08d7ed5c04b75bae5b7f60d4bbe2f98a5b7fcb3f0e82b96d8b68e1779dae21
 docPage:

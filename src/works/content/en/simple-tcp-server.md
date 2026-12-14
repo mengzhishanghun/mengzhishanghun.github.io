@@ -14,15 +14,10 @@ sitePublish: false
 tags:
   - TCP
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165484
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19165484
-sourceDate: 2025-10-25
 lang: en
 translationKey: simple-tcp-server
-sourceHash: 20ee9efc644400fe8db123d482b754e43d40a769c3fdc4e6987d5532d4692306
+sourceHash: 49f3b37a23b26323b924776c202901b16ad3959c88f8698519b7faa1eee6565a
 translationStatus: translated
 generatedBodyHash: e6680192b53159142fad9c176e7a6a310d7954bd72385f414853ba1dbe580534
 workInfo:
@@ -33,11 +28,6 @@ workInfo:
       href: /en/works/simple-tcp-server/docs/listen/
 websiteCoverUrl: /media/covers/works/simple-tcp-server-20261101.webp
 coverAlt: SimpleTCPServer cover
-docIds:
-  - simple-tcp-server-listen
-  - simple-tcp-server-sessions
-  - simple-tcp-server-messages
-  - simple-tcp-server-native-server
 ---
 
 ## Overview

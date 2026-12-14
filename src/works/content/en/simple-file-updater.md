@@ -14,12 +14,9 @@ sitePublish: false
 tags:
   - File updates
   - Automation
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/SimpleFileUpdater
 lang: en
 translationKey: simple-file-updater
-sourceHash: 8b3c114e86c98bac0e615e6518d82c70ae339f216ba6dd5c138b1482e7521d97
+sourceHash: 5fffe92965a1fba6999fd2baf1b0f1e2e63c061d41389ba3aa9af5c5f98e9a43
 translationStatus: translated
 generatedBodyHash: a3aaa90f0ef6a71739e5fa504532e28e25227db8159e6aa68b94dbe74f772146
 workInfo:
@@ -30,11 +27,6 @@ workInfo:
       href: /en/works/simple-file-updater/docs/setup/
 websiteCoverUrl: /media/covers/works/simple-file-updater-20261101.webp
 coverAlt: SimpleFileUpdater cover
-docIds:
-  - simple-file-updater-setup
-  - simple-file-updater-update-files
-  - simple-file-updater-updates-2026-04-18
-  - simple-file-updater-updates-2025-05-03
 ---
 
 ## Overview

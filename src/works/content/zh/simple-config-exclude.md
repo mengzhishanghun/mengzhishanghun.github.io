@@ -21,18 +21,9 @@ tags:
   - 打包
   - 配置管理
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770930
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19770930
-docIds:
-  - simple-config-exclude-setup
-  - simple-config-exclude-staging-rules
-  - simple-config-exclude-copy-excluded
 coverAlt: SimpleConfigExclude封面
 websiteCoverUrl: /media/covers/works/simple-config-exclude-20261101.webp
-sourceDate: 2026-03-25
 lang: zh
 translationKey: simple-config-exclude
 ---

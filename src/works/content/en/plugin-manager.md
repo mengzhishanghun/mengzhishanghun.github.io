@@ -15,12 +15,9 @@ tags:
   - UnrealEngine
   - Plugins
   - Dependency analysis
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/UEPluginManager
 lang: en
 translationKey: plugin-manager
-sourceHash: 9b0281407c3d970af01c475cc736d26037a1c0ef93964f3290d611fa3fe25d69
+sourceHash: 408cc5dfee766f04b1dd3db2595306fdc8e64581c0402f3429f90d3bf487e721
 translationStatus: translated
 generatedBodyHash: f0f361b48d6c7ee2bffc9e3b40a99321c5fc19f55baea623950a8d3c07230f1f
 workInfo:
@@ -31,12 +28,6 @@ workInfo:
       href: /en/works/plugin-manager/docs/setup/
 websiteCoverUrl: /media/covers/works/plugin-manager-20261101.webp
 coverAlt: UEPluginManager cover
-docIds:
-  - plugin-manager-setup
-  - plugin-manager-find
-  - plugin-manager-enable-disable
-  - plugin-manager-folder-actions
-  - plugin-manager-updates-2026-01-10
 ---
 
 ## Overview

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/timelines/
 lang: en
 translationKey: doc:mcp-blueprint:timelines
-sourceHash: 2f118c745190d191109627dffc14f56666661976063978bb22a377f30a2ce72b
+sourceHash: b61f584f97ced955816d7b75be7b0e3efb887e1a7db9a0c84254a8d6fada747c
 translationStatus: translated
 generatedBodyHash: 0e52ce7021504c8eff6f2fa7f3eb4542e8219ce99fd9b919ab1927d5785eaf01
 docPage:

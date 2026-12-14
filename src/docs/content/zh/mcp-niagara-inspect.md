@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: inspect
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-niagara/docs/inspect/
 lang: zh
 translationKey: doc:mcp-niagara:inspect
 ---

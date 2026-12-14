@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: quickstart
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-niagara/docs/quickstart/
 lang: zh
 translationKey: doc:mcp-niagara:quickstart
 ---

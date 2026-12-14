@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/components-styles/
 lang: en
 translationKey: doc:mcp-umg:components-styles
-sourceHash: 0da2ee69ca1febe2a7efed559315754c39b7485a510773429ffcf7c5e572b791
+sourceHash: 31f2cbd6fc08bf5da76158ab13f97a729b4c27d83805e7423731e7b110e9d905
 translationStatus: translated
 generatedBodyHash: df94c9f8aa865cb1f7b6b23a9b20ee4b252ebf02e8ca0696d698816e61da0cba
 docPage:

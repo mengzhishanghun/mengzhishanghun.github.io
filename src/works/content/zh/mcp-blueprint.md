@@ -20,26 +20,6 @@ sitePublish: true
 tags:
   - 蓝图发现、编辑与编译反馈
   - MCP 系列
-docIds:
-  - mcp-blueprint-connect
-  - mcp-blueprint-workflow
-  - mcp-blueprint-asset-lifecycle
-  - mcp-blueprint-graphs
-  - mcp-blueprint-graph-screenshots
-  - mcp-blueprint-variables
-  - mcp-blueprint-members-and-types
-  - mcp-blueprint-events-dispatchers
-  - mcp-blueprint-interfaces
-  - mcp-blueprint-user-defined-structs
-  - mcp-blueprint-user-defined-enums
-  - mcp-blueprint-components-and-inheritance
-  - mcp-blueprint-class-defaults
-  - mcp-blueprint-class-inheritance
-  - mcp-blueprint-timelines
-  - mcp-blueprint-macros
-  - mcp-blueprint-find-references
-  - mcp-blueprint-tool-reference
-  - mcp-blueprint-limits-troubleshooting
 coverAlt: MCPBlueprint封面
 websiteCoverUrl: /media/covers/works/mcp-blueprint-20261101.webp
 lang: zh

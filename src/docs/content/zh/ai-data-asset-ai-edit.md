@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: ai-edit
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/ai-data-asset/docs/ai-edit/
 lang: zh
 translationKey: doc:ai-data-asset:ai-edit
 ---

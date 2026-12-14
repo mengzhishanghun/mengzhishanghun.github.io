@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: sequence-keyframes
   order: 5
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-level-sequence/docs/sequence-keyframes/
 lang: zh
 translationKey: doc:mcp-level-sequence:sequence-keyframes
 ---

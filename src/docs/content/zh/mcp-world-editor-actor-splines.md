@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: actor-splines
   order: 9
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/actor-splines/
 lang: zh
 translationKey: doc:mcp-world-editor:actor-splines
 ---

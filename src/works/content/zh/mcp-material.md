@@ -19,13 +19,6 @@ sitePublish: true
 tags:
   - 材质图与材质实例
   - MCP 系列
-docIds:
-  - mcp-material-connect
-  - mcp-material-material-assets
-  - mcp-material-material-preview
-  - mcp-material-edit-graph
-  - mcp-material-instance-parameters
-  - mcp-material-material-compilation
 coverAlt: MCPMaterial封面
 websiteCoverUrl: /media/covers/works/mcp-material-20261101.webp
 lang: zh

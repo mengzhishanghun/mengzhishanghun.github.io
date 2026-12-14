@@ -14,11 +14,9 @@ docPage:
   group: getting-started
   slug: quickstart
   order: 1
-documentKind: product-manual
-websiteRoute: /en/works/simple-auto-enum/docs/quickstart/
 lang: en
 translationKey: doc:simple-auto-enum:quickstart
-sourceHash: 7136108c4ab3743b26e7570c4e6500bd9a74373a2d2466c840cd98266a9d2c09
+sourceHash: 60c4f11f131215d82ec00d33677085ed7eaf4c85fed06feb1b16776f59f014d7
 translationStatus: translated
 generatedBodyHash: ef47f3037ba2c0f8516c6482cd4912257530097bdfdde3760fed278e9635d54e
 ---

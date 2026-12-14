@@ -9,15 +9,12 @@ categoryOrder: 1
 status: 已发布
 featured: false
 date: 2026-10-29
-publishedAt: 2026-10-29
 draft: false
 sitePublish: true
 tags:
   - Markdown
   - 图片
   - 写作工具
-productIds:
-  - md-blog-packer
 coverAlt: 让 Markdown 图片随文章一起发布封面
 websiteCoverUrl: /media/covers/blog/markdown-publishing-20261101.webp
 lang: zh

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: actors
   order: 6
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/actors/
 lang: zh
 translationKey: doc:mcp-world-editor:actors
 ---

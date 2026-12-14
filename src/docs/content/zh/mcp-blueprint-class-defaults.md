@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: class-defaults
   order: 11
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/class-defaults/
 lang: zh
 translationKey: doc:mcp-blueprint:class-defaults
 ---

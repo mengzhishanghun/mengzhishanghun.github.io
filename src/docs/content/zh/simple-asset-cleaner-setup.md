@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-asset-cleaner/docs/setup/
 lang: zh
 translationKey: doc:simple-asset-cleaner:setup
 ---

@@ -9,11 +9,9 @@ tags:
   - Automation
 workIds:
   - simple-file-updater
-documentKind: product-manual
-websiteRoute: /en/works/simple-file-updater/docs/setup/
 lang: en
 translationKey: doc:simple-file-updater:setup
-sourceHash: 2b84706559dd4a2aeb8649a01179773eb31784d0669defa9df2ddbeeceb0504f
+sourceHash: dfe2168da1341a0d4d97078cb9630843d76b072d8761e074e2562066bb2c2854
 translationStatus: translated
 generatedBodyHash: 87d90526dbe2033521077cb1f57ed3119426310d75845b34e06bf90d31384daf
 docPage:

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/class-defaults/
 lang: en
 translationKey: doc:mcp-blueprint:class-defaults
-sourceHash: e774021181c116627a0d3a7e6b604f96aeaf8f0046da85ad122c6a27a177c65d
+sourceHash: 01379273c4541624d81b7bd055bc601130092bbb8a95e774531f25c3c56ed41e
 translationStatus: translated
 generatedBodyHash: 1dffe702d7f413b169d3bb649a14b18e57f965fbb4619c0fb9ab97e6d71ef563
 docPage:

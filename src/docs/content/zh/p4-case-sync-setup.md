@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/p4-case-sync/docs/setup/
 lang: zh
 translationKey: doc:p4-case-sync:setup
 ---

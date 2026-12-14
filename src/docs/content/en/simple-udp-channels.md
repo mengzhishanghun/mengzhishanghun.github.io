@@ -8,11 +8,9 @@ tags:
   - UDP
 workIds:
   - simple-udp
-documentKind: product-manual
-websiteRoute: /en/works/simple-udp/docs/channels/
 lang: en
 translationKey: doc:simple-udp:channels
-sourceHash: 86a30626250d722868d6a2e2e0b23640474c7813d323598d3b2a3a0c4b10dcc2
+sourceHash: 6544cf9f0cf92c45f304a594bb0c5f69461b9321c4d38b3429226ae14b072bab
 translationStatus: translated
 generatedBodyHash: 36474957eeed686b98a00990646fd7919bfc2276d51a9bc526791d20261feace
 docPage:

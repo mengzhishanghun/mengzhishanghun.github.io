@@ -14,16 +14,12 @@ tags:
   - UnrealEngine
   - Plugins
   - Automation
-productIds:
-  - plugin-auto-packer
-  - plugin-manager
 coverAlt: "A Toolchain from Plugin Development to Release cover"
 websiteCoverUrl: "/media/covers/blog/plugin-release-workflow-20261101.webp"
 lang: en
 translationKey: plugin-release-workflow
 date: 2026-10-29
-publishedAt: 2026-10-29
-sourceHash: "829cbafbd9891bbc5965ee1e9fdff28b453f171adeb84a83ab615758609b5e8a"
+sourceHash: "d195a8dbd6c1e0b7512186bedf05a5fb347d69233ada5efc82bc511844875367"
 translationStatus: translated
 generatedBodyHash: 69b6a760a47fb516eae38e794791ea3175d0ccd15f7194f34ad9bf70acd72f96
 ---

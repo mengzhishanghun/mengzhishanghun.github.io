@@ -15,8 +15,6 @@ docPage:
   group: getting-started
   slug: install-and-detect
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/ue-package-manager/docs/install-and-detect/
 lang: zh
 translationKey: doc:ue-package-manager:install-and-detect
 ---

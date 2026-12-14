@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-behavior-tree
-documentKind: product-manual
-websiteRoute: /en/works/mcp-behavior-tree/docs/blackboard-keys/
 lang: en
 translationKey: doc:mcp-behavior-tree:blackboard-keys
-sourceHash: 4864b4002e2662cbf5b302eba8f4888345727a2ace7fc2233b113d98a29176c7
+sourceHash: 42c7bb933a55dce4bbfbdb5b57a6f836581d581d74b9799ee8d949d7acfcd18c
 translationStatus: translated
 generatedBodyHash: c3eeff1ae22b26a286aecbe51626c2eeed05143e031d0b57edbf2b62f9b9e56e
 docPage:

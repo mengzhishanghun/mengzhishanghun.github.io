@@ -21,19 +21,11 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-level-sequence
-sourceHash: d551aecf5c3cfec77e69712d21edd7edf82ab4e5e43556450e8f2fdb915d3473
+sourceHash: 08becc9aaa803779ca1ea731cefda7a458c8ef1a3e67fa61c3b009bf6cfcfd7a
 generatedBodyHash: fb20ffaf576d7b9bb7ed89ff49eafd31735882b0e0ed85eaca577bba59d79afa
 translationStatus: translated
 coverAlt: MCPLevelSequence cover
 websiteCoverUrl: /media/covers/works/mcp-level-sequence-20261101.webp
-docIds:
-  - mcp-level-sequence-connect
-  - mcp-level-sequence-sequence-assets
-  - mcp-level-sequence-sequence-preview
-  - mcp-level-sequence-sequence-bindings
-  - mcp-level-sequence-edit-sequence
-  - mcp-level-sequence-sequence-keyframes
-  - mcp-level-sequence-sequence-timing
 ---
 
 ## About this work

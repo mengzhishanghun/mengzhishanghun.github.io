@@ -20,18 +20,9 @@ sitePublish: false
 tags:
   - SSH
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165541
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19165541
-docIds:
-  - simple-ssh-tunnel-connect
-  - simple-ssh-tunnel-manage-tunnels
-  - simple-ssh-tunnel-cpp-tunnels
 coverAlt: SimpleSSHTunnel封面
 websiteCoverUrl: /media/covers/works/simple-ssh-tunnel-20261101.webp
-sourceDate: 2025-10-25
 lang: zh
 translationKey: simple-ssh-tunnel
 ---

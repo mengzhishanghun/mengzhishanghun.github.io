@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: workflow
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/workflow/
 lang: zh
 translationKey: doc:mcp-blueprint:workflow
 ---

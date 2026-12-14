@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: presets
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-launcher/docs/presets/
 lang: zh
 translationKey: doc:simple-launcher:presets
 ---

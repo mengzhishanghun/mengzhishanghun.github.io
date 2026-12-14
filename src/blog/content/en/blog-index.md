@@ -4,11 +4,10 @@ type: page
 slug: blog-index
 draft: false
 sitePublish: true
-websiteRoute: /blog/
 template: blog/index.html
 lang: en
 translationKey: blog-index
-sourceHash: 763d7d09f26735f2bf560af66828519a55ef8b5131db3788e8cc692cb717a424
+sourceHash: 531f7c90e5db08a7c1e633308edfe5d251fc45827a35af133222dc1585aea8a2
 translationStatus: translated
 generatedBodyHash: "55a43876d2334250800032dd134a3f4a28afafee741a535aeec63c74c5cbe485"
 ---

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: sequence-preview
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-level-sequence/docs/sequence-preview/
 lang: zh
 translationKey: doc:mcp-level-sequence:sequence-preview
 ---

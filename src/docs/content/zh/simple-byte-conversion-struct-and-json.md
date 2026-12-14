@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: struct-and-json
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-byte-conversion/docs/struct-and-json/
 lang: zh
 translationKey: doc:simple-byte-conversion:struct-and-json
 ---

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: niagara-preview
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-niagara/docs/niagara-preview/
 lang: zh
 translationKey: doc:mcp-niagara:niagara-preview
 ---

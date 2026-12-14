@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: material-compilation
   order: 5
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-material/docs/material-compilation/
 lang: zh
 translationKey: doc:mcp-material:material-compilation
 ---

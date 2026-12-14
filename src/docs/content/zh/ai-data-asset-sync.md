@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: sync
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/ai-data-asset/docs/sync/
 lang: zh
 translationKey: doc:ai-data-asset:sync
 ---

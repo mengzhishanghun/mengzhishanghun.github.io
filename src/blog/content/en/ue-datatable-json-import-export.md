@@ -13,13 +13,10 @@ date: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 lang: en
 translationKey: ue-datatable-json-import-export
-publishedAt: 2026-10-13
-sourceHash: "8758be2647b0f7834cb99142139c0645bf070d090197fd9dd26b4f7a3ab59758"
+sourceHash: "89cc9d19aff916743e803445314010e248517358fbf2da3412a90d16f277513b"
 generatedBodyHash: "c90bed1d2f46712c2525850c50aa35e007c25e99c9a34882752836aa8469c0a0"
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/ue-datatable-json-import-export-20261101.webp"

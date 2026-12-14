@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: build-and-environment
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/p4-case-sync/docs/build-and-environment/
 lang: zh
 translationKey: doc:p4-case-sync:build-and-environment
 ---

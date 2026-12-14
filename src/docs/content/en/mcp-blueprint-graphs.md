@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/graphs/
 lang: en
 translationKey: doc:mcp-blueprint:graphs
-sourceHash: aea3eda9d44a2fde7ac619adf6c60f6ec1cdaa5262043fddc9f220f8775d7e1c
+sourceHash: a43d56520242184efd9c0ff245910c50225ce9a0aa5b46cba76d6afda5d5a8b3
 translationStatus: translated
 generatedBodyHash: 4986ae0a7aab6e914b71c99649a0a1695f751cbfd2eb6fca0038637c5a3eb460
 docPage:

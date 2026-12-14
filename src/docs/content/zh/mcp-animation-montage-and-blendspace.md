@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: montage-and-blendspace
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-animation/docs/montage-and-blendspace/
 lang: zh
 translationKey: doc:mcp-animation:montage-and-blendspace
 ---

@@ -10,13 +10,10 @@ order: 0
 status: 已发布
 featured: false
 date: 2026-10-13
-publishedAt: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 coverAlt: UE 蓝图函数参数：引用方向与显示名称封面
 websiteCoverUrl: /media/covers/blog/ue-uparam-reference-metadata-20261101.webp
 lang: zh

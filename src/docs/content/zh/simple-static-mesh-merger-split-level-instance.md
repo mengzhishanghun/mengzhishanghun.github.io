@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: split-level-instance
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-static-mesh-merger/docs/split-level-instance/
 lang: zh
 translationKey: doc:simple-static-mesh-merger:split-level-instance
 ---

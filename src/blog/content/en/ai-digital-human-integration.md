@@ -19,8 +19,7 @@ websiteCoverUrl: "/media/covers/blog/ai-digital-human-integration-20261101.webp"
 lang: en
 translationKey: ai-digital-human-integration
 date: 2026-10-29
-publishedAt: 2026-10-29
-sourceHash: "36a4ce6fa1db156e8570f5635d8b249bb7a30e62adbaab3f83c1f612f8ac5bd7"
+sourceHash: "0196420c70a3a1469c366e1082d5117a6baa80da3272dc72f38c22e2f22f8f4f"
 translationStatus: translated
 generatedBodyHash: 1c8793d43b71f71372ddf70c693953ea180de9347a29c92bc43c6c3e05ee6a2e
 ---

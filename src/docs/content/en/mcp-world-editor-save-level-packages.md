@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/save-level-packages/
 lang: en
 translationKey: doc:mcp-world-editor:save-level-packages
-sourceHash: 5b7ffea1c02634699d9a32f422e8467095579941d13be3e6bff710a781a00820
+sourceHash: 10ffbdb7d1aa9fe9166d8cde0c3c71cac0b581d58affcb148b3f5b1e2d139714
 translationStatus: translated
 generatedBodyHash: dbd6a48ceee12f0a9d0ab3e176a6edfb94cbe264d595253ff61481fc184ffaf0
 docPage:

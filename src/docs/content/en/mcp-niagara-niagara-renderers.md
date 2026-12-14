@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-niagara
-documentKind: product-manual
-websiteRoute: /en/works/mcp-niagara/docs/niagara-renderers/
 lang: en
 translationKey: doc:mcp-niagara:niagara-renderers
-sourceHash: 0c756e1fe3045dd33376599632f79ee9d87fce2e7d5e0cea3b2aeb966a6f13a5
+sourceHash: ad8587b4a410b20fb4f8ea45d8a4d961850ab5cf1007fbb7c4661fbce6edb373
 translationStatus: translated
 generatedBodyHash: 57a0b8f1d2367880ad2f21c067ca293e742cc0d7ced8a3315dae42e92f4b5ec0
 docPage:

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/connect/
 lang: en
 translationKey: doc:mcp-blueprint:connect
-sourceHash: de612df4e0127b24dcc6173f1976d242e16b886a8419b405c27e8436afd68b11
+sourceHash: a89146e00a6b98186a900f20acfb178a3b25fcc3788676a0d5e2d182186af8cb
 translationStatus: translated
 generatedBodyHash: 94ebde7477462110da814754f2e22112d5d5dfffa0be03735625c0dc9ca7fc7b
 docPage:

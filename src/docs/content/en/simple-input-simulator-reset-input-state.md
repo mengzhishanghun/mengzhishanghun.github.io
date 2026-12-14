@@ -9,11 +9,9 @@ tags:
   - Input simulation
 workIds:
   - simple-input-simulator
-documentKind: product-manual
-websiteRoute: /en/works/simple-input-simulator/docs/reset-input-state/
 lang: en
 translationKey: doc:simple-input-simulator:reset-input-state
-sourceHash: 32f3785c94b791b10b24bf3c3a145457322228ab6b2b0574ff8b4f58795b507e
+sourceHash: 5fa722a3bbe8c8e35177a9b51a7dfa53adede2ebf73f4229ebc1a987a2145248
 translationStatus: translated
 generatedBodyHash: 24b0dea9affaf7e1273f39faa70d66cc2450aaabcc2a619875c0a41d23c7358b
 docPage:

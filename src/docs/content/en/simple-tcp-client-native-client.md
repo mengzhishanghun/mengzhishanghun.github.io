@@ -8,11 +8,9 @@ tags:
   - TCP
 workIds:
   - simple-tcp-client
-documentKind: product-manual
-websiteRoute: /en/works/simple-tcp-client/docs/native-client/
 lang: en
 translationKey: doc:simple-tcp-client:native-client
-sourceHash: 5e6d84516c12db9ad9caceae1a4820fcc289a3783bd6ce3bcd1eaa073c2d18a7
+sourceHash: f60c6798dbb9aff8c56e5227c76a6c66955c41a71095d67fcf5898a8a9d7de86
 translationStatus: translated
 generatedBodyHash: ff6d87a84435e8c01473756063636b9052b91bd1d9c39e7ed91d626d23f96a1d
 docPage:

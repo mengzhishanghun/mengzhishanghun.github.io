@@ -8,11 +8,9 @@ tags:
   - TCP
 workIds:
   - simple-tcp-server
-documentKind: product-manual
-websiteRoute: /en/works/simple-tcp-server/docs/native-server/
 lang: en
 translationKey: doc:simple-tcp-server:native-server
-sourceHash: 12e1e7f1bdccc7a079d8bd51f574432d6ba7987531462666d45f8b0c2b4284b7
+sourceHash: 2a3b202247eeb8c2717af665c8f1fc9447152b579a559ff8c01afbaa51f4b566
 translationStatus: translated
 generatedBodyHash: 27500a5d56682585d19d5d074abe2d97b75db475a44fae7cfe24fc542f08476b
 docPage:

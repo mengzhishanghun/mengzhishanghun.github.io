@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/instanced-meshes/
 lang: en
 translationKey: doc:mcp-world-editor:instanced-meshes
-sourceHash: 6dda7bfbffedb4ebdfb91068c469a001f92df0718daa7f67eebfc2da1a6286c7
+sourceHash: 8545150f1820a5346b36e4ed88f0bd1c3c61d0e453373153c4e6b34599e8df16
 translationStatus: translated
 generatedBodyHash: 299f936534fe01831b3a3c4c2cb6ad9b7d62ba9ef2c25cfad9f93d9757428983
 docPage:

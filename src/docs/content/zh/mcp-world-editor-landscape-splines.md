@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: landscape-splines
   order: 18
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/landscape-splines/
 lang: zh
 translationKey: doc:mcp-world-editor:landscape-splines
 ---

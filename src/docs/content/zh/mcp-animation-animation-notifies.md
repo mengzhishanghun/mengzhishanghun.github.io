@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: animation-notifies
   order: 4
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-animation/docs/animation-notifies/
 lang: zh
 translationKey: doc:mcp-animation:animation-notifies
 ---

@@ -4,7 +4,6 @@ type: page
 slug: home
 draft: false
 sitePublish: true
-websiteRoute: /
 template: index.html
 lang: zh
 translationKey: home

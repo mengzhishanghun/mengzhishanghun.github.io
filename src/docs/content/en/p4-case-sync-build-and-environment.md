@@ -9,11 +9,9 @@ tags:
   - Version Control
 workIds:
   - p4-case-sync
-documentKind: product-manual
-websiteRoute: /en/works/p4-case-sync/docs/build-and-environment/
 lang: en
 translationKey: doc:p4-case-sync:build-and-environment
-sourceHash: 148a81ecea4e46c66409c32fdf4e3b3eb4d1010253c0325ebad6dbf98f096fba
+sourceHash: c60c3e49d23e7d033a8552e10f501e075a028faa661339b7be97800f3d33a4bf
 translationStatus: translated
 generatedBodyHash: c41fe6dc1314c4383101c3897fd9cf4e26fbc1b9afb5f6f61bd9a78e7823cce8
 docPage:

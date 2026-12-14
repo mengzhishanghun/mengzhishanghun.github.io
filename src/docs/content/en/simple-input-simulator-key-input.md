@@ -9,11 +9,9 @@ tags:
   - Input simulation
 workIds:
   - simple-input-simulator
-documentKind: product-manual
-websiteRoute: /en/works/simple-input-simulator/docs/key-input/
 lang: en
 translationKey: doc:simple-input-simulator:key-input
-sourceHash: 4e0b17450932ab25816baadea34cb3c90caec3e491d4bc02ed69bed472b58baa
+sourceHash: 54697548500d6608186c3af580e1025f0f05e814f01b20dfd7abb060690ad90b
 translationStatus: translated
 generatedBodyHash: f185c8444408f9c551e9558e5f5aaf3ee8255711c8d8e5bcdf27c0119e30cab2
 docPage:

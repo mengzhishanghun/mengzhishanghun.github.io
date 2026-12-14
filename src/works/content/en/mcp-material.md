@@ -21,18 +21,11 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-material
-sourceHash: 98e982f54f4034c9348adb5280c1a5b7ca0a3df1cc1cab5f43cd7ca381111b98
+sourceHash: e4dedeb0567ecf1e9c44f0582b0a9ab09230b8a06cdef9e03073f179732bba0c
 generatedBodyHash: 0ee3b4376e9246f91f4dc2934c23d0a7c074791b0095d74c80d632ed26d33383
 translationStatus: translated
 coverAlt: MCPMaterial cover
 websiteCoverUrl: /media/covers/works/mcp-material-20261101.webp
-docIds:
-  - mcp-material-connect
-  - mcp-material-material-assets
-  - mcp-material-material-preview
-  - mcp-material-edit-graph
-  - mcp-material-instance-parameters
-  - mcp-material-material-compilation
 ---
 
 ## About this work

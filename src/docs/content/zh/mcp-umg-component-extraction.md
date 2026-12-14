@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: component-extraction
   order: 6
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/component-extraction/
 lang: zh
 translationKey: doc:mcp-umg:component-extraction
 ---

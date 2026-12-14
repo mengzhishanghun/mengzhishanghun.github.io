@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/viewport-statistics/
 lang: en
 translationKey: doc:mcp-world-editor:viewport-statistics
-sourceHash: 44c622c21f9ef4cc737dfb41b994235d6f4f584ef48cc2e709c23cd0bc38c381
+sourceHash: ff6be21fe69498a9a0421c7b13dfb68f7e85297dae15302f2c529c97e5b8a57d
 translationStatus: translated
 generatedBodyHash: 00b1641dc0262577bdcc9694d165224fc50108b170d0b5f68b7b9671f2b46a53
 docPage:

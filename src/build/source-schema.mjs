@@ -1,5 +1,5 @@
 import {assertDocPage} from './work-documents.mjs';
-export const publicFields=['title','description','type','slug','categoryId','categoryName','categoryOrder','order','status','workInfo','featured','date','publishedAt','draft','sitePublish','tags','searchTags','sourcePlatform','sourceUrl','links','productIds','workIds','docIds','docPage','coverAlt','websiteCoverUrl','sourceDate','documentKind','websiteRoute','template'];
+export const publicFields=['title','description','type','slug','categoryId','categoryName','categoryOrder','order','status','workInfo','featured','date','draft','sitePublish','tags','searchTags','sourceUrl','workIds','docPage','coverAlt','websiteCoverUrl','template'];
 export const commonFields=['title','type','language','languageLabels','shellSlots','scriptSlots','bodyUtilitySlots','missingPublicFileNote','codeLabels','engagementLabels','workLabels'];
 const translationFields=['lang','translationKey','sourceHash','generatedBodyHash','translationStatus','supplementSources'];
 const objectWithKeys=(value,keys)=>value && typeof value==='object' && !Array.isArray(value) && Object.keys(value).every(key=>keys.includes(key));

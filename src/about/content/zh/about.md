@@ -4,7 +4,6 @@ type: page
 slug: about
 draft: false
 sitePublish: true
-websiteRoute: /about/
 template: about/index.html
 lang: zh
 translationKey: about

@@ -21,18 +21,11 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-animation
-sourceHash: 57c31892c496056ab3fa5613b7d0208a8327cf1bbaaf512ff75c2a53ce6656e2
+sourceHash: b25c1288d1de38476ba9a86e578956f72bc1a8822420acb32a9eec39a3bdf9d2
 generatedBodyHash: d7f18ceed1af3fd53287c5ae64f7d913759fa10f84e002f2db4f7cf2e3a57fa4
 translationStatus: translated
 coverAlt: MCPAnimation cover
 websiteCoverUrl: /media/covers/works/mcp-animation-20261101.webp
-docIds:
-  - mcp-animation-connect
-  - mcp-animation-find-assets
-  - mcp-animation-animation-blueprint
-  - mcp-animation-montage-and-blendspace
-  - mcp-animation-animation-notifies
-  - mcp-animation-animation-blend-spaces
 ---
 
 ## About this work

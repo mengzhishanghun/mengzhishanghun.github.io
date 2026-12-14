@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2026-04-18
   order: 79739582
-documentKind: product-manual
-websiteRoute: /en/works/md-blog-packer/docs/updates-2026-04-18/
 lang: en
 translationKey: doc:md-blog-packer:updates-2026-04-18
-sourceHash: 3740d1661755592ff0dbdde0352462bf7f232be09ec3be731594edc11a3f35d8
+sourceHash: 32880e894de374300fb100b93774369fa08bc47169b8267067fa38341e0b0fcb
 translationStatus: translated
 generatedBodyHash: 7f3ef467649cd6abf090decd03748d8dd5bc1e21c90892b60a7263f112801944
 ---

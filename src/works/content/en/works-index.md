@@ -4,11 +4,10 @@ type: page
 slug: works-index
 draft: false
 sitePublish: true
-websiteRoute: /works/
 template: works/index.html
 lang: en
 translationKey: works-index
-sourceHash: 42c2311599d993ce10b76d2d74914cfe70e922e0e043f06039c51eceaa80f221
+sourceHash: c6cbedd402f822183b04a07d26950066bf31789a5e4d8483d130578ee72ec058
 translationStatus: translated
 generatedBodyHash: "fb0a069ae40a24cfef8f112b55c9d4490e285fa9343e0d7b5014d47e4f052c1f"
 ---

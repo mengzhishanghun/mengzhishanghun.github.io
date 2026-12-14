@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-dev-tools
-documentKind: product-manual
-websiteRoute: /en/works/mcp-dev-tools/docs/connect/
 lang: en
 translationKey: doc:mcp-dev-tools:connect
-sourceHash: 6223ac3fbbff64a782ec01997f6a7d2dae849897b1499206bc2e1a0e24d121dc
+sourceHash: 3d9d2b42857ac8cdf34f465a3992b057fbb02a284784f75998d9d0006e8fe2a6
 translationStatus: translated
 generatedBodyHash: d4ba79b66cc61d521d452454da920381ba90d4e49baa103fe7639462a3581ff8
 docPage:

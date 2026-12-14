@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: package-project
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/ue-package-manager/docs/package-project/
 lang: zh
 translationKey: doc:ue-package-manager:package-project
 ---

@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-byte-conversion/docs/setup/
 lang: zh
 translationKey: doc:simple-byte-conversion:setup
 ---

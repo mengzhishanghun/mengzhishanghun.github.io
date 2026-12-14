@@ -15,12 +15,9 @@ tags:
   - UnrealEngine
   - Plugins
   - Packaging
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/UEPluginAutoPacker
 lang: en
 translationKey: plugin-auto-packer
-sourceHash: 4f866959d71fb3ad9d70f1d2ff518f8625aa220b6cfdd0ad6ddb8999d3d6c4c0
+sourceHash: 569c93bedb39e2d60d9780ba1cc8fa8d857af4c8fed520bfdc0abdfddb8a3ee4
 translationStatus: translated
 generatedBodyHash: ff5d7c99bc915675c7ffc12859e92e6e02907e263754cc153089566c2d39060d
 workInfo:
@@ -31,18 +28,6 @@ workInfo:
       href: /en/works/plugin-auto-packer/docs/setup/
 websiteCoverUrl: /media/covers/works/plugin-auto-packer-20261101.webp
 coverAlt: UEPluginAutoPacker cover
-docIds:
-  - plugin-auto-packer-setup
-  - plugin-auto-packer-package
-  - plugin-auto-packer-output
-  - plugin-auto-packer-updates-2026-08-08
-  - plugin-auto-packer-updates-2026-06-19
-  - plugin-auto-packer-updates-2026-04-17
-  - plugin-auto-packer-updates-2026-02-26
-  - plugin-auto-packer-updates-2025-06-22
-  - plugin-auto-packer-updates-2025-06-18
-  - plugin-auto-packer-updates-2025-06-10
-  - plugin-auto-packer-updates-2025-04-21
 ---
 
 ## Overview

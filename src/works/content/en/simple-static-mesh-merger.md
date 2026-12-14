@@ -15,19 +15,10 @@ tags:
   - StaticMesh
   - Instancing
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19204715
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19204715
-docIds:
-  - simple-static-mesh-merger-setup
-  - simple-static-mesh-merger-merge-actors
-  - simple-static-mesh-merger-split-level-instance
-sourceDate: 2025-11-09
 lang: en
 translationKey: simple-static-mesh-merger
-sourceHash: 8ea6eb1cee0a36112e243083bb73460e613af172e0db493f577d96ffa175011b
+sourceHash: c5c3ac525c300b670d2cd87b8d080829c2a8bc698fc12391795f71003172f5fe
 translationStatus: translated
 generatedBodyHash: 61bceb9155bc65fa9a7e7321b5fd321a51006d97568187a1f02e5bc21bb6ddce
 workInfo:

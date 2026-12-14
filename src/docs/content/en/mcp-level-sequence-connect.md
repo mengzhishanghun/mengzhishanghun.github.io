@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-level-sequence
-documentKind: product-manual
-websiteRoute: /en/works/mcp-level-sequence/docs/connect/
 lang: en
 translationKey: doc:mcp-level-sequence:connect
-sourceHash: d323481aafb55709c5f55bcbbd3df2158c175f0f1ff3dcf5c42cb699a739589f
+sourceHash: 7e413f7771a498fffecd735bb0568f3a3ce2c0f52f7287817660eeaadf0744be
 translationStatus: translated
 generatedBodyHash: d2a7a2f22f29ffb0e14e8677f386d8e0dcd6503eb51153db73e41c57672daa68
 docPage:

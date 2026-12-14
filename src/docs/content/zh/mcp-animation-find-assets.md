@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: find-assets
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-animation/docs/find-assets/
 lang: zh
 translationKey: doc:mcp-animation:find-assets
 ---

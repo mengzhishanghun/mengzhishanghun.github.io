@@ -13,8 +13,6 @@ docPage:
   group: changelog
   slug: updates-2026-04-18
   order: 79739582
-documentKind: product-manual
-websiteRoute: /zh/works/simple-file-updater/docs/updates-2026-04-18/
 lang: zh
 translationKey: doc:simple-file-updater:updates-2026-04-18
 ---

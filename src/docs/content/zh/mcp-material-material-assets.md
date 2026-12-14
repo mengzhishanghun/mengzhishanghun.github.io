@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: material-assets
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-material/docs/material-assets/
 lang: zh
 translationKey: doc:mcp-material:material-assets
 ---

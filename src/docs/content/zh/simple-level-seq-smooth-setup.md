@@ -15,8 +15,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-level-seq-smooth/docs/setup/
 lang: zh
 translationKey: doc:simple-level-seq-smooth:setup
 ---

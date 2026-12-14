@@ -10,11 +10,9 @@ tags:
   - Filtering
 workIds:
   - simple-level-seq-smooth
-documentKind: product-manual
-websiteRoute: /en/works/simple-level-seq-smooth/docs/setup/
 lang: en
 translationKey: doc:simple-level-seq-smooth:setup
-sourceHash: c38c535bac289c74b9735128b113909b852423b6342cedc63e5eda2cac6a929a
+sourceHash: 32aeb527d6858657acda8fad51a986e1f1a37e40996e48f1d151a14232b59b25
 translationStatus: translated
 generatedBodyHash: 2cf23733de630f7ad9e5cc43500f7d4d97266ecbdb5c392ec3c9851b79969e91
 docPage:

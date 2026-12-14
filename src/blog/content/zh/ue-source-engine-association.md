@@ -10,13 +10,10 @@ order: 0
 status: 已发布
 featured: false
 date: 2026-10-13
-publishedAt: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 coverAlt: Windows 源码版 UE：让团队使用一致的引擎关联名称封面
 websiteCoverUrl: /media/covers/blog/ue-source-engine-association-20261101.webp
 lang: zh

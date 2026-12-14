@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-material
-documentKind: product-manual
-websiteRoute: /en/works/mcp-material/docs/material-assets/
 lang: en
 translationKey: doc:mcp-material:material-assets
-sourceHash: 276d11d38a006f7b0fa1c915b90757ad96a7f73234aa4f41152151a52091314a
+sourceHash: bc3da82108799fe2113e6c07c60304cb1e427d0f3ba766986e3d87a19aeea8c1
 translationStatus: translated
 generatedBodyHash: 242bdba7bfb56fb2326adc3bc34bc389ebd53761477f0a693d4cbc585b6b6447
 docPage:

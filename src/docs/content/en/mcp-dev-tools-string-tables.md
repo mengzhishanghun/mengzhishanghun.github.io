@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-dev-tools
-documentKind: product-manual
-websiteRoute: /en/works/mcp-dev-tools/docs/string-tables/
 lang: en
 translationKey: doc:mcp-dev-tools:string-tables
-sourceHash: e65328e09fd914c9b6617b0223c9a2c512c728e64e4c9a7213c9f4a61180a0e3
+sourceHash: 801bfff36a98997523ae11ac859a7a41a52e222454c9a1fe9cdc449bc7e69400
 translationStatus: translated
 generatedBodyHash: 2e974ad23e82ddf48193d5e1d16f85d49f8fd7bee3093ee3d0e3fe6d7448aada
 docPage:

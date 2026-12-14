@@ -4,7 +4,6 @@ type: page
 slug: contact
 draft: false
 sitePublish: true
-websiteRoute: /contact/
 template: contact/index.html
 lang: zh
 translationKey: contact

@@ -20,29 +20,13 @@ sitePublish: true
 tags:
   - Perforce
   - Version control
-links:
-  - label: Public source repository
-    href: https://github.com/MZSH-Tools/P4StreamSwitcher
 lang: en
 translationKey: p4-stream-switcher
-sourceHash: bb888cd207e461be0906e2ba62e16c0b403a8285cbb56549ff04fd8068580da1
+sourceHash: c51f3d59a7047a1ff66a3e9ea59a24d71dbf347f9fb95d162cfe733250ddc8b8
 translationStatus: translated
 generatedBodyHash: 1217de984ba9231114356141c2b5d5ec7432a531cea87ef815a7e49021c1caac
 coverAlt: P4StreamSwitcher cover
 websiteCoverUrl: /media/covers/works/p4-stream-switcher-20261101.webp
-docIds:
-  - p4-stream-switcher-install-and-connect
-  - p4-stream-switcher-normal-switch
-  - p4-stream-switcher-offline-switch
-  - p4-stream-switcher-workspace-settings
-  - p4-stream-switcher-recycle-workspace
-  - p4-stream-switcher-updates-2026-03-23
-  - p4-stream-switcher-updates-2026-02-10
-  - p4-stream-switcher-updates-2026-01-31
-  - p4-stream-switcher-updates-2026-01-30
-  - p4-stream-switcher-updates-2026-01-16
-  - p4-stream-switcher-updates-2026-01-13
-  - p4-stream-switcher-updates-2026-01-09
 ---
 
 ## Overview

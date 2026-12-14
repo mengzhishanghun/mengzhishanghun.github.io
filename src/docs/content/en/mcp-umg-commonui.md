@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/commonui/
 lang: en
 translationKey: doc:mcp-umg:commonui
-sourceHash: 5aebd7b9ea83292bf7408a966b49d458cb6277c1c999cd13188879fe8c8a9b69
+sourceHash: a38535fbb2bc87051539deedaefe7d0b6a4cb8c941abfeaca2be169229dd6fdc
 translationStatus: translated
 generatedBodyHash: d9881e1bfe712b6dd5d33a69809b9f314fc937b87653c7db31b8946561b2ac76
 docPage:

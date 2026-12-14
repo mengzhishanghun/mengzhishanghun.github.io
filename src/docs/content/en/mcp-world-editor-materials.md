@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/materials/
 lang: en
 translationKey: doc:mcp-world-editor:materials
-sourceHash: 07908d593621894662162d6c501fd4fc82ab26091365b2a04bdf8318d751633a
+sourceHash: ec780e9451022323e9bfe3eaf2d85cb3bf643103c4cde222d2f2fb96b6f039b8
 translationStatus: translated
 generatedBodyHash: faa600a8fbab6c921c79c32685ccd66dc449a04210cf28f3a047b5ac7a128184
 docPage:

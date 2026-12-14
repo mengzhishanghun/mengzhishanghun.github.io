@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: batch-migration
   order: 4
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/batch-migration/
 lang: zh
 translationKey: doc:mcp-umg:batch-migration
 ---

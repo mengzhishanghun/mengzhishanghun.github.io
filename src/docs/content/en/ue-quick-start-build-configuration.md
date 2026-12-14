@@ -10,11 +10,9 @@ tags:
   - Launch tools
 workIds:
   - ue-quick-start
-documentKind: product-manual
-websiteRoute: /en/works/ue-quick-start/docs/build-configuration/
 lang: en
 translationKey: doc:ue-quick-start:build-configuration
-sourceHash: 164b5535423ce12bdbbd5a583dbbbd5c28ab3caddf94e5afb6025ba97dbee9e3
+sourceHash: 4cfa3d8f8a05529674a6c9678c587058498c639546282c47a59ff7c557849f4c
 translationStatus: translated
 generatedBodyHash: d16c8a04c47409fb8f87fe19f8bda8425e65b9afb73376a35cbed991f3be3ff6
 docPage:

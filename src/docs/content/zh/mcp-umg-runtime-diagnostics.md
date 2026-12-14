@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: runtime-diagnostics
   order: 16
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/runtime-diagnostics/
 lang: zh
 translationKey: doc:mcp-umg:runtime-diagnostics
 ---

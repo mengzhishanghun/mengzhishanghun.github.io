@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/connect/
 lang: en
 translationKey: doc:mcp-umg:connect
-sourceHash: 040442f66fc39cdf98cd90d12fe02090de29d43b3a62b4ccf23dee043477d8ef
+sourceHash: f54bdd1db9d59bb2f6899ebb4c053f45dad5bda1642cafa73f8e031c9ba761fd
 translationStatus: translated
 generatedBodyHash: 5189dd788bbc45d3952ccd0bc8ebc4f4da7f62f790208cfdf3f4d86bd24748cd
 docPage:

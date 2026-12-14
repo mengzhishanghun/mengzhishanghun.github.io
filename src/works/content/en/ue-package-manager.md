@@ -15,12 +15,9 @@ tags:
   - UnrealEngine
   - Packaging
   - Automation
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/UEPackageManager
 lang: en
 translationKey: ue-package-manager
-sourceHash: 1a007d54a1ff1a07aa4f1acf8e4c71940fff1a3418202a1b1e46688aab4f7443
+sourceHash: 5939c63f189355b146269c6fbd94c99bd4779860cd209341c745e20b38e431c7
 translationStatus: translated
 generatedBodyHash: b99504c09dc46f248b26a0b6ee6fb066adc8087d120a8740dec2199ee4529063
 workInfo:
@@ -31,14 +28,6 @@ workInfo:
       href: /en/works/ue-package-manager/docs/install-and-detect/
 websiteCoverUrl: /media/imported/works/ue-package-manager-cover-v2.png
 coverAlt: UEPackageManager cover
-docIds:
-  - ue-package-manager-install-and-detect
-  - ue-package-manager-package-project
-  - ue-package-manager-project-configuration
-  - ue-package-manager-deploy-additional-files
-  - ue-package-manager-clean-old-packages
-  - ue-package-manager-build-executable
-  - ue-package-manager-updates-2026-09-15
 ---
 
 ## Overview

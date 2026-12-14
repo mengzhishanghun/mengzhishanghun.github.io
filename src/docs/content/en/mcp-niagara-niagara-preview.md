@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-niagara
-documentKind: product-manual
-websiteRoute: /en/works/mcp-niagara/docs/niagara-preview/
 lang: en
 translationKey: doc:mcp-niagara:niagara-preview
-sourceHash: a60cd3e1b25eb9934a553e725576bd0f0fc2fccfb1b1aa933293f20e17b3d540
+sourceHash: e1fd53b4c88e65ab26f237d1d065328e8cc4f0f740940ab6b6c40aba33b8c377
 translationStatus: translated
 generatedBodyHash: 271df1de1ac6f781e8797d5198a73433e00744a7cdf3d385540afa23606da996
 docPage:

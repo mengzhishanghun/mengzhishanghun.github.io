@@ -10,11 +10,9 @@ tags:
   - Filtering
 workIds:
   - simple-level-seq-smooth
-documentKind: product-manual
-websiteRoute: /en/works/simple-level-seq-smooth/docs/smooth-curves/
 lang: en
 translationKey: doc:simple-level-seq-smooth:smooth-curves
-sourceHash: f6fc8220411ed9a4d43b59068b5b6d203efec52397614854a69f7faa727c483e
+sourceHash: 70e44e4b578c71050128f7fa035a0f6a874023ae9146478811386a80b87ff02b
 translationStatus: translated
 generatedBodyHash: 01e878590195aea446cff7c4b4d55e71d9795770f8ad6ccbabd5a4bfc6bca04c
 docPage:

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/level-instances/
 lang: en
 translationKey: doc:mcp-world-editor:level-instances
-sourceHash: f24e892f53cd1bff4f0581be91854f6e4f7a580498c60fb116c8f0028734b8e4
+sourceHash: de8b80bc68b35d7a2f19ff897ae4185ef52831290a3597c6e50f416fdb498162
 translationStatus: translated
 generatedBodyHash: d113611a9fe9bb9ac1952e855d1ba66a1aaf20336c7e30470cce9423f95b8c6b
 docPage:

@@ -13,8 +13,6 @@ docPage:
   group: changelog
   slug: updates-2026-09-15
   order: 79739085
-documentKind: product-manual
-websiteRoute: /zh/works/ue-package-manager/docs/updates-2026-09-15/
 lang: zh
 translationKey: doc:ue-package-manager:updates-2026-09-15
 ---

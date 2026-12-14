@@ -15,12 +15,9 @@ tags:
   - Blueprints
   - Inheritance chains
   - Simple series
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-UEPlugins/SimpleBPInheritFix
 lang: en
 translationKey: simple-bp-inherit-fix
-sourceHash: d41a579e97142f64c894774ba1685cd841003244464955869d17d5bd6ddea765
+sourceHash: 5d8daff3bc9f3a75b2978d689ef629bcff7f11d84e3e6a125a67965756fea2ad
 translationStatus: translated
 generatedBodyHash: 974dec6056db37d5159f2674049ffe0882868a5e58bfa73bae46f547fa6b6672
 workInfo:
@@ -31,10 +28,6 @@ workInfo:
       href: /en/works/simple-bp-inherit-fix/docs/quickstart/
 websiteCoverUrl: /media/covers/works/simple-bp-inherit-fix-20261101.webp
 coverAlt: SimpleBPInheritFix cover
-docIds:
-  - simple-bp-inherit-fix-quickstart
-  - simple-bp-inherit-fix-find-components
-  - simple-bp-inherit-fix-repair-components
 ---
 
 ## Overview

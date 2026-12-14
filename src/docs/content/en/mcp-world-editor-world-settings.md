@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/world-settings/
 lang: en
 translationKey: doc:mcp-world-editor:world-settings
-sourceHash: e68287d1e68652854aebecb8ca8d18f0234bebf7091fa5ddb9e388583afbb6e1
+sourceHash: d2c4f60f2b757b8ed75ce6df361fb54c2ff5aca82cffec8920eebd782094060d
 translationStatus: translated
 generatedBodyHash: 489ff275b04820e251579e983a65a915da1632b4ecd4b7ce7697a9ec93b493f4
 docPage:

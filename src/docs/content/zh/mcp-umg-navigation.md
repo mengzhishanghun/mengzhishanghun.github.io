@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: navigation
   order: 11
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/navigation/
 lang: zh
 translationKey: doc:mcp-umg:navigation
 ---

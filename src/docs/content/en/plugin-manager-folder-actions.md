@@ -10,11 +10,9 @@ tags:
   - Dependency Analysis
 workIds:
   - plugin-manager
-documentKind: product-manual
-websiteRoute: /en/works/plugin-manager/docs/folder-actions/
 lang: en
 translationKey: doc:plugin-manager:folder-actions
-sourceHash: d33b98490d07776030f672cc671f5a5fac4bf53508a6cf2fdc5f8da7cd11c992
+sourceHash: b12c17f342d2426c9f2cdecb80d1d4c9d3eee84f228ac79322698dd49cdd5d43
 translationStatus: translated
 generatedBodyHash: 48bf2d9cb2b61ee19a125460234df6e03373824491998ca3ad72d5a267c0b505
 docPage:

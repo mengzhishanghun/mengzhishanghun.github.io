@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-dev-tools
-documentKind: product-manual
-websiteRoute: /en/works/mcp-dev-tools/docs/curve-tables/
 lang: en
 translationKey: doc:mcp-dev-tools:curve-tables
-sourceHash: 1f8b2e68aa08d7c5c69141027aecbfceb8125118486ef50de7f44817d579e332
+sourceHash: 5383d2b9fe83d75c4fb7a8fde5c705729395ec49fb43c65550d91aeadcf1b4dc
 translationStatus: translated
 generatedBodyHash: d537c05c0e0a28a88b20b1189c3761f0da51dcdd8a299b768f64dff0beff0f14
 docPage:

@@ -10,13 +10,10 @@ order: 0
 status: 已发布
 featured: false
 date: 2026-10-13
-publishedAt: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 coverAlt: UE 编辑器资产保存：签出、脏标记与保存结果封面
 websiteCoverUrl: /media/covers/blog/ue-editor-asset-saving-20261101.webp
 lang: zh

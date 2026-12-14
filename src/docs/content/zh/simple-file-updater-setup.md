@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-file-updater/docs/setup/
 lang: zh
 translationKey: doc:simple-file-updater:setup
 ---

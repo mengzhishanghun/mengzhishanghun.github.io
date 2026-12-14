@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: timelines
   order: 13
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/timelines/
 lang: zh
 translationKey: doc:mcp-blueprint:timelines
 ---

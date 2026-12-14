@@ -4,7 +4,6 @@ type: page
 slug: blog-index
 draft: false
 sitePublish: true
-websiteRoute: /blog/
 template: blog/index.html
 lang: zh
 translationKey: blog-index

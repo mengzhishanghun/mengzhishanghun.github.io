@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: channels
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-udp/docs/channels/
 lang: zh
 translationKey: doc:simple-udp:channels
 ---

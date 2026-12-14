@@ -14,15 +14,10 @@ sitePublish: false
 tags:
   - UDP
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165484
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19165484
-sourceDate: 2025-10-25
 lang: en
 translationKey: simple-udp
-sourceHash: 1f58b2bbfa6b89a16c2ea64fb3518a10a69619367678eaaaa4137653e0daca6e
+sourceHash: 9959a6d4be915606d7d2667cb2017351790b589044d7412ee7e6302d4f442ff5
 translationStatus: translated
 generatedBodyHash: 0af7cdd6e2f9d3e63cc00245c1b3a00223cc609c3215d2f6d5e2123fec542b56
 workInfo:
@@ -33,11 +28,6 @@ workInfo:
       href: /en/works/simple-udp/docs/enable-plugin/
 websiteCoverUrl: /media/covers/works/simple-udp-20261101.webp
 coverAlt: SimpleUDP cover
-docIds:
-  - simple-udp-enable-plugin
-  - simple-udp-channels
-  - simple-udp-messages
-  - simple-udp-native-sockets
 ---
 
 ## Overview

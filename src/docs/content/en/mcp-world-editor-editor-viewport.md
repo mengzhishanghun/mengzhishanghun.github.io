@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/editor-viewport/
 lang: en
 translationKey: doc:mcp-world-editor:editor-viewport
-sourceHash: ca2ded0b9ae47c47cd9bf8d3ea9ada50732b2e5c8155677ea1947ad75075b3a9
+sourceHash: 0dc1bdb97ef8b0731cc09849bc47fbc854eeeeb3ac427b6de90859cc6f80598f
 translationStatus: translated
 generatedBodyHash: 2cd6199e636da2ed13bd3af6cc8511d35f1633714a4e4afb0c21713e0b992d5f
 docPage:

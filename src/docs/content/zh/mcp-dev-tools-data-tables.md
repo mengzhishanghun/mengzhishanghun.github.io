@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: data-tables
   order: 5
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-dev-tools/docs/data-tables/
 lang: zh
 translationKey: doc:mcp-dev-tools:data-tables
 ---

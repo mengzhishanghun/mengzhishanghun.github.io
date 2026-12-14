@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: image-to-umg
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/image-to-umg/
 lang: zh
 translationKey: doc:mcp-umg:image-to-umg
 ---

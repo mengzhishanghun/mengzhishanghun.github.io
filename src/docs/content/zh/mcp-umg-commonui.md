@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: commonui
   order: 13
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/commonui/
 lang: zh
 translationKey: doc:mcp-umg:commonui
 ---

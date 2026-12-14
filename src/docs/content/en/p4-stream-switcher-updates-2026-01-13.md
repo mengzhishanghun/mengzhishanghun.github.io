@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2026-01-13
   order: 79739887
-documentKind: product-manual
-websiteRoute: /en/works/p4-stream-switcher/docs/updates-2026-01-13/
 lang: en
 translationKey: doc:p4-stream-switcher:updates-2026-01-13
-sourceHash: 3753a25a469e4761edda43e51ed264bb8b9727e6eb807a0e158523fc612731a7
+sourceHash: 2e09b5403f987aceb6a49d0ef5b3cbc8c4e87817ba8ebcdaab95f849f6cd6e71
 translationStatus: translated
 generatedBodyHash: a739027ac05d3b76e7f1d54095ae7a36c988b847ab62feb0e81c1c68dbabb773
 ---

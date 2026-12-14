@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/layout/
 lang: en
 translationKey: doc:mcp-umg:layout
-sourceHash: 5f5c1e3a67096d12cedc822df83c6ffe229aefa13b52d4232544d2594cd7bf46
+sourceHash: 280ec47fec97f0fd962d3c26b4ab6363aff0b014ffc8457a9e0dc11cab57fd41
 translationStatus: translated
 generatedBodyHash: 7fe70b17fad369d8c3bdd7b3e8bcdb896a7c0c5b93ff656c93e4d255516997f3
 docPage:

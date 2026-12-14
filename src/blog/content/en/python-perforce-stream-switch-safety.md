@@ -13,13 +13,10 @@ date: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 lang: en
 translationKey: python-perforce-stream-switch-safety
-publishedAt: 2026-10-13
-sourceHash: "96cc1c834fe6f487d16078fd809ce262d757cf2c39800d2ab9fb1fe9ff399058"
+sourceHash: "74c1bf12523edc70a948aec8e8a8e20e2dc1733e280d8af58904a7996d65361f"
 generatedBodyHash: "c289e658d1b06ffa6a060f9f3b7814ea242827dc499919c7571475e156344bd5"
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/python-perforce-stream-switch-safety-20261101.webp"

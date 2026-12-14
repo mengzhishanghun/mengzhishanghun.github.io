@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/import-ui-fonts/
 lang: en
 translationKey: doc:mcp-umg:import-ui-fonts
-sourceHash: d64beb06b02a22305b09cc48f8f4b0306e477530e4e8be8954741da506eb0d77
+sourceHash: 38fc5b9db42e570cd94106578a40a2c9a04a9be8dce7e289516c7a7cba223adc
 translationStatus: translated
 generatedBodyHash: 6c75e5492da6fed36c46a365bf65ca476c60e9b1cc5cdfce902bb5706c381e77
 docPage:

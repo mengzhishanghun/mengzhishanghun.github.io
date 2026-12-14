@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/navigation/
 lang: en
 translationKey: doc:mcp-umg:navigation
-sourceHash: 420913a4df9640f6fb77b741e96383326fa735bc9a5f7c88472ac542055999f2
+sourceHash: aafbe2fbf16380ff8093714d63a8daae1542fc472a81c67e480b3bde381a0fd2
 translationStatus: translated
 generatedBodyHash: 851250f94610469a150ff3e5e6509520befebad55ffc678f1e4afb0fd6b65ba6
 docPage:

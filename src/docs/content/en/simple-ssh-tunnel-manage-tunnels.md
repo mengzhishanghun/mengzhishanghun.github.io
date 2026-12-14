@@ -8,11 +8,9 @@ tags:
   - SSH
 workIds:
   - simple-ssh-tunnel
-documentKind: product-manual
-websiteRoute: /en/works/simple-ssh-tunnel/docs/manage-tunnels/
 lang: en
 translationKey: doc:simple-ssh-tunnel:manage-tunnels
-sourceHash: 48812307be9a043bfdbba944e9cd55e5564d7b59613fb16ade0c68ef68cc3b81
+sourceHash: 44d06164f224d42783ee05a6fcac700a40dd36967c4d6f1ff7e5be2420b144cb
 translationStatus: translated
 generatedBodyHash: 204a84954024c8cb0cdfe61b556720bbc0a6b6c3749a374fea0fa151b8295f6f
 docPage:

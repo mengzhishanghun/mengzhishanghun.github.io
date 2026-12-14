@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: interfaces
   order: 7
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/interfaces/
 lang: zh
 translationKey: doc:mcp-blueprint:interfaces
 ---

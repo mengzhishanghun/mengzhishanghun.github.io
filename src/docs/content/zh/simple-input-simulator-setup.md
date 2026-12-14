@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-input-simulator/docs/setup/
 lang: zh
 translationKey: doc:simple-input-simulator:setup
 ---

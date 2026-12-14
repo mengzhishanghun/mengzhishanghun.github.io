@@ -13,8 +13,6 @@ docPage:
   group: getting-started
   slug: connect
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-ssh-tunnel/docs/connect/
 lang: zh
 translationKey: doc:simple-ssh-tunnel:connect
 ---

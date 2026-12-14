@@ -4,7 +4,6 @@ type: page
 slug: not-found
 draft: false
 sitePublish: true
-websiteRoute: /docs/404.html
 template: docs/404.html
 lang: zh
 translationKey: not-found

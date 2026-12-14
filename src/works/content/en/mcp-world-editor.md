@@ -21,35 +21,11 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-world-editor
-sourceHash: 62b1b60afffbecfb256d6941771a19a60a43f4d5d92987aee35df0199db87282
+sourceHash: 52e8c5eba5cbf6b5d5aaf6781d17f7c8d7dafeb680ca48e3f5c91e20be387282
 generatedBodyHash: 3ef36b95493dc861a062bf618c0f0acd00736ee3d3a1844793f88120189514ac
 translationStatus: translated
 coverAlt: MCPWorldEditor cover
 websiteCoverUrl: /media/covers/works/mcp-world-editor-20261101.webp
-docIds:
-  - mcp-world-editor-connect
-  - mcp-world-editor-maps
-  - mcp-world-editor-save-level-packages
-  - mcp-world-editor-navigation
-  - mcp-world-editor-lighting-build
-  - mcp-world-editor-world-settings
-  - mcp-world-editor-actors
-  - mcp-world-editor-foliage
-  - mcp-world-editor-instanced-meshes
-  - mcp-world-editor-actor-splines
-  - mcp-world-editor-actor-hierarchy
-  - mcp-world-editor-actor-components
-  - mcp-world-editor-streaming-levels
-  - mcp-world-editor-streamed-world
-  - mcp-world-editor-world-partition-regions
-  - mcp-world-editor-level-instances
-  - mcp-world-editor-landscape
-  - mcp-world-editor-landscape-paint-layers
-  - mcp-world-editor-landscape-splines
-  - mcp-world-editor-editor-viewport
-  - mcp-world-editor-editor-pie
-  - mcp-world-editor-viewport-statistics
-  - mcp-world-editor-materials
 ---
 
 ## About this work

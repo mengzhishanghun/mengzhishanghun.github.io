@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/actors/
 lang: en
 translationKey: doc:mcp-world-editor:actors
-sourceHash: 25affd69af14637423f662a6c0df3a1a2ed9bfdcf377635d3019a13dba3545aa
+sourceHash: 90ad9d30c7b37a031580d607c33452877e92d061f7feef4a77504f6e03241fcb
 translationStatus: translated
 generatedBodyHash: d2ba6086dc99c0cf90dcf532ebe1603223f23d260cda47690d8e229ca2f10c86
 docPage:

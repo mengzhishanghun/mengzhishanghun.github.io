@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: layout-inspection
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/layout-inspection/
 lang: zh
 translationKey: doc:mcp-umg:layout-inspection
 ---

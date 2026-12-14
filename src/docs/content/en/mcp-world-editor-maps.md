@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/maps/
 lang: en
 translationKey: doc:mcp-world-editor:maps
-sourceHash: 9c242e9622b18ca656e8e0bb5c57b113cb5bb24be596ef966ec48559af6d89c1
+sourceHash: 499b864783b1a61e0c76f49adc07a1feb43829a5e9f3a2688ca192bcb43a328c
 translationStatus: translated
 generatedBodyHash: ba38b2c3eac62598320ee35fc4f04302cb568d10ccb09a5fd0d6b2f599dc3dfa
 docPage:

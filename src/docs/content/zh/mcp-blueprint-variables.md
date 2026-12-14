@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: variables
   order: 4
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/variables/
 lang: zh
 translationKey: doc:mcp-blueprint:variables
 ---

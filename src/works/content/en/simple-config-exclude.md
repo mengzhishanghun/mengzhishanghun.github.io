@@ -15,19 +15,10 @@ tags:
   - Packaging
   - Configuration management
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770930
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19770930
-docIds:
-  - simple-config-exclude-setup
-  - simple-config-exclude-staging-rules
-  - simple-config-exclude-copy-excluded
-sourceDate: 2026-03-25
 lang: en
 translationKey: simple-config-exclude
-sourceHash: 3d007c9b6674776ac409af2f8604f428901059fb661b3746fd2ba83f361e2baa
+sourceHash: 13e5bc5888e59df30ae9cf02b7482dd8347faea600db78e385338b26e56f247d
 translationStatus: translated
 generatedBodyHash: c077446e9f93cb295bc6ddd5732befb988df06a219e2ce3ad280d48feeb2a168
 workInfo:

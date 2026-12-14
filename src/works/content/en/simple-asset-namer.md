@@ -15,19 +15,10 @@ tags:
   - Asset management
   - Naming conventions
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770922
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19770922
-docIds:
-  - simple-asset-namer-setup
-  - simple-asset-namer-naming-rules
-  - simple-asset-namer-rename-assets
-sourceDate: 2026-03-25
 lang: en
 translationKey: simple-asset-namer
-sourceHash: bc2b3fcb86446816a063aea77e1528f7e578e1fa6dea7224fd239d5205ee39c4
+sourceHash: d4ee46bae01f94681f822268ff2b8313576a1e41bc8e342cab00d19cb29214a7
 translationStatus: translated
 generatedBodyHash: 6ee83a5644f6076b735c762eb80871c3899161c3dee0a2e08fd398003cb06f72
 workInfo:

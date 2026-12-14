@@ -8,11 +8,9 @@ tags:
   - SSH
 workIds:
   - simple-ssh-tunnel
-documentKind: product-manual
-websiteRoute: /en/works/simple-ssh-tunnel/docs/cpp-tunnels/
 lang: en
 translationKey: doc:simple-ssh-tunnel:cpp-tunnels
-sourceHash: c8df8b600f3ca547f17c914dee9697bca254f9ff626c8fdb53e805bb9cd4b14a
+sourceHash: d0f5d6d80eb70a0929eeca68ad874855b0f86b83d8d8358ab7bd20e685b23e9f
 translationStatus: translated
 generatedBodyHash: 614f7623f9ac3999358392e8cba169d60c1a3a5f0671e2c0531a56b719de8342
 docPage:

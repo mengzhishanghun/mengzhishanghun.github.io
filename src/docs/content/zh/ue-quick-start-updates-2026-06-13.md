@@ -13,8 +13,6 @@ docPage:
   group: changelog
   slug: updates-2026-06-13
   order: 79739387
-documentKind: product-manual
-websiteRoute: /zh/works/ue-quick-start/docs/updates-2026-06-13/
 lang: zh
 translationKey: doc:ue-quick-start:updates-2026-06-13
 ---

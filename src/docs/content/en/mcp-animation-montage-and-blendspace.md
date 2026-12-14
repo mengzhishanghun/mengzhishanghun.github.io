@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-animation
-documentKind: product-manual
-websiteRoute: /en/works/mcp-animation/docs/montage-and-blendspace/
 lang: en
 translationKey: doc:mcp-animation:montage-and-blendspace
-sourceHash: 23f4a3bd5641ba659be8be81febaefe6ceeac5197a9eae50395dbf05f951d593
+sourceHash: 22dedc1f54315840c1b1cd86560477f1125d3017667309a9ad0461da30efdcd0
 translationStatus: translated
 generatedBodyHash: 59f32b24b25b16853d5aa19d9b117c1408dabd6256cf57001db5a9d4ced7062a
 docPage:

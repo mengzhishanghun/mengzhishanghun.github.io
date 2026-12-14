@@ -13,8 +13,6 @@ docPage:
   group: changelog
   slug: updates-2026-01-10
   order: 79739890
-documentKind: product-manual
-websiteRoute: /zh/works/plugin-manager/docs/updates-2026-01-10/
 lang: zh
 translationKey: doc:plugin-manager:updates-2026-01-10
 ---

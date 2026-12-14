@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: asset-lifecycle
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/asset-lifecycle/
 lang: zh
 translationKey: doc:mcp-blueprint:asset-lifecycle
 ---

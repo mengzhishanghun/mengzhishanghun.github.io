@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: components-styles
   order: 5
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/components-styles/
 lang: zh
 translationKey: doc:mcp-umg:components-styles
 ---

@@ -9,14 +9,11 @@ categoryOrder: 1
 status: 已发布
 featured: false
 date: 2026-10-29
-publishedAt: 2026-10-29
 draft: false
 sitePublish: true
 tags:
   - Perforce
   - 开发工具
-productIds:
-  - p4-stream-switcher
 coverAlt: 管理 Perforce 分支工作区与本地缓存封面
 websiteCoverUrl: /media/covers/blog/perforce-workspace-pool-20261101.webp
 lang: zh

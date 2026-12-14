@@ -10,11 +10,9 @@ tags:
   - Automation
 workIds:
   - ue-package-manager
-documentKind: product-manual
-websiteRoute: /en/works/ue-package-manager/docs/deploy-additional-files/
 lang: en
 translationKey: doc:ue-package-manager:deploy-additional-files
-sourceHash: 073d16940ca765470e3699d6de5440de4cab9a1817e2eb03b74749c1328e9086
+sourceHash: 07c447bf06d4fa54e2865be83852ae87b8a682eb0de2bb30eeb029d2337a429d
 translationStatus: translated
 generatedBodyHash: d2a40f1431b30f7a39392b54eea31684381b9d85f3faf99ac132bf9f899df8d2
 docPage:

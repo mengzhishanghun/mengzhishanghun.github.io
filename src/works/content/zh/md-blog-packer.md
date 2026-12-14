@@ -20,14 +20,6 @@ sitePublish: false
 tags:
   - Markdown
   - 图片
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/MDBlogPacker
-docIds:
-  - md-blog-packer-setup
-  - md-blog-packer-package
-  - md-blog-packer-updates-2026-05-13
-  - md-blog-packer-updates-2026-04-18
 coverAlt: MDBlogPacker封面
 websiteCoverUrl: /media/covers/works/md-blog-packer-20261101.webp
 lang: zh

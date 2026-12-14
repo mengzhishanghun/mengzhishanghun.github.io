@@ -15,20 +15,10 @@ tags:
   - Asset management
   - Reference analysis
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19183435
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19183435
-docIds:
-  - simple-asset-cleaner-setup
-  - simple-asset-cleaner-clean-assets
-  - simple-asset-cleaner-protect-assets
-  - simple-asset-cleaner-add-dependencies
-sourceDate: 2025-11-01
 lang: en
 translationKey: simple-asset-cleaner
-sourceHash: 8320222bed96d1b69f50d61f2f84fba5672bb9a2e717021737cc3d5ebca73d36
+sourceHash: 823e563838cdd5b01e5769bffd36744e4204bbf29d3f3863d61e5a0dd75977a0
 translationStatus: translated
 generatedBodyHash: fab8fb7dd48d2d45ce68c660a166f3cf6c6658c59d65855bb02dbf1aaff35e03
 workInfo:

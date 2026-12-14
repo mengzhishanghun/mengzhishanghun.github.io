@@ -15,8 +15,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/plugin-auto-packer/docs/setup/
 lang: zh
 translationKey: doc:plugin-auto-packer:setup
 ---

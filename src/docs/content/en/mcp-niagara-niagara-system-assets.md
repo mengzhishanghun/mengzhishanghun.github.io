@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-niagara
-documentKind: product-manual
-websiteRoute: /en/works/mcp-niagara/docs/niagara-system-assets/
 lang: en
 translationKey: doc:mcp-niagara:niagara-system-assets
-sourceHash: 048fe95e95c0315e38ea41f18a6ddaf4ef8ef769e1ae3b2a012d0444243822ba
+sourceHash: 5ff16e0cb273fff5e5796827278fbbded6497a51ea3c3c9d47fd78d556dd7852
 translationStatus: translated
 generatedBodyHash: 0cc8d9dc5e22decdf4ab0bdb4a89cf485223cd72f46827054faea7825ce6fd18
 docPage:

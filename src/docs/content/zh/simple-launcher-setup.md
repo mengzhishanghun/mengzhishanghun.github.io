@@ -13,8 +13,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-launcher/docs/setup/
 lang: zh
 translationKey: doc:simple-launcher:setup
 ---

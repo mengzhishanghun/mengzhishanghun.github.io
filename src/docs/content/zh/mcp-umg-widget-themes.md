@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: widget-themes
   order: 8
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/widget-themes/
 lang: zh
 translationKey: doc:mcp-umg:widget-themes
 ---

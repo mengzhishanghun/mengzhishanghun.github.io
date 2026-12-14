@@ -14,12 +14,9 @@ sitePublish: false
 tags:
   - Markdown
   - Images
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/MDBlogPacker
 lang: en
 translationKey: md-blog-packer
-sourceHash: e9ead21e1164f5492e8116d09d282e642237ec5fe1a28423de0e89513a845e00
+sourceHash: 188facc0821f57d0b49470822fd7c0da502eff01d45d34682d62c3845e1b8216
 translationStatus: translated
 generatedBodyHash: 8e1e69e29101696b1fbd052d9a3bf40bbc76d19a6763ec090e82f2b14248553c
 workInfo:
@@ -30,11 +27,6 @@ workInfo:
       href: /en/works/md-blog-packer/docs/setup/
 websiteCoverUrl: /media/covers/works/md-blog-packer-20261101.webp
 coverAlt: MDBlogPacker cover
-docIds:
-  - md-blog-packer-setup
-  - md-blog-packer-package
-  - md-blog-packer-updates-2026-05-13
-  - md-blog-packer-updates-2026-04-18
 ---
 
 ## Overview

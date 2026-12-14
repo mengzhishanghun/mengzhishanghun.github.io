@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-niagara
-documentKind: product-manual
-websiteRoute: /en/works/mcp-niagara/docs/parameters-preview/
 lang: en
 translationKey: doc:mcp-niagara:parameters-preview
-sourceHash: b136b3ae2bd0a6476eee8e1b11f906b8b0b0ac35e23ada32d91f2a9d41429fca
+sourceHash: cc538f531e990b88c9426869f1f3c264c9fc533986eef2fb57ef47caf758a7e0
 translationStatus: translated
 generatedBodyHash: 736c6c7afa32ad2206cbf955a3597a3fc3e598f57dd35be4609801a244f5b2fd
 docPage:

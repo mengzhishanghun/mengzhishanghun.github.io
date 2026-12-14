@@ -10,11 +10,9 @@ tags:
   - Automation
 workIds:
   - ue-package-manager
-documentKind: product-manual
-websiteRoute: /en/works/ue-package-manager/docs/clean-old-packages/
 lang: en
 translationKey: doc:ue-package-manager:clean-old-packages
-sourceHash: 950c440fef81dab0b70836094c3a1ee6d55a5969a72fcac1132dbef22fba8293
+sourceHash: 39d10b2fda41514c0b8b78a202d7a3580b30ec260d1eb45038ff7a5ec785882b
 translationStatus: translated
 generatedBodyHash: ff94b9a9f221385b0ee082fc600a29b03f1518237519ae41d212f792fe58e6fd
 docPage:

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/user-defined-enums/
 lang: en
 translationKey: doc:mcp-blueprint:user-defined-enums
-sourceHash: 0dfaecec0bab0df02c0a96d557131923e00872cafe93d5036ff9f404258d888f
+sourceHash: dfd0364d80cbb87445659ef957d5aeaf7480e666059cc9bde8f7902a3ae1c4b5
 translationStatus: translated
 generatedBodyHash: 4a94a962cbbe1f9548b7a945423c484d49c9145e7304edf673d05c5806336c76
 docPage:

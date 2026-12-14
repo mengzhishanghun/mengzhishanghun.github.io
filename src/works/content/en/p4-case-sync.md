@@ -14,12 +14,9 @@ sitePublish: false
 tags:
   - Perforce
   - Version control
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/P4CaseSync
 lang: en
 translationKey: p4-case-sync
-sourceHash: bce9231f14209ca1148c1d583841ab362c481ff8b63ed9504a878f56ff470057
+sourceHash: 2e1afc491f06c390cd3c01ae019a66485815f38713db091bdc68d8fea42e98df
 translationStatus: translated
 generatedBodyHash: 3a4d020b2749f95c95dd86de3041b24972c6717a690f179a609975d11f834aa9
 workInfo:
@@ -30,12 +27,6 @@ workInfo:
       href: /en/works/p4-case-sync/docs/setup/
 websiteCoverUrl: /media/imported/works/p4-case-sync-cover-v2.png
 coverAlt: P4CaseSync cover
-docIds:
-  - p4-case-sync-setup
-  - p4-case-sync-check-and-fix
-  - p4-case-sync-build-and-environment
-  - p4-case-sync-reuse-environment
-  - p4-case-sync-updates-2025-10-16
 ---
 
 ## Overview

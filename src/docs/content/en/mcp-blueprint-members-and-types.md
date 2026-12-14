@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/members-and-types/
 lang: en
 translationKey: doc:mcp-blueprint:members-and-types
-sourceHash: 955762d50319d091fad8aa98f810c306b738f139677b45fd96d746f3fc483e07
+sourceHash: 948634d5b26fd04cb8c98ad6d4782537261b049d7a9b251f5ef7fbe58f3ce08b
 translationStatus: translated
 generatedBodyHash: e10710ed0c060a8864f61227adad87f60166fc2092e45275b8985de3313636ee
 docPage:

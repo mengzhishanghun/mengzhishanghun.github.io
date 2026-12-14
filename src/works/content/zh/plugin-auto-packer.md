@@ -21,21 +21,6 @@ tags:
   - UnrealEngine
   - 插件
   - 打包
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/UEPluginAutoPacker
-docIds:
-  - plugin-auto-packer-setup
-  - plugin-auto-packer-package
-  - plugin-auto-packer-output
-  - plugin-auto-packer-updates-2026-08-08
-  - plugin-auto-packer-updates-2026-06-19
-  - plugin-auto-packer-updates-2026-04-17
-  - plugin-auto-packer-updates-2026-02-26
-  - plugin-auto-packer-updates-2025-06-22
-  - plugin-auto-packer-updates-2025-06-18
-  - plugin-auto-packer-updates-2025-06-10
-  - plugin-auto-packer-updates-2025-04-21
 coverAlt: UEPluginAutoPacker封面
 websiteCoverUrl: /media/covers/works/plugin-auto-packer-20261101.webp
 lang: zh

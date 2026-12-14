@@ -14,19 +14,10 @@ sitePublish: false
 tags:
   - Process management
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770928
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19770928
-docIds:
-  - simple-launcher-setup
-  - simple-launcher-presets
-  - simple-launcher-processes
-sourceDate: 2026-03-25
 lang: en
 translationKey: simple-launcher
-sourceHash: ed39a4ee9de7f8e5349c78f15777294027a4628efeb0b6f20f285fba2f27cf08
+sourceHash: 521ed6d64a53197d5d5e1139355b100150d0cdce65351b2d5c4acaee7ca6e00d
 translationStatus: translated
 generatedBodyHash: e2e9789ac982468bf3384de22fda18dc8d19a7ffd0447cf41bb2063953e78d85
 workInfo:

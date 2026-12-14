@@ -13,13 +13,10 @@ date: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 lang: en
 translationKey: ue-fab-submission-notes
-publishedAt: 2026-10-13
-sourceHash: 47cd855649bf072cf71e02bc318010258ce0b8fb8ebb6b8cc2c130d53bc57359
+sourceHash: 89110dda84885ae26a6a6d2bba9bd21ecb67878ee0c468bfed79e7efbddedb4e
 generatedBodyHash: 8c29256eb2701062950066452de3cbbb1509abe45af871641933dd179d38045d
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/ue-fab-submission-notes-20261101.webp"

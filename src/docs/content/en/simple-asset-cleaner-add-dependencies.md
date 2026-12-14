@@ -9,11 +9,9 @@ tags:
   - Reference Analysis
 workIds:
   - simple-asset-cleaner
-documentKind: product-manual
-websiteRoute: /en/works/simple-asset-cleaner/docs/add-dependencies/
 lang: en
 translationKey: doc:simple-asset-cleaner:add-dependencies
-sourceHash: b09e0acc71876fa5bec885e8ee18b5fc2b632d18cbc697724929a64b5c8f9731
+sourceHash: 686663cd825b7f95a0b6d5715ff142a264794ee632209aeda934b0abcfbd3f94
 translationStatus: translated
 generatedBodyHash: bf31312be3b788aab549577dbe03d4d9f62e1efdf5a90d9f8068feaf2a15082e
 docPage:

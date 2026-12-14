@@ -14,8 +14,6 @@ docPage:
   group: reference
   slug: tool-reference
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/tool-reference/
 lang: zh
 translationKey: doc:mcp-blueprint:tool-reference
 ---

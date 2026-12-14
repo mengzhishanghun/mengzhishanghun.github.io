@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-level-sequence
-documentKind: product-manual
-websiteRoute: /en/works/mcp-level-sequence/docs/sequence-keyframes/
 lang: en
 translationKey: doc:mcp-level-sequence:sequence-keyframes
-sourceHash: 44a958577d2e93d586ee2ef605417c2335d888bfd85350111a2b1a9f99a5fe6d
+sourceHash: 39d7e3d4b4b335dec0ff04b70144d87b1cfc162b0b5b5f492e16937f9db1a744
 translationStatus: translated
 generatedBodyHash: 983b029ac772a05a084bf59c607eef0d4a52efc87e872f3de3f05cbc3e7cf7a1
 docPage:

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/landscape-splines/
 lang: en
 translationKey: doc:mcp-world-editor:landscape-splines
-sourceHash: 6b02a2186f9ac63626cc3355cf263d9950ed2750f99d8da8b0ee8ad1bb9fe315
+sourceHash: cd3e2db3dc25eddbc8bf0d17f4c7b4b37fbbcf9efd161f840b5e28fc1c31b71d
 translationStatus: translated
 generatedBodyHash: b8e5caf4f0ed2edbae060c2a38ff8f45ae3889ad8350861cd69414930b1baa96
 docPage:

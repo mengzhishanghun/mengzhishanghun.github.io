@@ -15,8 +15,6 @@ docPage:
   group: getting-started
   slug: open-project
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/ue-quick-start/docs/open-project/
 lang: zh
 translationKey: doc:ue-quick-start:open-project
 ---

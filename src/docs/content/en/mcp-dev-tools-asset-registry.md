@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-dev-tools
-documentKind: product-manual
-websiteRoute: /en/works/mcp-dev-tools/docs/asset-registry/
 lang: en
 translationKey: doc:mcp-dev-tools:asset-registry
-sourceHash: e914b5e1dbbf53eeb7b0461745dea18a94934589200f4dc84b36a952f7587e30
+sourceHash: 2c8862ef868d1adb5872fec21f6e8705f504385cc02f72fde9761665093edaa9
 translationStatus: translated
 generatedBodyHash: de5a1f45bdf88d0bb9c2c630d167a216cd90bb9f7bfa1e18b8f21863acbd5862
 docPage:

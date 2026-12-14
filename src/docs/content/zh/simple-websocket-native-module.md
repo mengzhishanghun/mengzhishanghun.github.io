@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: native-module
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-websocket/docs/native-module/
 lang: zh
 translationKey: doc:simple-websocket:native-module
 ---

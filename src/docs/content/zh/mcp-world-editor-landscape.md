@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: landscape
   order: 16
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/landscape/
 lang: zh
 translationKey: doc:mcp-world-editor:landscape
 ---

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: normal-switch
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/p4-stream-switcher/docs/normal-switch/
 lang: zh
 translationKey: doc:p4-stream-switcher:normal-switch
 ---

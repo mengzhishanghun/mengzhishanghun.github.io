@@ -13,8 +13,6 @@ docPage:
   group: changelog
   slug: updates-2026-05-13
   order: 79739487
-documentKind: product-manual
-websiteRoute: /zh/works/md-blog-packer/docs/updates-2026-05-13/
 lang: zh
 translationKey: doc:md-blog-packer:updates-2026-05-13
 ---

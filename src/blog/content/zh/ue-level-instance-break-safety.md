@@ -10,13 +10,10 @@ order: 0
 status: 已发布
 featured: false
 date: 2026-10-13
-publishedAt: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 coverAlt: 批量拆开 Level Instance：范围明确，失败就停封面
 websiteCoverUrl: /media/covers/blog/ue-level-instance-break-safety-20261101.webp
 lang: zh

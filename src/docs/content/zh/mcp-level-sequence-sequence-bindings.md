@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: sequence-bindings
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-level-sequence/docs/sequence-bindings/
 lang: zh
 translationKey: doc:mcp-level-sequence:sequence-bindings
 ---

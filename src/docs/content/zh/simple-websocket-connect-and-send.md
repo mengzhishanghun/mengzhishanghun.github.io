@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: connect-and-send
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-websocket/docs/connect-and-send/
 lang: zh
 translationKey: doc:simple-websocket:connect-and-send
 ---

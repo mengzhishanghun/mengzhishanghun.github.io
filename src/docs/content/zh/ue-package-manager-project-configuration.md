@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: project-configuration
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/ue-package-manager/docs/project-configuration/
 lang: zh
 translationKey: doc:ue-package-manager:project-configuration
 ---

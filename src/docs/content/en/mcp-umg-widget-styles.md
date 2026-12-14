@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/widget-styles/
 lang: en
 translationKey: doc:mcp-umg:widget-styles
-sourceHash: 6a2c0bdfb78ef108bf11135b1897112600b22ca275e7a63da4d00be0ff76c0d1
+sourceHash: 948b6451fd375f08570f0658f76912f1d49b778cd82a21e580a11e461f82b1ec
 translationStatus: translated
 generatedBodyHash: df04df63bc4931593f403119242ef8cc4f0011a81bd7a34c1fd4287f74385590
 docPage:

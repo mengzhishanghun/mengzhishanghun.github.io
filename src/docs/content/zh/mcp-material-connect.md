@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: connect
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-material/docs/connect/
 lang: zh
 translationKey: doc:mcp-material:connect
 ---

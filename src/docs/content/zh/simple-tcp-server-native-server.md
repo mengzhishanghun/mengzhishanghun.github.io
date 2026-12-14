@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: native-server
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/simple-tcp-server/docs/native-server/
 lang: zh
 translationKey: doc:simple-tcp-server:native-server
 ---

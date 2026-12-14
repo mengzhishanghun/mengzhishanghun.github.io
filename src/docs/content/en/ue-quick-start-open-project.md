@@ -10,11 +10,9 @@ tags:
   - Launch tools
 workIds:
   - ue-quick-start
-documentKind: product-manual
-websiteRoute: /en/works/ue-quick-start/docs/open-project/
 lang: en
 translationKey: doc:ue-quick-start:open-project
-sourceHash: 0a58977fb5fa172656485ac7e4c558972e3b1e4de742d30276194ce3de807569
+sourceHash: 9d5c732d9545c668bc309d4420c491a7abd3b22bdbee04faf22221d4e751477a
 translationStatus: translated
 generatedBodyHash: 3697d40f05d590b3430cb0aa3fd40c6f28870842896ac80b16cc134e529302b2
 docPage:

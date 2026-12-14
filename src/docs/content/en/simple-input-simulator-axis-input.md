@@ -9,11 +9,9 @@ tags:
   - Input simulation
 workIds:
   - simple-input-simulator
-documentKind: product-manual
-websiteRoute: /en/works/simple-input-simulator/docs/axis-input/
 lang: en
 translationKey: doc:simple-input-simulator:axis-input
-sourceHash: 84a259e0fedb190d71c583b98ea3cdcfb8398cde2f7e572f1e650be96797befd
+sourceHash: 2fc69c7d8ee1562532f63957a2a765ac04edaea7689842b95991689e3a83727a
 translationStatus: translated
 generatedBodyHash: 6090a52f401b1e6f5637312108aef50d1aa2c966f5d04f670ef80f2aa4c60a13
 docPage:

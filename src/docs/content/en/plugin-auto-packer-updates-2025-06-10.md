@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2025-06-10
   order: 79749390
-documentKind: product-manual
-websiteRoute: /en/works/plugin-auto-packer/docs/updates-2025-06-10/
 lang: en
 translationKey: doc:plugin-auto-packer:updates-2025-06-10
-sourceHash: aa229739e32515679b95aa3ac703633203b2b0c300ec28a9ef0cc85f97347214
+sourceHash: bd2ff25a9064fc34d7a760e1aa2f4de356839095e0ec02ffc4efed0b6e3abc99
 translationStatus: translated
 generatedBodyHash: 7d9268af0b717e7fcdffeb623f286c7c76ed46ef44a1916c64cc5701409f2816
 ---

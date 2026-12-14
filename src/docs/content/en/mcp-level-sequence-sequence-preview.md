@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-level-sequence
-documentKind: product-manual
-websiteRoute: /en/works/mcp-level-sequence/docs/sequence-preview/
 lang: en
 translationKey: doc:mcp-level-sequence:sequence-preview
-sourceHash: bbe6b14ccea5befec417fcb17ff5ecaa37f1d86b1e64d0aa1c272b3070d0969c
+sourceHash: 89812e7cc41723d6d2a0b36ac74825f2a80b3492a27fbca18d01822a9850263d
 translationStatus: translated
 generatedBodyHash: f38ef1fd109d597c1adef2bc77b41f79164f17cfdd4c5e7b6461694675ac7bb7
 docPage:

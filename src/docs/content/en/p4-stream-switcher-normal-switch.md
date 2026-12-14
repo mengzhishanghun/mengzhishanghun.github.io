@@ -9,11 +9,9 @@ tags:
   - Version control
 workIds:
   - p4-stream-switcher
-documentKind: product-manual
-websiteRoute: /en/works/p4-stream-switcher/docs/normal-switch/
 lang: en
 translationKey: doc:p4-stream-switcher:normal-switch
-sourceHash: e46799a1efbb4e55f29323aff93f3a1f68d8b59aeb8c451cff880edab0d0da7b
+sourceHash: e7a2f84c929330d0425e76b3071d10e0b38767d5f718d49e7751359f61b79ccb
 translationStatus: translated
 generatedBodyHash: d011a659fdec9f3d5daccaa334e3f9ba8390a85475b986373babb9644bf4159c
 docPage:

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/variables/
 lang: en
 translationKey: doc:mcp-blueprint:variables
-sourceHash: f08a930a9b2ce4b00f8cc6ce438e02bc456e3d34ea8d3d28f796f974e3c55844
+sourceHash: 13a19907d39f1f6d3e8b12bf005eccbb7c534e51568a024f07d0828280d3eae4
 translationStatus: translated
 generatedBodyHash: 245c9bf35b3db98733a45ba4beba81199cbac741a5f7466c8d809b9c72f0455d
 docPage:

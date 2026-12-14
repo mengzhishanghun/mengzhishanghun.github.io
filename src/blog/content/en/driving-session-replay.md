@@ -19,8 +19,7 @@ translationKey: driving-session-replay
 coverAlt: "Driving Session Recording and UE Replay Management cover"
 websiteCoverUrl: "/media/covers/blog/driving-session-replay-20261101.webp"
 date: 2026-10-29
-publishedAt: 2026-10-29
-sourceHash: "d679b46813717c000b05ec1a9ca97d282889e9ec5ee8a1e4a785ef1ea0f46c83"
+sourceHash: "76fb54b9d281b41e185b2f3a758616148a0901c21ab9f9e7df16c63344308b45"
 translationStatus: translated
 generatedBodyHash: 970943307b858c1161f8ce0eb94ef9cb98ee5f402837f6687bf3606d3807a4ea
 ---

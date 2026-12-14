@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/limits-troubleshooting/
 lang: en
 translationKey: doc:mcp-blueprint:limits-troubleshooting
-sourceHash: 76b50ad58e6fc48aecf2bc1fddae53e5563b03df14fbd73dab49d51d15ccdf0d
+sourceHash: 1a428ad1786318e91198bc283a70d0a8e4d3ac88dc75907ede91da1fe87d9f3a
 translationStatus: translated
 generatedBodyHash: f4661ae35f67d1dc6f1923743c90e2d9bddc5a73e65e3a908282af2935f3d9df
 docPage:

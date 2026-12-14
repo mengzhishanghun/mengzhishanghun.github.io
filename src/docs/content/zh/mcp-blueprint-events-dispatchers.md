@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: events-dispatchers
   order: 6
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/events-dispatchers/
 lang: zh
 translationKey: doc:mcp-blueprint:events-dispatchers
 ---

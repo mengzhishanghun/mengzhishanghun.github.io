@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/connect/
 lang: en
 translationKey: doc:mcp-world-editor:connect
-sourceHash: ab92a1dcc12c36718a5c11fb2c42c64217cc9b11732f3561051f37562c0315cc
+sourceHash: c07709ed752831046c114a211d6fc884ecf86ae5b28db4ba6c0eae65d96adf3a
 translationStatus: translated
 generatedBodyHash: 6c4b02ca7298e3003df2907e6c63d8a2ca63d4bf4630f0652e1571729f3b2f1b
 docPage:

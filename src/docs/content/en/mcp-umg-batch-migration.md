@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/batch-migration/
 lang: en
 translationKey: doc:mcp-umg:batch-migration
-sourceHash: 051e8ff2e6c982bc2b94731aeb92325252eee0008c1f11658b4ae20b60bcc390
+sourceHash: c547c51ea17e10d5f0d8d4f214979ebc1d9f4a7254c18ff0657d4cca8e72ae9c
 translationStatus: translated
 generatedBodyHash: f9e2455d52462def010b376d57837bc130261b3f24aabcaa0389ec8618ce9786
 docPage:

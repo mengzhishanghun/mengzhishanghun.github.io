@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: smooth-curves
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-level-seq-smooth/docs/smooth-curves/
 lang: zh
 translationKey: doc:simple-level-seq-smooth:smooth-curves
 ---

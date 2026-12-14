@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: sequence-timing
   order: 6
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-level-sequence/docs/sequence-timing/
 lang: zh
 translationKey: doc:mcp-level-sequence:sequence-timing
 ---

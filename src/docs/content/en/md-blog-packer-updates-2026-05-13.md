@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2026-05-13
   order: 79739487
-documentKind: product-manual
-websiteRoute: /en/works/md-blog-packer/docs/updates-2026-05-13/
 lang: en
 translationKey: doc:md-blog-packer:updates-2026-05-13
-sourceHash: c3223e67f4bd2e40fab351e1b263688225a441a2c3567b0678da47f779faf07a
+sourceHash: 8a63754f550aa186f8a8329d8b2ea6d4a9256ff573c49fb97bf14a09eaf9d0b9
 translationStatus: translated
 generatedBodyHash: befe673cb2c1cecd64ceca4f092c27dfab0e4b939a7653b4c636424fa3cc1602
 ---

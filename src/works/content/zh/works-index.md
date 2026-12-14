@@ -4,7 +4,6 @@ type: page
 slug: works-index
 draft: false
 sitePublish: true
-websiteRoute: /works/
 template: works/index.html
 lang: zh
 translationKey: works-index

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: find-references
   order: 15
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/find-references/
 lang: zh
 translationKey: doc:mcp-blueprint:find-references
 ---

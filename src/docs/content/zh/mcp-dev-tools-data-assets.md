@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: data-assets
   order: 4
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-dev-tools/docs/data-assets/
 lang: zh
 translationKey: doc:mcp-dev-tools:data-assets
 ---

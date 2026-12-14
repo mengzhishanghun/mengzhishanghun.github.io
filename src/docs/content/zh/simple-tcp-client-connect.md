@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: connect
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-tcp-client/docs/connect/
 lang: zh
 translationKey: doc:simple-tcp-client:connect
 ---

@@ -22,12 +22,6 @@ tags:
   - 动作捕捉
   - 滤波
   - Simple 系列
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-UEPlugins/SimpleLevelSeqSmooth
-docIds:
-  - simple-level-seq-smooth-setup
-  - simple-level-seq-smooth-smooth-curves
 coverAlt: SimpleLevelSeqSmooth封面
 websiteCoverUrl: /media/covers/works/simple-level-seq-smooth-20261101.webp
 lang: zh

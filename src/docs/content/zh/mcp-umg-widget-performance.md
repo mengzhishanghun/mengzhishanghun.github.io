@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: widget-performance
   order: 17
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/widget-performance/
 lang: zh
 translationKey: doc:mcp-umg:widget-performance
 ---

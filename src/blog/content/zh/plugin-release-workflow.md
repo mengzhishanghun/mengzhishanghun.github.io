@@ -9,16 +9,12 @@ categoryOrder: 1
 status: 已发布
 featured: false
 date: 2026-10-29
-publishedAt: 2026-10-29
 draft: false
 sitePublish: true
 tags:
   - UnrealEngine
   - 插件
   - 自动化
-productIds:
-  - plugin-auto-packer
-  - plugin-manager
 coverAlt: 插件开发到发布的工具链封面
 websiteCoverUrl: /media/covers/blog/plugin-release-workflow-20261101.webp
 lang: zh

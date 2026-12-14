@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: mvvm
   order: 14
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/mvvm/
 lang: zh
 translationKey: doc:mcp-umg:mvvm
 ---

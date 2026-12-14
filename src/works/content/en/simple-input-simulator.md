@@ -15,20 +15,10 @@ tags:
   - Blueprints
   - Input simulation
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770939
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19770939
-docIds:
-  - simple-input-simulator-setup
-  - simple-input-simulator-key-input
-  - simple-input-simulator-axis-input
-  - simple-input-simulator-reset-input-state
-sourceDate: 2026-03-25
 lang: en
 translationKey: simple-input-simulator
-sourceHash: 92cab1f17e6017990fc4c96cf8b2330f82d97fa896fc6b8008762edd8fa1ee17
+sourceHash: f928bca7df186f2489456c1e5d54cf6226c36786f51eb43e6b24dac3237fa4b8
 translationStatus: translated
 generatedBodyHash: 9b73c01c52cfc77fdd320235676ccda2a5f0201462e38a877cc144c164768c13
 workInfo:

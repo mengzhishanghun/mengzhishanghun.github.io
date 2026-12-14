@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-animation
-documentKind: product-manual
-websiteRoute: /en/works/mcp-animation/docs/connect/
 lang: en
 translationKey: doc:mcp-animation:connect
-sourceHash: 9796e595bf99f7c84e03cff30d39bdb40c10e61b365388eaa60b80439d973d2e
+sourceHash: 2a1e69e38c065d9b6231931dec6ba63d12ecfc6f307bc45cddf246b4ac6d5e95
 translationStatus: translated
 generatedBodyHash: 6a847de6164bfcbed30296a34a0738db5361d0c4caa9840ac0ef93d8ed0af735
 docPage:

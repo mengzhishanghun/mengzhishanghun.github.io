@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/mvvm/
 lang: en
 translationKey: doc:mcp-umg:mvvm
-sourceHash: 4fe77a62245f29864b5f5fc2d2623f4ea7056f21309c0af7b370692c6c66b846
+sourceHash: 75d0ccefab1646d918372b89eb810f6ce06ac3ec569aa1a924865b5cffccaadc
 translationStatus: translated
 generatedBodyHash: fbbbe4371445d60bb45cf492994363b2fda421f4e5efe9ac36f3ac8b8dd95427
 docPage:

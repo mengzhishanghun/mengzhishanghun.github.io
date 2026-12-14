@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: material-preview
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-material/docs/material-preview/
 lang: zh
 translationKey: doc:mcp-material:material-preview
 ---

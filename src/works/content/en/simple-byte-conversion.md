@@ -15,19 +15,10 @@ tags:
   - Blueprints
   - Serialization
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770934
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19770934
-docIds:
-  - simple-byte-conversion-setup
-  - simple-byte-conversion-primitive-bytes
-  - simple-byte-conversion-struct-and-json
-sourceDate: 2026-03-25
 lang: en
 translationKey: simple-byte-conversion
-sourceHash: da91f7c6e43e0e10c08b55880c5233e5b4afbb4b86636f78737956a8023ba7ea
+sourceHash: 035c5e4f4bf25cf4de722ff362f45b2c2f2d59ce5075d768786bdf4e299a8264
 translationStatus: translated
 generatedBodyHash: 6098ca5a41cdd9781ee5b37e643cbc0dc573a5eea7a0c8242369c46e93aee2de
 workInfo:

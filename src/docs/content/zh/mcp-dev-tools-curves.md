@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: curves
   order: 6
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-dev-tools/docs/curves/
 lang: zh
 translationKey: doc:mcp-dev-tools:curves
 ---

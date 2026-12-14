@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: sessions
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-tcp-server/docs/sessions/
 lang: zh
 translationKey: doc:simple-tcp-server:sessions
 ---

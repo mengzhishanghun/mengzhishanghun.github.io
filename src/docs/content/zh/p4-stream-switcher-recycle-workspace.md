@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: recycle-workspace
   order: 4
-documentKind: product-manual
-websiteRoute: /zh/works/p4-stream-switcher/docs/recycle-workspace/
 lang: zh
 translationKey: doc:p4-stream-switcher:recycle-workspace
 ---

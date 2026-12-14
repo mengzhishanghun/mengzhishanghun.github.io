@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: maps
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/maps/
 lang: zh
 translationKey: doc:mcp-world-editor:maps
 ---

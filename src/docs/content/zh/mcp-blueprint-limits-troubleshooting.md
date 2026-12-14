@@ -14,8 +14,6 @@ docPage:
   group: reference
   slug: limits-troubleshooting
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/limits-troubleshooting/
 lang: zh
 translationKey: doc:mcp-blueprint:limits-troubleshooting
 ---

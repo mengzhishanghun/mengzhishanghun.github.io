@@ -8,11 +8,9 @@ tags:
   - Process management
 workIds:
   - simple-launcher
-documentKind: product-manual
-websiteRoute: /en/works/simple-launcher/docs/setup/
 lang: en
 translationKey: doc:simple-launcher:setup
-sourceHash: 9e253d98eaf28a05b9d89f3eb16b40ffc40165fe57c42f684decd4544f8e55fe
+sourceHash: cdd9d2d91a9cc21c554908a000d44cd7b0095321f5ef04b4e13f7224ceb9aefb
 translationStatus: translated
 generatedBodyHash: 4b5976092d4d8cc8cfa0f1b66a9a100dcc5db2600c0bfdb1c6a2d65548b20229
 docPage:

@@ -9,11 +9,9 @@ tags:
   - Version Control
 workIds:
   - p4-case-sync
-documentKind: product-manual
-websiteRoute: /en/works/p4-case-sync/docs/setup/
 lang: en
 translationKey: doc:p4-case-sync:setup
-sourceHash: 69a394895d75308fa6123e270f0ce25a8f59801bf0df9614a5fcfd1c9aafd603
+sourceHash: 790e4d5f8bee4b18f7f0f020ddfc297137925fd213ede8de531475af24bc5c62
 translationStatus: translated
 generatedBodyHash: fb4e45e6c410af429cace09299ff9969faf4c2e9829a90947bf6509055ca9f42
 docPage:

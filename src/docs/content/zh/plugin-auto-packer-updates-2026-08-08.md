@@ -13,8 +13,6 @@ docPage:
   group: changelog
   slug: updates-2026-08-08
   order: 79739192
-documentKind: product-manual
-websiteRoute: /zh/works/plugin-auto-packer/docs/updates-2026-08-08/
 lang: zh
 translationKey: doc:plugin-auto-packer:updates-2026-08-08
 ---

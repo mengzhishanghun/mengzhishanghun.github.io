@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-material
-documentKind: product-manual
-websiteRoute: /en/works/mcp-material/docs/material-compilation/
 lang: en
 translationKey: doc:mcp-material:material-compilation
-sourceHash: 40ff5cd7ad42993acce3d479f84973cfb5c37e2065b2e29efa6c0ee793a4e5de
+sourceHash: 15c415d79917e2fae1b431113ae17cc745510173a5f4907860e3d503f7a2e2b1
 translationStatus: translated
 generatedBodyHash: ced1decfa18f89f3686369ce7c0b519c7a30586fa61d54a4361b44193497702f
 docPage:

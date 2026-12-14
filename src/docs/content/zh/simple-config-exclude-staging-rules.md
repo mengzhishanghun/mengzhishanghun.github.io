@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: staging-rules
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-config-exclude/docs/staging-rules/
 lang: zh
 translationKey: doc:simple-config-exclude:staging-rules
 ---

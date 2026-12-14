@@ -14,15 +14,10 @@ sitePublish: false
 tags:
   - SSH
   - Simple series
-sourcePlatform: CNBlogs
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165541
-links:
-  - label: Original article on CNBlogs
-    href: https://www.cnblogs.com/mengzhishanghun/p/19165541
-sourceDate: 2025-10-25
 lang: en
 translationKey: simple-ssh-tunnel
-sourceHash: 8a82431ac4ece392df92f9fd612d6775525c2a417c49a0e80292e8caa2b56b8a
+sourceHash: 5299188bb8564c23c22e67df28b8f65f14c41deff8f43a2d58b02b33bd4830be
 translationStatus: translated
 generatedBodyHash: aeeac046f5b0bd0396581f926b853a3b24848e3462254d51ed6238504855e3bc
 workInfo:
@@ -33,10 +28,6 @@ workInfo:
       href: /en/works/simple-ssh-tunnel/docs/connect/
 websiteCoverUrl: /media/covers/works/simple-ssh-tunnel-20261101.webp
 coverAlt: SimpleSSHTunnel cover
-docIds:
-  - simple-ssh-tunnel-connect
-  - simple-ssh-tunnel-manage-tunnels
-  - simple-ssh-tunnel-cpp-tunnels
 ---
 
 ## Overview

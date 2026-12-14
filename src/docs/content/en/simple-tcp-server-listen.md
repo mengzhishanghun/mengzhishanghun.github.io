@@ -8,11 +8,9 @@ tags:
   - TCP
 workIds:
   - simple-tcp-server
-documentKind: product-manual
-websiteRoute: /en/works/simple-tcp-server/docs/listen/
 lang: en
 translationKey: doc:simple-tcp-server:listen
-sourceHash: 6c1d6d7092a9805a44f200a30d92e9499ffb50a55cb574321725cdbf26713edb
+sourceHash: d402ed03b8b1c777b1c691a58772d0d8e3380f5cc48924421400ab902c46e1a6
 translationStatus: translated
 generatedBodyHash: 8e7b9f979dd95dffc463cc18d8be08c987c629d3cd83493ef522a56cef45d364
 docPage:

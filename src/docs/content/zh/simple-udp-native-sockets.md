@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: native-sockets
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/simple-udp/docs/native-sockets/
 lang: zh
 translationKey: doc:simple-udp:native-sockets
 ---

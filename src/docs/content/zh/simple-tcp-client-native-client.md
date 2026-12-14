@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: native-client
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/simple-tcp-client/docs/native-client/
 lang: zh
 translationKey: doc:simple-tcp-client:native-client
 ---

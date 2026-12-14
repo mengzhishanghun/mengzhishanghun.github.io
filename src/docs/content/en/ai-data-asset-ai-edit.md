@@ -9,11 +9,9 @@ tags:
   - JSON
 workIds:
   - ai-data-asset
-documentKind: product-manual
-websiteRoute: /en/works/ai-data-asset/docs/ai-edit/
 lang: en
 translationKey: doc:ai-data-asset:ai-edit
-sourceHash: 28f65b5d45f9f7afe055771d5e13a3d2d13e3f7800e10f199514b9ca7e78c8db
+sourceHash: d92f2f67b46450fb3b90e2e27a9208ede886d73d2c58261dc5b094efa3ff93cf
 translationStatus: translated
 generatedBodyHash: d70b24d370722efa10e679d08ab4f8e9178cdf544f4f054b4df0344f7199d906
 docPage:

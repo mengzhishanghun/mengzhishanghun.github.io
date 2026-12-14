@@ -19,14 +19,6 @@ sitePublish: true
 tags:
   - Niagara 系统、发射器与模块
   - MCP 系列
-docIds:
-  - mcp-niagara-quickstart
-  - mcp-niagara-inspect
-  - mcp-niagara-niagara-system-assets
-  - mcp-niagara-niagara-preview
-  - mcp-niagara-edit-emitter
-  - mcp-niagara-niagara-renderers
-  - mcp-niagara-parameters-preview
 coverAlt: MCPNiagara封面
 websiteCoverUrl: /media/covers/works/mcp-niagara-20261101.webp
 lang: zh

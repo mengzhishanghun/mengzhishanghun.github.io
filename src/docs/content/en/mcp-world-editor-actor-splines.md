@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/actor-splines/
 lang: en
 translationKey: doc:mcp-world-editor:actor-splines
-sourceHash: 1a5d41c950c0667954b9c2d370a8869bbb8a9a91cce6c25029c34a41afc2aae3
+sourceHash: b342c27f1f8becf5c1c968fe83ed90f080cccab6ab52405a53fe7b6d31ec7f2d
 translationStatus: translated
 generatedBodyHash: c9bd91f3fb430ab7b44f83cfdd1c9cffdca423d77808be015192bcfc0ac685b0
 docPage:

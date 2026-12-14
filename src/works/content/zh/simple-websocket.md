@@ -20,18 +20,9 @@ sitePublish: false
 tags:
   - WebSocket
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165484
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19165484
-docIds:
-  - simple-websocket-configure-connections
-  - simple-websocket-connect-and-send
-  - simple-websocket-native-module
 coverAlt: SimpleWebSocket封面
 websiteCoverUrl: /media/covers/works/simple-websocket-20261101.webp
-sourceDate: 2025-10-25
 lang: zh
 translationKey: simple-websocket
 ---

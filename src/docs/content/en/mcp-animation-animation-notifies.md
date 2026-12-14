@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-animation
-documentKind: product-manual
-websiteRoute: /en/works/mcp-animation/docs/animation-notifies/
 lang: en
 translationKey: doc:mcp-animation:animation-notifies
-sourceHash: 43fa2eeb3bae55a84fbb53790459ea90d0a8bbb568fca6debd85aa27eb6e59e9
+sourceHash: 8bfcd681745da3200f3d5edc8a5e507cd1b2dea9dfa808e217ce4bbce4262194
 translationStatus: translated
 generatedBodyHash: 46ed19951e67d02920c89d3f7a5babc6fa3c78b7402cd4a8ece7b942c5450685
 docPage:

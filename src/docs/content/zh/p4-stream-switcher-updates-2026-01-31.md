@@ -13,8 +13,6 @@ docPage:
   group: changelog
   slug: updates-2026-01-31
   order: 79739869
-documentKind: product-manual
-websiteRoute: /zh/works/p4-stream-switcher/docs/updates-2026-01-31/
 lang: zh
 translationKey: doc:p4-stream-switcher:updates-2026-01-31
 ---

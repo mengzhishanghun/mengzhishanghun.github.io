@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: build-executable
   order: 5
-documentKind: product-manual
-websiteRoute: /zh/works/ue-package-manager/docs/build-executable/
 lang: zh
 translationKey: doc:ue-package-manager:build-executable
 ---

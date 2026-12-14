@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-dev-tools
-documentKind: product-manual
-websiteRoute: /en/works/mcp-dev-tools/docs/enhanced-input/
 lang: en
 translationKey: doc:mcp-dev-tools:enhanced-input
-sourceHash: 550ee2d3d6b9d013a331509d5807b1655efa687573328fd5c76a0d146f1d0728
+sourceHash: ddc561df754349d3c93f2fa342544b8435eef08bde7157e05bb5e0ad9333c02d
 translationStatus: translated
 generatedBodyHash: dae2b97665df21fbe72d41b644fb2455f6ac01b63261c50aacd4a0e8b0f02306
 docPage:

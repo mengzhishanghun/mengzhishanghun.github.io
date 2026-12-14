@@ -13,15 +13,12 @@ sitePublish: true
 tags:
   - Perforce
   - Development tools
-productIds:
-  - p4-stream-switcher
 lang: en
 translationKey: perforce-workspace-pool
 coverAlt: "Managing Perforce branch workspaces and local caches cover"
 websiteCoverUrl: "/media/covers/blog/perforce-workspace-pool-20261101.webp"
 date: 2026-10-29
-publishedAt: 2026-10-29
-sourceHash: "5a52707390cf7313c79898dc77db606c3b5eba547d8ed5cc4af8746bf03fbab4"
+sourceHash: "75bc0a508238f3aff684de91e614851159e346e2277ddde39113369dfa776a3c"
 translationStatus: translated
 generatedBodyHash: a658bd66aa57ca6bcd735ff34ac02a4de9eddce851342187ecd36ee3726691cd
 ---

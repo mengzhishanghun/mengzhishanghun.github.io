@@ -19,10 +19,6 @@ sitePublish: true
 tags:
   - 行为树与黑板资产
   - MCP 系列
-docIds:
-  - mcp-behavior-tree-connect-and-inspect
-  - mcp-behavior-tree-edit-tree
-  - mcp-behavior-tree-blackboard-keys
 coverAlt: MCPBehaviorTree封面
 websiteCoverUrl: /media/covers/works/mcp-behavior-tree-20261101.webp
 lang: zh

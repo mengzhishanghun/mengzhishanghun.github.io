@@ -14,11 +14,9 @@ docPage:
   group: getting-started
   slug: quickstart
   order: 1
-documentKind: product-manual
-websiteRoute: /en/works/simple-bp-inherit-fix/docs/quickstart/
 lang: en
 translationKey: doc:simple-bp-inherit-fix:quickstart
-sourceHash: 735569d4fc5bd12dd680c4a41a83b0f41f838d678347b6100470941715a01335
+sourceHash: 976e2e36e286fca70f0a9ea5c4e358845c1a398742c39c6589dcbd4f2a922cdb
 translationStatus: translated
 generatedBodyHash: 06805295300afeba109c0681f45140e982437454ed5723505058dc3fa1aa942d
 ---

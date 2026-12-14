@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/image-to-umg/
 lang: en
 translationKey: doc:mcp-umg:image-to-umg
-sourceHash: c02659fbad0d4332531a4d11e591d61e7800326d51c40af8c7b6f93addd7955c
+sourceHash: 381808c01f7b168bb04ce3823b1fca3d284c78b37c72021ac99b9d8153e19273
 translationStatus: translated
 generatedBodyHash: 913a2c300c69690bb122a3b27194e5442d5317da07270c37cb0a03be4740ff45
 docPage:

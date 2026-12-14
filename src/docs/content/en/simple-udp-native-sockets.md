@@ -8,11 +8,9 @@ tags:
   - UDP
 workIds:
   - simple-udp
-documentKind: product-manual
-websiteRoute: /en/works/simple-udp/docs/native-sockets/
 lang: en
 translationKey: doc:simple-udp:native-sockets
-sourceHash: 5f20865f8b4721d61390aa659559a681b76d370b6ab8ecb5535805ca742f73b9
+sourceHash: 88d79aa4a51dbfd66987fe058e74af89dff90fa85589bbd4e1889713e89b5c6c
 translationStatus: translated
 generatedBodyHash: 33c2a303654ca4e2cb039cb9ea2ba2a2769fc3ac463693aca7c5e3f10799f88d
 docPage:

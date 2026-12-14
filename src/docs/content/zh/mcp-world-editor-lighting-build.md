@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: lighting-build
   order: 4
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/lighting-build/
 lang: zh
 translationKey: doc:mcp-world-editor:lighting-build
 ---

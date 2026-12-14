@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/landscape-paint-layers/
 lang: en
 translationKey: doc:mcp-world-editor:landscape-paint-layers
-sourceHash: fc040f81fa84c49041473603e74f1bccdc95f0d3656c4dcbe6183c649e6dc4a7
+sourceHash: 0d0d03a5f782b1eac651cf3ae9ca79ff0f814ca86fcbc70b23c6c83ad2aa0dc2
 translationStatus: translated
 generatedBodyHash: 649138aa01c73f5ad354363e73fc59caf1ee53016ce90e84c5ea22323248620a
 docPage:

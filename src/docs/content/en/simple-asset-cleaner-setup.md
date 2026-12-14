@@ -9,11 +9,9 @@ tags:
   - Reference Analysis
 workIds:
   - simple-asset-cleaner
-documentKind: product-manual
-websiteRoute: /en/works/simple-asset-cleaner/docs/setup/
 lang: en
 translationKey: doc:simple-asset-cleaner:setup
-sourceHash: 81780c58150ac6e1b991fda5f1db6cded245f50b5acbf7f42034b78ab218767a
+sourceHash: 96779207591774c1a9efd540bc65e9d9ca7f70215900d4e2fce282f95fea5226
 translationStatus: translated
 generatedBodyHash: 3e4da1f1d6926378feea2d2a3ba442f6ee4f6ec59ce4de646a315c44f0ef1560
 docPage:

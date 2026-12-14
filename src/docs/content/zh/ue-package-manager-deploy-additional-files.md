@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: deploy-additional-files
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/ue-package-manager/docs/deploy-additional-files/
 lang: zh
 translationKey: doc:ue-package-manager:deploy-additional-files
 ---

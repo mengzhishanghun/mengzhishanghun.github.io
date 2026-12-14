@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: axis-input
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-input-simulator/docs/axis-input/
 lang: zh
 translationKey: doc:simple-input-simulator:axis-input
 ---

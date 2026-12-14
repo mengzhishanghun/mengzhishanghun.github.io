@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: find-components
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-bp-inherit-fix/docs/find-components/
 lang: zh
 translationKey: doc:simple-bp-inherit-fix:find-components
 ---

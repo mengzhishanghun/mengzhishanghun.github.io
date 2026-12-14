@@ -9,11 +9,9 @@ tags:
   - Version control
 workIds:
   - p4-stream-switcher
-documentKind: product-manual
-websiteRoute: /en/works/p4-stream-switcher/docs/install-and-connect/
 lang: en
 translationKey: doc:p4-stream-switcher:install-and-connect
-sourceHash: 5b6fed8effc5f562242f6cab7f651efe5a0b68cae05b80ead64ae0bcd7b1af57
+sourceHash: e78356da1cbdab1c1e8d5a58c20619a72a7b68446c5a29fb2eff13c90866806a
 translationStatus: translated
 generatedBodyHash: ab1ada058a99ebcb58b959b1673e1b0c70985204bab290b84ba38d6ca46f8eac
 docPage:

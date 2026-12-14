@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: events-navigation-animation
   order: 10
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/events-navigation-animation/
 lang: zh
 translationKey: doc:mcp-umg:events-navigation-animation
 ---

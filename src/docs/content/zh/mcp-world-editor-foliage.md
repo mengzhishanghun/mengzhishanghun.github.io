@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: foliage
   order: 7
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/foliage/
 lang: zh
 translationKey: doc:mcp-world-editor:foliage
 ---

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: check-and-fix
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/p4-case-sync/docs/check-and-fix/
 lang: zh
 translationKey: doc:p4-case-sync:check-and-fix
 ---

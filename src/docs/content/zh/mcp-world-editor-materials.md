@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: materials
   order: 22
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/materials/
 lang: zh
 translationKey: doc:mcp-world-editor:materials
 ---

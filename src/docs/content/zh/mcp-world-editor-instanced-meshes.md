@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: instanced-meshes
   order: 8
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/instanced-meshes/
 lang: zh
 translationKey: doc:mcp-world-editor:instanced-meshes
 ---

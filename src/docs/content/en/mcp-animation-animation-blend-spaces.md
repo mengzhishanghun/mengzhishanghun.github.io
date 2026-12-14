@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-animation
-documentKind: product-manual
-websiteRoute: /en/works/mcp-animation/docs/animation-blend-spaces/
 lang: en
 translationKey: doc:mcp-animation:animation-blend-spaces
-sourceHash: 89340509b3de87c641b132e8dd8a85b8056714f8eb8d1c59903324c5e32310d4
+sourceHash: 7607b7996cfdd75aa3b6567ad5b32ede509a55b86558d869cd930973e39d2d64
 translationStatus: translated
 generatedBodyHash: df6bec22370c0258351ed9ed3855c879526209ee1a17c016ad7842fc55b16b83
 docPage:

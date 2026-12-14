@@ -9,11 +9,9 @@ tags:
   - Configuration Management
 workIds:
   - simple-config-exclude
-documentKind: product-manual
-websiteRoute: /en/works/simple-config-exclude/docs/copy-excluded/
 lang: en
 translationKey: doc:simple-config-exclude:copy-excluded
-sourceHash: eaddaf5b5a39e2377fe96b2a471f2622ef0a4a66f887b0af11f9dece9e9df1e9
+sourceHash: 70b5fd8543ec37c14dfda07b7bc733b8df3d2fb969d17f5b5cf0487f2d204429
 translationStatus: translated
 generatedBodyHash: a989de6ef4f8b0d87c28a5b2f963d01a072a5c7325f7a9e4bf6384cb915a5939
 docPage:

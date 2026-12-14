@@ -21,13 +21,6 @@ tags:
   - 蓝图
   - 继承链
   - Simple 系列
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-UEPlugins/SimpleBPInheritFix
-docIds:
-  - simple-bp-inherit-fix-quickstart
-  - simple-bp-inherit-fix-find-components
-  - simple-bp-inherit-fix-repair-components
 coverAlt: SimpleBPInheritFix封面
 websiteCoverUrl: /media/covers/works/simple-bp-inherit-fix-20261101.webp
 lang: zh

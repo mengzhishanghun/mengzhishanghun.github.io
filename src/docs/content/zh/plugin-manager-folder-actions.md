@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: folder-actions
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/plugin-manager/docs/folder-actions/
 lang: zh
 translationKey: doc:plugin-manager:folder-actions
 ---

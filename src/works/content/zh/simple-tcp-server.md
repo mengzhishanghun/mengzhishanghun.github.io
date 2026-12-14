@@ -20,19 +20,9 @@ sitePublish: false
 tags:
   - TCP
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165484
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19165484
-docIds:
-  - simple-tcp-server-listen
-  - simple-tcp-server-sessions
-  - simple-tcp-server-messages
-  - simple-tcp-server-native-server
 coverAlt: SimpleTCPServer封面
 websiteCoverUrl: /media/covers/works/simple-tcp-server-20261101.webp
-sourceDate: 2025-10-25
 lang: zh
 translationKey: simple-tcp-server
 ---

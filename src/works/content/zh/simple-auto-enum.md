@@ -21,18 +21,9 @@ tags:
   - 配置管理
   - 枚举
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19136345
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19136345
-docIds:
-  - simple-auto-enum-quickstart
-  - simple-auto-enum-config-binding
-  - simple-auto-enum-blueprints-and-assets
 coverAlt: SimpleAutoEnum封面
 websiteCoverUrl: /media/covers/works/simple-auto-enum-20261101.webp
-sourceDate: 2025-10-12
 lang: zh
 translationKey: simple-auto-enum
 ---

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: niagara-system-assets
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-niagara/docs/niagara-system-assets/
 lang: zh
 translationKey: doc:mcp-niagara:niagara-system-assets
 ---

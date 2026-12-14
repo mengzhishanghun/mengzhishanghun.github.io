@@ -9,11 +9,9 @@ tags:
   - Version Control
 workIds:
   - p4-case-sync
-documentKind: product-manual
-websiteRoute: /en/works/p4-case-sync/docs/check-and-fix/
 lang: en
 translationKey: doc:p4-case-sync:check-and-fix
-sourceHash: e4cfb761ab1cb48426f0d4fb1eca779f1d4a995664ab65a072e0a415970b73de
+sourceHash: f13ea45bfdac95a281b63bd7fad6fc32147965d36a094c8579d4d7d7ccfcd8d9
 translationStatus: translated
 generatedBodyHash: 3fe0dc0f800db26d1bf05f65321e0268924d8521f73a35d43760d89479b557ea
 docPage:

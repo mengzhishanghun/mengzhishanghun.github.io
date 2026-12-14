@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/component-extraction/
 lang: en
 translationKey: doc:mcp-umg:component-extraction
-sourceHash: 8ed01f4fd2e789cdd8ac7a8ebefa123b1caf12054018e07d800396b7c90fb844
+sourceHash: 000e0f99968de2b0fb7e01d569773866ca5a2abf82fa54158925ef11e2fe399b
 translationStatus: translated
 generatedBodyHash: c820f29dcb6c1e0455b54f57e9501f49d8f70993487530fa8cec5f6a35bd91d2
 docPage:

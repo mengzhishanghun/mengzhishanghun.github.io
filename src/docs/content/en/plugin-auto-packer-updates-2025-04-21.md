@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2025-04-21
   order: 79749579
-documentKind: product-manual
-websiteRoute: /en/works/plugin-auto-packer/docs/updates-2025-04-21/
 lang: en
 translationKey: doc:plugin-auto-packer:updates-2025-04-21
-sourceHash: dcfd45ab8a8c17ac6f23e403be5a3d2dfd8cd16c35702c5117920ed78e3a3a48
+sourceHash: 7387cd0fa362cfc04954963b19e05923ca50777c0f523050fc4c795d97aa0444
 translationStatus: translated
 generatedBodyHash: c1aa7a10fc0d55bcb3197f71d272108dbedf3d4d6a3323593d59b823485ca67d
 ---

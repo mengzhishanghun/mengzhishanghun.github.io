@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2026-04-18
   order: 79739582
-documentKind: product-manual
-websiteRoute: /en/works/simple-file-updater/docs/updates-2026-04-18/
 lang: en
 translationKey: doc:simple-file-updater:updates-2026-04-18
-sourceHash: 7626e3cc307bff156d7d9c0ef679da955c8e00ef039ec93068f4daf18c070593
+sourceHash: 84474253e114c6285c3ce4797c011f295b2da87b104c34c7b60dc9515d89ede6
 translationStatus: translated
 generatedBodyHash: aba2c6c9262158edbdcb21f0328add9282f7569e904f7efd501c74fccdaa80e4
 ---

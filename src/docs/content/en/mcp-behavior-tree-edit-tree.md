@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-behavior-tree
-documentKind: product-manual
-websiteRoute: /en/works/mcp-behavior-tree/docs/edit-tree/
 lang: en
 translationKey: doc:mcp-behavior-tree:edit-tree
-sourceHash: 78c1940bc712db0d5758aade297226c0cb2d781a93fedbe7e4572dcf60ea16ec
+sourceHash: affcdcb0848fd51a41d9c6d66019df736beb5c3d76578421a38ffe5089d2803d
 translationStatus: translated
 generatedBodyHash: f0ac78334d892b8cba30ea415aa67529b63c7fa7a2c1a752380f78a339d8169a
 docPage:

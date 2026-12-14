@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/lighting-build/
 lang: en
 translationKey: doc:mcp-world-editor:lighting-build
-sourceHash: fe874788c8e5f5a2b1fee9e49fda9b2b3f810ffc3aebd7a7076a725bdff63c7a
+sourceHash: 36ac1894d5c5dc6139495837ec00835804a461145b0253ee484b7eadb471873d
 translationStatus: translated
 generatedBodyHash: 7865b6661bf0e2cdab1d921091747ab7765abb8607d34fb27a110eb97165c8a8
 docPage:

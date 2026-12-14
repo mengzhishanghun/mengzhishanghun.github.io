@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: blackboard-keys
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-behavior-tree/docs/blackboard-keys/
 lang: zh
 translationKey: doc:mcp-behavior-tree:blackboard-keys
 ---

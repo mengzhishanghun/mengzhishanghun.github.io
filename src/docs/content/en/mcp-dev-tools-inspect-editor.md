@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-dev-tools
-documentKind: product-manual
-websiteRoute: /en/works/mcp-dev-tools/docs/inspect-editor/
 lang: en
 translationKey: doc:mcp-dev-tools:inspect-editor
-sourceHash: 94b89f79ba9cf7ded86924c44de1824c8f57b0c6a1566037be033f2d9d6cfb50
+sourceHash: 21016e63bdf65c7fba49ec84f6f98556e9e23522bdcb33530d853252d6b561d3
 translationStatus: translated
 generatedBodyHash: 29350b506b10b183b3a973d110abe13b17da87de63dbdb0ee83e53895fadccde
 docPage:

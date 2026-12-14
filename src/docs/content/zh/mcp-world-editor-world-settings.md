@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: world-settings
   order: 5
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/world-settings/
 lang: zh
 translationKey: doc:mcp-world-editor:world-settings
 ---

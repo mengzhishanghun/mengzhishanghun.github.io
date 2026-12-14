@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2026-09-15
   order: 79739085
-documentKind: product-manual
-websiteRoute: /en/works/ue-package-manager/docs/updates-2026-09-15/
 lang: en
 translationKey: doc:ue-package-manager:updates-2026-09-15
-sourceHash: 00983144aba7b33279ac91be328785c95291e429c326695b4f190b4f89e9913e
+sourceHash: 7ea482ab120b7b0193451b8b897fbd0dfa645e6cc20cb6da16fec047916078bf
 translationStatus: translated
 generatedBodyHash: ab2267da68bfde74a0a15b4f3a993175f0bb726c331409b472416ffe16a51909
 ---

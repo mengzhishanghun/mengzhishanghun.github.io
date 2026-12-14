@@ -9,11 +9,9 @@ tags:
   - Instancing
 workIds:
   - simple-static-mesh-merger
-documentKind: product-manual
-websiteRoute: /en/works/simple-static-mesh-merger/docs/setup/
 lang: en
 translationKey: doc:simple-static-mesh-merger:setup
-sourceHash: 94c2264eb01f04f7969679fe121396f402c19205ae5c1ec14aa8e5896c6ce535
+sourceHash: ec9eb913269d939f3ee43ea2b23d142443d98d86959aae91a1d546a2a55042d4
 translationStatus: translated
 generatedBodyHash: c60c3200666b8da2898f3be21bd43e33c68070559f8ce8b95b80993937034c10
 docPage:

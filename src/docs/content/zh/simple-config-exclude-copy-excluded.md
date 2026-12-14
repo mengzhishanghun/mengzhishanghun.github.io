@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: copy-excluded
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-config-exclude/docs/copy-excluded/
 lang: zh
 translationKey: doc:simple-config-exclude:copy-excluded
 ---

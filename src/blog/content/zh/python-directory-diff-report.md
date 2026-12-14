@@ -10,13 +10,10 @@ order: 0
 status: 已发布
 featured: false
 date: 2026-10-13
-publishedAt: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 coverAlt: Python 比较目录：先生成内容差异报告封面
 websiteCoverUrl: /media/covers/blog/python-directory-diff-report-20261101.webp
 lang: zh

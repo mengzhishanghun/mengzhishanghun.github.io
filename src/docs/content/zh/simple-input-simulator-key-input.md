@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: key-input
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-input-simulator/docs/key-input/
 lang: zh
 translationKey: doc:simple-input-simulator:key-input
 ---

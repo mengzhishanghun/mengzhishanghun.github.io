@@ -13,13 +13,10 @@ date: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 lang: en
 translationKey: ue-cursor-workflow-notes
-publishedAt: 2026-10-13
-sourceHash: "c11ac58dd9a5feb641be8d99bd9c788758a46aee5f826049012a5cf6abd8c616"
+sourceHash: "335b0a394fd8e76052f08a075d7bd732d1ecfcb9c5c6e49a88e0feb1eda2f737"
 generatedBodyHash: "52170ed031d610df3e7e6a6a7ee9cffc1a11a76dfcd5f550ef0b1e9d55ba8dfc"
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/ue-cursor-workflow-notes-20261101.webp"

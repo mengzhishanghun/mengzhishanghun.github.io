@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: level-instances
   order: 15
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/level-instances/
 lang: zh
 translationKey: doc:mcp-world-editor:level-instances
 ---

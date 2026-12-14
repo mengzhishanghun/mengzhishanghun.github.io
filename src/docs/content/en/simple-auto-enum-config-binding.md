@@ -9,11 +9,9 @@ tags:
   - Enums
 workIds:
   - simple-auto-enum
-documentKind: product-manual
-websiteRoute: /en/works/simple-auto-enum/docs/config-binding/
 lang: en
 translationKey: doc:simple-auto-enum:config-binding
-sourceHash: f923dd0380333ee539cb44a67049593bb3950088c31da771a5616bb56ff90122
+sourceHash: d9f66ddb8d79bff9c379a4551b40d46dfff935b831fa026fbbaba970accbe45f
 translationStatus: translated
 generatedBodyHash: a74849837b3127a04d74e60bad655b693035e48073091ff739d2c1671516b482
 docPage:

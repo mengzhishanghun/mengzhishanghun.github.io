@@ -20,14 +20,6 @@ sitePublish: false
 tags:
   - 文件更新
   - 自动化
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/SimpleFileUpdater
-docIds:
-  - simple-file-updater-setup
-  - simple-file-updater-update-files
-  - simple-file-updater-updates-2026-04-18
-  - simple-file-updater-updates-2025-05-03
 coverAlt: SimpleFileUpdater封面
 websiteCoverUrl: /media/covers/works/simple-file-updater-20261101.webp
 lang: zh

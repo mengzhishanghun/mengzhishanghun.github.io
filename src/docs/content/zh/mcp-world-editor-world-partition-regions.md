@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: world-partition-regions
   order: 14
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/world-partition-regions/
 lang: zh
 translationKey: doc:mcp-world-editor:world-partition-regions
 ---

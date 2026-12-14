@@ -9,11 +9,9 @@ tags:
   - Naming Conventions
 workIds:
   - simple-asset-namer
-documentKind: product-manual
-websiteRoute: /en/works/simple-asset-namer/docs/naming-rules/
 lang: en
 translationKey: doc:simple-asset-namer:naming-rules
-sourceHash: 24c48b6816e491fe9d9adfa87832826c133e1cc1085a1abebb0f491da24ff7ea
+sourceHash: 48cc8776a71da5a9b0c0e3d71e76416ac0551f2cd24742eff98f9c9db8b0b39b
 translationStatus: translated
 generatedBodyHash: 8af67aafe1c24322acf99a43295ea4a86a6813801f94d7f49e1cd11af00875db
 docPage:

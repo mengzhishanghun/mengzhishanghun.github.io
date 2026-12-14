@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: animation
   order: 12
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/animation/
 lang: zh
 translationKey: doc:mcp-umg:animation
 ---

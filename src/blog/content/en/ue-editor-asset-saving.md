@@ -13,13 +13,10 @@ date: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 lang: en
 translationKey: ue-editor-asset-saving
-publishedAt: 2026-10-13
-sourceHash: "0ac9d7e9f6489eb6c27a934258d51e904c367dae7db02a4c485962dffc1bbf94"
+sourceHash: "b3f331287912decf6c1be295b1844c161efc3975f4f4d4663ec8026d109137c3"
 generatedBodyHash: "3049ef36c2b5044b925341194c62e32e50621beb1a56bc35ae8c1ce3962e86b3"
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/ue-editor-asset-saving-20261101.webp"

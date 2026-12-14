@@ -9,11 +9,9 @@ tags:
   - Instancing
 workIds:
   - simple-static-mesh-merger
-documentKind: product-manual
-websiteRoute: /en/works/simple-static-mesh-merger/docs/split-level-instance/
 lang: en
 translationKey: doc:simple-static-mesh-merger:split-level-instance
-sourceHash: 2c6682aa6f89b29e78fea5519278e2be8fd45546c2f1b9d4f508d47e5cc41f8a
+sourceHash: 3ba322764010a1a543e252f3e5cf7bb082402c279c4da306c0ba0b9a8788f34c
 translationStatus: translated
 generatedBodyHash: d78a8d482113e37ba31b667f8d69140e41d620e9ae44550a8254c5e028d6e2cd
 docPage:

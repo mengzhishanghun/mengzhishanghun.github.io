@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/landscape/
 lang: en
 translationKey: doc:mcp-world-editor:landscape
-sourceHash: ad4615c3df1c9cde1458c2a25d4e7484267d41a8f68380bad3bbf9d9437c6a7d
+sourceHash: 61835960044efcae245bb7d34c3c7732a4d06cf6cdf53090b1acaf414361fe4d
 translationStatus: translated
 generatedBodyHash: 3e8f104546574e965d74ed4e4070c228ccfcf6518613124ed2fafc979f212f73
 docPage:

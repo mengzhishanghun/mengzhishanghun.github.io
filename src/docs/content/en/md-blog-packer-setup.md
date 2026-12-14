@@ -9,11 +9,9 @@ tags:
   - Images
 workIds:
   - md-blog-packer
-documentKind: product-manual
-websiteRoute: /en/works/md-blog-packer/docs/setup/
 lang: en
 translationKey: doc:md-blog-packer:setup
-sourceHash: 316b5fd002901bba208823899d5dfbce0cae41dbc4cb7eb6266fdc07633e5cb8
+sourceHash: 6de5bdd5b9925c2dafe8fac4530a772a65b4273b47f953c289b0c8f5c015f360
 translationStatus: translated
 generatedBodyHash: 1229be19ca12d6a00e219c6e6eae345b03767e3ceb6b23ea7740a829a37c5170
 docPage:

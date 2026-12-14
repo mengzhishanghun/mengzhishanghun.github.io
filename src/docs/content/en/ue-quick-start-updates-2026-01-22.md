@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2026-01-22
   order: 79739878
-documentKind: product-manual
-websiteRoute: /en/works/ue-quick-start/docs/updates-2026-01-22/
 lang: en
 translationKey: doc:ue-quick-start:updates-2026-01-22
-sourceHash: 42abd1035a83e0f85071cd8a601d63e11790eaf52efe14a8ded81fa7e30e0ca3
+sourceHash: ead144d6f4b5f19e657fcf006982ba16fb7f3cc95b97d4fa35dde592c03a0e15
 translationStatus: translated
 generatedBodyHash: 9c9e088b0f01d22c35bb07287841b7325e5241a262255ffca8ce14eda2a6ad7e
 ---

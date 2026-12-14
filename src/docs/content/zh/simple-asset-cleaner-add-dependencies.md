@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: add-dependencies
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/simple-asset-cleaner/docs/add-dependencies/
 lang: zh
 translationKey: doc:simple-asset-cleaner:add-dependencies
 ---

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: animation-blueprint
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-animation/docs/animation-blueprint/
 lang: zh
 translationKey: doc:mcp-animation:animation-blueprint
 ---

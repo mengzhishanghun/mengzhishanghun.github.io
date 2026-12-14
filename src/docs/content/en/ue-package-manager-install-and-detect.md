@@ -10,11 +10,9 @@ tags:
   - Automation
 workIds:
   - ue-package-manager
-documentKind: product-manual
-websiteRoute: /en/works/ue-package-manager/docs/install-and-detect/
 lang: en
 translationKey: doc:ue-package-manager:install-and-detect
-sourceHash: b4d4355c35a87b56aa12f121d77c88f0f1e9e3996cc2501261ce576e168016f0
+sourceHash: b93ebe7f21e2291554c831ef03c0437ba3154714e005168852f112322e97998b
 translationStatus: translated
 generatedBodyHash: cac672ef2985aee9d96fc06a16828d33b819bc05b1fd99f99e7ee5802c45d10e
 docPage:

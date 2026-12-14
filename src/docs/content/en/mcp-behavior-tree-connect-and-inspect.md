@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-behavior-tree
-documentKind: product-manual
-websiteRoute: /en/works/mcp-behavior-tree/docs/connect-and-inspect/
 lang: en
 translationKey: doc:mcp-behavior-tree:connect-and-inspect
-sourceHash: f06833c1cc62c2beaa0f3ac728cb73c4cb7a10f9bab3a96362ac1e0412d049aa
+sourceHash: 68718b595285454fcab974313892c52d1fc9b2fe66d4f8c7680faf29fa761663
 translationStatus: translated
 generatedBodyHash: 2d6d6af96e8a2d4504a643bfef9b3aa14dbee65b15a342381c63c2b215dba24e
 docPage:

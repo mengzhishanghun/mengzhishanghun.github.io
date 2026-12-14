@@ -14,15 +14,12 @@ tags:
   - Markdown
   - Images
   - Writing tools
-productIds:
-  - md-blog-packer
 coverAlt: "Publishing Markdown Images Together with the Article cover"
 websiteCoverUrl: "/media/covers/blog/markdown-publishing-20261101.webp"
 lang: en
 translationKey: markdown-publishing
 date: 2026-10-29
-publishedAt: 2026-10-29
-sourceHash: "b5d3a22a0af25470e509457d39958e2cdf4d5d0c69976ac75c1e3a7fce8285b1"
+sourceHash: "81b0d0d2c47f8e6de8852a528264be82f3715c9dedb5e03f33047d0e1e2b99af"
 translationStatus: translated
 generatedBodyHash: f8d467d16167ca7e23ad156d3acbe43326f91ac8bc7d102f0cfaad555a8695a1
 ---

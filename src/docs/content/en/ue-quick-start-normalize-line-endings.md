@@ -10,11 +10,9 @@ tags:
   - Launch tools
 workIds:
   - ue-quick-start
-documentKind: product-manual
-websiteRoute: /en/works/ue-quick-start/docs/normalize-line-endings/
 lang: en
 translationKey: doc:ue-quick-start:normalize-line-endings
-sourceHash: 636116a461c5b2a7eed8ac2585008edb8dd037b767b971e965fa426866db9886
+sourceHash: 433ca4644f42c0b6a4699159a5f57234f619946170763207aa5b61db8dbabc28
 translationStatus: translated
 generatedBodyHash: 1c163a77917ac75bdb2f96a0b4a67c5dea31938578282fdb097d73dbc9bd36f2
 docPage:

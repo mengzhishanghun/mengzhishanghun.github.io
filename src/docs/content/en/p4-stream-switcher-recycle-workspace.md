@@ -9,11 +9,9 @@ tags:
   - Version control
 workIds:
   - p4-stream-switcher
-documentKind: product-manual
-websiteRoute: /en/works/p4-stream-switcher/docs/recycle-workspace/
 lang: en
 translationKey: doc:p4-stream-switcher:recycle-workspace
-sourceHash: 548f241bd0a49e5d773458847e01be3128e982b2c2e6bf384d57f3b26845ebbb
+sourceHash: 12aeebcf838e7c1e5695d4b98729406fada797f49d4b852dc12cb6b7f145c179
 translationStatus: translated
 generatedBodyHash: 9af7985398cac321f4fd59c20753bc530785890dad4fd56809085c52cbe8799f
 docPage:

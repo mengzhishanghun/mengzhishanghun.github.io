@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: save-level-packages
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/save-level-packages/
 lang: zh
 translationKey: doc:mcp-world-editor:save-level-packages
 ---

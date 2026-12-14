@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-material
-documentKind: product-manual
-websiteRoute: /en/works/mcp-material/docs/connect/
 lang: en
 translationKey: doc:mcp-material:connect
-sourceHash: 48eb77276ecb9d6b5ca24f06d883420029cc6ba76e0b725859ba2401af108682
+sourceHash: c75a0578e9848832143e6e1ca71337dd283276e4dfdf3bc3c993abc59b4fc1af
 translationStatus: translated
 generatedBodyHash: 450edd514f3993a447248c18df7094e8cfa5e5025523722b3ddebb480d494c56
 docPage:

@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: quickstart
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-auto-enum/docs/quickstart/
 lang: zh
 translationKey: doc:simple-auto-enum:quickstart
 ---

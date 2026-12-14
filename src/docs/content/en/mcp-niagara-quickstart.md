@@ -14,11 +14,9 @@ docPage:
   group: getting-started
   slug: quickstart
   order: 1
-documentKind: product-manual
-websiteRoute: /en/works/mcp-niagara/docs/quickstart/
 lang: en
 translationKey: doc:mcp-niagara:quickstart
-sourceHash: 83d8b854f784658f732c2260e190428decbf7fa93b00f8ba8301cf6ba5f7e557
+sourceHash: 9fd29eefb01cd5cd2015661db58b6d0e8c967bf2a457c1323d864f76625ba59b
 translationStatus: translated
 generatedBodyHash: 430c7c349da5ccc69cbad84395f8c4d4d13bfbb9eba2d87741573e15b22bcc16
 ---

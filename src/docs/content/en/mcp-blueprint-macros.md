@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/macros/
 lang: en
 translationKey: doc:mcp-blueprint:macros
-sourceHash: d6e5d8bbfb3648845e0c4b3304e59fb893afc317cfc596c93e301a1a8657ae8a
+sourceHash: 2905fc5c2864c9c7d03ce049f03319364dd98b7e7a1be52d677382891404e8cb
 translationStatus: translated
 generatedBodyHash: b1176edeaa238b07bb8b23aeca1abeabf01d912cc8096f1c25e2c0b1177e4fb9
 docPage:

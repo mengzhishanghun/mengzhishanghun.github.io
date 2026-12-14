@@ -22,31 +22,11 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-blueprint
-sourceHash: 0018fc97513193293acf4eafc231a21d0e435896034b8bbf66a2dbf0e1498524
+sourceHash: 61557523cf4c4ce38ef9f1e54f7974e544b0330c8f6b0cf21f99c98c11b7ae07
 generatedBodyHash: ace8e5a80909a1a003329158048c361c8b0e84ca5be7aa00d33f6987be4c6714
 translationStatus: translated
 coverAlt: MCPBlueprint cover
 websiteCoverUrl: /media/covers/works/mcp-blueprint-20261101.webp
-docIds:
-  - mcp-blueprint-connect
-  - mcp-blueprint-workflow
-  - mcp-blueprint-asset-lifecycle
-  - mcp-blueprint-graphs
-  - mcp-blueprint-graph-screenshots
-  - mcp-blueprint-variables
-  - mcp-blueprint-members-and-types
-  - mcp-blueprint-events-dispatchers
-  - mcp-blueprint-interfaces
-  - mcp-blueprint-user-defined-structs
-  - mcp-blueprint-user-defined-enums
-  - mcp-blueprint-components-and-inheritance
-  - mcp-blueprint-class-defaults
-  - mcp-blueprint-class-inheritance
-  - mcp-blueprint-timelines
-  - mcp-blueprint-macros
-  - mcp-blueprint-find-references
-  - mcp-blueprint-tool-reference
-  - mcp-blueprint-limits-troubleshooting
 ---
 
 ## About this work

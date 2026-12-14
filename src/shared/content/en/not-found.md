@@ -4,11 +4,10 @@ type: page
 slug: not-found
 draft: false
 sitePublish: true
-websiteRoute: /docs/404.html
 template: docs/404.html
 lang: en
 translationKey: not-found
-sourceHash: a210da13bbf2720b9ddb66bf778edbe4549bcad4aeb12841a5f1b11ec3601c05
+sourceHash: dd2d1b1dd8ac338efc3bf9d0e60bf2e1b1e3382702c5bb77e65dc92d2f8e8d8c
 translationStatus: translated
 generatedBodyHash: 1bb1a8d3deb15307967e6c8e5ba8476e101df2f7e4798c4bd28a5d485ea5434f
 ---

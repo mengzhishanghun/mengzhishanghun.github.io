@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: niagara-renderers
   order: 5
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-niagara/docs/niagara-renderers/
 lang: zh
 translationKey: doc:mcp-niagara:niagara-renderers
 ---

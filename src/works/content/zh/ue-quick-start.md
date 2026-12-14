@@ -21,18 +21,6 @@ tags:
   - UnrealEngine
   - 编译
   - 启动工具
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/UEQuickStart
-docIds:
-  - ue-quick-start-open-project
-  - ue-quick-start-build-configuration
-  - ue-quick-start-normalize-line-endings
-  - ue-quick-start-updates-2026-06-13
-  - ue-quick-start-updates-2026-03-18
-  - ue-quick-start-updates-2026-01-31
-  - ue-quick-start-updates-2026-01-30
-  - ue-quick-start-updates-2026-01-22
 coverAlt: UEQuickStart封面
 websiteCoverUrl: /media/covers/works/ue-quick-start-20261101.webp
 lang: zh

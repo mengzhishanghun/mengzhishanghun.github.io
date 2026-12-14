@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/asset-lifecycle/
 lang: en
 translationKey: doc:mcp-blueprint:asset-lifecycle
-sourceHash: 96aa82189c148ee752440da666834e5a7e0c38db7a5939169b7ea7a969f2c0f2
+sourceHash: 412447dce32f15b3426361273b3bac7955118efe61990af08060fa50f9ee4034
 translationStatus: translated
 generatedBodyHash: 2df378af640c9b182493fa0246ad1256f9e1065ff2236b600fab4f9e84b600f2
 docPage:

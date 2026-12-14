@@ -21,15 +21,6 @@ tags:
   - UnrealEngine
   - 插件
   - 依赖分析
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/UEPluginManager
-docIds:
-  - plugin-manager-setup
-  - plugin-manager-find
-  - plugin-manager-enable-disable
-  - plugin-manager-folder-actions
-  - plugin-manager-updates-2026-01-10
 coverAlt: UEPluginManager封面
 websiteCoverUrl: /media/covers/works/plugin-manager-20261101.webp
 lang: zh

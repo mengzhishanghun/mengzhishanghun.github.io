@@ -8,11 +8,9 @@ tags:
   - TCP
 workIds:
   - simple-tcp-server
-documentKind: product-manual
-websiteRoute: /en/works/simple-tcp-server/docs/sessions/
 lang: en
 translationKey: doc:simple-tcp-server:sessions
-sourceHash: c4e07b7801683747dc750dd0a3482b1bd86540e0de0154ae0d5e82cdc40d8f1a
+sourceHash: 331d8e80fa60ba3f4b318ca1b1e58f3788e6ff6cf3e7aa78a23f7b65e0454478
 translationStatus: translated
 generatedBodyHash: 95a368674cfa9f0228bb784b245d4d79fd3ef21cda15cabe5f4c1ec50e2bdad4
 docPage:

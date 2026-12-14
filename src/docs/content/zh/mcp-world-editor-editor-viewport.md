@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: editor-viewport
   order: 19
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-world-editor/docs/editor-viewport/
 lang: zh
 translationKey: doc:mcp-world-editor:editor-viewport
 ---

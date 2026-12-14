@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/events-navigation-animation/
 lang: en
 translationKey: doc:mcp-umg:events-navigation-animation
-sourceHash: de6652f546ab6235b483621da551be08f0f0a3dfd1cdc24eb607bff76274c69b
+sourceHash: d72c6a8548fefc959d945675e9a17b619b7105f31215d01ea78d7477b8465be4
 translationStatus: translated
 generatedBodyHash: 7e821650495e358aba1004d4ebdc802debbef6ecbd3d6bb210c843e9fda04816
 docPage:

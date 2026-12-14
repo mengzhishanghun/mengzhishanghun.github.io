@@ -4,11 +4,10 @@ type: page
 slug: cases-index
 draft: false
 sitePublish: true
-websiteRoute: /cases/
 template: cases/index.html
 lang: en
 translationKey: cases-index
-sourceHash: 088e79b4012ceafa829711bd383d985639c8ece5d7273fffcb7717a61821322e
+sourceHash: 8cc1a18185204266657f076892321c59ae044f2a196af4deb173bbbbada541ed
 translationStatus: translated
 generatedBodyHash: "ec9006517fcacf1479bcd8ad1e022905a27765413d603c6c4a72777530c21884"
 ---

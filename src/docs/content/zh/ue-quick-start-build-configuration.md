@@ -15,8 +15,6 @@ docPage:
   group: features
   slug: build-configuration
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/ue-quick-start/docs/build-configuration/
 lang: zh
 translationKey: doc:ue-quick-start:build-configuration
 ---

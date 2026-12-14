@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: enhanced-input
   order: 9
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-dev-tools/docs/enhanced-input/
 lang: zh
 translationKey: doc:mcp-dev-tools:enhanced-input
 ---

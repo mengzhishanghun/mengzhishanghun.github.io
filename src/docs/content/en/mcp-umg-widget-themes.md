@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/widget-themes/
 lang: en
 translationKey: doc:mcp-umg:widget-themes
-sourceHash: 0543d8639550e58fa3d40d7e306f4a09a7956e640d4f7405287ee6fd1b9d5ae5
+sourceHash: e3aa511d4babf7e8f5844e1c054252f4fe8743c272cb1bf7e09b96b0679c2785
 translationStatus: translated
 generatedBodyHash: b151e1b70c977205f484bd4354d917292d2065662ffcb933e24161d4019d2c33
 docPage:

@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/md-blog-packer/docs/setup/
 lang: zh
 translationKey: doc:md-blog-packer:setup
 ---

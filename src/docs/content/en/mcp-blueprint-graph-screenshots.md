@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/graph-screenshots/
 lang: en
 translationKey: doc:mcp-blueprint:graph-screenshots
-sourceHash: 5fa8b8393ffdb0251b876447d2c2c1251e18f06f67d6be164ca0b1ea091f7b72
+sourceHash: a6bb283771f5352bc3319074c85f7d6bb352db795e2037573ce406eabc47c3a1
 translationStatus: translated
 generatedBodyHash: cf4b8ea94c607827998b06ccaf3aeb304aa4d1504be949c17108b31109bc04ee
 docPage:

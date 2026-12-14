@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: naming-rules
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-asset-namer/docs/naming-rules/
 lang: zh
 translationKey: doc:simple-asset-namer:naming-rules
 ---

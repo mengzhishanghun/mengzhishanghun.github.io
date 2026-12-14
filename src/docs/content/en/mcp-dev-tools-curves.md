@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-dev-tools
-documentKind: product-manual
-websiteRoute: /en/works/mcp-dev-tools/docs/curves/
 lang: en
 translationKey: doc:mcp-dev-tools:curves
-sourceHash: f9c155416cae58089532f6a9878afb2b5a72f92cdb497c54460a0b306be53fea
+sourceHash: ba38475dac48e8a2b20abf03827774bd6881f0e4f40d447a8d31828392507777
 translationStatus: translated
 generatedBodyHash: 1f94125bc5dab5aa215dfaedf5f891c1e211cd5e748631c51b515d7c13b208d0
 docPage:

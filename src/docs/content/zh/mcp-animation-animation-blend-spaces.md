@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: animation-blend-spaces
   order: 5
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-animation/docs/animation-blend-spaces/
 lang: zh
 translationKey: doc:mcp-animation:animation-blend-spaces
 ---

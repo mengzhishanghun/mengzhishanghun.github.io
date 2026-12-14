@@ -21,19 +21,9 @@ tags:
   - 蓝图
   - 输入模拟
   - Simple 系列
-sourcePlatform: 博客园
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770939
-links:
-  - label: 博客园原文
-    href: https://www.cnblogs.com/mengzhishanghun/p/19770939
-docIds:
-  - simple-input-simulator-setup
-  - simple-input-simulator-key-input
-  - simple-input-simulator-axis-input
-  - simple-input-simulator-reset-input-state
 coverAlt: SimpleInputSimulator封面
 websiteCoverUrl: /media/covers/works/simple-input-simulator-20261101.webp
-sourceDate: 2026-03-25
 lang: zh
 translationKey: simple-input-simulator
 ---

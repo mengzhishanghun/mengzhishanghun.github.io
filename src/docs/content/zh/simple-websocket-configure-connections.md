@@ -13,8 +13,6 @@ docPage:
   group: getting-started
   slug: configure-connections
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-websocket/docs/configure-connections/
 lang: zh
 translationKey: doc:simple-websocket:configure-connections
 ---

@@ -13,11 +13,9 @@ docPage:
   group: changelog
   slug: updates-2025-05-03
   order: 79749497
-documentKind: product-manual
-websiteRoute: /en/works/simple-file-updater/docs/updates-2025-05-03/
 lang: en
 translationKey: doc:simple-file-updater:updates-2025-05-03
-sourceHash: 77d1712489659d4209a01a9980406933b490912d00a7b00da47fdb99644acc39
+sourceHash: 90417150238ef536616f5a60bb1d3934addb323ec860255398fd5565ccac18b1
 translationStatus: translated
 generatedBodyHash: 0f8ab3bc9b2345e215c99fe1404afaee49f9f44d21aa2754de38fb234eec3e9d
 ---

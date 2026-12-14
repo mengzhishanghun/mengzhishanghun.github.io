@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: import-ui-fonts
   order: 9
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/import-ui-fonts/
 lang: zh
 translationKey: doc:mcp-umg:import-ui-fonts
 ---

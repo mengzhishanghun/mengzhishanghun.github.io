@@ -9,11 +9,9 @@ tags:
   - Naming Conventions
 workIds:
   - simple-asset-namer
-documentKind: product-manual
-websiteRoute: /en/works/simple-asset-namer/docs/rename-assets/
 lang: en
 translationKey: doc:simple-asset-namer:rename-assets
-sourceHash: 724c327b7e2d3cfb33d9df740a276ec7399c6eb6c151a6fe0d67c69ef0c97234
+sourceHash: 320d52010941357cf1f1d458d1c5c1935d789c3c1509bfb283936f0836a5f2c3
 translationStatus: translated
 generatedBodyHash: fc738e8b65c3035cba1238ec5180bc488ee0821004f85738ba6b818ed9d3a80b
 docPage:

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-level-sequence
-documentKind: product-manual
-websiteRoute: /en/works/mcp-level-sequence/docs/sequence-assets/
 lang: en
 translationKey: doc:mcp-level-sequence:sequence-assets
-sourceHash: c60d824d009840781cfc4189dbede0d6663cec0bcbe3b9c5a4f77f8cefce6e59
+sourceHash: 5af33bcc42fafd6c519a3c91cb760d22d24563c17b1b4d29d5930d407942c16d
 translationStatus: translated
 generatedBodyHash: f05ec414bd90f8cdbfd3dbfed50932d84b0573bfc3a046498705d031947f455f
 docPage:

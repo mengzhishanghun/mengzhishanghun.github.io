@@ -9,11 +9,9 @@ tags:
   - Inheritance Chain
 workIds:
   - simple-bp-inherit-fix
-documentKind: product-manual
-websiteRoute: /en/works/simple-bp-inherit-fix/docs/repair-components/
 lang: en
 translationKey: doc:simple-bp-inherit-fix:repair-components
-sourceHash: 39a7c95e5dc2957217362eb8fa12ee9de767ca1adb2f8d14353b9d70ac2eae96
+sourceHash: 36d323adfa5dff857419dd3003719465b50e667dae533a559410927a35a66cd2
 translationStatus: translated
 generatedBodyHash: 6710a2406d39ce30fab7f688ef176917180231e2fc9760800e4e6ef7b3846f6f
 docPage:

@@ -14,8 +14,6 @@ docPage:
   group: getting-started
   slug: connect-and-inspect
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-behavior-tree/docs/connect-and-inspect/
 lang: zh
 translationKey: doc:mcp-behavior-tree:connect-and-inspect
 ---

@@ -13,13 +13,10 @@ date: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 lang: en
 translationKey: cpp-algorithms-containers-value-categories
-publishedAt: 2026-10-13
-sourceHash: "90565d61025d1caee0ab7ac5b6769a260954c862c5dbf2aa0cfb7481ad5b9f22"
+sourceHash: "ba194da6d2790ac10ff8ed9f8f1b827eb0e526d795b989c22f6a880fb317e9ec"
 generatedBodyHash: "fb3a32efc8cd0e474dfff23965ac3cbea2de97617bcbf54df7dda347180b4d08"
 translationStatus: translated
 websiteCoverUrl: "/media/covers/blog/cpp-algorithms-containers-value-categories-20261101.webp"

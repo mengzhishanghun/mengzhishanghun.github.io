@@ -10,11 +10,9 @@ tags:
   - Packaging
 workIds:
   - plugin-auto-packer
-documentKind: product-manual
-websiteRoute: /en/works/plugin-auto-packer/docs/output/
 lang: en
 translationKey: doc:plugin-auto-packer:output
-sourceHash: 0b7da024a187a7fc5b733a12da9d3662446e1ddde0e54f14ceb48dbd1c6086e2
+sourceHash: fd54e624cbaac6754ca6eeea9fa35c487f19327c8df3ab71c5cdffb3dcf3672c
 translationStatus: translated
 generatedBodyHash: 2fb09bc4ba8806b88b555c89d7c9d6094b70f28cf6a1a7a6e8adefc509e71949
 docPage:

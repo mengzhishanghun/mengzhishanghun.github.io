@@ -8,11 +8,9 @@ tags:
   - WebSocket
 workIds:
   - simple-websocket
-documentKind: product-manual
-websiteRoute: /en/works/simple-websocket/docs/configure-connections/
 lang: en
 translationKey: doc:simple-websocket:configure-connections
-sourceHash: 5a81624b45541f6b8a70fbc783696f08abf66adea4262dbc8f837989a5aebef5
+sourceHash: 7433fbc19b89fd5766b2587c47ded3cb5c788ff3c4f3e1255a123f9c6c8139bb
 translationStatus: translated
 generatedBodyHash: 7bdbbdabd44745e33650c245124ce24558344673136a8b8b13f0bd2d2759e8d6
 docPage:

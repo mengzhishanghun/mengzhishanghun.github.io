@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-blueprint
-documentKind: product-manual
-websiteRoute: /en/works/mcp-blueprint/docs/interfaces/
 lang: en
 translationKey: doc:mcp-blueprint:interfaces
-sourceHash: 760ff58660086bc6d87258927870c6b66c30d0ac7a1cf42fae8b2a2f7dda56c6
+sourceHash: 29d7b786c7055584b15c86261dfecbf887e62d040743bbd53644b6cb83beefc0
 translationStatus: translated
 generatedBodyHash: ae32ebeca91cdfbd55e61436a346a2945cf97b5bad03aca11222f62752e67b0c
 docPage:

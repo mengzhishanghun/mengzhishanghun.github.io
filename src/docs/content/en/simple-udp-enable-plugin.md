@@ -8,11 +8,9 @@ tags:
   - UDP
 workIds:
   - simple-udp
-documentKind: product-manual
-websiteRoute: /en/works/simple-udp/docs/enable-plugin/
 lang: en
 translationKey: doc:simple-udp:enable-plugin
-sourceHash: 748a22309bac372907c9ccee3f7e4f7218fd8efe963ac9c3128d9f1bf63cf904
+sourceHash: 8589f8edfe6c513bc1adb835684645b54ff844ab7f6419fadfb291482d7ee337
 translationStatus: translated
 generatedBodyHash: 25d251f403ffe0a9a3aa19b632dd6256157f3dc3dca86fd5f351c2f4fbcd0320
 docPage:

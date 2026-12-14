@@ -9,11 +9,9 @@ tags:
   - Serialization
 workIds:
   - simple-byte-conversion
-documentKind: product-manual
-websiteRoute: /en/works/simple-byte-conversion/docs/struct-and-json/
 lang: en
 translationKey: doc:simple-byte-conversion:struct-and-json
-sourceHash: 2ba5fe2496ba4fd45390f12d1684c52f304550cc6cf2b9a68a6d4f1c779bddb6
+sourceHash: 40f33f1bf1fbc4785c71ed3130672a172982d79fb9fc438ed4f527b7d017032c
 translationStatus: translated
 generatedBodyHash: 0bfa153c0be5f299c561b94c53fbd77e6dacb0788bbb1a35c771db2220010171
 docPage:

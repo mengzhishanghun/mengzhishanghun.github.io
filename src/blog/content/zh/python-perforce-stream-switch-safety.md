@@ -10,13 +10,10 @@ order: 0
 status: 已发布
 featured: false
 date: 2026-10-13
-publishedAt: 2026-10-13
 draft: false
 sitePublish: true
 tags: []
-productIds: []
 workIds: []
-docIds: []
 coverAlt: Perforce 切换流工作区：预检与失败边界封面
 websiteCoverUrl: /media/covers/blog/python-perforce-stream-switch-safety-20261101.webp
 lang: zh

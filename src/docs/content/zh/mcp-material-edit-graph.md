@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: edit-graph
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-material/docs/edit-graph/
 lang: zh
 translationKey: doc:mcp-material:edit-graph
 ---

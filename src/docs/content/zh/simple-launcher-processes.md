@@ -13,8 +13,6 @@ docPage:
   group: features
   slug: processes
   order: 2
-documentKind: product-manual
-websiteRoute: /zh/works/simple-launcher/docs/processes/
 lang: zh
 translationKey: doc:simple-launcher:processes
 ---

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-world-editor
-documentKind: product-manual
-websiteRoute: /en/works/mcp-world-editor/docs/actor-hierarchy/
 lang: en
 translationKey: doc:mcp-world-editor:actor-hierarchy
-sourceHash: 4fa2f316608e1d449e057881e80a1df1ddca3d48e8df46484d97df545671a9c2
+sourceHash: cdeb1dd0a28ceb0618b48470b763e169755488e544ba046bacbf8324781e432f
 translationStatus: translated
 generatedBodyHash: 0f4d6bea7053de55c503d219011492f8feba3d6184fb9e31a808686d4219ea7e
 docPage:

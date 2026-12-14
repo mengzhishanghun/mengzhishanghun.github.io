@@ -4,7 +4,6 @@ type: page
 slug: support
 draft: false
 sitePublish: true
-websiteRoute: /support/
 template: support/index.html
 lang: zh
 translationKey: support

@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-level-sequence
-documentKind: product-manual
-websiteRoute: /en/works/mcp-level-sequence/docs/sequence-bindings/
 lang: en
 translationKey: doc:mcp-level-sequence:sequence-bindings
-sourceHash: 56dbd574bd294b9ddd4b334115a40be517cb36666f5d7d201bda76f40fd4b553
+sourceHash: 089373c683c51eb52eac2d130acfcbd9fd9ea99bedcdd92ca9ea2c6cce7e4111
 translationStatus: translated
 generatedBodyHash: 5a190bf5632d2beb16bb5128c8e34eb971090bc5834ca8ee888538cfa60f3084
 docPage:

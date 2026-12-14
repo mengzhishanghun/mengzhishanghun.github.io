@@ -9,11 +9,9 @@ tags:
   - Reference Analysis
 workIds:
   - simple-asset-cleaner
-documentKind: product-manual
-websiteRoute: /en/works/simple-asset-cleaner/docs/protect-assets/
 lang: en
 translationKey: doc:simple-asset-cleaner:protect-assets
-sourceHash: 174ed1d3ac2d551d0903d96655e956748d865baa5780517c5fc89c56b034d5c1
+sourceHash: 283c1418e2a165c8b7bfae24910f7dbf0d4e50e0e387e694789de9afd760a329
 translationStatus: translated
 generatedBodyHash: cbcb1524e0007c6478c8122a00afc5f46098311e1bdce03857a5bee30a5ca711
 docPage:

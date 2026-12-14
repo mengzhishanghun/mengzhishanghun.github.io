@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: components-and-inheritance
   order: 10
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/components-and-inheritance/
 lang: zh
 translationKey: doc:mcp-blueprint:components-and-inheritance
 ---

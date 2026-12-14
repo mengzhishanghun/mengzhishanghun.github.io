@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: inspect-editor
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-dev-tools/docs/inspect-editor/
 lang: zh
 translationKey: doc:mcp-dev-tools:inspect-editor
 ---

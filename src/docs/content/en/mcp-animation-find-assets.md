@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-animation
-documentKind: product-manual
-websiteRoute: /en/works/mcp-animation/docs/find-assets/
 lang: en
 translationKey: doc:mcp-animation:find-assets
-sourceHash: 77d6543de3b3f83c2efe6ebfb5f194aa1b5ca5711b0f465d4c9adcebd5eec4ca
+sourceHash: 37498d77a353bd7afb7ce66fc87aa2d4bc3d09855bff1451758043fc99ea75d8
 translationStatus: translated
 generatedBodyHash: de862eb61879bac468bc6d43957f7e649cad1b69a338276691c0d16c4cad9896
 docPage:

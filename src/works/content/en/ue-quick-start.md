@@ -15,12 +15,9 @@ tags:
   - UnrealEngine
   - Compilation
   - Launch tools
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/UEQuickStart
 lang: en
 translationKey: ue-quick-start
-sourceHash: 5b334b8f764582141eaf5b7681097669a26ee087d4933310981fad8a8edd25b6
+sourceHash: c3e1349a4718ea260b34ab41198097b3beab455c0e6038b8a23c51a392f39ee5
 translationStatus: translated
 generatedBodyHash: f967cc618a8eaabcef59a655dbff21ff171051afa432a78e1d2f4b91726b2706
 workInfo:
@@ -31,15 +28,6 @@ workInfo:
       href: /en/works/ue-quick-start/docs/open-project/
 websiteCoverUrl: /media/covers/works/ue-quick-start-20261101.webp
 coverAlt: UEQuickStart cover
-docIds:
-  - ue-quick-start-open-project
-  - ue-quick-start-build-configuration
-  - ue-quick-start-normalize-line-endings
-  - ue-quick-start-updates-2026-06-13
-  - ue-quick-start-updates-2026-03-18
-  - ue-quick-start-updates-2026-01-31
-  - ue-quick-start-updates-2026-01-30
-  - ue-quick-start-updates-2026-01-22
 ---
 
 ## Overview

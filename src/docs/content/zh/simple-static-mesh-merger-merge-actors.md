@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: merge-actors
   order: 1
-documentKind: product-manual
-websiteRoute: /zh/works/simple-static-mesh-merger/docs/merge-actors/
 lang: zh
 translationKey: doc:simple-static-mesh-merger:merge-actors
 ---

@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: preview-runtime
   order: 15
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-umg/docs/preview-runtime/
 lang: zh
 translationKey: doc:mcp-umg:preview-runtime
 ---

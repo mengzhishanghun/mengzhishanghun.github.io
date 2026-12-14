@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: reset-input-state
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/simple-input-simulator/docs/reset-input-state/
 lang: zh
 translationKey: doc:simple-input-simulator:reset-input-state
 ---

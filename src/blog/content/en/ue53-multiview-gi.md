@@ -10,7 +10,6 @@ order: 0
 status: Published
 featured: false
 date: 2026-10-13
-publishedAt: 2026-10-13
 draft: false
 sitePublish: true
 tags:
@@ -19,7 +18,7 @@ tags:
   - UE 5.3
 lang: en
 translationKey: ue53-multiview-gi
-sourceHash: "ffccc5248e47f32b12f605d40a5b481ed541b402d813fe98e17fedca6b88245f"
+sourceHash: "d35e3b57554efb4971664d4f5e11d996c002d0e35cac9728993abb91efdd1a0c"
 translationStatus: translated
 generatedBodyHash: "4c74508b6d95981f84f123ce0954f14e13be03b00a94d6fd6386aa235411ca9b"
 websiteCoverUrl: "/media/covers/blog/ue53-multiview-gi-20261101.webp"

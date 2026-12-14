@@ -4,11 +4,10 @@ type: page
 slug: home
 draft: false
 sitePublish: true
-websiteRoute: /
 template: index.html
 lang: en
 translationKey: home
-sourceHash: eeef856f40a6701a7fdc0b96414e2ac14f58e7e28e22866691927fe61c5984da
+sourceHash: c0af93ca2823a0ff0b17d1f939e3c906e20a28bd070a310f1b04bb78a98357f6
 translationStatus: translated
 generatedBodyHash: 2e14b59b06e4369cc58aaae844b4ffbf7ac29c6263f97e1c5672ba6351eae829
 ---

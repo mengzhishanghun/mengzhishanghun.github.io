@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: graph-screenshots
   order: 3
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-blueprint/docs/graph-screenshots/
 lang: zh
 translationKey: doc:mcp-blueprint:graph-screenshots
 ---

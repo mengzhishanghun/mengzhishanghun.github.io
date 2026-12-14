@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-niagara
-documentKind: product-manual
-websiteRoute: /en/works/mcp-niagara/docs/inspect/
 lang: en
 translationKey: doc:mcp-niagara:inspect
-sourceHash: e4c238c6f398196a18660edca90081f988d7e596b4ba875935dca91b9461adba
+sourceHash: 65f06252c9d9fbec5bb3658098cf117baaa7b341b7ca1f51c0490bb79c1f65f1
 translationStatus: translated
 generatedBodyHash: 09f7e5c7433e8a99da1a80674dfc384a748064b794acb62d4c494c6ed1cb431b
 docPage:

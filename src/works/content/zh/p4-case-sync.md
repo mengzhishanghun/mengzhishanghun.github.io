@@ -20,15 +20,6 @@ sitePublish: false
 tags:
   - Perforce
   - 版本控制
-links:
-  - label: GitHub
-    href: https://github.com/MZSH-Tools/P4CaseSync
-docIds:
-  - p4-case-sync-setup
-  - p4-case-sync-check-and-fix
-  - p4-case-sync-build-and-environment
-  - p4-case-sync-reuse-environment
-  - p4-case-sync-updates-2025-10-16
 coverAlt: P4CaseSync封面
 websiteCoverUrl: /media/imported/works/p4-case-sync-cover-v2.png
 lang: zh

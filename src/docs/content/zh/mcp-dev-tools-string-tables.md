@@ -14,8 +14,6 @@ docPage:
   group: features
   slug: string-tables
   order: 8
-documentKind: product-manual
-websiteRoute: /zh/works/mcp-dev-tools/docs/string-tables/
 lang: zh
 translationKey: doc:mcp-dev-tools:string-tables
 ---

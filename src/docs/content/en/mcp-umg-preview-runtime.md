@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/preview-runtime/
 lang: en
 translationKey: doc:mcp-umg:preview-runtime
-sourceHash: 05108766126dc2bfde69018792384eced7bc408f96d4f0fc24e0fb08aed395ec
+sourceHash: ce362f147472aa36de7d2fc5b8165bc21d1a7883b3e8f3f0dca0dc03ef86bf82
 translationStatus: translated
 generatedBodyHash: d9a10fa4daeea5201c905bb93be31d67f4f14c8d85c6a392031facbf2a21fb65
 docPage:

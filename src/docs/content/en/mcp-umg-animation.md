@@ -9,11 +9,9 @@ tags:
   - MCP
 workIds:
   - mcp-umg
-documentKind: product-manual
-websiteRoute: /en/works/mcp-umg/docs/animation/
 lang: en
 translationKey: doc:mcp-umg:animation
-sourceHash: 047530e29ef7c8efe53e1354097e8d4a34da2e62bf6abd0f35a413b41bafbe91
+sourceHash: 2a52ec629cc9463f0e6d6940e5b2116a45bf20b433a3a4bff9d51c55bf967104
 translationStatus: translated
 generatedBodyHash: 049e5fa8136674ec64836a5a57ee6fe5581c1d0903a976b11b6211ee1e934177
 docPage:

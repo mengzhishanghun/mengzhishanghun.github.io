@@ -9,11 +9,9 @@ tags:
   - Serialization
 workIds:
   - simple-byte-conversion
-documentKind: product-manual
-websiteRoute: /en/works/simple-byte-conversion/docs/primitive-bytes/
 lang: en
 translationKey: doc:simple-byte-conversion:primitive-bytes
-sourceHash: 3f13df6b87afee30c18bb769df40c1a424f5836c7735ad0b9f1e4cf7b97b8bf7
+sourceHash: 9a09cc22b1169df37aad3c4516259b6656e477fa3e4bd71971e96ad7b79b9837
 translationStatus: translated
 generatedBodyHash: 11bcdbf241b87fa211c79e5c65155fe1726a4012c8f5f11d1ea3823202b2c426
 docPage:
