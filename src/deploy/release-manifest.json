@@ -10,9 +10,9 @@
     },
     {
       "path": "404.html",
-      "size": 914,
-      "gitBlob": "8838c9706f28097b62faba26e31b01aa19b999eb",
-      "sha256": "b565af4e51f01f1fe1f7b25ad744ab7e80cd60265bd42660839ee806655d07f6",
+      "size": 1255,
+      "gitBlob": "440f095d6842e04553825ecf03bd4042de7f5a0b",
+      "sha256": "d3aa116d3203a5b42c6cbb6b40489f1d0d23a94838856f156dbc82eb06bfc1e7",
       "target": "both"
     },
     {
@@ -118,6 +118,13 @@
       "size": 58836,
       "gitBlob": "08f347d6338a68c0172dc2c1742e895ffedd071d",
       "sha256": "b370db7c78aa4f49a92d829b0c5fa643d3667a20c81f4a3bd41d72b30004ab77",
+      "target": "both"
+    },
+    {
+      "path": "a/index.html",
+      "size": 801,
+      "gitBlob": "542d3e1ec9adfc14a78c07025438a959771e235b",
+      "sha256": "81c3e30830e85dd2f0cdac0b1c37f6d42961a9dfbf03474e4af298233a520fb9",
       "target": "both"
     },
     {
@@ -2004,6 +2011,13 @@
       "target": "both"
     },
     {
+      "path": "c/index.html",
+      "size": 799,
+      "gitBlob": "2fa28a9f28e4688bd17554e66c5e968bb781eb6e",
+      "sha256": "bacec3c09c40f91f1c6c02495472ed871f9795e3b7625be7bbe7fde5671c39a5",
+      "target": "both"
+    },
+    {
       "path": "cases/digital-human-interaction/index.html",
       "size": 2577,
       "gitBlob": "73efe3f236f84ab74ef0c0103a5c801e98b6afbe",
@@ -2057,6 +2071,13 @@
       "size": 823,
       "gitBlob": "d278330ee6aab9c812f1e074ac5a2d501f6239fd",
       "sha256": "af827ae963f812fe6bd643ce5ba43012dee55ca4365c0316b79d6ff0a1b9f760",
+      "target": "both"
+    },
+    {
+      "path": "d/index.html",
+      "size": 801,
+      "gitBlob": "050856749ff4da9f91e52215f51067e9e0f07dec",
+      "sha256": "fba70ae4df5962339f5f5c0e39dcef82fca26711a1b699fe2a9c3b636e69c2ee",
       "target": "both"
     },
     {
@@ -6904,6 +6925,13 @@
       "target": "both"
     },
     {
+      "path": "i/index.html",
+      "size": 798,
+      "gitBlob": "9a8ccb2d845fa06d4d6c472a9bc1109f18f11981",
+      "sha256": "a9ec5af186f08205954d875a87285e74e9b54b3102ba72a036a7ff265e9c3ea4",
+      "target": "both"
+    },
+    {
       "path": "index.html",
       "size": 768,
       "gitBlob": "6ac0b48675edc133627493cd042f7e21973129e6",
@@ -6911,10 +6939,38 @@
       "target": "both"
     },
     {
+      "path": "j/index.html",
+      "size": 800,
+      "gitBlob": "863b184b90138bf2a811a5e74a62a4074f33c163",
+      "sha256": "1e38f96cc1e24dad0658796b588950fc5c3cc9b4a346d1afd6c28ded3867d824",
+      "target": "both"
+    },
+    {
+      "path": "k/index.html",
+      "size": 802,
+      "gitBlob": "65b04a97d86468c0d8bc5a0fb8f0d3d108e8f7f4",
+      "sha256": "ba4f918f249d9e4cc5942685b6d27f85bdf7f0018b9fe1b6232e642e1ec69760",
+      "target": "both"
+    },
+    {
+      "path": "l/index.html",
+      "size": 803,
+      "gitBlob": "0d2fdac1e03efe895fd5ea6c9417fbfd4046494b",
+      "sha256": "0fe027f29c8ff8a675f71d35c74b63d1f11da3abc1676166ab4a6bcda1485b2c",
+      "target": "both"
+    },
+    {
       "path": "licenses/photoswipe-5.4.4-MIT.txt",
       "size": 1129,
       "gitBlob": "581e0c27c8b69eb50e75ad491c1a0d8088d0d3cf",
       "sha256": "2c223af0b21d32240087ee189eb70fd315907b6ade8b561e24265baccd6a98e7",
+      "target": "both"
+    },
+    {
+      "path": "m/index.html",
+      "size": 795,
+      "gitBlob": "e8f1b97d3a79ca532b6dd2cee13e97994229831b",
+      "sha256": "f4f941fccf28f49f5b9cadf51d439168312aa3e46c6b5350afbc37665e48f130",
       "target": "both"
     },
     {
@@ -9557,6 +9613,13 @@
       "target": "both"
     },
     {
+      "path": "q/index.html",
+      "size": 797,
+      "gitBlob": "27dc486aedbd00aa532f57a6ba2c72296c0b85ad",
+      "sha256": "780395da3a21ba463148a6e3f9b97ae413417cb07ede40fe498dfad9c392ece0",
+      "target": "both"
+    },
+    {
       "path": "r/index.html",
       "size": 797,
       "gitBlob": "2db452a31d12e9af7a24969364ccc4eff4b22bf0",
@@ -9568,6 +9631,13 @@
       "size": 60,
       "gitBlob": "b933fb78b402f715184785addb096e2a8ec7e1fa",
       "sha256": "b4ef65e4193966e91a9c13be1be624868b62bf8a5a8dc05e5e7f4412e2bc6b8a",
+      "target": "both"
+    },
+    {
+      "path": "s/index.html",
+      "size": 813,
+      "gitBlob": "436d97e48fcf65c47192c116e967180345e49a9f",
+      "sha256": "34a653525f3befb3941c8823278c107444f9cf46fe174e46b0040d6d1c150bff",
       "target": "both"
     },
     {
@@ -9596,6 +9666,27 @@
       "size": 823,
       "gitBlob": "808970be2c2706b5bf30d6dad68a4cb60aef2239",
       "sha256": "ca794a42d0a33cca3cc6d586ed2d16e606af52f1597a28d1bae07731302987e8",
+      "target": "both"
+    },
+    {
+      "path": "t/index.html",
+      "size": 796,
+      "gitBlob": "423ed02c0860f1a29d114ed455ee67fed45d18d7",
+      "sha256": "58d354985bbe80d2607f156f01e3609f744ea7f9889ce71440dc9924b755835d",
+      "target": "both"
+    },
+    {
+      "path": "u/index.html",
+      "size": 807,
+      "gitBlob": "837635c02a562a1a6f188758b5290399e48c821e",
+      "sha256": "5c00e1b7dab2718baf9f32e998841dd1364205811dfa17470417326d02eaa97e",
+      "target": "both"
+    },
+    {
+      "path": "w/index.html",
+      "size": 804,
+      "gitBlob": "97611ef36a04f29db945c2e75f93178eabeb4087",
+      "sha256": "868c5838082aa5f0f36ca95641aac120cabfcb08f1a01d13f56eb159a041726b",
       "target": "both"
     },
     {
