@@ -10,9 +10,9 @@
     },
     {
       "path": "404.html",
-      "size": 1276,
-      "gitBlob": "64443f72a3010dd808d2bb4d52790a4aebfd002a",
-      "sha256": "ed052c22c265343c1860cfb6c230dbaafc0e95481a5ac5db22de53556f2b284b",
+      "size": 1200,
+      "gitBlob": "5cf164ee01db638c43357f8b4acb854a3ca40f22",
+      "sha256": "147f4d46ec7d50c4f18e21427ac83b3d1768431460cb3f70d9809e11daf7b7fc",
       "target": "both"
     },
     {
@@ -2008,13 +2008,6 @@
       "size": 898,
       "gitBlob": "5a124063a9d605fa04e6f1fa42c2e89c18b3d4af",
       "sha256": "783f7ca13988c35134525ccfdb1cd51d8fe1828b830e03d2b04bff1fb6c95c9c",
-      "target": "both"
-    },
-    {
-      "path": "c/index.html",
-      "size": 799,
-      "gitBlob": "2fa28a9f28e4688bd17554e66c5e968bb781eb6e",
-      "sha256": "bacec3c09c40f91f1c6c02495472ed871f9795e3b7625be7bbe7fde5671c39a5",
       "target": "both"
     },
     {
@@ -6936,20 +6929,6 @@
       "size": 768,
       "gitBlob": "6ac0b48675edc133627493cd042f7e21973129e6",
       "sha256": "157717a2b161593a228c034220f58bfab61a4ea92cb1b27c76e18b902ee57b24",
-      "target": "both"
-    },
-    {
-      "path": "j/index.html",
-      "size": 800,
-      "gitBlob": "863b184b90138bf2a811a5e74a62a4074f33c163",
-      "sha256": "1e38f96cc1e24dad0658796b588950fc5c3cc9b4a346d1afd6c28ded3867d824",
-      "target": "both"
-    },
-    {
-      "path": "k/index.html",
-      "size": 802,
-      "gitBlob": "65b04a97d86468c0d8bc5a0fb8f0d3d108e8f7f4",
-      "sha256": "ba4f918f249d9e4cc5942685b6d27f85bdf7f0018b9fe1b6232e642e1ec69760",
       "target": "both"
     },
     {
