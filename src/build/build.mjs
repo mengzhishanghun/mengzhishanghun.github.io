@@ -423,7 +423,7 @@ function completeHTML(html,entry,locale,entries,labels,anchors,scriptSlots,dict,
     if(article && (entry.docPage?a['data-work-doc-engagement']!==undefined:(a.class || '').split(/\s+/).includes('article-back') && (attrs(node.parentNode).class || '').split(/\s+/).includes('article-sidebar'))) {
       engagementSlots++;
       if(!engagementLabels || Object.values(engagementLabels).some(v=>typeof v!=='string'))throw new Error('互动文案缺失');
-      const data={id:entry.id,origin:'https://mzsh.me',url:'https://mzsh.me/p'+neutral,title:entry.sources[entry.docPage?locale:config.fallback].data.title,labels:engagementLabels,...(entry.original?{likesEnabled:false}:{})};
+      const data={id:entry.id,origin:'https://mzsh.me',url:'https://mzsh.me/s'+neutral,title:entry.sources[entry.docPage?locale:config.fallback].data.title,labels:engagementLabels,...(entry.original?{likesEnabled:false}:{})};
       const markup=entry.original?'':'<section class="article-engagement" data-article-engagement data-pagefind-ignore="true" aria-label="'+escapeHTML(engagementLabels.group)+'"><div class="article-engagement-actions"><button type="button" data-engagement-share aria-label="'+escapeHTML(engagementLabels.share)+'" title="'+escapeHTML(engagementLabels.share)+'"><svg class="article-engagement-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span class="article-engagement-sr-only">'+escapeHTML(engagementLabels.share)+'</span></button><button type="button" data-engagement-like aria-pressed="false" hidden><svg class="article-engagement-icon article-engagement-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="article-engagement-sr-only" data-engagement-like-label>'+escapeHTML(engagementLabels.like)+'</span> <span data-engagement-count aria-label="'+escapeHTML(engagementLabels.count)+'">—</span></button></div><p class="article-engagement-status" data-engagement-status aria-live="polite" role="status"></p><label class="article-engagement-manual" data-engagement-manual hidden>'+escapeHTML(engagementLabels.manualLabel)+'<input type="url" data-engagement-url readonly value="'+escapeHTML(data.url)+'"></label><script type="application/json" data-engagement-config>'+safeJSON(data)+'</script><noscript><label class="article-engagement-manual">'+escapeHTML(engagementLabels.manualLabel)+'<input type="url" readonly value="'+escapeHTML(data.url)+'"></label></noscript></section>';
       edits.push([loc.startTag.startOffset,loc.startTag.startOffset,'<div class="article-detail-controls">']);
       edits.push([loc.endTag.endOffset,loc.endTag.endOffset,markup+'</div>']);
@@ -593,7 +593,7 @@ export async function buildSite(options) {
       const anchors=Object.fromEntries(pageCodes.map(l=>[l,Object.fromEntries(result.headings.map((h,i)=>[h.slug,rendered.get(entry.id+':'+l).headings[i].slug]))]));
       const article=articleTypes.has(entry.type),neutral=article&&!entry.docPage?(entry.original?entry.route:shareRoute(entry,locale,urls[locale])):urls[locale];
       if(article&&!entry.docPage&&!entry.original&&![...entry.legacyRoutes,...(config.shareAliases||[])].includes(neutral))throw new Error('通用分享入口未登记: '+neutral);
-      const engagement=article&&!entry.original?{id:entry.id,origin:'https://mzsh.me',url:'https://mzsh.me/p'+neutral,title:(entry.sources[entry.docPage?locale:config.fallback]||entry.sources[locale]).data.title,labels:copy[locale].engagementLabels}:null;
+      const engagement=article&&!entry.original?{id:entry.id,origin:'https://mzsh.me',url:'https://mzsh.me/s'+neutral,title:(entry.sources[entry.docPage?locale:config.fallback]||entry.sources[locale]).data.title,labels:copy[locale].engagementLabels}:null;
       const docLayout=entry.docPage?documentLayout(entry,locale,entries,documents,localeRoute):null;
       let html=siteRenderer.renderPage({entry,locale,entries,config:pageConfig,urls,docLayout,versions:resourceVersions,localeRoute,contentTags,articleReturnTarget,body:result,engagement,engagementLabels:copy[locale].engagementLabels,
         runtime:{...publicLanguages(pageConfig),locale,urls,anchors,anchorAliases:documentAnchorAliases.get(entry.id),labels:copy[locale].languageLabels}});
@@ -669,7 +669,7 @@ export async function buildSite(options) {
     files.set(routeFile(pathname),Buffer.from(redirect({pathname,entry,explicitLocale,anchors,config,labels:copy[explicitLocale || primary].languageLabels})));
   }
   files.set('index.html',Buffer.from(redirect({pathname:'/',config,labels:copy[primary].languageLabels})));
-  // 平台短链接：/b/ 等按浏览器语言跳到首页，并把平台记为统计来源；/p/ 是站内分享按钮复制出去的链接。
+  // 平台短链接：/b/ 等按浏览器语言跳到首页，并把平台记为统计来源；/s/ 是站内分享按钮复制出去的链接。
   const shortLinksFile=path.join(site,'src/build/short-links.json'),shortLinks={};
   for(const [code,domain] of Object.entries(fs.existsSync(shortLinksFile)?JSON.parse(fs.readFileSync(shortLinksFile,'utf8')):{})){
     if(!/^[a-z]$/.test(code)||!/^[a-z0-9-]+(\.[a-z0-9-]+)*$/.test(domain))throw new Error('短链接配置无效: '+code);
