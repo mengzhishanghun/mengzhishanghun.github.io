@@ -13,12 +13,10 @@ sitePublish: true
 tags:
   - Simulation
   - Hardware integration
-coverAlt: "Six-Axis Platform Kinematics and Ocean Recording Integration cover"
-websiteCoverUrl: "/media/covers/blog/six-dof-motion-platform-20261101.webp"
 lang: en
 translationKey: six-dof-motion-platform
 date: 2026-10-29
-sourceHash: "daca579714f43837957d769b5d78aab48ecc4e04247c864a3c06e4d1e3b5701c"
+sourceHash: "d811e1659172ec965c315099c606a1a0b8f0725d0fbdd423feef28db8367f0d9"
 translationStatus: translated
 generatedBodyHash: f3f4c599d3ea782093ef75374d9f6bc8a0fdaa9a5dd849a92bb564255884eb7b
 ---

@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: Perforce 切换流工作区：预检与失败边界封面
-websiteCoverUrl: /media/covers/blog/python-perforce-stream-switch-safety-20261101.webp
 lang: zh
 translationKey: python-perforce-stream-switch-safety
 ---

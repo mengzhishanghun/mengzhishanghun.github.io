@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: Python 按列名更新 Excel：组合键与独立输出封面
-websiteCoverUrl: /media/covers/blog/python-excel-column-update-20261101.webp
 lang: zh
 translationKey: python-excel-column-update
 ---

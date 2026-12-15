@@ -18,11 +18,9 @@ tags:
   - UE 5.3
 lang: en
 translationKey: ue53-multiview-gi
-sourceHash: "d35e3b57554efb4971664d4f5e11d996c002d0e35cac9728993abb91efdd1a0c"
+sourceHash: "b2b2e9aab9775b561934b0f78f0c1d2c8e27ec2cdddf6b6d421b94178da2e536"
 translationStatus: translated
 generatedBodyHash: "4c74508b6d95981f84f123ce0954f14e13be03b00a94d6fd6386aa235411ca9b"
-websiteCoverUrl: "/media/covers/blog/ue53-multiview-gi-20261101.webp"
-coverAlt: "Fixing Missing GI Across Multiple Views in UE 5.3 cover"
 ---
 
 How to Fix Missing GI in Multiple Views

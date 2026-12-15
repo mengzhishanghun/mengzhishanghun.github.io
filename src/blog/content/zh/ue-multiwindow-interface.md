@@ -15,8 +15,6 @@ tags:
   - UMG
   - 多窗口
   - 界面工具
-coverAlt: UE 多窗口封面
-websiteCoverUrl: /assets/cases/ue-multiwindow-interface-v2.png
 lang: zh
 translationKey: ue-multiwindow-interface
 ---

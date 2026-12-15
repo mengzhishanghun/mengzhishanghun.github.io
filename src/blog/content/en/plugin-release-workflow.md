@@ -14,12 +14,10 @@ tags:
   - UnrealEngine
   - Plugins
   - Automation
-coverAlt: "A Toolchain from Plugin Development to Release cover"
-websiteCoverUrl: "/media/covers/blog/plugin-release-workflow-20261101.webp"
 lang: en
 translationKey: plugin-release-workflow
 date: 2026-10-29
-sourceHash: "d195a8dbd6c1e0b7512186bedf05a5fb347d69233ada5efc82bc511844875367"
+sourceHash: "19c5ff4213053cec6814b45d4433266a8d32f4d436a76caba0a23ac171105131"
 translationStatus: translated
 generatedBodyHash: 69b6a760a47fb516eae38e794791ea3175d0ccd15f7194f34ad9bf70acd72f96
 ---

@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: Fab 提交经验：把发布包和使用说明一起检查封面
-websiteCoverUrl: /media/covers/blog/ue-fab-submission-notes-20261101.webp
 lang: zh
 translationKey: ue-fab-submission-notes
 ---

@@ -16,11 +16,9 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-editor-asset-saving
-sourceHash: "b3f331287912decf6c1be295b1844c161efc3975f4f4d4663ec8026d109137c3"
+sourceHash: "604d513f9b7f794aca605eb68527f00e78766c53f41d0debc190c04e9288cfb5"
 generatedBodyHash: "3049ef36c2b5044b925341194c62e32e50621beb1a56bc35ae8c1ce3962e86b3"
 translationStatus: translated
-websiteCoverUrl: "/media/covers/blog/ue-editor-asset-saving-20261101.webp"
-coverAlt: "Saving Unreal editor assets: checkout, dirty state and results cover"
 ---
 
 Asset Saving

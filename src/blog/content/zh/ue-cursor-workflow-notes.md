@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: Windows UE 5.6 与 Cursor：先跑通构建，再处理编辑体验封面
-websiteCoverUrl: /media/covers/blog/ue-cursor-workflow-notes-20261101.webp
 lang: zh
 translationKey: ue-cursor-workflow-notes
 ---

@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: UE 蓝图函数参数：引用方向与显示名称封面
-websiteCoverUrl: /media/covers/blog/ue-uparam-reference-metadata-20261101.webp
 lang: zh
 translationKey: ue-uparam-reference-metadata
 ---

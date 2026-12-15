@@ -14,12 +14,10 @@ tags:
   - AI
   - MetaHuman
   - Voice interaction
-coverAlt: "Local Integration of an AI Digital Human Interaction Workflow cover"
-websiteCoverUrl: "/media/covers/blog/ai-digital-human-integration-20261101.webp"
 lang: en
 translationKey: ai-digital-human-integration
 date: 2026-10-29
-sourceHash: "0196420c70a3a1469c366e1082d5117a6baa80da3272dc72f38c22e2f22f8f4f"
+sourceHash: "5ca015017c1169aa70c9e48b9653ce8e9fdd73b3a250700da7775959f2d787d9"
 translationStatus: translated
 generatedBodyHash: 1c8793d43b71f71372ddf70c693953ea180de9347a29c92bc43c6c3e05ee6a2e
 ---

@@ -161,11 +161,7 @@
           "websiteUrl": "/media/imported/blog/21835b26061feadb4e8d.png",
           "publicSha256": "21835b26061feadb4e8d5ed52e97642b00163ce956797ea3a3e2a3b7f64d1fa5"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19143267-20261101.webp",
-        "sha256": "5513c88b106994cc0196dd8841ff24794527b0e9e6b6618813d0e2d7992b443e"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19143251",
@@ -215,11 +211,7 @@
           "websiteUrl": "/media/imported/blog/176aead374dae5fb7a11.png",
           "publicSha256": "176aead374dae5fb7a1188877af9e18c1afdfbde83b8c4053811c384e03dd69f"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19143251-20261101.webp",
-        "sha256": "98938fdb886436989851ca280e6d279cee618fff5f718b0c436ac4360613692f"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19143254",
@@ -233,11 +225,7 @@
       "translationKey": "cnblogs-19143254",
       "baselineTemplate": "blog/cnblogs-19143254/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19143254-20261101.webp",
-        "sha256": "10d0c808906def2d8631c4e2a2b1c36117d7e614acfd12d7d6e502efdc635dee"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:cnblogs-19143258",
@@ -251,11 +239,7 @@
       "translationKey": "cnblogs-19143258",
       "baselineTemplate": "blog/cnblogs-19143258/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19143258-20261101.webp",
-        "sha256": "ceb6fd5cc5638d57ef90d35bc8db9a9a06de97d0cd415d6b1cdc19f8d9e0c93a"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:cnblogs-19143255",
@@ -298,11 +282,7 @@
           "websiteUrl": "/media/imported/blog/7cb1f84b9c0a766bba11.png",
           "publicSha256": "7cb1f84b9c0a766bba11c4bc0e63b037be232f5a42a3bf6c047ab92a7e74fb70"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19143255-20261101.webp",
-        "sha256": "3976adb00cfa9979395fbefdd6b7b72a56e298c11059ba2346b0c4bcefac2647"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19143256",
@@ -422,11 +402,7 @@
           "websiteUrl": "/media/imported/blog/d7d38b04920a8f721214.png",
           "publicSha256": "d7d38b04920a8f7212147c817013536d8dd7fb48d990b415f3c4e0d19484bc67"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19143256-20261101.webp",
-        "sha256": "2e8088f6308040dee3b028bed1d19c056045256730a99f30e8cbb4834561e6fe"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19143260",
@@ -455,11 +431,7 @@
           "websiteUrl": "/media/imported/blog/361e9f40ae6b7391f1df.png",
           "publicSha256": "361e9f40ae6b7391f1dfeca9165354bb08f45ffbb023be179629db7674453f69"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19143260-20261101.webp",
-        "sha256": "432162424dcebccf64ec865fddcce5dacdc0f5fcec7ffa693c5f047ff725514d"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19143286",
@@ -473,11 +445,7 @@
       "translationKey": "cnblogs-19143286",
       "baselineTemplate": "blog/cnblogs-19143286/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19143286-20261101.webp",
-        "sha256": "cb0a4a119b59c3a1a97bd1e004ba43c8390b11d8eb16cadeba7dab79136067e6"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:cnblogs-19813721",
@@ -499,11 +467,7 @@
           "websiteUrl": "/media/imported/blog/874e488716aaf075996a.png",
           "publicSha256": "874e488716aaf075996aa19034bc7544f9113e70be12e628e46efb092890e812"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19813721-20261101.webp",
-        "sha256": "f3003c555e0e551baf0f49e72b738b50dab5694ea9096da59d142b63d694a2a0"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19770934",
@@ -517,11 +481,7 @@
       "translationKey": "cnblogs-19770934",
       "baselineTemplate": "blog/cnblogs-19770934/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19770934-20261101.webp",
-        "sha256": "fc6c3c8ce642826403bdec92a595a9dea580248b6dde08e8a3186368288c4f8b"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:cnblogs-19770930",
@@ -535,11 +495,7 @@
       "translationKey": "cnblogs-19770930",
       "baselineTemplate": "blog/cnblogs-19770930/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19770930-20261101.webp",
-        "sha256": "28a1ab41f875e7c153139f572f94ef9b1656519b5dac55dd294412f3f0f4e75f"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:cnblogs-19379355",
@@ -589,11 +545,7 @@
           "websiteUrl": "/media/imported/blog/dfe4b4995a462bda9ed4.png",
           "publicSha256": "dfe4b4995a462bda9ed4a7e7a74608694f56613ebde7f543a55ae6ce63c5e0ed"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19379355-20261101.webp",
-        "sha256": "63f259b20f51400a6b3d0adcd960afd008216ef4e9815b3666ee81880400595d"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19379306",
@@ -629,11 +581,7 @@
           "websiteUrl": "/media/imported/blog/21ec9912c42a34f77c4c.png",
           "publicSha256": "21ec9912c42a34f77c4c16526af43d3ce96bc12830c37362961fadb96905afc7"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19379306-20261101.webp",
-        "sha256": "c5f2000784669311c71e1587c755152d58d09bcb550e88654701d5216520dc4b"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19379337",
@@ -655,11 +603,7 @@
           "websiteUrl": "/media/imported/blog/4b7dcfd83ceae73b2590.jpg",
           "publicSha256": "4b7dcfd83ceae73b259010cc5010274984f4acf0eee01fae8e00f2936b475efe"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19379337-20261101.webp",
-        "sha256": "f8622e24c0e3cb2cb12c23a9a9e4a1e9f2dc4bc00ded2cb0866a2c79a7d8a47a"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19379365",
@@ -695,11 +639,7 @@
           "websiteUrl": "/media/imported/blog/c08bde65f4e58c61b4e2.png",
           "publicSha256": "c08bde65f4e58c61b4e2da52fd291ab9b69df228dcc9053aa66e03c52edac8bc"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19379365-20261101.webp",
-        "sha256": "ad81d2e0d61487de41d2d8d271d586388ac8dce1f6c5a36bff357b69237848ac"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19197541",
@@ -713,11 +653,7 @@
       "translationKey": "cnblogs-19197541",
       "baselineTemplate": "blog/cnblogs-19197541/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19197541-20261101.webp",
-        "sha256": "5b0e0bc4cb73fa64946c1acb1dd2b288093acd5d5c7d7faf5a8b03222cccad5d"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:cnblogs-19192707",
@@ -760,11 +696,7 @@
           "websiteUrl": "/media/imported/blog/347a49e227ba5361722c.png",
           "publicSha256": "347a49e227ba5361722c7a08177c34f267d9c0aecbd04c8c9a2a6aae3e21aa71"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19192707-20261101.webp",
-        "sha256": "2b4be0087eb2b9a62df52174d682fd54f3d1544ec9ab4fbe944d453d04d7c5b0"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19183986",
@@ -807,11 +739,7 @@
           "websiteUrl": "/media/imported/blog/f77a60395ce8bafded94.png",
           "publicSha256": "f77a60395ce8bafded9486adeda583bf43ab535b95bca3eee510327116eafe85"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19183986-20261101.webp",
-        "sha256": "f11144bce5c9555e645dc4462652295b9f6fe32d53251e9697be21cd8f26e605"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19184043",
@@ -868,11 +796,7 @@
           "websiteUrl": "/media/imported/blog/b5e02228be2431480702.png",
           "publicSha256": "b5e02228be2431480702864c52762c8727a040c56cb212238fc29537bd4a7553"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19184043-20261101.webp",
-        "sha256": "8ee208c3a979f5b9c3ce7d0fe0c4faee9b3a775ea23b9f889b5fa4fbfb222000"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19174288",
@@ -901,11 +825,7 @@
           "websiteUrl": "/media/imported/blog/1b81a02f10e3a95bd749.png",
           "publicSha256": "1b81a02f10e3a95bd74996b3e45b6773e2b39709ffbb3599810d562d6cdf0b1e"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19174288-20261101.webp",
-        "sha256": "2c32fef6084151d6c9637072da6337e77cdda18aa1e367cd15dcf96467b9aa90"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19174295",
@@ -969,11 +889,7 @@
           "websiteUrl": "/media/imported/blog/0af73fb24844b5837a43.png",
           "publicSha256": "0af73fb24844b5837a43475587e35f897212f1416eaf8469f014f46cea338e8e"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19174295-20261101.webp",
-        "sha256": "6c208f270c1acabe2dae707123c2e9a0a8a4299558bfd868df1a22745a5bd09a"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19165494",
@@ -1023,11 +939,7 @@
           "websiteUrl": "/media/imported/blog/885554b2836e40c509e3.png",
           "publicSha256": "885554b2836e40c509e387c7e34e63481296349fedc314b0000910e77aa01752"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19165494-20261101.webp",
-        "sha256": "447519028296706b528e9096db421b443c3535ff48e4ec1c068d45e5af60a505"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19165561",
@@ -1063,11 +975,7 @@
           "websiteUrl": "/media/imported/blog/1f2626ebcf33e5713d4d.png",
           "publicSha256": "1f2626ebcf33e5713d4d7d831c2a09056b803690de7256eed0c203964d8e3545"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19165561-20261101.webp",
-        "sha256": "78916ca2b66f526b37ca6ec35635cfa45b10ace2b2b4343a22d138dcfc300bbc"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19165553",
@@ -1081,11 +989,7 @@
       "translationKey": "cnblogs-19165553",
       "baselineTemplate": "blog/cnblogs-19165553/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19165553-20261101.webp",
-        "sha256": "0879b7ebd76483cfbe95935bd336061e51b2780b1d2580df4dc404c1e80bd649"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:cnblogs-19165504",
@@ -1121,11 +1025,7 @@
           "websiteUrl": "/media/imported/blog/832d95a430c06cd70f2d.png",
           "publicSha256": "832d95a430c06cd70f2dbe0921aeecf52f055629334e85987140907d8a24b673"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19165504-20261101.webp",
-        "sha256": "41239bc85b781c55b52995abe889d2e42b5b090c64451652af85119a3c0d70c4"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19165500",
@@ -1196,11 +1096,7 @@
           "websiteUrl": "/media/imported/blog/d04c474a44a3aac0cf38.png",
           "publicSha256": "d04c474a44a3aac0cf38d67dbdd713c7792fa63a13630151f5557be3c909ff3d"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19165500-20261101.webp",
-        "sha256": "8f0077b3c8d6881434d864028fec00e07831ae2de1e75c78b66059a066650a72"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19165488",
@@ -1229,11 +1125,7 @@
           "websiteUrl": "/media/imported/blog/ca5e38ad113cead4df99.png",
           "publicSha256": "ca5e38ad113cead4df99f2590109115797e8ef0c8ce268aded6a86a6afa6037a"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19165488-20261101.webp",
-        "sha256": "4c981a7c83af48d708e98565ebba6112629414a3ad722b995fba56761c7d9e6f"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19165520",
@@ -1255,11 +1147,7 @@
           "websiteUrl": "/media/imported/blog/c4daea8a2c18c2be9048.png",
           "publicSha256": "c4daea8a2c18c2be9048c59228c41b72188bdf737780be648f7d0c3d984f3f6f"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19165520-20261101.webp",
-        "sha256": "cf5b21e5070b593a81233047d9e353a19944b345921b97c5a5430cc44fa2d381"
-      }
+      ]
     },
     {
       "id": "blog:cnblogs-19136316",
@@ -1309,11 +1197,7 @@
           "websiteUrl": "/media/imported/blog/82a6a063b55a629fea1f.png",
           "publicSha256": "82a6a063b55a629fea1fa6993c6617e4dc7e5202a5e1f77795cbd4dd48267612"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cnblogs-19136316-20261101.webp",
-        "sha256": "73b80efb328be985a5e2afebf0147d29f586656f1ee5f9ae26b218cd8579b8a2"
-      }
+      ]
     },
     {
       "id": "case:driving-simulator-three-screen",
@@ -1328,7 +1212,7 @@
       "supplementTranslationKeys": [],
       "cover": {
         "websiteUrl": "/assets/cases/driving-simulation-cover.png",
-        "sha256": "d47921baa84e80c2be87def9bc2c16678552ad0eed5e4cb3e96e516996778e8c"
+        "sha256": "0dec3d9f14d732407e0c24d2995729fad0daaa3956b255ba2c10a629dab544c1"
       },
       "mediaOccurrences": []
     },
@@ -1345,7 +1229,7 @@
       "supplementTranslationKeys": [],
       "cover": {
         "websiteUrl": "/assets/cases/digital-human-interaction-cover.png",
-        "sha256": "a4e9f754abbf68ca99541697c5796265bf05cb9592a1b9ad16464cbfa8c2c46b"
+        "sha256": "f1d81de3aa4f95f5dba8ec80eb0592badcdda22d303a80c0b507771f3a6f839e"
       },
       "mediaOccurrences": []
     },
@@ -1362,7 +1246,7 @@
       "supplementTranslationKeys": [],
       "cover": {
         "websiteUrl": "/assets/cases/flight-simulation-cover.png",
-        "sha256": "70f19284a745ddac2a0f519b3e5031e5914051079902c00286753df38d6a3e66"
+        "sha256": "16dec973dbb1598795fa6b5c50bc8f662b45a9d5c8dc79d23e77391351870e05"
       },
       "mediaOccurrences": []
     },
@@ -1379,7 +1263,7 @@
       "supplementTranslationKeys": [],
       "cover": {
         "websiteUrl": "/assets/cases/motion-capture-robot-cover.png",
-        "sha256": "ba70a4522277c1f65078d5af3c173bed27ffa1267f4d2eaa5e6b850e086ce9bb"
+        "sha256": "d85f67a8be3f0b1f532aca738f4ac102faefe2c4bd1c531acf093481efa92ae9"
       },
       "mediaOccurrences": []
     },
@@ -1396,7 +1280,7 @@
       "supplementTranslationKeys": [],
       "cover": {
         "websiteUrl": "/assets/cases/motion-platform-filming-cover.png",
-        "sha256": "e1b6641ead5630149b558b090e0e5bc3db10095376385bddb1d52cfe716874f0"
+        "sha256": "e9d21423f4b121c77ba5c3f14e35a764ec16540e20d3f18885ddefe64fa75c31"
       },
       "mediaOccurrences": []
     },
@@ -1415,7 +1299,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-file-updater-20261101.webp",
-        "sha256": "f8f00d0c45f669beb0cbc60d1abc7fd94356d4f0c8e1d65541231aa564669251"
+        "sha256": "1bfae4f7833145198c555cf269f808d6dff5c82ac292ba83b645e382387a31ac"
       }
     },
     {
@@ -1433,7 +1317,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/imported/works/p4-case-sync-cover-v2.png",
-        "sha256": "3993c66a815cef9ea5395cdeea7ae70132caaea6bc399a5417aa17dcd81caef3"
+        "sha256": "ae6f7c27752c0d9f711900b3a3e542e6a1ac5d30fe5de1dee9d879cd2be102d1"
       }
     },
     {
@@ -1451,7 +1335,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/md-blog-packer-20261101.webp",
-        "sha256": "5d3ece7a4b875790f87eb03ba27bc0999ffcb7025af260cfadd1628442e53e9b"
+        "sha256": "b41fe4d6877626da12be562e6fce5b420bfd36368ca0b6c0ed611294c204a66f"
       }
     },
     {
@@ -1471,7 +1355,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-bp-inherit-fix-20261101.webp",
-        "sha256": "9b183fa12e923ec840d5047e0c3815e421cd09d28ba8ece94c8f8fc3e27aab9c"
+        "sha256": "93e32d2df7228e206fbb658a78a7d53d081a2762a4b69e1b8ef451123443fcc9"
       }
     },
     {
@@ -1491,7 +1375,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-level-seq-smooth-20261101.webp",
-        "sha256": "f830b3717f082147d97274bda28985ad93b4e762625b63e0aff66e0ed763085f"
+        "sha256": "8d5314c2e18e54e1c851b6faf7ad3f843d64cfb402476c2672033b9709211ac5"
       }
     },
     {
@@ -1528,7 +1412,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/covers/works/ai-data-asset-20261101.webp",
-        "sha256": "4882486cfd7c2c3988b40f6f405d3c2e8a133d0fe36eaefc50f63c6ff4230b8c"
+        "sha256": "00285c3ae594e3ae064a154025b235634752e4434da6dd1e564785ba5f290ae6"
       }
     },
     {
@@ -1557,7 +1441,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-input-simulator-20261101.webp",
-        "sha256": "c54cf432fb45ee7f12b5a417dd6755a65447b2b0999a1563dbbc1a6aa4f6d105"
+        "sha256": "cb739aacac01f736f50727ec6e4c82200f0343eac6a2bddf2f6f700c861dc30b"
       }
     },
     {
@@ -1577,7 +1461,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-byte-conversion-20261101.webp",
-        "sha256": "dc84555650e154e6733ffcc8f172b854e0027ab26a9efc1557ec87e59aeb80c5"
+        "sha256": "c8ea149d05eac06ec51b26febe9bc699191706e412749afea4a679f564169701"
       }
     },
     {
@@ -1597,7 +1481,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-config-exclude-20261101.webp",
-        "sha256": "f8780ab69c40edf1861f56a4be5073f067f70801a0fd221a9f13705e0409cff5"
+        "sha256": "ce46af518391c8e1f4ec367f2d38e96ea175f07fb04055978c438b2fbdab5b94"
       }
     },
     {
@@ -1617,7 +1501,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-launcher-20261101.webp",
-        "sha256": "551e6dd37bfd718c7688248c62f100a79291d7e4ffe53914c15b6c21181b4856"
+        "sha256": "73e60dc53b4552ce33254b2d7dc895780409831af2b11deede247c1ebb75d3f1"
       }
     },
     {
@@ -1637,7 +1521,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-asset-namer-20261101.webp",
-        "sha256": "f724367b0be1c187945c28437a6a693ba475047b24d2ff87c6fd1cde953d3f28"
+        "sha256": "ea99ac31b3b668f5e74536517a99a54c951c33d5b76fbd62a515ba46762dadc0"
       }
     },
     {
@@ -1657,7 +1541,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-static-mesh-merger-20261101.webp",
-        "sha256": "c1ff060fc24a3a921018086e6e95204c9e77ec52ec92f7413eedadc83cabe3bc"
+        "sha256": "ad03a5d9f9b89edb9f524fc86c478fca3157e257679d85f6ced69fea7fd23125"
       }
     },
     {
@@ -1686,7 +1570,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-asset-cleaner-20261101.webp",
-        "sha256": "9334aeead70fce5c54bf60997e28fee511e2949a43d2df549920e991a797e18b"
+        "sha256": "f4324d31d0ada43cd1a75a3929756c5632de18863ec968fe6726e9e0d3442f8d"
       }
     },
     {
@@ -1706,7 +1590,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-ssh-tunnel-20261101.webp",
-        "sha256": "8e16e7d0311874d12a4d80314e81a6a9fba8b78e2cd899ce4221f292ec4b8910"
+        "sha256": "7a4d9b8e33bde690909482286ab953e954adb2a9f2091f45c48b885a43ad2639"
       }
     },
     {
@@ -1735,7 +1619,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-udp-20261101.webp",
-        "sha256": "ecd68853421ce6cbba06a1dcbae8b2a34c59c00caf4c559a211d9144f2caeb15"
+        "sha256": "a8b6b855bd097aa52f5fe7e6b0add1e29f7d5e94373d34feea942b46c6941523"
       }
     },
     {
@@ -1764,7 +1648,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-tcp-client-20261101.webp",
-        "sha256": "5791e6a013fb05bf18094f8349516b450efc1be1c6059f57faeb273b0f7c48d0"
+        "sha256": "197c028a63902db7131ba7ca806fc0706140054201cd8fc1c6aad19f17196969"
       }
     },
     {
@@ -1793,7 +1677,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-tcp-server-20261101.webp",
-        "sha256": "6c24519e8b291469b45706ed10b3e3c3ad200b11057a59fca7840d6cab498c9c"
+        "sha256": "db94eae081f2c22538331df4f3fddcda8dbd9f7303c3976303ac6a8b50daea3e"
       }
     },
     {
@@ -1822,7 +1706,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-websocket-20261101.webp",
-        "sha256": "441c18b04a88d86e93ab22407bc879e8650d5501386214cc7e5b76c57d66828a"
+        "sha256": "0399fbba66999401d8845fa576e024414d062ba993b9a432a47d8e88b1e8672a"
       }
     },
     {
@@ -1859,7 +1743,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/covers/works/simple-auto-enum-20261101.webp",
-        "sha256": "180e1a120ce8646305e0881053d8441793e7b62db4fe4a29d694d90268bad2a7"
+        "sha256": "fe6177e8ef5e8ae9e3f8cb2959ff23082e8998ab99bdd4db325987e7573b57ca"
       }
     },
     {
@@ -1886,7 +1770,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/imported/works/ue-package-manager-cover-v2.png",
-        "sha256": "d0b294bee57975468e8db76a6a6879f35d201f1ffa6ae9ef26d8136430de24b1"
+        "sha256": "0c6379c1a9c0726ceb847149468ac7d6982cdd4b4e701cea67c6d65d7d3903ca"
       }
     },
     {
@@ -1904,7 +1788,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/plugin-auto-packer-20261101.webp",
-        "sha256": "065639d8159cde63140bfeb9194b0fdc9e62c86dab1d321246f12446e73a37d8"
+        "sha256": "2dcd9ec1a448606770cd0306a0a95db2431177f0e0cd88e7c6bafaf14dc82e51"
       }
     },
     {
@@ -1922,7 +1806,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/plugin-manager-20261101.webp",
-        "sha256": "84abc7b43504eef4cc6746eb1d0d4c4928dc1c476a3849b759f929e97931f853"
+        "sha256": "3f9b3e474dad469186bd095a8a40ccb57217741b11e1766c74524e5d82533df8"
       }
     },
     {
@@ -1940,7 +1824,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/ue-quick-start-20261101.webp",
-        "sha256": "9bee42f995d29746a091d4d7c6a3d952bda149702fa3bec069e9ce4ffdfb818f"
+        "sha256": "14862fb53e31e2546fd263f45fc423122be89896ae59d613a1c20853e5eb961b"
       }
     },
     {
@@ -11445,63 +11329,63 @@
           "ordinal": 2,
           "state": "public",
           "websiteUrl": "/media/covers/works/mcp-blueprint-20261101.webp",
-          "publicSha256": "3f3f10a7fafa09193e2e648a787a2f49a8fbfc0adae501f2ca964afda7caef2a"
+          "publicSha256": "492792d6149a2fc92b434c87094c13d25c46fecf794c0904ff0776f9d728125d"
         },
         {
           "id": "page:home:media:3",
           "ordinal": 3,
           "state": "public",
           "websiteUrl": "/media/covers/works/ai-data-asset-20261101.webp",
-          "publicSha256": "4882486cfd7c2c3988b40f6f405d3c2e8a133d0fe36eaefc50f63c6ff4230b8c"
+          "publicSha256": "00285c3ae594e3ae064a154025b235634752e4434da6dd1e564785ba5f290ae6"
         },
         {
           "id": "page:home:media:4",
           "ordinal": 4,
           "state": "public",
           "websiteUrl": "/media/covers/works/ue-quick-start-20261101.webp",
-          "publicSha256": "9bee42f995d29746a091d4d7c6a3d952bda149702fa3bec069e9ce4ffdfb818f"
+          "publicSha256": "14862fb53e31e2546fd263f45fc423122be89896ae59d613a1c20853e5eb961b"
         },
         {
           "id": "page:home:media:5",
           "ordinal": 5,
           "state": "public",
           "websiteUrl": "/assets/cases/driving-simulation-cover.png",
-          "publicSha256": "d47921baa84e80c2be87def9bc2c16678552ad0eed5e4cb3e96e516996778e8c"
+          "publicSha256": "0dec3d9f14d732407e0c24d2995729fad0daaa3956b255ba2c10a629dab544c1"
         },
         {
           "id": "page:home:media:6",
           "ordinal": 6,
           "state": "public",
           "websiteUrl": "/assets/cases/digital-human-interaction-cover.png",
-          "publicSha256": "a4e9f754abbf68ca99541697c5796265bf05cb9592a1b9ad16464cbfa8c2c46b"
+          "publicSha256": "f1d81de3aa4f95f5dba8ec80eb0592badcdda22d303a80c0b507771f3a6f839e"
         },
         {
           "id": "page:home:media:7",
           "ordinal": 7,
           "state": "public",
           "websiteUrl": "/assets/cases/herbal-exhibition-cover.png",
-          "publicSha256": "23bed7ffdb93eab5bb66b89846052ae3f9b25bf1bbfb2f48a3ff97a4efb95bea"
+          "publicSha256": "91ce2c5a77b639716850a308a58911c634c5a12a3818f3f37e0e2511999469a3"
         },
         {
           "id": "page:home:media:8",
           "ordinal": 8,
           "state": "public",
-          "websiteUrl": "/media/covers/blog/motion-capture-robot-control-20261101.webp",
-          "publicSha256": "ba8a642af11b5d7ebff9cea33b549ee26e37ea2c5297e17e071a7ba8a98e08e3"
+          "websiteUrl": "/assets/cases/motion-capture-robot-cover.png",
+          "publicSha256": "d85f67a8be3f0b1f532aca738f4ac102faefe2c4bd1c531acf093481efa92ae9"
         },
         {
           "id": "page:home:media:9",
           "ordinal": 9,
           "state": "public",
-          "websiteUrl": "/media/covers/blog/six-dof-motion-platform-20261101.webp",
-          "publicSha256": "8ca68822917a3d6358e779be0fc60f311633fa88849236a45a4ccf71f119328c"
+          "websiteUrl": "/assets/cases/motion-platform-filming-cover.png",
+          "publicSha256": "e9d21423f4b121c77ba5c3f14e35a764ec16540e20d3f18885ddefe64fa75c31"
         },
         {
           "id": "page:home:media:10",
           "ordinal": 10,
           "state": "public",
-          "websiteUrl": "/media/covers/blog/cnblogs-19165561-20261101.webp",
-          "publicSha256": "78916ca2b66f526b37ca6ec35635cfa45b10ace2b2b4343a22d138dcfc300bbc"
+          "websiteUrl": "/assets/cases/driving-simulation-cover.png",
+          "publicSha256": "0dec3d9f14d732407e0c24d2995729fad0daaa3956b255ba2c10a629dab544c1"
         }
       ]
     },
@@ -11530,112 +11414,112 @@
           "ordinal": 2,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-bp-inherit-fix-20261101.webp",
-          "publicSha256": "9b183fa12e923ec840d5047e0c3815e421cd09d28ba8ece94c8f8fc3e27aab9c"
+          "publicSha256": "93e32d2df7228e206fbb658a78a7d53d081a2762a4b69e1b8ef451123443fcc9"
         },
         {
           "id": "page:works-index:media:3",
           "ordinal": 3,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-level-seq-smooth-20261101.webp",
-          "publicSha256": "f830b3717f082147d97274bda28985ad93b4e762625b63e0aff66e0ed763085f"
+          "publicSha256": "8d5314c2e18e54e1c851b6faf7ad3f843d64cfb402476c2672033b9709211ac5"
         },
         {
           "id": "page:works-index:media:4",
           "ordinal": 4,
           "state": "public",
           "websiteUrl": "/media/covers/works/ai-data-asset-20261101.webp",
-          "publicSha256": "4882486cfd7c2c3988b40f6f405d3c2e8a133d0fe36eaefc50f63c6ff4230b8c"
+          "publicSha256": "00285c3ae594e3ae064a154025b235634752e4434da6dd1e564785ba5f290ae6"
         },
         {
           "id": "page:works-index:media:5",
           "ordinal": 5,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-input-simulator-20261101.webp",
-          "publicSha256": "c54cf432fb45ee7f12b5a417dd6755a65447b2b0999a1563dbbc1a6aa4f6d105"
+          "publicSha256": "cb739aacac01f736f50727ec6e4c82200f0343eac6a2bddf2f6f700c861dc30b"
         },
         {
           "id": "page:works-index:media:6",
           "ordinal": 6,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-byte-conversion-20261101.webp",
-          "publicSha256": "dc84555650e154e6733ffcc8f172b854e0027ab26a9efc1557ec87e59aeb80c5"
+          "publicSha256": "c8ea149d05eac06ec51b26febe9bc699191706e412749afea4a679f564169701"
         },
         {
           "id": "page:works-index:media:7",
           "ordinal": 7,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-config-exclude-20261101.webp",
-          "publicSha256": "f8780ab69c40edf1861f56a4be5073f067f70801a0fd221a9f13705e0409cff5"
+          "publicSha256": "ce46af518391c8e1f4ec367f2d38e96ea175f07fb04055978c438b2fbdab5b94"
         },
         {
           "id": "page:works-index:media:8",
           "ordinal": 8,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-launcher-20261101.webp",
-          "publicSha256": "551e6dd37bfd718c7688248c62f100a79291d7e4ffe53914c15b6c21181b4856"
+          "publicSha256": "73e60dc53b4552ce33254b2d7dc895780409831af2b11deede247c1ebb75d3f1"
         },
         {
           "id": "page:works-index:media:9",
           "ordinal": 9,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-asset-namer-20261101.webp",
-          "publicSha256": "f724367b0be1c187945c28437a6a693ba475047b24d2ff87c6fd1cde953d3f28"
+          "publicSha256": "ea99ac31b3b668f5e74536517a99a54c951c33d5b76fbd62a515ba46762dadc0"
         },
         {
           "id": "page:works-index:media:10",
           "ordinal": 10,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-static-mesh-merger-20261101.webp",
-          "publicSha256": "c1ff060fc24a3a921018086e6e95204c9e77ec52ec92f7413eedadc83cabe3bc"
+          "publicSha256": "ad03a5d9f9b89edb9f524fc86c478fca3157e257679d85f6ced69fea7fd23125"
         },
         {
           "id": "page:works-index:media:11",
           "ordinal": 11,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-asset-cleaner-20261101.webp",
-          "publicSha256": "9334aeead70fce5c54bf60997e28fee511e2949a43d2df549920e991a797e18b"
+          "publicSha256": "f4324d31d0ada43cd1a75a3929756c5632de18863ec968fe6726e9e0d3442f8d"
         },
         {
           "id": "page:works-index:media:12",
           "ordinal": 12,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-ssh-tunnel-20261101.webp",
-          "publicSha256": "8e16e7d0311874d12a4d80314e81a6a9fba8b78e2cd899ce4221f292ec4b8910"
+          "publicSha256": "7a4d9b8e33bde690909482286ab953e954adb2a9f2091f45c48b885a43ad2639"
         },
         {
           "id": "page:works-index:media:13",
           "ordinal": 13,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-udp-20261101.webp",
-          "publicSha256": "ecd68853421ce6cbba06a1dcbae8b2a34c59c00caf4c559a211d9144f2caeb15"
+          "publicSha256": "a8b6b855bd097aa52f5fe7e6b0add1e29f7d5e94373d34feea942b46c6941523"
         },
         {
           "id": "page:works-index:media:14",
           "ordinal": 14,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-tcp-client-20261101.webp",
-          "publicSha256": "5791e6a013fb05bf18094f8349516b450efc1be1c6059f57faeb273b0f7c48d0"
+          "publicSha256": "197c028a63902db7131ba7ca806fc0706140054201cd8fc1c6aad19f17196969"
         },
         {
           "id": "page:works-index:media:15",
           "ordinal": 15,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-tcp-server-20261101.webp",
-          "publicSha256": "6c24519e8b291469b45706ed10b3e3c3ad200b11057a59fca7840d6cab498c9c"
+          "publicSha256": "db94eae081f2c22538331df4f3fddcda8dbd9f7303c3976303ac6a8b50daea3e"
         },
         {
           "id": "page:works-index:media:16",
           "ordinal": 16,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-websocket-20261101.webp",
-          "publicSha256": "441c18b04a88d86e93ab22407bc879e8650d5501386214cc7e5b76c57d66828a"
+          "publicSha256": "0399fbba66999401d8845fa576e024414d062ba993b9a432a47d8e88b1e8672a"
         },
         {
           "id": "page:works-index:media:17",
           "ordinal": 17,
           "state": "public",
           "websiteUrl": "/media/covers/works/simple-auto-enum-20261101.webp",
-          "publicSha256": "180e1a120ce8646305e0881053d8441793e7b62db4fe4a29d694d90268bad2a7"
+          "publicSha256": "fe6177e8ef5e8ae9e3f8cb2959ff23082e8998ab99bdd4db325987e7573b57ca"
         }
       ]
     },
@@ -11664,42 +11548,42 @@
           "ordinal": 2,
           "state": "public",
           "websiteUrl": "/assets/cases/driving-simulation-cover.png",
-          "publicSha256": "d47921baa84e80c2be87def9bc2c16678552ad0eed5e4cb3e96e516996778e8c"
+          "publicSha256": "0dec3d9f14d732407e0c24d2995729fad0daaa3956b255ba2c10a629dab544c1"
         },
         {
           "id": "page:cases-index:media:3",
           "ordinal": 3,
           "state": "public",
           "websiteUrl": "/assets/cases/flight-simulation-cover.png",
-          "publicSha256": "70f19284a745ddac2a0f519b3e5031e5914051079902c00286753df38d6a3e66"
+          "publicSha256": "16dec973dbb1598795fa6b5c50bc8f662b45a9d5c8dc79d23e77391351870e05"
         },
         {
           "id": "page:cases-index:media:4",
           "ordinal": 4,
           "state": "public",
           "websiteUrl": "/assets/cases/motion-platform-filming-cover.png",
-          "publicSha256": "e1b6641ead5630149b558b090e0e5bc3db10095376385bddb1d52cfe716874f0"
+          "publicSha256": "e9d21423f4b121c77ba5c3f14e35a764ec16540e20d3f18885ddefe64fa75c31"
         },
         {
           "id": "page:cases-index:media:5",
           "ordinal": 5,
           "state": "public",
           "websiteUrl": "/assets/cases/digital-human-interaction-cover.png",
-          "publicSha256": "a4e9f754abbf68ca99541697c5796265bf05cb9592a1b9ad16464cbfa8c2c46b"
+          "publicSha256": "f1d81de3aa4f95f5dba8ec80eb0592badcdda22d303a80c0b507771f3a6f839e"
         },
         {
           "id": "page:cases-index:media:6",
           "ordinal": 6,
           "state": "public",
           "websiteUrl": "/assets/cases/motion-capture-robot-cover.png",
-          "publicSha256": "ba70a4522277c1f65078d5af3c173bed27ffa1267f4d2eaa5e6b850e086ce9bb"
+          "publicSha256": "d85f67a8be3f0b1f532aca738f4ac102faefe2c4bd1c531acf093481efa92ae9"
         },
         {
           "id": "page:cases-index:media:7",
           "ordinal": 7,
           "state": "public",
           "websiteUrl": "/assets/cases/herbal-exhibition-cover.png",
-          "publicSha256": "23bed7ffdb93eab5bb66b89846052ae3f9b25bf1bbfb2f48a3ff97a4efb95bea"
+          "publicSha256": "91ce2c5a77b639716850a308a58911c634c5a12a3818f3f37e0e2511999469a3"
         }
       ]
     },
@@ -11825,11 +11709,7 @@
           "websiteUrl": "/media/imported/blog/746c135cbfc3463f7ebd.png",
           "publicSha256": "746c135cbfc3463f7ebdc796fcc7707de8e3e182b16b1583f8fa1c39848d6dfd"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/ue53-multiview-gi-20261101.webp",
-        "sha256": "ca20e0669f427aba8bde167375d7cbf4dc80f32ede5c8ea0b3dc62181363b84c"
-      }
+      ]
     },
     {
       "id": "blog:ue-source-engine-association",
@@ -11851,11 +11731,7 @@
           "websiteUrl": "/media/restored-blog/eb79ff90f2744777872acceac9dab6ba1583d75089ab69a89ecabaf3c4adfb33.png",
           "publicSha256": "eb79ff90f2744777872acceac9dab6ba1583d75089ab69a89ecabaf3c4adfb33"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/ue-source-engine-association-20261101.webp",
-        "sha256": "2fe95b093803473cdb7a51e523ad736d54030fdf3862f07a018f0d2085b1d983"
-      }
+      ]
     },
     {
       "id": "blog:ue-uparam-reference-metadata",
@@ -11869,11 +11745,7 @@
       "translationKey": "ue-uparam-reference-metadata",
       "baselineTemplate": "blog/ue-uparam-reference-metadata/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/ue-uparam-reference-metadata-20261101.webp",
-        "sha256": "b96cb8f889f55f1e87aa4a7f4fcff0ab731dc82fbde7de545ca4d3cb72b5df7c"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:ue-cursor-workflow-notes",
@@ -11986,11 +11858,7 @@
           "websiteUrl": "/media/restored-blog/7815693ac1ab7bacb6b3d7ac0969ca168f9c3224d102c44140eefcaf3945f47f.png",
           "publicSha256": "7815693ac1ab7bacb6b3d7ac0969ca168f9c3224d102c44140eefcaf3945f47f"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/ue-cursor-workflow-notes-20261101.webp",
-        "sha256": "4e50b23d99fe09c79a673329e2eaf1f5355cc96acbb7a4cbe8a74b7712b7ea52"
-      }
+      ]
     },
     {
       "id": "blog:ue-fab-submission-notes",
@@ -12004,11 +11872,7 @@
       "translationKey": "ue-fab-submission-notes",
       "baselineTemplate": "blog/ue-fab-submission-notes/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/ue-fab-submission-notes-20261101.webp",
-        "sha256": "3138d1aff84ed11b084be96f671dd5cb2bc3657cf921a63eac5b5f02616546eb"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:ue-datatable-json-import-export",
@@ -12022,11 +11886,7 @@
       "translationKey": "ue-datatable-json-import-export",
       "baselineTemplate": "blog/ue-datatable-json-import-export/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/ue-datatable-json-import-export-20261101.webp",
-        "sha256": "1f96262bd89ea17fa0253f83f30aea83277f0dabfa2069023a27ac3aaf00f5ae"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:ue-editor-asset-saving",
@@ -12040,11 +11900,7 @@
       "translationKey": "ue-editor-asset-saving",
       "baselineTemplate": "blog/ue-editor-asset-saving/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/ue-editor-asset-saving-20261101.webp",
-        "sha256": "a8a833dfc95ca95f4f2b3bbe3b80b518b1cd912be8332478ab36da926b14349d"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:ue-level-instance-break-safety",
@@ -12058,11 +11914,7 @@
       "translationKey": "ue-level-instance-break-safety",
       "baselineTemplate": "blog/ue-level-instance-break-safety/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/ue-level-instance-break-safety-20261101.webp",
-        "sha256": "c640102edb815ce1be0f56aef035b226848a0af7f620c06f0ef9041a42f2244f"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:ue-expression-parser-basics",
@@ -12076,11 +11928,7 @@
       "translationKey": "ue-expression-parser-basics",
       "baselineTemplate": "blog/ue-expression-parser-basics/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/ue-expression-parser-basics-20261101.webp",
-        "sha256": "7a225369bfc9043a5bb862f43f61414b4811e8572892f5abcc8d57211bedc15f"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:cpp-algorithms-containers-value-categories",
@@ -12151,11 +11999,7 @@
           "websiteUrl": "/media/restored-blog/cfd9578b8b3248a41b7088fb159f22425968880766482cd9bcb7cf1773c8d8a1.png",
           "publicSha256": "cfd9578b8b3248a41b7088fb159f22425968880766482cd9bcb7cf1773c8d8a1"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/cpp-algorithms-containers-value-categories-20261101.webp",
-        "sha256": "1f75da0cf46cd6591aa4419495bce14bf26d0e1d5634d878ba99795ba2f444b0"
-      }
+      ]
     },
     {
       "id": "blog:python-excel-column-update",
@@ -12184,11 +12028,7 @@
           "websiteUrl": "/media/restored-blog/517f23690877d490640a1631b8f288148411ddb0982a0d03f777f9edbfb55985.png",
           "publicSha256": "517f23690877d490640a1631b8f288148411ddb0982a0d03f777f9edbfb55985"
         }
-      ],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/python-excel-column-update-20261101.webp",
-        "sha256": "bea5152457482753600ddb8abb673361f5dd50579afc8f5533eeb7c4f9fa5bab"
-      }
+      ]
     },
     {
       "id": "blog:python-directory-diff-report",
@@ -12202,11 +12042,7 @@
       "translationKey": "python-directory-diff-report",
       "baselineTemplate": "blog/python-directory-diff-report/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/python-directory-diff-report-20261101.webp",
-        "sha256": "2391b2e5a2f36715aaabc4a5299f85e6c10155f7239ef7cb85e39a8d9e4aaab1"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:python-perforce-stream-switch-safety",
@@ -12220,11 +12056,7 @@
       "translationKey": "python-perforce-stream-switch-safety",
       "baselineTemplate": "blog/python-perforce-stream-switch-safety/index.html",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/python-perforce-stream-switch-safety-20261101.webp",
-        "sha256": "037b21387d38a583ca47a706708a1cc6af1abec2e662028baff3cb3d4c50d63e"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "work:mcp-animation",
@@ -12299,7 +12131,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/covers/works/mcp-blueprint-20261101.webp",
-        "sha256": "3f3f10a7fafa09193e2e648a787a2f49a8fbfc0adae501f2ca964afda7caef2a"
+        "sha256": "492792d6149a2fc92b434c87094c13d25c46fecf794c0904ff0776f9d728125d"
       }
     },
     {
@@ -12404,7 +12236,7 @@
       ],
       "cover": {
         "websiteUrl": "/media/covers/works/mcp-umg-20261101.webp",
-        "sha256": "66fedb7b2d7cba6ed7b0c5f4071b1b57cccffaddd046d0f4d6eacd58c87eb44a"
+        "sha256": "d78a1ce3484c01cb25103cc7dcf8d6c98e64e21c74d92a2b23be46aa188edeac"
       }
     },
     {
@@ -12458,7 +12290,7 @@
       "mediaOccurrences": [],
       "cover": {
         "websiteUrl": "/media/covers/works/p4-stream-switcher-20261101.webp",
-        "sha256": "bd0060a9cf40c55defd26cda70d6cf0647c20573184c511a3f91c4b794902f22"
+        "sha256": "a65031b88bca1af748aa20975d40f2c03c230cdbd5864f18f06f16b995d74fc4"
       }
     },
     {
@@ -12685,11 +12517,7 @@
       "title": "本地集成 AI 数字人交互流程",
       "translationKey": "ai-digital-human-integration",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/ai-digital-human-integration-20261101.webp",
-        "sha256": "6c67b8e69562f60c2fc3359231d32ae3e02faa57180d9df1d5e3db934f7a640e"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:flying-car-simulator",
@@ -12702,11 +12530,7 @@
       "title": "UE 飞行仿真中的 AirSim 控制适配",
       "translationKey": "flying-car-simulator",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/flying-car-simulator-20261101.webp",
-        "sha256": "550536667acb28388e456ad894a55ec30ae7928be44afa98d26f40d694e46819"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:motion-capture-robot-control",
@@ -12719,11 +12543,7 @@
       "title": "将动捕骨骼重定向到 UE 机器人模型",
       "translationKey": "motion-capture-robot-control",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/motion-capture-robot-control-20261101.webp",
-        "sha256": "ba8a642af11b5d7ebff9cea33b549ee26e37ea2c5297e17e071a7ba8a98e08e3"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:six-dof-motion-platform",
@@ -12736,11 +12556,7 @@
       "title": "六轴平台运动解算与海洋虚拍录制适配",
       "translationKey": "six-dof-motion-platform",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/six-dof-motion-platform-20261101.webp",
-        "sha256": "8ca68822917a3d6358e779be0fc60f311633fa88849236a45a4ccf71f119328c"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:plugin-release-workflow",
@@ -12753,11 +12569,7 @@
       "title": "插件开发到发布的工具链",
       "translationKey": "plugin-release-workflow",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/plugin-release-workflow-20261101.webp",
-        "sha256": "ad30f843d61298a514c1160aaed8e43031897ab30aba02f84d8bca6ff27df5b6"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:markdown-publishing",
@@ -12770,11 +12582,7 @@
       "title": "让 Markdown 图片随文章一起发布",
       "translationKey": "markdown-publishing",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/markdown-publishing-20261101.webp",
-        "sha256": "e1ea82ff2cf02c6fd73505089bde3962cf7104ee5e757aa4fe3bbbfe0a2431d5"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:perforce-workspace-pool",
@@ -12787,11 +12595,7 @@
       "title": "管理 Perforce 分支工作区与本地缓存",
       "translationKey": "perforce-workspace-pool",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/perforce-workspace-pool-20261101.webp",
-        "sha256": "659a12a45c87a89602333af93661378ba21d8e2c39de1f419f5c79398aadf261"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:driving-session-replay",
@@ -12804,11 +12608,7 @@
       "title": "驾驶过程记录与 UE 回放管理",
       "translationKey": "driving-session-replay",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/driving-session-replay-20261101.webp",
-        "sha256": "a7ce0030d296699abf9147c304ef565e2de079bdd393feabb683b641a54dd6bf"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:ue-multiwindow-interface",
@@ -12821,11 +12621,7 @@
       "title": "在 UE 中创建独立多窗口界面",
       "translationKey": "ue-multiwindow-interface",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/assets/cases/ue-multiwindow-interface-v2.png",
-        "sha256": "23f1d89a58da4f1d4a506e35f595b9c849c666bd4727d6ec43be1b7a2d7c236b"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "blog:robot-realtime-ik-prototype",
@@ -12838,11 +12634,7 @@
       "title": "机器人实时数据与三轴 IK 原型",
       "translationKey": "robot-realtime-ik-prototype",
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
-      "cover": {
-        "websiteUrl": "/media/covers/blog/robot-realtime-ik-prototype-20261101.webp",
-        "sha256": "4a6ab30910321a74b0c34e82277e64fb5f93fd507df75696130929d7cf71ab80"
-      }
+      "mediaOccurrences": []
     },
     {
       "id": "case:herbal-exhibition",
@@ -12858,7 +12650,7 @@
       "title": "中药展示",
       "cover": {
         "websiteUrl": "/assets/cases/herbal-exhibition-cover.png",
-        "sha256": "23bed7ffdb93eab5bb66b89846052ae3f9b25bf1bbfb2f48a3ff97a4efb95bea"
+        "sha256": "91ce2c5a77b639716850a308a58911c634c5a12a3818f3f37e0e2511999469a3"
       }
     },
     {

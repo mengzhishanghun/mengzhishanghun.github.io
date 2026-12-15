@@ -14,12 +14,10 @@ tags:
   - Markdown
   - Images
   - Writing tools
-coverAlt: "Publishing Markdown Images Together with the Article cover"
-websiteCoverUrl: "/media/covers/blog/markdown-publishing-20261101.webp"
 lang: en
 translationKey: markdown-publishing
 date: 2026-10-29
-sourceHash: "81b0d0d2c47f8e6de8852a528264be82f3715c9dedb5e03f33047d0e1e2b99af"
+sourceHash: "f11ef89d6e4ce414a898fa238a1e00684cd934b41c89092ecb4c982d0010de67"
 translationStatus: translated
 generatedBodyHash: f8d467d16167ca7e23ad156d3acbe43326f91ac8bc7d102f0cfaad555a8695a1
 ---

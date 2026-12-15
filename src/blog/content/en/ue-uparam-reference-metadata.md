@@ -16,11 +16,9 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-uparam-reference-metadata
-sourceHash: "48ff94e077679433cb442e54e404fef28b643d95dcda7739828d2a68b05a2b1f"
+sourceHash: "ce75c2a198f6e212a8cc537375bb8f15df1ea32d79f3b706b88481625eda95eb"
 generatedBodyHash: "1676ef8a5bc5ba4065e087ee9aed773a7911eece2b0cbdb81a3836fbd651c00f"
 translationStatus: translated
-websiteCoverUrl: "/media/covers/blog/ue-uparam-reference-metadata-20261101.webp"
-coverAlt: "Unreal Blueprint parameters: references and display names cover"
 ---
 
 Less Common Function Parameters

@@ -16,10 +16,8 @@ tags:
   - UI tools
 lang: en
 translationKey: ue-multiwindow-interface
-coverAlt: UE multiwindow cover
-websiteCoverUrl: /assets/cases/ue-multiwindow-interface-v2.png
 date: 2026-10-29
-sourceHash: fcbb8b0c2adac96824aeabea3cbcd05b6bbac0a68924db4765b2494ac81ef210
+sourceHash: 54ec48b4c550671f8732670fe170f678ea57573a233bf9af9c325989d1a28f50
 translationStatus: translated
 generatedBodyHash: 9958d47b04893cccd1e9a587dbfccc10feabd8bffa28f7b7f708a621a44ff512
 ---

@@ -16,11 +16,9 @@ tags: []
 workIds: []
 lang: en
 translationKey: python-directory-diff-report
-sourceHash: "ee0a0bacd58dc0f59d8ea344ec25b15a7737471e286b325dcd8c40c998341954"
+sourceHash: "351ba2dd9d3ca50e0b432ecf69d2a449b17d80004548592f5dd2961722eeea6b"
 generatedBodyHash: "742be2f97bc48ff3b38dda55773a42d4a9ca72a07aa138d30c3ccef248796d5e"
 translationStatus: translated
-websiteCoverUrl: "/media/covers/blog/python-directory-diff-report-20261101.webp"
-coverAlt: "Comparing directories in Python: start with a content-difference report cover"
 ---
 
 Batch File Comparison

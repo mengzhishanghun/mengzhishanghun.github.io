@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: 游戏公式解析：先定义语法，再处理优先级封面
-websiteCoverUrl: /media/covers/blog/ue-expression-parser-basics-20261101.webp
 lang: zh
 translationKey: ue-expression-parser-basics
 ---

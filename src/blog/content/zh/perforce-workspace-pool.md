@@ -14,8 +14,6 @@ sitePublish: true
 tags:
   - Perforce
   - 开发工具
-coverAlt: 管理 Perforce 分支工作区与本地缓存封面
-websiteCoverUrl: /media/covers/blog/perforce-workspace-pool-20261101.webp
 lang: zh
 translationKey: perforce-workspace-pool
 ---

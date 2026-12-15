@@ -13,12 +13,10 @@ sitePublish: true
 tags:
   - Motion capture
   - Robotics
-coverAlt: "Retargeting Motion Capture to Robot Models in UE cover"
-websiteCoverUrl: "/media/covers/blog/motion-capture-robot-control-20261101.webp"
 lang: en
 translationKey: motion-capture-robot-control
 date: 2026-10-29
-sourceHash: "48a587da5a40914b1fb8e8fb50f79220626f679b922c0f5a4fdef169cb5ea86b"
+sourceHash: "4355a2e71af739b939c9235e55a561473bdfa7f7f5673ca222295ce3519190cd"
 translationStatus: translated
 generatedBodyHash: da1ddb180801497cb6f0e98edbf223b710cf32d200c649ef0e33ec4b2a09aa34
 ---

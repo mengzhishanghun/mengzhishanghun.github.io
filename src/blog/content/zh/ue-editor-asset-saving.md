@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: UE 编辑器资产保存：签出、脏标记与保存结果封面
-websiteCoverUrl: /media/covers/blog/ue-editor-asset-saving-20261101.webp
 lang: zh
 translationKey: ue-editor-asset-saving
 ---

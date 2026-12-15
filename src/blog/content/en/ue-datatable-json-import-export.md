@@ -16,11 +16,9 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-datatable-json-import-export
-sourceHash: "89cc9d19aff916743e803445314010e248517358fbf2da3412a90d16f277513b"
+sourceHash: "2f0dcc42c040237d7a13d4b8f7aa1d4b989d371b645a5c8ddb358d4ba96dc576"
 generatedBodyHash: "c90bed1d2f46712c2525850c50aa35e007c25e99c9a34882752836aa8469c0a0"
 translationStatus: translated
-websiteCoverUrl: "/media/covers/blog/ue-datatable-json-import-export-20261101.webp"
-coverAlt: "Unreal DataTable and JSON: validate before replacing cover"
 ---
 
 Importing and Exporting DataTables with Json

@@ -16,8 +16,6 @@ tags:
   - Lumen
   - 多视角
   - UE 5.3
-coverAlt: 多视角GI丢失问题的解决办法封面
-websiteCoverUrl: /media/covers/blog/ue53-multiview-gi-20261101.webp
 lang: zh
 translationKey: ue53-multiview-gi
 ---

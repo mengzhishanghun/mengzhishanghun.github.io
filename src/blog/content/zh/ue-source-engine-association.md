@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: Windows 源码版 UE：让团队使用一致的引擎关联名称封面
-websiteCoverUrl: /media/covers/blog/ue-source-engine-association-20261101.webp
 lang: zh
 translationKey: ue-source-engine-association
 ---

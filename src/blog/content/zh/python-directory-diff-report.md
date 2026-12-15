@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: Python 比较目录：先生成内容差异报告封面
-websiteCoverUrl: /media/covers/blog/python-directory-diff-report-20261101.webp
 lang: zh
 translationKey: python-directory-diff-report
 ---

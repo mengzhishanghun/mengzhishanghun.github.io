@@ -16,11 +16,9 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-level-instance-break-safety
-sourceHash: "db3c7ef77b57b40e7fc36a263b9b46c469f28bb257b854c78a645e36dc278e89"
+sourceHash: "0a0dc32bde7b94e7e5161be27fd2e23ab61c83217bfae4188a23c06c7ec0f9c0"
 generatedBodyHash: "419af752b561a69ac513db660f75df48995cf1838aeabaa27dfb14c7c40fabb3"
 translationStatus: translated
-websiteCoverUrl: "/media/covers/blog/ue-level-instance-break-safety-20261101.webp"
-coverAlt: "Breaking Level Instances in batches: bound the work and stop on failure cover"
 ---
 
 Break All LevelInstances

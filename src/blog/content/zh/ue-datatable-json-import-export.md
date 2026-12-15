@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: UE DataTable 与 JSON：先验证，再替换封面
-websiteCoverUrl: /media/covers/blog/ue-datatable-json-import-export-20261101.webp
 lang: zh
 translationKey: ue-datatable-json-import-export
 ---

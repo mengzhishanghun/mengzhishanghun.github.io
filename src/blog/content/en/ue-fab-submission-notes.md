@@ -16,11 +16,9 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-fab-submission-notes
-sourceHash: 89110dda84885ae26a6a6d2bba9bd21ecb67878ee0c468bfed79e7efbddedb4e
+sourceHash: a42b51d1171d0aa7985b4d1da1ac56db3060775d875151b509f658110e9205ff
 generatedBodyHash: 8c29256eb2701062950066452de3cbbb1509abe45af871641933dd179d38045d
 translationStatus: translated
-websiteCoverUrl: "/media/covers/blog/ue-fab-submission-notes-20261101.webp"
-coverAlt: "Fab submission notes: review the package and instructions together cover"
 ---
 
 Notes on Submitting to Fab

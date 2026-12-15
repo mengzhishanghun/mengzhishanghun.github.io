@@ -16,11 +16,9 @@ tags: []
 workIds: []
 lang: en
 translationKey: cpp-algorithms-containers-value-categories
-sourceHash: "ba194da6d2790ac10ff8ed9f8f1b827eb0e526d795b989c22f6a880fb317e9ec"
+sourceHash: "b65735348aa814c13bd500981fbfc3e5b5594909e900b043b0a100db91ec79e0"
 generatedBodyHash: "fb3a32efc8cd0e474dfff23965ac3cbea2de97617bcbf54df7dda347180b4d08"
 translationStatus: translated
-websiteCoverUrl: "/media/covers/blog/cpp-algorithms-containers-value-categories-20261101.webp"
-coverAlt: "Everyday C++ choices: containers, sorting and value categories cover"
 ---
 
 Common Algorithms

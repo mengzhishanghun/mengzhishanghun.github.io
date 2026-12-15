@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: 批量拆开 Level Instance：范围明确，失败就停封面
-websiteCoverUrl: /media/covers/blog/ue-level-instance-break-safety-20261101.webp
 lang: zh
 translationKey: ue-level-instance-break-safety
 ---

@@ -16,11 +16,9 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-cursor-workflow-notes
-sourceHash: "335b0a394fd8e76052f08a075d7bd732d1ecfcb9c5c6e49a88e0feb1eda2f737"
+sourceHash: "5229d3a455e9d4ff7c265bb870b7c5b36de6865838883185fadbc390be4d827e"
 generatedBodyHash: "52170ed031d610df3e7e6a6a7ee9cffc1a11a76dfcd5f550ef0b1e9d55ba8dfc"
 translationStatus: translated
-websiteCoverUrl: "/media/covers/blog/ue-cursor-workflow-notes-20261101.webp"
-coverAlt: "Cursor with Unreal 5.6 on Windows: establish the build first cover"
 ---
 
 Cursor + UE from Scratch: A Guide from Getting Started to Giving Up

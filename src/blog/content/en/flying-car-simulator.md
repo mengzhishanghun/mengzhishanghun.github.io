@@ -13,12 +13,10 @@ sitePublish: true
 tags:
   - Simulation
   - Transportation
-coverAlt: "Adapting AirSim Controls for UE Flight Simulation cover"
-websiteCoverUrl: "/media/covers/blog/flying-car-simulator-20261101.webp"
 lang: en
 translationKey: flying-car-simulator
 date: 2026-10-29
-sourceHash: "b29b10cac36268aea3ba3cce1a35280495b22273fecfbbc543be0673624bca38"
+sourceHash: "88905b545eace292844e7dd774ad96c3a5fcd36f1dd602cf0a59880c93d89573"
 translationStatus: translated
 generatedBodyHash: 722314f72924a5e126590458ab8cad01ae56653a9f9d1d2ea7138bb70accf839
 ---

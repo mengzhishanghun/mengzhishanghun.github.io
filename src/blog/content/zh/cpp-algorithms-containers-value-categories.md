@@ -14,8 +14,6 @@ draft: false
 sitePublish: true
 tags: []
 workIds: []
-coverAlt: C++ 常用选择：容器、排序与值类别封面
-websiteCoverUrl: /media/covers/blog/cpp-algorithms-containers-value-categories-20261101.webp
 lang: zh
 translationKey: cpp-algorithms-containers-value-categories
 ---

@@ -16,11 +16,9 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-expression-parser-basics
-sourceHash: "568dab1548077064cd80ff1740fb9dd4403011fab3f4de5788ecb2cccb17b66c"
+sourceHash: "ca4a2a5345a2569953310f8cd9be07afc53d059c650be35f4cd7fe2a7a6515b7"
 generatedBodyHash: "5b93e4544481df519a226b7adc37b019c4d3c23bbf12b356145b5d6b3a3fce6e"
 translationStatus: translated
-websiteCoverUrl: "/media/covers/blog/ue-expression-parser-basics-20261101.webp"
-coverAlt: "Exploring syntax parsing for game formulas in UE cover"
 ---
 
 Simple Formula Parsing for Events

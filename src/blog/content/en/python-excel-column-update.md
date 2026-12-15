@@ -16,11 +16,9 @@ tags: []
 workIds: []
 lang: en
 translationKey: python-excel-column-update
-sourceHash: "9e2887b76828ae79dcd5bf8fbef2151ae47c39bcb17fd89d9a6582387b189b69"
+sourceHash: "4cca3194959a00a4ec2bd8cb7aa1e7d43b4edff3eaa888417e00cdfc8ac893f1"
 generatedBodyHash: "0f585d005a8c64015fcfe6b0446acfba315d4503c62af5db04a133a33c3e867f"
 translationStatus: translated
-websiteCoverUrl: "/media/covers/blog/python-excel-column-update-20261101.webp"
-coverAlt: "Updating Excel by column names in Python: tuple keys and separate output cover"
 ---
 
 Replacing Values in an Execl Table by Column Name
