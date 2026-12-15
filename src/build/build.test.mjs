@@ -5,7 +5,6 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
-import {createRequire} from 'node:module';
 import {generatedPage} from './interaction-fixtures.mjs';
 import {buildSite,localeRoute,preflight,sourceTags} from './build.mjs';
 import * as builder from './build.mjs';
@@ -22,23 +21,6 @@ test('restyled pages load the built-in image viewer and every enlargeable image 
   const images=page.nodes.filter(node=>node.tagName==='a' && page.attrs(node)['data-media-image']!==undefined);
   assert.ok(images.length>0,'the sample work page must contain enlargeable images');
   for(const node of images){const src=page.attrs(node)['data-media-src']||page.attrs(node).href;assert.ok(src.startsWith('/'),src);assert.ok(fs.existsSync(new URL(src.slice(1),root)),src+' must exist in the generated site');}
-});
-test('legacy-template image viewer imports resolve to published files',()=>{
-  const page=generatedPage('en/contact/index.html'),viewer=page.nodes.find(node=>node.tagName==='script' && page.attrs(node).src?.includes('/ImageViewer.'));
-  assert.ok(viewer,'the legacy contact page must load the shared image viewer');
-  const root=new URL('../../'+(process.env.SITE_OUTPUT||'dist/site')+'/',import.meta.url),url=new URL(page.attrs(viewer).src,'https://mzsh.me');
-  const acorn=createRequire(import.meta.url)('acorn'),code=fs.readFileSync(new URL(url.pathname.slice(1),root),'utf8'),imports=[];
-  const visit=node=>{
-    if(node.type==='ImportExpression'){
-      const source=node.source;
-      if(source.type==='Literal' && typeof source.value==='string')imports.push(source.value);
-      if(source.type==='TemplateLiteral' && source.expressions.length===0)imports.push(source.quasis[0].value.cooked);
-    }
-    for(const value of Object.values(node))if(Array.isArray(value))value.forEach(child=>{if(child?.type)visit(child);});else if(value?.type)visit(value);
-  };
-  visit(acorn.parse(code,{ecmaVersion:'latest',sourceType:'module'}));
-  assert.equal(imports.length,2,'PhotoSwipe and media dimensions must both be loadable');
-  for(const specifier of imports){const dependency=new URL(specifier,url);assert.equal(dependency.origin,url.origin);assert.ok(fs.existsSync(new URL(dependency.pathname.slice(1),root)),dependency.pathname+' must exist in the generated site');}
 });
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(),'bilingual-build-test-'));

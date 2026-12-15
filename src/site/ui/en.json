@@ -5,7 +5,7 @@
   "contact": "Work with me",
   "support": "Support",
   "language": "Change language",
-  "languageNames": {"zh": "简体中文", "en": "English"},
+  "languageNames": {"zh": "Simplified Chinese", "en": "English"},
   "skip": "Skip to content",
   "toc": "On this page",
   "back": "Back",
@@ -13,17 +13,66 @@
   "viewDetail": "View details →",
   "unit": "",
   "expand": "Show all {n}",
+  "less": "Show less",
   "empty": "Nothing matched. Try another keyword.",
   "status": {"fab": "On Fab", "sale": "For sale", "github": "Open source", "open-source": "Open source", "developing": "In development"},
-  "actions": {"fab": "Buy on Fab ↗", "sale": "Buy ↗", "github": "Source on GitHub ↗", "open-source": "View source ↗", "docs": "Documentation", "noDocs": "No docs yet"},
+  "actions": {
+    "fab": "Buy on Fab ↗",
+    "sale": "Buy ↗",
+    "github": "Source on GitHub ↗",
+    "open-source": "View source ↗",
+    "docs": "Documentation",
+    "noDocs": "No docs yet"
+  },
   "works": {
     "title": "Unreal Engine Plugins & Developer Tools",
     "description": "Browse Xiao Mao's Unreal Engine plugins, desktop tools and Obsidian plugin, with feature descriptions, user guides and links to sales or source code.",
     "eyebrow": "Works",
     "h1": "Works",
-    "lead": "Unreal Engine plugins and developer tools. Plugins are sold on Fab and support UE 5.2 and later; buyers get direct support in the community group.",
+    "lead": "Unreal Engine plugins and developer tools. Plugins are sold on Fab and support UE 5.2 and later; if you bought one, contact me directly for support.",
     "series": {"mcp": "MCP Series", "ai": "AI Series", "simple": "Simple Series", "tools": "Dev Tools"},
     "search": "Search works"
+  },
+  "cases": {
+    "title": "Project Cases",
+    "description": "Six-DOF triple-screen driving simulators, flight simulation, virtual production, AI digital humans, robotics and traditional Chinese medicine exhibits: what I was responsible for and what was delivered.",
+    "eyebrow": "Cases",
+    "h1": "Project Cases",
+    "lead": "Unreal Engine projects I have worked on, and the parts I was responsible for: simulation, intelligent interaction and digital exhibitions.",
+    "search": "Search cases",
+    "view": "View case →",
+    "talk": "Discuss a similar project",
+    "unit": "",
+    "groups": [
+      {"id": "simulation", "name": "Simulation", "sub": "Driving, flight and virtual production", "color": "#2f8ab0", "topics": ["simulation-control"]},
+      {"id": "interaction", "name": "Intelligent Interaction", "sub": "AI digital humans and robot control", "color": "#7a7ad0", "topics": ["digital-human", "motion-capture"]},
+      {"id": "exhibition", "name": "Digital Exhibitions", "sub": "Museums and science exhibits", "color": "#4fae86", "topics": ["interactive-exhibition"]}
+    ]
+  },
+  "blog": {
+    "title": "Unreal Engine & Programming Blog",
+    "description": "Xiao Mao's Unreal Engine development notes, grouped into UE development, AI, project experience, programming languages and version control, recording real troubleshooting.",
+    "eyebrow": "Blog",
+    "h1": "Blog",
+    "lead": "Notes on technical decisions made during development, and the problems I ran into and how they were solved. Kept for my own reference, and for anyone who needs it.",
+    "search": "Search articles",
+    "read": "Read more →",
+    "related": "Related articles",
+    "minutes": "About {n} min read",
+    "reprint": "Reprint",
+    "author": "By {name}",
+    "source": "Original",
+    "unit": "",
+    "more": "Show all {n}",
+    "less": "Show less",
+    "groups": {
+      "UE开发": {"name": "UE Development", "sub": "Blueprints and C++, materials and rendering, multi-screen display, animation and levels", "color": "#4fae86"},
+      "人工智能": {"name": "AI", "sub": "AI tools, digital humans and AI-assisted development", "color": "#b06ab0"},
+      "项目经验": {"name": "Project Experience", "sub": "Problems from real projects: packaging, engine setup, releases and retrospectives", "color": "#c9a24a"},
+      "编程语言": {"name": "Programming Languages", "sub": "C++, Python and other language basics and scripts", "color": "#7a7ad0"},
+      "版本控制": {"name": "Version Control", "sub": "Perforce and other version control and collaboration", "color": "#2f8ab0"},
+      "随笔杂谈": {"name": "Miscellaneous", "sub": "Environment setup and notes beyond development", "color": "#8a8a9a"}
+    }
   },
   "docs": {"title": "Documentation", "search": "Search docs", "menu": "Contents", "previous": "Previous", "next": "Next", "empty": "No matching chapters"},
   "copied": "Copied",
@@ -32,11 +81,128 @@
   "fabStore": "https://www.fab.com/sellers/MZSH",
   "cta": {
     "default": {"h": "Got an idea? Let's talk.", "p": "Unreal Engine outsourcing, custom plugins and tooling, from full projects to single modules.", "a": ["Work with me", "contact"], "b": ["See cases", "cases"]},
-    "works": {"h": "Need a custom plugin?", "p": "Plugin changes, new tools, or support for other engine versions can all be built to order.", "a": ["Work with me", "contact"], "b": ["Visit the Fab store", "fab"]},
-    "work": {"h": "Need something different?", "p": "Plugin changes, new tools, or support for other engine versions can all be built to order.", "a": ["Work with me", "contact"], "b": ["Other works", "works"]},
-    "docs": {"h": "Didn't find the answer?", "p": "Send me the error, engine version and steps. Buyers get direct support.", "a": ["Contact me", "contact"], "b": ["Copy email", "email"]},
-    "post": {"h": "Running into something similar?", "p": "If the article doesn't cover your case, send me the error and project details.", "a": ["Send it over", "contact"], "b": ["More articles", "blog"]},
-    "case": {"h": "Have a similar project?", "p": "Driving, flight, motion platforms, multi-screen simulation: full projects or single modules.", "a": ["Talk about your project", "contact"], "b": ["More cases", "cases"]}
+    "works": {"h": "Need a custom tool, or found this useful?", "p": "Plugin changes, new tools and support for other engine versions can all be built to order. If it works well for you, support is welcome too.", "a": ["Work with me", "contact"], "b": ["Support", "support"]},
+    "work": {"h": "Need a custom tool, or found this useful?", "p": "Plugin changes, new tools and support for other engine versions can all be built to order. If it works well for you, support is welcome too.", "a": ["Work with me", "contact"], "b": ["Support", "support"]},
+    "docs": {"h": "Didn't find the answer?", "p": "Send me the error, engine version and steps. If you bought the plugin, you get direct support.", "a": ["Contact me", "contact"]},
+    "post": {"h": "Found this useful?", "p": "Articles and tools keep getting updated. If they help you, consider supporting.", "a": ["Support", "support"]},
+    "case": {"h": "Have a similar project?", "p": "Driving, flight, motion platforms, multi-screen simulation: full projects or single modules.", "a": ["Work with me", "contact"]},
+    "cases": {"h": "Have a project in mind?", "p": "Games, simulation, digital humans, custom plugins: full projects or single modules.", "a": ["Work with me", "contact"]},
+    "home": {"h": "Have an Unreal Engine project?", "p": "Games, simulation, digital humans, custom plugins. Talking through your needs is free; if the content helps you, support is welcome too.", "a": ["Work with me", "contact"], "b": ["Support", "support"]},
+    "contact": {"h": "Want to see my work first?", "p": "Past project cases and plugins for sale. Have a look, then decide how to work together.", "a": ["View cases", "cases"], "b": ["View works", "works"]},
+    "support": {"h": "Enjoy the content?", "p": "Articles and tools keep getting updated. See what I've written lately.", "a": ["Read the blog", "blog"], "b": ["Browse works", "works"]}
   },
-  "footer": {"icp": "晋ICP备2026011728号-2", "police": "晋公网安备14082502000144号"}
+  "footer": {"icp": "晋ICP备2026011728号-2", "police": "晋公网安备14082502000144号"},
+  "wechat": "mengzhishanghun",
+  "links": {
+    "bilibili": "https://space.bilibili.com/189167598",
+    "xhs": "https://www.xiaohongshu.com/user/profile/5fdc77320000000001005771",
+    "github": "https://github.com/mengzhishanghun",
+    "x": "https://x.com/mengzhishanghun",
+    "sponsors": "https://github.com/sponsors/mengzhishanghun"
+  },
+  "home": {
+    "title": "Unreal Engine Development, Plugins & Project Cases",
+    "description": "Xiao Mao's Unreal Engine work and technical notes: plugins and tools, multi-screen simulation, digital humans and automation. Browse project cases and get in touch for development work.",
+    "eyebrow": "Freelance UE Developer · Since 2018",
+    "h1": ["Any complexity can be encapsulated;", "any repetition can be automated."],
+    "lead": "Hi, I'm Xiao Mao, a freelance developer. I've worked with Unreal Engine since 2018 on games, driving and flight simulation, digital humans, AI interaction, digital twins and VR, and I build tools, plugins and automation pipelines.",
+    "primary": "Work with me",
+    "secondary": "See cases",
+    "start": "Start here",
+    "startP": "Pick the entry that fits what you came for.",
+    "quick": [
+      {"icon": "project", "h": "Hire me for a project", "p": "Games, simulation, digital humans, digital twins and VR, from full projects to single features.", "go": "See cases", "to": "cases"},
+      {"icon": "plugin", "h": "Find plugins and tools", "p": "The Simple, MCP and AI series on Fab, supporting UE 5.2+.", "go": "Browse works", "to": "works"},
+      {"icon": "book", "h": "Look up dev problems", "p": "Pitfalls from Unreal Engine development and how they were solved, grouped by topic.", "go": "Read the blog", "to": "blog"},
+      {"icon": "chat", "h": "Questions and support", "p": "Plugin questions, bug reports and custom changes: email or message me directly.", "go": "Contact me", "to": "contact"}
+    ],
+    "cases": {
+      "h": "Featured cases",
+      "p": "Projects I've worked on, and what I was responsible for.",
+      "more": "View all {n}",
+      "items": ["driving-simulation", "digital-human-interaction", "herbal-exhibition"]
+    },
+    "works": {"h": "Featured works", "p": "{n} Unreal Engine plugins and tools", "more": "View all {n}", "items": ["mcp-blueprint", "mcp-umg", "ai-data-asset"]},
+    "posts": {
+      "h": "Featured posts",
+      "p": "{n} development notes",
+      "more": "View all",
+      "items": ["motion-capture-robot-control", "six-dof-motion-platform", "cnblogs-19165561"]
+    }
+  },
+  "contactPage": {
+    "title": "Work with me",
+    "description": "Unreal Engine project work, technical services and small custom jobs: outsourcing, full-time or part-time. Reach me by email or WeChat.",
+    "eyebrow": "Contact",
+    "h1": "Work with me",
+    "lead": "If you need help with a project, a technical problem or a custom tool, get in touch. Outsourcing, full-time and part-time work are all possible; scope and arrangement can be discussed.",
+    "wechat": {"label": "WeChat (preferred)", "hint": "Scan the code or search the WeChat ID", "copy": "Copy WeChat ID", "alt": "Xiao Mao's WeChat QR code"},
+    "mail": {"label": "Email", "hint": "Best for requirement documents and attachments", "copy": "Copy email"},
+    "other": "Other channels",
+    "channels": [["Bilibili", "bilibili"], ["Xiaohongshu", "xhs"], ["GitHub", "github"]],
+    "ask": "What can I do for you?",
+    "entries": [
+      {
+        "k": "PROJECT", "icon": "project",
+        "h": "Project outsourcing",
+        "p": "Full projects or standalone modules, from prototype to delivery.",
+        "items": ["Unreal Engine and interactive development: games, simulation, digital twins, VR", "Digital humans and AI integration: speech recognition, AI conversation", "Tools, plugins and automation pipelines", "Taking over existing projects: new features, API integration and maintenance"]
+      },
+      {
+        "k": "SERVICE", "icon": "tools",
+        "h": "Technical services",
+        "p": "Billed per issue, for specific problems you're stuck on.",
+        "items": ["Diagnosing and fixing errors, crashes and broken features", "Builds and packaging, dev environments, SDKs and dependencies", "Engine upgrades, plugin porting and migration", "Small Blueprint / C++ features and Python automation", "Adapting, debugging and integrating AI-generated code"]
+      },
+      {
+        "k": "PLUGIN", "icon": "plugin",
+        "h": "Plugin support",
+        "p": "Bought a plugin on Fab? Bring the problem straight to me.",
+        "items": ["Usage questions and feature inquiries", "Bug reports and engine version support", "Custom changes based on existing plugins"]
+      }
+    ],
+    "check": {
+      "h": ["Include these with your request", "for a faster estimate"],
+      "p": "If you're unsure about an item, just write \"TBD\"; I'll help you sort it out during the estimate.",
+      "items": ["What to build and how far it should go", "Engine version and target platforms", "Expected timeline", "Budget range", "Reference videos, images or similar products", "Existing project or materials (if any)"]
+    },
+    "flow": "How it works",
+    "steps": [
+      ["Discuss", "Tell me over WeChat or email what you need, your timeline and budget range."],
+      ["Estimate", "After reviewing the requirements I propose an approach, schedule and quote."],
+      ["Develop", "I share progress regularly and we discuss any changes as they come up."],
+      ["Deliver", "You get the deliverables, and can come back to me with any later issues."]
+    ]
+  },
+  "supportPage": {
+    "title": "Support",
+    "description": "If the articles, tools or works helped you, voluntary tips are welcome and go toward future updates and maintenance.",
+    "eyebrow": "Support",
+    "h1": "Support my work",
+    "lead": "If the articles, tools or works here helped you, voluntary tips are welcome. They support new content, ongoing development and the day-to-day running of this site.",
+    "qr": [
+      {"id": "wechat", "label": "WeChat Pay", "src": "/assets/support/wechat-pay-qr.webp", "alt": "Xiao Mao's WeChat Pay QR code"},
+      {"id": "alipay", "label": "Alipay", "src": "/assets/support/alipay-qr.webp", "alt": "Xiao Mao's Alipay QR code"}
+    ],
+    "qrHint": "Scan to tip any amount",
+    "usesH": "Where tips go",
+    "uses": [
+      ["tools", "Works and tools", "Bug fixes, engine version support, documentation and new tools."],
+      ["game", "Games and creative work", "Gameplay prototypes and ongoing personal game projects."],
+      ["book", "Articles and tutorials", "Writing up project experience and sharing reusable methods."],
+      ["video", "Videos and translation", "AI-assisted translation of overseas tutorial videos, reposted to Bilibili."],
+      ["ai", "AI and dev tools", "AI model subscriptions and development software costs."],
+      ["globe", "Website and upkeep", "Domain, server and routine maintenance."]
+    ],
+    "sponsors": ["Outside China? You can also support via ", "GitHub Sponsors", "."],
+    "freeH": "Ways to support for free",
+    "free": [
+      ["star", "Star on GitHub", "Star the open-source tools you use so more people can find them.", "github"],
+      ["tv", "Follow on Bilibili", "Chinese translations of overseas Unreal Engine tutorials, updated regularly.", "bilibili"],
+      ["heart", "Follow on Xiaohongshu", "Unreal Engine tips and plugin updates are posted there too.", "xhs"],
+      ["share", "Share with someone who needs it", "If an article helped, pass it to a friend stuck on the same problem.", "share"]
+    ],
+    "shareCopied": "Site link copied",
+    "thanks": "Thank you for helping me keep sharing, maintaining tools and trying new things."
+  }
 }

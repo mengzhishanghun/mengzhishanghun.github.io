@@ -20,14 +20,14 @@ const icon={
   heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
 };
 const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works-index','works'],['page:blog-index','blog']];
-// 先只换中文页，英文页继续用旧模板，正式上线后再改。
+// 中英文页都用新外壳；其他语言仍走旧模板。
 const listPages=['page:works-index','page:cases-index','page:blog-index','page:home','page:contact','page:support'];
 // Umami 统计：旧模板里写死在 head，新外壳沿用同一站点与写法（analytics/inject.mjs 按这个标签识别）。
 const analytics='<script defer src="/assets/analytics.js" data-mzsh-analytics data-website-id="9cca2387-fae9-4a77-8e5e-40dfd9897fce"></script>';
 // 站点缺少外壳依赖的固定页面（如测试用的精简站点）时整站回落旧模板。
 const readyCache=new WeakMap();
 const ready=entries=>{if(!entries)return true;if(!readyCache.has(entries))readyCache.set(entries,listPages.every(id=>entries.some(item=>item.id===id)));return readyCache.get(entries);};
-export const handles=(entry,locale,entries)=>locale==='zh'&&ready(entries)&&(listPages.includes(entry.id)||['work','blog','case'].includes(entry.type)||Boolean(entry.docPage));
+export const handles=(entry,locale,entries)=>['zh','en'].includes(locale)&&ready(entries)&&(listPages.includes(entry.id)||['work','blog','case'].includes(entry.type)||Boolean(entry.docPage));
 
 function asset(ctx,url){const v=ctx.versions.get(url);return url+(v?'?v='+v:'');}
 function route(ctx,id){const target=ctx.entries.find(item=>item.id===id);if(!target)throw Error('新版外壳目标缺失: '+id);return ctx.localeRoute(target,ctx.locale);}

@@ -14,14 +14,14 @@ const linkOnly=node=>node.tagName==='p'&&node.childNodes.some(c=>c.tagName==='a'
 
 // 案例正文：开头的“演示说明”段落移到标题区；三级小节里“负责的实现 / 难点与处理”两个四级标题排成左右两栏，
 // 内容含表格、代码、图片或过长时改为上下两块；“相关博客”列表排成链接卡片。
-const caseColumns=['负责的实现','难点与处理'];
+const caseColumns=[['负责的实现','Implementation'],['难点与处理','Challenges and implementation']];
 const heavyTags=['img','video','pre','table','figure'];
 export function enhanceCaseBody(html){
   const fragment=parseFragment(html,{sourceCodeLocationInfo:true});
   const nodes=fragment.childNodes.filter(n=>n.tagName),edits=[],slice=n=>html.slice(n.sourceCodeLocation.startOffset,n.sourceCodeLocation.endOffset);
   let note='';
   const first=nodes[0];
-  if(first?.tagName==='p'&&first.childNodes[0]?.tagName==='strong'&&/^(演示说明|Demo note)/.test(textOf(first.childNodes[0]))){
+  if(first?.tagName==='p'&&first.childNodes[0]?.tagName==='strong'&&/^(演示说明|Demo note|About this demo)/.test(textOf(first.childNodes[0]))){
     note=slice(first).replace(/^<p>\s*<strong>[^<]*<\/strong>\s*[：:]?\s*/,'').replace(/<\/p>$/,'');
     edits.push([first.sourceCodeLocation.startOffset,first.sourceCodeLocation.endOffset,'']);
   }
@@ -32,7 +32,7 @@ export function enhanceCaseBody(html){
   for(const section of sections){
     const blocks=[];
     for(const node of section){if(node.tagName==='h4')blocks.push([node]);else if(blocks.length)blocks.at(-1).push(node);}
-    const pick=name=>blocks.find(b=>textOf(b[0]).trim()===name);
+    const pick=names=>blocks.find(b=>names.includes(textOf(b[0]).trim()));
     const [done,hard]=caseColumns.map(pick);
     if(done&&hard&&blocks.indexOf(hard)===blocks.indexOf(done)+1){
       const heavy=[done,hard].some(b=>b.slice(1).some(n=>heavyTags.includes(n.tagName)||hasTag(n,heavyTags))||weight(textOf({childNodes:b.slice(1)}))>360);

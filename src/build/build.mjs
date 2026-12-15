@@ -597,7 +597,7 @@ export async function buildSite(options) {
       const docLayout=entry.docPage?documentLayout(entry,locale,entries,documents,localeRoute):null;
       let html=siteRenderer.renderPage({entry,locale,entries,config:pageConfig,urls,docLayout,versions:resourceVersions,localeRoute,contentTags,articleReturnTarget,body:result,engagement,engagementLabels:copy[locale].engagementLabels,
         runtime:{...publicLanguages(pageConfig),locale,urls,anchors,anchorAliases:documentAnchorAliases.get(entry.id),labels:copy[locale].languageLabels}});
-      html=html.replace(/(<a\b[^>]*?\bhref=")([^"]*)"/g,(all,head,value)=>{const raw=value.replaceAll('&amp;','&'),mapped=mapURL(raw,locale,entries,config.documentRedirects);return mapped===raw?all:head+escapeHTML(mapped)+'"';});
+      html=html.replace(/(<a\b[^>]*?\bhref=")([^"]*)"/g,(all,head,value)=>{const raw=value.replaceAll('&amp;','&');if(Object.values(urls).includes(raw))return all;const mapped=mapURL(raw,locale,entries,config.documentRedirects);return mapped===raw?all:head+escapeHTML(mapped)+'"';});
       html=projectGallery(html,entry,locale,galleries);
       html=projectImageViewers(html,locale,imageDimensions);
       html=filterPublicationHTML(html,publication);
