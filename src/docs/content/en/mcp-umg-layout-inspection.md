@@ -11,34 +11,50 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:layout-inspection
-sourceHash: b4b48cba3a3e80df59f08699cdd2cf22c81946514ad85e82cd4a4989c24faabe
+sourceHash: d572de860af636e5a1f5cb5809b755551080946102da9cf5344050ccfa54e225
 translationStatus: translated
-generatedBodyHash: 53269030bcca6a4c9d6ec4059c75322170c7531cdd5a6ea7c8e7172921fb116e
+generatedBodyHash: cba85935333e2f2cfa9d5f38149d5eba0e72349fc3393985e71901c563efefec
 docPage:
   work: mcp-umg
   group: features
   slug: layout-inspection
-  order: 3
+  order: 4
 ---
 
-## Diagnostic scope in Design and PIE modes
+Inspect layout, hit paths, and widget tree complexity.
 
-`dryRun` validates the tree and properties without running Slate layout. Design mode in `InspectWidgetLayout` provides metadata only. PIE mode adds direct Slate parent bounds, up to 64 clipping ancestors (at most 256 entries per page), and signs of vertical overflow, including automatically wrapped text. If you see `PossibleAncestorClipping` or `PossibleVerticalOverflow`, use the screenshot to locate the affected area. `Unverified*` means the tool could not determine the result.
+**Supported versions**: Basic reading by `InspectWidgetLayout` and `InspectWidgetHitTest` supports UE 5.2–5.8. `InspectWidgetPerformance` requires UE 5.6–5.8.
 
-Ancestor rectangles are screen-space axis-aligned bounding boxes, not the final paint clipping region. Rotation, OnDemand, ClipToBoundsWithoutIntersecting, custom painting and stale cached geometry can affect the findings. The tool does not create instances, force preview data or change runtime state for diagnostics. Let the real page finish its layout before inspecting the target instance.
+Blueprint reading on UE 5.2–5.5 is subject to [Versions and safety boundaries](/en/works/mcp-umg/docs/version-safety/). Runtime layout and hit checks always require an existing runtime instance.
+
+**Notes**: The hit check only reads the cached path and does not inject input. Structural metrics cannot replace measured CPU or GPU cost or the final visual result. For structural statistics, see [Performance structure diagnostics](/en/works/mcp-umg/docs/widget-performance/).
+
+**Steps**
+
+1. Provide the asset and the problem widget. Without a runtime instance, only the design structure can be inspected. For actual sizes and hit checks, run the page first.
+2. Ask the AI to inspect layout, hit path, and structure separately, and to distinguish confirmed findings, possible problems, and anything it cannot confirm.
+3. Change the layout or properties based on the specific problem, then check the page again. The diagnostic tools do not modify the UI.
+
+> The StartButton in /Game/UI/WBP_Menu is visible but cannot be clicked. Confirm the runtime instance, then check layout, enabled state, visibility, and the hit path. Diagnose only: do not click, modify, or save.
+
+**Result**: Returns layout clues, the cached hit path, or structural statistics. When a count limit is reached, the result is marked as truncated.
+
+| Tool | Description | Parameters |
+|------|------|------|
+| `InspectWidgetLayout` | Inspects design metadata or the actual PIE layout, clipping, text, and resource state, with paging | Required: `BlueprintPath`. Optional: `Mode`, `InstanceIndex`, `Offset`, `MaxItems`, `MaxPixels`. |
+| `InspectWidgetHitTest` | Read-only check of the actual cached hit path at the target center or at local coordinates; does not inject input | Required: `BlueprintPath`, `WidgetName`. Optional: `InstanceIndex`, `LocalX`, `LocalY`. |
+| `InspectWidgetPerformance` | Counts the design-time widget tree structure within a limited number of nodes | Required: `BlueprintPath`. Optional: `MaxWidgets`. |
 
 ## Interpret clipping and scaling
 
-Find the clipped widget in the screenshot, then compare its actual bounds with its immediate parent and clipping ancestors. If a button label does not fit, for example, check how much width the button leaves for the text, then check whether an outer container also clips it.
+Use the PIE mode of InspectWidgetLayout to read actual size, layout scale, parent bounds, clipping ancestors, and text overflow clues. Design mode cannot give conclusions about real typesetting. Unverified does not mean passed. Rotated bounding boxes, conditional clipping, stale caches, and similar cases still need to be checked against a screenshot.
 
-Use PIE mode in InspectWidgetLayout to read actual dimensions, layout scale, parent bounds, clipping ancestors and signs of text overflow. Design mode cannot establish actual layout results. Unverified does not mean a check passed. Rotated bounding boxes, conditional clipping and stale caches still require screenshots for interpretation.
+The Button style NormalPadding is added to the ButtonSlot Padding. A child widget cannot use the size of the outer SizeBox directly as its available space. Check the actual internal layout.
 
-Button style NormalPadding adds to ButtonSlot Padding. A child widget cannot use the outer SizeBox dimensions directly as its available space; check the actual internal layout.
+## Check why a button cannot be hit
 
-## Find why a button cannot be hit
+`InspectWidgetHitTest` accepts BlueprintPath, WidgetName, and an optional InstanceIndex. By default it checks the target center. LocalX/LocalY (the target's own local coordinates) can be provided as a pair. It only queries the cached hit grid of the target window. It does not move the mouse, send clicks, or change focus.
 
-`InspectWidgetHitTest` accepts BlueprintPath, WidgetName and optional InstanceIndex. It checks the target center by default. You can supply LocalX/LocalY together in the target's own local coordinates. It only queries the target window's cached hit-test grid, without moving the mouse, clicking or changing focus.
+The result contains bTargetOnHitPath, the target's enabled state and visibility, keyboard focus, and up to 64 Slate path nodes. TargetNotOnCachedHitPath can come from occlusion, being disabled, hit visibility, or cache state, and cannot be equated directly with any single fault. Other windows, mouse capture, and actual event execution are outside the scope of this diagnostic. Without a runtime instance or valid geometry, the call fails explicitly.
 
-The result contains bTargetOnHitPath, target enabled/visibility state, keyboard focus and up to 64 Slate path nodes. TargetNotOnCachedHitPath can result from occlusion, disabled state, hit-test visibility or cache state; it does not identify a single specific fault. Other windows, mouse capture and actual event execution are outside this diagnostic's scope. The call fails explicitly when there is no runtime instance or valid geometry.
-
-Recommended order: confirm the session, read the layout, inspect hit testing, adjust layout/properties, read back, test real interaction, then save the exact target.
+Order of use: confirm the connected project and session, read the layout and check the hit; after making changes, check the actual page and interaction, then save the target WBP.

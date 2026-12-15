@@ -13,24 +13,16 @@ docPage:
   work: mcp-umg
   group: features
   slug: mvvm
-  order: 14
+  order: 15
 lang: zh
 translationKey: doc:mcp-umg:mvvm
 ---
 
-## 检查框架是否可用
+MVVM 配置需要 UE 5.6–5.8，并且项目已启用对应插件。可用性查询、启用方式和使用步骤见[配置 CommonUI 控件与输入](/zh/works/mcp-umg/docs/commonui/#使用步骤)。
 
-先调用 `GetUIFrameworkCapabilities` 确认项目能否使用 ModelViewViewModel（MVVM）。可能的状态是：`NotInstalled`、`InstalledDisabled`、`EnabledNotLoaded` 或 `Available`。该查询不会改变项目、模块或资产状态。
+## MVVM
 
-若要使用可选框架，请由项目负责人按项目需要手动启用插件并重启编辑器；MCPUMG 不会代为启用插件或加载已禁用模块。
-
-`GetUIFrameworkCapabilities.ModelViewViewModel.State` 只描述原生 MVVM；`EnhancedModule.OptInModuleDeclared`、`ModuleLoaded`、`CanWriteBindingsNow` 与 `AvailabilityReason` 才描述 `MCPUMGMVVM` 增强模块。基础版即使原生 MVVM 状态为 `Available`，也不提供完整 Binding 写入。增强版本需要包含并加载 `MCPUMGMVVM` Editor 模块，同时启用原生 `ModelViewViewModel` 插件；仅修改安装包描述文件而没有相应构建产物不能获得这些工具。以运行中编辑器的 `tools/list` 为准。
-
-## 读取视图、添加上下文和验证绑定
-
-先查目标 Widget Blueprint 是否已有所需的 ViewModel Context。有现成的 Context 时，先读取它的配置；需要新建或修改完整 Binding 时，再按下文检查增强模块。
-
-用 `GetMVVMView` 查看 Widget Blueprint 现有的 Context 和 Binding。这个查询不会创建或修改 MVVM 数据。
+`GetMVVMView` 读取一个 Widget Blueprint 已有的 Context 和 Binding。它只读取，不会创建或修改 MVVM 数据。
 
 `AddMVVMViewModelContext` 为现有 Widget Blueprint 添加一个真实 ViewModel Context。`BlueprintPath`、`ViewModelClass` 和 `CreationType` 均为必填项；`CreationType` 只能是 `Manual` 或 `CreateInstance`。
 
@@ -60,14 +52,31 @@ ViewModel 类必须实现 `NotifyFieldValueChanged`，是当前有效的具体�
 
 函数、嵌套路径、静态数组、转换函数、隐式转换、私有或 EditorOnly 属性，以及通知驱动的绑定模式不在本验证器范围内。
 
-## 启用 MVVM 增强模块
+### MVVM 增强工具
 
-增强模块另提供 `GetMVVMViewDetails`、`ValidateMVVMBindingAdvanced`、`SetMVVMBinding`、`RemoveMVVMBinding`、`UpdateMVVMViewModelContext`、`RemoveMVVMViewModelContext`。先读取现有 Context、Binding 的 GUID 与 fingerprint，再用只读验证器检查完整路径。`SetMVVMBinding` 新建时省略 `BindingId`；更新时同时给出 `BindingId` 和当前 `ExpectedFingerprint`。`SourcePath`、`DestinationPath` 是按顺序列出字段名的非空数组，不能写成点分字符串。
+UE 5.6–5.8 另提供 `GetMVVMViewDetails`、`ValidateMVVMBindingAdvanced`、`SetMVVMBinding`、`RemoveMVVMBinding`、`UpdateMVVMViewModelContext`、`RemoveMVVMViewModelContext`。先读取现有 Context、Binding 的 GUID 与 fingerprint，再用只读验证器检查完整路径。`SetMVVMBinding` 新建时省略 `BindingId`；更新时同时给出 `BindingId` 和当前 `ExpectedFingerprint`。`SourcePath`、`DestinationPath` 是按顺序列出字段名的非空数组，不能写成点分字符串。
 
 ```json
 {"BlueprintPath":"/Game/UI/WBP_Inventory","SourceType":"ViewModel","SourceName":"InventoryViewModel","SourcePath":["Title"],"DestinationWidgetName":"TitleText","DestinationPath":["Text"],"BindingMode":"OneTime"}
 ```
 
-增强工具支持 `OneTime`、`OneWay` 与原生 `TwoWay`。通知驱动模式需要实际 FieldNotify 描述符；`TwoWay` 两端还须可读可写、类型相同。UE 5.2–5.8 的原生编译器不接受 **TwoWay 与转换函数同时使用**，因此工具会在写入前拒绝。单向绑定可用 `SourceToDestinationConversion` 指向已有、已加载、单参数的有效转换 `UFunction`；只填该字段，不提供反向转换。写工具会编译并在失败时尝试 Undo，但不保存资产。`RemoveMVVMBinding` 必填 `BindingId` 和 `ExpectedFingerprint`；更新或删除 Context 需精确 `ViewModelId` 与期望旧值。删除被绑定引用的 Context 时，`CascadeBindingIds` 必须恰好列出全部依赖 Binding ID，否则拒绝。最后按需要显式保存该 Widget Blueprint。
+增强工具支持 `OneTime`、`OneWay` 与原生 `TwoWay`。通知驱动模式需要实际 FieldNotify 描述符；`TwoWay` 两端还须可读可写、类型相同。在受支持的 UE 版本中，原生编译器不接受 **TwoWay 与转换函数同时使用**，因此工具会在写入前拒绝。单向绑定可用 `SourceToDestinationConversion` 指向已有、已加载、单参数的有效转换 `UFunction`；只填该字段，不提供反向转换。写工具会编译并在失败时尝试 Undo，但不保存资产。`RemoveMVVMBinding` 必填 `BindingId` 和 `ExpectedFingerprint`；更新或删除 Context 需精确 `ViewModelId` 与期望旧值。删除被绑定引用的 Context 时，`CascadeBindingIds` 必须恰好列出全部依赖 Binding ID，否则拒绝。最后按需要显式保存该 Widget Blueprint。
 
-UE 5.2 的原生 MVVM 无法让通知绑定跨过非末段 UObject 属性进入另一个对象的字段。增强验证器和写工具会在修改前拒绝这类 `OneWay`、`TwoWay` 路径，包括对象字段仍指向同类实例的情况；`OneTime` 仍按原有路径校验，根级 FieldNotify 字段、只经过结构体的路径及末段 UObject 字段不会因此被拒绝。UE 5.3 及以上提供相应原生机制，但具体路径和项目 MVVM 设置仍须验证。UE 5.3 中动态来源有意为 null 时仍会产生原生错误日志；对象恢复后订阅及值更新是否恢复，需单独验证。`GetUIFrameworkCapabilities.ModelViewViewModel.EnhancedModule.BindingLimits.DynamicObjectSourceNotifications` 返回当前引擎的 `EngineSupported`、`Reason` 和 `RequiresNativePathValidation`；机制受支持不表示所有路径与设置都已验证。
+在 UE 5.7 中，手动 ViewModel Context 的 `OneWay` 绑定从 `Nested.Label` 指向文本控件的 `Text` 属性时，来源可从对象 A 变为 null，再恢复为对象 B：恢复时读取 B 的当前值，B 后续的 FieldNotify 继续更新界面，A 的通知不再更新界面。该行为仅限上述路径与配置；其他路径、项目设置和引擎版本的恢复行为不能据此推定。`GetUIFrameworkCapabilities.ModelViewViewModel.EnhancedModule.BindingLimits.DynamicObjectSourceNotifications` 返回当前引擎的 `EngineSupported`、`Reason` 和 `RequiresNativePathValidation`；机制受支持不表示所有路径与设置都已验证。
+
+## 工具参数
+
+| 工具 | 说明 | 参数 |
+|------|------|------|
+| `GetMVVMView` | 读取 Widget Blueprint 的 MVVM Context 与 Binding | 必填：`BlueprintPath`。 |
+| `ValidateMVVMBinding` | 只读验证一个直接的 OneTime MVVM 属性关系 | 必填：`BlueprintPath`、`SourceType`、`SourceName`、`SourceProperty`、`DestinationWidgetName`、`DestinationProperty`、`BindingMode`。 |
+| `AddMVVMViewModelContext` | 添加受支持的 MVVM ViewModel Context | 必填：`BlueprintPath`、`ViewModelClass`、`CreationType`。 |
+
+| 工具 | 说明 | 参数 |
+|------|------|------|
+| `GetMVVMViewDetails` | 读取 Context、Binding 的详细信息及 fingerprint | 必填：`BlueprintPath`。 |
+| `ValidateMVVMBindingAdvanced` | 只读预检完整属性路径、绑定模式与转换函数 | 必填：`BlueprintPath`、`SourceType`、`SourceName`、`SourcePath`、`DestinationWidgetName`、`DestinationPath`、`BindingMode`。可选：`SourceToDestinationConversion`。 |
+| `SetMVVMBinding` | 新建或精确更新 MVVM Binding | 必填：`BlueprintPath`、`SourceType`、`SourceName`、`SourcePath`、`DestinationWidgetName`、`DestinationPath`、`BindingMode`。可选：`BindingId`、`ExpectedFingerprint`、`SourceToDestinationConversion`。 |
+| `RemoveMVVMBinding` | 按 Binding ID 与预期 fingerprint 删除绑定 | 必填：`BlueprintPath`、`BindingId`、`ExpectedFingerprint`。 |
+| `UpdateMVVMViewModelContext` | 按 GUID 更新既有 ViewModel Context | 必填：`BlueprintPath`、`ViewModelId`、`ExpectedName`、`ExpectedCreationType`。可选：`NewName`、`CreationType`。 |
+| `RemoveMVVMViewModelContext` | 按 GUID 删除 Context 并精确处理依赖绑定 | 必填：`BlueprintPath`、`ViewModelId`、`ExpectedName`。可选：`CascadeBindingIds`。 |

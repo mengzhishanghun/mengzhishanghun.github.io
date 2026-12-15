@@ -12386,7 +12386,22 @@
       "translationKey": "mcp-umg",
       "order": 23,
       "supplementTranslationKeys": [],
-      "mediaOccurrences": [],
+      "mediaOccurrences": [
+        {
+          "id": "work:mcp-umg:media:1",
+          "ordinal": 1,
+          "state": "public",
+          "websiteUrl": "/media/manuals/9213290f71093e8e0a71.png",
+          "publicSha256": "9213290f71093e8e0a7128d8a16a2a186963213b4c224ab4ef7f33b25baac789"
+        },
+        {
+          "id": "work:mcp-umg:media:2",
+          "ordinal": 2,
+          "state": "public",
+          "websiteUrl": "/media/manuals/4ddce6bad2a652d249ad.png",
+          "publicSha256": "4ddce6bad2a652d249ad6e1f4b58f8f210c32318035ab795bf13bddce41b8255"
+        }
+      ],
       "cover": {
         "websiteUrl": "/media/covers/works/mcp-umg-20261101.webp",
         "sha256": "66fedb7b2d7cba6ed7b0c5f4071b1b57cccffaddd046d0f4d6eacd58c87eb44a"
@@ -13862,49 +13877,9 @@
             "id": "doc:mcp-umg:connect",
             "anchor": "开发状态与要求"
           },
-          "installation-and-updates": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "安装与更新"
-          },
-          "configuration": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "配置"
-          },
-          "mcp-connection": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "mcp-连接"
-          },
-          "other-ai-clients": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "其他-ai-客户端"
-          },
-          "confirm-the-target-project": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "确认连接的是目标项目"
-          },
-          "read-your-first-widget-tree": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "首次读取-widget-树"
-          },
-          "troubleshoot-tool-versions-and-saving": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "工具版本与保存排查"
-          },
           "概述": {
             "id": "doc:mcp-umg:connect",
             "anchor": "开发状态与要求"
-          },
-          "工具基础版-71-个主动启用-mvvm-增强模块后另增-6-个": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "首次读取-widget-树"
-          },
-          "发现与读取": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "首次读取-widget-树"
-          },
-          "版本与保存排障": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "工具版本与保存排查"
           },
           "要求": {
             "id": "doc:mcp-umg:connect",
@@ -13914,21 +13889,33 @@
             "id": "doc:mcp-umg:connect",
             "anchor": "开发状态与要求"
           },
-          "tools-71-base-tools-6-more-with-the-opt-in-mvvm-module": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "首次读取-widget-树"
-          },
-          "discovery--reading": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "首次读取-widget-树"
-          },
-          "version-and-save-troubleshooting": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "工具版本与保存排查"
-          },
           "requirements": {
             "id": "doc:mcp-umg:connect",
             "anchor": "开发状态与要求"
+          },
+          "installation-and-activation": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "安装与启用"
+          },
+          "connecting-an-ai-client": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "连接-ai-客户端"
+          },
+          "discovering-editor-instances": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "发现编辑器实例"
+          },
+          "shared-mzsh_-tools": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "公共-mzsh_-工具"
+          },
+          "server-settings": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "服务器设置"
+          },
+          "connecting-to-the-correct-project": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "连接到正确的项目"
           }
         },
         "en": {
@@ -13936,49 +13923,9 @@
             "id": "doc:mcp-umg:connect",
             "anchor": "development-status-and-requirements"
           },
-          "安装与更新": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "installation-and-updates"
-          },
-          "配置": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "configuration"
-          },
-          "mcp-连接": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "mcp-connection"
-          },
-          "其他-ai-客户端": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "other-ai-clients"
-          },
-          "确认连接的是目标项目": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "confirm-the-target-project"
-          },
-          "首次读取-widget-树": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "read-your-first-widget-tree"
-          },
-          "工具版本与保存排查": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "troubleshoot-tool-versions-and-saving"
-          },
           "概述": {
             "id": "doc:mcp-umg:connect",
             "anchor": "development-status-and-requirements"
-          },
-          "工具基础版-71-个主动启用-mvvm-增强模块后另增-6-个": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "read-your-first-widget-tree"
-          },
-          "发现与读取": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "read-your-first-widget-tree"
-          },
-          "版本与保存排障": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "troubleshoot-tool-versions-and-saving"
           },
           "要求": {
             "id": "doc:mcp-umg:connect",
@@ -13988,21 +13935,33 @@
             "id": "doc:mcp-umg:connect",
             "anchor": "development-status-and-requirements"
           },
-          "tools-71-base-tools-6-more-with-the-opt-in-mvvm-module": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "read-your-first-widget-tree"
-          },
-          "discovery--reading": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "read-your-first-widget-tree"
-          },
-          "version-and-save-troubleshooting": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "troubleshoot-tool-versions-and-saving"
-          },
           "requirements": {
             "id": "doc:mcp-umg:connect",
             "anchor": "development-status-and-requirements"
+          },
+          "安装与启用": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "installation-and-activation"
+          },
+          "连接-ai-客户端": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "connecting-an-ai-client"
+          },
+          "发现编辑器实例": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "discovering-editor-instances"
+          },
+          "公共-mzsh_-工具": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "shared-mzsh_-tools"
+          },
+          "服务器设置": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "server-settings"
+          },
+          "连接到正确的项目": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "connecting-to-the-correct-project"
           }
         }
       }
@@ -14025,38 +13984,6 @@
       },
       "anchorAliases": {
         "zh": {
-          "find-widgets-and-edit-their-structure": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "查找控件与编辑结构"
-          },
-          "patch-zero-or-reset-properties": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "部分更新清零与恢复类默认值"
-          },
-          "set-widget-and-slot-layout": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "结构化设置控件与-slot-布局"
-          },
-          "create-configure-and-save-a-widget-blueprint": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "创建配置和保存-widget-blueprint"
-          },
-          "widget-树编辑": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "查找控件与编辑结构"
-          },
-          "imagetoumg": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "从规格到预览和保存"
-          },
-          "参考图到-umg-工作流": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "main"
-          },
-          "工作流": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "从规格到预览和保存"
-          },
           "运行版本与文件锁预检": {
             "id": "doc:mcp-umg:image-to-umg",
             "anchor": "运行版本与文件锁预检"
@@ -14069,57 +13996,9 @@
             "id": "doc:mcp-umg:image-to-umg",
             "anchor": "检查实际布局"
           },
-          "布局检查不等于布局通过": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "设计态与-pie-的诊断范围"
-          },
-          "属性更新清零与恢复默认": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "部分更新清零与恢复类默认值"
-          },
-          "显式圆角和按钮内边距": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "圆角brush-与按钮内边距"
-          },
-          "安全边界": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "改动范围与保存"
-          },
-          "layoutandsession": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "设计态与-pie-的诊断范围"
-          },
-          "布局会话与命中检查": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "设计态与-pie-的诊断范围"
-          },
-          "连接到正确的项目": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "确认连接的是目标项目"
-          },
-          "结构化布局": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "结构化设置控件与-slot-布局"
-          },
-          "解释裁切与缩放": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "解读裁切与缩放"
-          },
-          "检查按钮为什么无法命中": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "找出按钮无法命中的原因"
-          },
-          "widget-tree-editing": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "查找控件与编辑结构"
-          },
-          "reference-image-to-umg-workflow": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "main"
-          },
           "workflow": {
             "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "从规格到预览和保存"
+            "anchor": "工作流"
           },
           "check-the-running-version-and-file-locks": {
             "id": "doc:mcp-umg:image-to-umg",
@@ -14129,79 +14008,27 @@
             "id": "doc:mcp-umg:image-to-umg",
             "anchor": "检查实际布局"
           },
-          "layout-inspection-does-not-establish-a-valid-layout": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "设计态与-pie-的诊断范围"
-          },
-          "updating-zeroing-and-resetting-properties": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "部分更新清零与恢复类默认值"
-          },
           "explicit-rounded-corners-and-button-padding": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "圆角brush-与按钮内边距"
-          },
-          "safety-limits": {
             "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "改动范围与保存"
-          },
-          "layout-sessions-and-hit-testing": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "设计态与-pie-的诊断范围"
-          },
-          "connect-to-the-correct-project": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "确认连接的是目标项目"
+            "anchor": "显式圆角和按钮内边距"
           },
           "structured-layout": {
+            "id": "doc:mcp-umg:properties-layout",
+            "anchor": "结构化布局"
+          },
+          "runtime-spawned-widgets-use-a-soft-class-load-plus-an-interface-message-instead-of-expose-on-spawn": {
             "id": "doc:mcp-umg:layout",
-            "anchor": "结构化设置控件与-slot-布局"
-          },
-          "interpreting-clipping-and-scaling": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "解读裁切与缩放"
-          },
-          "checking-why-a-button-cannot-be-hit": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "找出按钮无法命中的原因"
+            "anchor": "运行时生成控件用软加载类加接口消息代替-expose-on-spawn"
           }
         },
         "en": {
-          "查找控件与编辑结构": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "find-widgets-and-edit-their-structure"
-          },
-          "部分更新清零与恢复类默认值": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "patch-zero-or-reset-properties"
-          },
-          "结构化设置控件与-slot-布局": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "set-widget-and-slot-layout"
-          },
-          "创建配置和保存-widget-blueprint": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "create-configure-and-save-a-widget-blueprint"
-          },
-          "widget-树编辑": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "find-widgets-and-edit-their-structure"
-          },
-          "imagetoumg": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "from-specification-to-preview-and-save"
-          },
-          "参考图到-umg-工作流": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "main"
-          },
           "工作流": {
             "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "from-specification-to-preview-and-save"
+            "anchor": "workflow"
           },
           "运行版本与文件锁预检": {
             "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "check-the-running-version-and-file-locks"
+            "anchor": "runtime-version-and-file-lock-preflight-check"
           },
           "widget-spec-v1": {
             "id": "doc:mcp-umg:image-to-umg",
@@ -14209,39 +14036,27 @@
           },
           "样式与素材": {
             "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "check-the-rendered-layout"
-          },
-          "布局检查不等于布局通过": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "diagnostic-scope-in-design-and-pie-modes"
+            "anchor": "styles-and-assets"
           },
           "属性更新清零与恢复默认": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "patch-zero-or-reset-properties"
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "property-update-zeroing-and-restoring-defaults"
           },
           "显式圆角和按钮内边距": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "corners-brushes-and-button-padding"
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "explicit-rounded-corners-and-button-padding"
           },
           "安全边界": {
             "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "scope-of-changes-and-saving"
-          },
-          "layoutandsession": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "diagnostic-scope-in-design-and-pie-modes"
-          },
-          "布局会话与命中检查": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "diagnostic-scope-in-design-and-pie-modes"
+            "anchor": "safety-boundaries"
           },
           "连接到正确的项目": {
             "id": "doc:mcp-umg:connect",
-            "anchor": "confirm-the-target-project"
+            "anchor": "connecting-to-the-correct-project"
           },
           "结构化布局": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "set-widget-and-slot-layout"
+            "id": "doc:mcp-umg:properties-layout",
+            "anchor": "structured-layout"
           },
           "解释裁切与缩放": {
             "id": "doc:mcp-umg:layout-inspection",
@@ -14249,63 +14064,15 @@
           },
           "检查按钮为什么无法命中": {
             "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "find-why-a-button-cannot-be-hit"
-          },
-          "widget-tree-editing": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "find-widgets-and-edit-their-structure"
-          },
-          "reference-image-to-umg-workflow": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "main"
-          },
-          "workflow": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "from-specification-to-preview-and-save"
-          },
-          "check-the-running-version-and-file-locks": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "check-the-running-version-and-file-locks"
-          },
-          "styles-and-assets": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "check-the-rendered-layout"
-          },
-          "layout-inspection-does-not-establish-a-valid-layout": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "diagnostic-scope-in-design-and-pie-modes"
-          },
-          "updating-zeroing-and-resetting-properties": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "patch-zero-or-reset-properties"
-          },
-          "explicit-rounded-corners-and-button-padding": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "corners-brushes-and-button-padding"
-          },
-          "safety-limits": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "scope-of-changes-and-saving"
-          },
-          "layout-sessions-and-hit-testing": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "diagnostic-scope-in-design-and-pie-modes"
-          },
-          "connect-to-the-correct-project": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "confirm-the-target-project"
-          },
-          "structured-layout": {
-            "id": "doc:mcp-umg:layout",
-            "anchor": "set-widget-and-slot-layout"
+            "anchor": "check-why-a-button-cannot-be-hit"
           },
           "interpreting-clipping-and-scaling": {
             "id": "doc:mcp-umg:layout-inspection",
             "anchor": "interpret-clipping-and-scaling"
           },
-          "checking-why-a-button-cannot-be-hit": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "find-why-a-button-cannot-be-hit"
+          "运行时生成控件用软加载类加接口消息代替-expose-on-spawn": {
+            "id": "doc:mcp-umg:layout",
+            "anchor": "runtime-spawned-widgets-use-a-soft-class-load-plus-an-interface-message-instead-of-expose-on-spawn"
           }
         }
       }
@@ -14324,42 +14091,10 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "components-styles",
-        "order": 5
+        "order": 6
       },
       "anchorAliases": {
         "zh": {
-          "component-instances-and-named-slots": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "组件实例与-named-slot"
-          },
-          "create-or-replace-named-slot-content": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "创建或替换-named-slot-内容"
-          },
-          "set-nested-userwidget-instance-properties": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "设置嵌套-userwidget-的实例属性"
-          },
-          "components": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "组件实例与-named-slot"
-          },
-          "为-named-slot-创建内容": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "创建或替换-named-slot-内容"
-          },
-          "设置嵌套-userwidget-的实例参数": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "设置嵌套-userwidget-的实例属性"
-          },
-          "commonstyles": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "setwidgetstyle-支持的控件"
-          },
-          "通用控件样式": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "setwidgetstyle-支持的控件"
-          },
           "扩展控件": {
             "id": "doc:mcp-umg:widget-styles",
             "anchor": "扩展控件"
@@ -14372,10 +14107,6 @@
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "导出主题"
           },
-          "widget-主题": {
-            "id": "doc:mcp-umg:widget-themes",
-            "anchor": "main"
-          },
           "导出主题": {
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "导出主题"
@@ -14384,45 +14115,13 @@
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "应用主题"
           },
-          "componentextraction": {
-            "id": "doc:mcp-umg:component-extraction",
-            "anchor": "复制子树或用实例替换"
-          },
-          "提取可复用组件": {
-            "id": "doc:mcp-umg:component-extraction",
-            "anchor": "复制子树或用实例替换"
-          },
-          "optionaluiframeworks": {
-            "id": "doc:mcp-umg:commonui",
-            "anchor": "检查框架是否可用"
-          },
-          "可选-ui-框架": {
-            "id": "doc:mcp-umg:commonui",
-            "anchor": "检查框架是否可用"
-          },
           "commonui": {
             "id": "doc:mcp-umg:commonui",
-            "anchor": "配置已有控件输入与运行时实例"
+            "anchor": "commonui"
           },
           "mvvm": {
             "id": "doc:mcp-umg:mvvm",
-            "anchor": "读取视图添加上下文和验证绑定"
-          },
-          "主动启用的-mvvm-增强模块": {
-            "id": "doc:mcp-umg:mvvm",
-            "anchor": "启用-mvvm-增强模块"
-          },
-          "create-named-slot-content": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "创建或替换-named-slot-内容"
-          },
-          "set-nested-userwidget-instance-parameters": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "设置嵌套-userwidget-的实例属性"
-          },
-          "common-widget-styles": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "setwidgetstyle-支持的控件"
+            "anchor": "mvvm"
           },
           "extended-widgets": {
             "id": "doc:mcp-umg:widget-styles",
@@ -14432,10 +14131,6 @@
             "id": "doc:mcp-umg:widget-styles",
             "anchor": "文本与富文本限制"
           },
-          "widget-themes": {
-            "id": "doc:mcp-umg:widget-themes",
-            "anchor": "main"
-          },
           "export-a-theme": {
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "导出主题"
@@ -14444,51 +14139,31 @@
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "应用主题"
           },
-          "extract-reusable-components": {
-            "id": "doc:mcp-umg:component-extraction",
-            "anchor": "复制子树或用实例替换"
+          "set-the-list-entry-class": {
+            "id": "doc:mcp-umg:components-styles",
+            "anchor": "设置列表条目类"
           },
-          "optional-ui-frameworks": {
-            "id": "doc:mcp-umg:commonui",
-            "anchor": "检查框架是否可用"
+          "create-content-for-a-named-slot": {
+            "id": "doc:mcp-umg:components-styles",
+            "anchor": "为-named-slot-创建内容"
           },
-          "opt-in-enhanced-mvvm-module": {
-            "id": "doc:mcp-umg:mvvm",
-            "anchor": "启用-mvvm-增强模块"
+          "set-instance-parameters-of-a-nested-userwidget": {
+            "id": "doc:mcp-umg:components-styles",
+            "anchor": "设置嵌套-userwidget-的实例参数"
+          },
+          "tool-parameters": {
+            "id": "doc:mcp-umg:components-styles",
+            "anchor": "工具参数"
           }
         },
         "en": {
-          "组件实例与-named-slot": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "component-instances-and-named-slots"
-          },
-          "创建或替换-named-slot-内容": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "create-or-replace-named-slot-content"
-          },
-          "设置嵌套-userwidget-的实例属性": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "set-nested-userwidget-instance-properties"
-          },
-          "components": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "component-instances-and-named-slots"
-          },
           "为-named-slot-创建内容": {
             "id": "doc:mcp-umg:components-styles",
-            "anchor": "create-or-replace-named-slot-content"
+            "anchor": "create-content-for-a-named-slot"
           },
           "设置嵌套-userwidget-的实例参数": {
             "id": "doc:mcp-umg:components-styles",
-            "anchor": "set-nested-userwidget-instance-properties"
-          },
-          "commonstyles": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "widgets-supported-by-setwidgetstyle"
-          },
-          "通用控件样式": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "widgets-supported-by-setwidgetstyle"
+            "anchor": "set-instance-parameters-of-a-nested-userwidget"
           },
           "扩展控件": {
             "id": "doc:mcp-umg:widget-styles",
@@ -14502,10 +14177,6 @@
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "export-a-theme"
           },
-          "widget-主题": {
-            "id": "doc:mcp-umg:widget-themes",
-            "anchor": "main"
-          },
           "导出主题": {
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "export-a-theme"
@@ -14514,45 +14185,13 @@
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "apply-a-theme"
           },
-          "componentextraction": {
-            "id": "doc:mcp-umg:component-extraction",
-            "anchor": "copy-a-subtree-or-replace-it-with-an-instance"
-          },
-          "提取可复用组件": {
-            "id": "doc:mcp-umg:component-extraction",
-            "anchor": "copy-a-subtree-or-replace-it-with-an-instance"
-          },
-          "optionaluiframeworks": {
-            "id": "doc:mcp-umg:commonui",
-            "anchor": "check-framework-availability"
-          },
-          "可选-ui-框架": {
-            "id": "doc:mcp-umg:commonui",
-            "anchor": "check-framework-availability"
-          },
           "commonui": {
             "id": "doc:mcp-umg:commonui",
-            "anchor": "configure-existing-widgets-input-and-live-instances"
+            "anchor": "commonui"
           },
           "mvvm": {
             "id": "doc:mcp-umg:mvvm",
-            "anchor": "read-views-add-contexts-and-validate-bindings"
-          },
-          "主动启用的-mvvm-增强模块": {
-            "id": "doc:mcp-umg:mvvm",
-            "anchor": "enable-the-optional-enhanced-mvvm-module"
-          },
-          "create-named-slot-content": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "create-or-replace-named-slot-content"
-          },
-          "set-nested-userwidget-instance-parameters": {
-            "id": "doc:mcp-umg:components-styles",
-            "anchor": "set-nested-userwidget-instance-properties"
-          },
-          "common-widget-styles": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "widgets-supported-by-setwidgetstyle"
+            "anchor": "mvvm"
           },
           "extended-widgets": {
             "id": "doc:mcp-umg:widget-styles",
@@ -14562,10 +14201,6 @@
             "id": "doc:mcp-umg:widget-styles",
             "anchor": "text-and-rich-text-limits"
           },
-          "widget-themes": {
-            "id": "doc:mcp-umg:widget-themes",
-            "anchor": "main"
-          },
           "export-a-theme": {
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "export-a-theme"
@@ -14574,17 +14209,13 @@
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "apply-a-theme"
           },
-          "extract-reusable-components": {
-            "id": "doc:mcp-umg:component-extraction",
-            "anchor": "copy-a-subtree-or-replace-it-with-an-instance"
+          "设置列表条目类": {
+            "id": "doc:mcp-umg:components-styles",
+            "anchor": "set-the-list-entry-class"
           },
-          "optional-ui-frameworks": {
-            "id": "doc:mcp-umg:commonui",
-            "anchor": "check-framework-availability"
-          },
-          "opt-in-enhanced-mvvm-module": {
-            "id": "doc:mcp-umg:mvvm",
-            "anchor": "enable-the-optional-enhanced-mvvm-module"
+          "工具参数": {
+            "id": "doc:mcp-umg:components-styles",
+            "anchor": "tool-parameters"
           }
         }
       }
@@ -14594,7 +14225,7 @@
       "type": "doc",
       "slug": "mcp-umg-events-navigation-animation",
       "translationKey": "doc:mcp-umg:events-navigation-animation",
-      "title": "配置 UMG 事件逻辑",
+      "title": "配置 UMG 事件与属性绑定",
       "template": "docs/templates/document.html",
       "shellId": "doc:chapter",
       "legacyRoutes": [],
@@ -14603,131 +14234,18 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "events-navigation-animation",
-        "order": 10
+        "order": 11
       },
       "anchorAliases": {
-        "zh": {
-          "event-nodes-and-interaction-logic": {
-            "id": "doc:mcp-umg:events-navigation-animation",
-            "anchor": "事件节点与交互逻辑"
-          },
-          "umg-动画11-个工具": {
-            "id": "doc:mcp-umg:animation",
-            "anchor": "动画工具"
-          },
-          "事件逻辑": {
-            "id": "doc:mcp-umg:events-navigation-animation",
-            "anchor": "事件节点与交互逻辑"
-          },
-          "navigation": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "读取六个方向的规则"
-          },
-          "umg-导航工具": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "main"
-          },
-          "读取当前六方向": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "读取六个方向的规则"
-          },
-          "局部更新与预检": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "预检与更新指定方向"
-          },
-          "animationworkflow": {
-            "id": "doc:mcp-umg:animation",
-            "anchor": "复制动画调整区间和设置关键帧"
-          },
-          "动画工作流": {
-            "id": "doc:mcp-umg:animation",
-            "anchor": "复制动画调整区间和设置关键帧"
-          },
-          "umg-animations-11-tools": {
-            "id": "doc:mcp-umg:animation",
-            "anchor": "动画工具"
-          },
-          "event-logic": {
-            "id": "doc:mcp-umg:events-navigation-animation",
-            "anchor": "事件节点与交互逻辑"
-          },
-          "umg-navigation-tools": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "main"
-          },
-          "read-all-six-directions": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "读取六个方向的规则"
-          },
-          "partial-updates-and-preflight": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "预检与更新指定方向"
-          },
-          "animation-workflow": {
-            "id": "doc:mcp-umg:animation",
-            "anchor": "复制动画调整区间和设置关键帧"
-          }
-        },
+        "zh": {},
         "en": {
-          "事件节点与交互逻辑": {
-            "id": "doc:mcp-umg:events-navigation-animation",
-            "anchor": "event-nodes-and-interaction-logic"
-          },
-          "umg-动画11-个工具": {
-            "id": "doc:mcp-umg:animation",
-            "anchor": "animation-tools"
-          },
-          "事件逻辑": {
-            "id": "doc:mcp-umg:events-navigation-animation",
-            "anchor": "event-nodes-and-interaction-logic"
-          },
-          "navigation": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "read-rules-for-all-six-directions"
-          },
-          "umg-导航工具": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "main"
-          },
           "读取当前六方向": {
             "id": "doc:mcp-umg:navigation",
-            "anchor": "read-rules-for-all-six-directions"
+            "anchor": "read-the-current-six-directions"
           },
           "局部更新与预检": {
             "id": "doc:mcp-umg:navigation",
-            "anchor": "preflight-and-update-selected-directions"
-          },
-          "animationworkflow": {
-            "id": "doc:mcp-umg:animation",
-            "anchor": "duplicate-animations-set-ranges-and-edit-keys"
-          },
-          "动画工作流": {
-            "id": "doc:mcp-umg:animation",
-            "anchor": "duplicate-animations-set-ranges-and-edit-keys"
-          },
-          "umg-animations-11-tools": {
-            "id": "doc:mcp-umg:animation",
-            "anchor": "animation-tools"
-          },
-          "event-logic": {
-            "id": "doc:mcp-umg:events-navigation-animation",
-            "anchor": "event-nodes-and-interaction-logic"
-          },
-          "umg-navigation-tools": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "main"
-          },
-          "read-all-six-directions": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "read-rules-for-all-six-directions"
-          },
-          "partial-updates-and-preflight": {
-            "id": "doc:mcp-umg:navigation",
-            "anchor": "preflight-and-update-selected-directions"
-          },
-          "animation-workflow": {
-            "id": "doc:mcp-umg:animation",
-            "anchor": "duplicate-animations-set-ranges-and-edit-keys"
+            "anchor": "partial-update-and-preflight-check"
           }
         }
       }
@@ -14737,7 +14255,7 @@
       "type": "doc",
       "slug": "mcp-umg-preview-runtime",
       "translationKey": "doc:mcp-umg:preview-runtime",
-      "title": "预览界面并对比截图",
+      "title": "临时预览 Widget",
       "template": "docs/templates/document.html",
       "shellId": "doc:chapter",
       "legacyRoutes": [],
@@ -14746,187 +14264,39 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "preview-runtime",
-        "order": 15
+        "order": 16
       },
       "anchorAliases": {
         "zh": {
-          "off-screen-previews": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "离屏预览"
-          },
-          "single-preview-parameters": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "单张预览的参数"
-          },
-          "preview-multiple-states-and-sizes": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "按状态和尺寸批量预览"
-          },
-          "capture-a-design-view-or-a-running-widget": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "截取正在运行或设计中的控件"
-          },
-          "preview": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "离屏预览"
-          },
-          "capturewidgetpreview": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "离屏预览"
-          },
-          "参数": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "单张预览的参数"
-          },
-          "runtimeworkflow": {
-            "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "找到目标运行时实例"
-          },
-          "运行时交互与诊断": {
-            "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "找到目标运行时实例"
-          },
-          "输入列表与操作编号": {
-            "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "输入列表与操作进度"
-          },
-          "性能采样和-trace": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "测量-slate-cpu-工作并捕获-trace"
-          },
-          "previewmatrix": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "按状态和尺寸批量预览"
-          },
-          "capturewidgetpreviewmatrix": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "按状态和尺寸批量预览"
-          },
-          "performance": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "从设计态-widget-树检查复杂度"
-          },
-          "widget-性能结构诊断": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "从设计态-widget-树检查复杂度"
-          },
-          "返回内容": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "结构检查的返回值"
-          },
           "parameters": {
             "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "单张预览的参数"
-          },
-          "runtime-interaction-and-diagnostics": {
-            "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "找到目标运行时实例"
+            "anchor": "参数"
           },
           "input-lists-and-operation-ids": {
             "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "输入列表与操作进度"
+            "anchor": "输入列表与操作编号"
           },
           "performance-sampling-and-trace": {
             "id": "doc:mcp-umg:widget-performance",
-            "anchor": "测量-slate-cpu-工作并捕获-trace"
-          },
-          "widget-performance-structure-diagnostics": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "从设计态-widget-树检查复杂度"
-          },
-          "returned-data": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "结构检查的返回值"
+            "anchor": "性能采样和-trace"
           }
         },
         "en": {
-          "离屏预览": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "off-screen-previews"
-          },
-          "单张预览的参数": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "single-preview-parameters"
-          },
-          "按状态和尺寸批量预览": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "preview-multiple-states-and-sizes"
-          },
-          "截取正在运行或设计中的控件": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "capture-a-design-view-or-a-running-widget"
-          },
-          "preview": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "off-screen-previews"
-          },
-          "capturewidgetpreview": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "off-screen-previews"
-          },
           "参数": {
             "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "single-preview-parameters"
-          },
-          "runtimeworkflow": {
-            "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "find-the-target-runtime-instance"
-          },
-          "运行时交互与诊断": {
-            "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "find-the-target-runtime-instance"
+            "anchor": "parameters"
           },
           "输入列表与操作编号": {
             "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "input-lists-and-operation-status"
+            "anchor": "input-lists-and-operation-ids"
           },
           "性能采样和-trace": {
             "id": "doc:mcp-umg:widget-performance",
-            "anchor": "sample-slate-cpu-work-and-capture-a-trace"
-          },
-          "previewmatrix": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "preview-multiple-states-and-sizes"
-          },
-          "capturewidgetpreviewmatrix": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "preview-multiple-states-and-sizes"
-          },
-          "performance": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "check-design-time-widget-tree-complexity"
-          },
-          "widget-性能结构诊断": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "check-design-time-widget-tree-complexity"
+            "anchor": "performance-sampling-and-trace"
           },
           "返回内容": {
             "id": "doc:mcp-umg:widget-performance",
-            "anchor": "structure-inspection-results"
-          },
-          "parameters": {
-            "id": "doc:mcp-umg:preview-runtime",
-            "anchor": "single-preview-parameters"
-          },
-          "runtime-interaction-and-diagnostics": {
-            "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "find-the-target-runtime-instance"
-          },
-          "input-lists-and-operation-ids": {
-            "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "input-lists-and-operation-status"
-          },
-          "performance-sampling-and-trace": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "sample-slate-cpu-work-and-capture-a-trace"
-          },
-          "widget-performance-structure-diagnostics": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "check-design-time-widget-tree-complexity"
-          },
-          "returned-data": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "structure-inspection-results"
+            "anchor": "returned-content"
           }
         }
       }
@@ -14945,43 +14315,43 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "batch-migration",
-        "order": 4
+        "order": 5
       },
       "anchorAliases": {
         "zh": {
-          "preflight-apply-and-undo": {
+          "steps": {
             "id": "doc:mcp-umg:batch-migration",
-            "anchor": "预检执行与撤销"
+            "anchor": "使用步骤"
           },
-          "batchmigration": {
+          "parameter-example": {
             "id": "doc:mcp-umg:batch-migration",
-            "anchor": "预检执行与撤销"
+            "anchor": "参数示例"
           },
-          "批量属性迁移": {
+          "results-and-limits": {
             "id": "doc:mcp-umg:batch-migration",
-            "anchor": "预检执行与撤销"
+            "anchor": "结果与限制"
           },
-          "batch-property-migration": {
+          "tool-parameters": {
             "id": "doc:mcp-umg:batch-migration",
-            "anchor": "预检执行与撤销"
+            "anchor": "工具参数"
           }
         },
         "en": {
-          "预检执行与撤销": {
+          "使用步骤": {
             "id": "doc:mcp-umg:batch-migration",
-            "anchor": "preflight-apply-and-undo"
+            "anchor": "steps"
           },
-          "batchmigration": {
+          "参数示例": {
             "id": "doc:mcp-umg:batch-migration",
-            "anchor": "preflight-apply-and-undo"
+            "anchor": "parameter-example"
           },
-          "批量属性迁移": {
+          "结果与限制": {
             "id": "doc:mcp-umg:batch-migration",
-            "anchor": "preflight-apply-and-undo"
+            "anchor": "results-and-limits"
           },
-          "batch-property-migration": {
+          "工具参数": {
             "id": "doc:mcp-umg:batch-migration",
-            "anchor": "preflight-apply-and-undo"
+            "anchor": "tool-parameters"
           }
         }
       }
@@ -16648,15 +16018,11 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "image-to-umg",
-        "order": 2
+        "order": 3
       },
       "mediaOccurrences": [],
       "anchorAliases": {
         "zh": {
-          "from-specification-to-preview-and-save": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "从规格到预览和保存"
-          },
           "check-the-running-version-and-file-locks": {
             "id": "doc:mcp-umg:image-to-umg",
             "anchor": "运行版本与文件锁预检"
@@ -16665,27 +16031,87 @@
             "id": "doc:mcp-umg:image-to-umg",
             "anchor": "检查实际布局"
           },
-          "scope-of-changes-and-saving": {
+          "describing-the-task-to-the-ai": {
             "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "改动范围与保存"
+            "anchor": "向-ai-描述任务"
+          },
+          "workflow": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "工作流"
+          },
+          "runtime-version-and-file-lock-preflight-check": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "运行版本与文件锁预检"
+          },
+          "importing-and-saving-textures": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "导入并保存纹理"
+          },
+          "namedslot-content-and-whole-tree-replacement": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "namedslot-内容与整树替换"
+          },
+          "styles-and-assets": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "样式与素材"
+          },
+          "checking-the-actual-layout": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "检查实际布局"
+          },
+          "property-update-zeroing-and-restoring-defaults": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "属性更新清零与恢复默认"
+          },
+          "explicit-rounded-corners-and-button-padding": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "显式圆角和按钮内边距"
+          },
+          "safety-boundaries": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "安全边界"
           }
         },
         "en": {
-          "从规格到预览和保存": {
-            "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "from-specification-to-preview-and-save"
-          },
           "运行版本与文件锁预检": {
             "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "check-the-running-version-and-file-locks"
+            "anchor": "runtime-version-and-file-lock-preflight-check"
           },
           "检查实际布局": {
             "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "check-the-rendered-layout"
+            "anchor": "checking-the-actual-layout"
           },
-          "改动范围与保存": {
+          "向-ai-描述任务": {
             "id": "doc:mcp-umg:image-to-umg",
-            "anchor": "scope-of-changes-and-saving"
+            "anchor": "describing-the-task-to-the-ai"
+          },
+          "工作流": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "workflow"
+          },
+          "导入并保存纹理": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "importing-and-saving-textures"
+          },
+          "namedslot-内容与整树替换": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "namedslot-content-and-whole-tree-replacement"
+          },
+          "样式与素材": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "styles-and-assets"
+          },
+          "属性更新清零与恢复默认": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "property-update-zeroing-and-restoring-defaults"
+          },
+          "显式圆角和按钮内边距": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "explicit-rounded-corners-and-button-padding"
+          },
+          "安全边界": {
+            "id": "doc:mcp-umg:image-to-umg",
+            "anchor": "safety-boundaries"
           }
         }
       }
@@ -16703,36 +16129,32 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "layout-inspection",
-        "order": 3
+        "order": 4
       },
       "mediaOccurrences": [],
       "anchorAliases": {
         "zh": {
-          "diagnostic-scope-in-design-and-pie-modes": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "设计态与-pie-的诊断范围"
-          },
           "interpret-clipping-and-scaling": {
             "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "解读裁切与缩放"
+            "anchor": "解释裁切与缩放"
           },
-          "find-why-a-button-cannot-be-hit": {
+          "check-why-a-button-cannot-be-hit": {
             "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "找出按钮无法命中的原因"
+            "anchor": "检查按钮为什么无法命中"
           }
         },
         "en": {
-          "设计态与-pie-的诊断范围": {
-            "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "diagnostic-scope-in-design-and-pie-modes"
-          },
           "解读裁切与缩放": {
             "id": "doc:mcp-umg:layout-inspection",
             "anchor": "interpret-clipping-and-scaling"
           },
-          "找出按钮无法命中的原因": {
+          "解释裁切与缩放": {
             "id": "doc:mcp-umg:layout-inspection",
-            "anchor": "find-why-a-button-cannot-be-hit"
+            "anchor": "interpret-clipping-and-scaling"
+          },
+          "检查按钮为什么无法命中": {
+            "id": "doc:mcp-umg:layout-inspection",
+            "anchor": "check-why-a-button-cannot-be-hit"
           }
         }
       }
@@ -16750,20 +16172,20 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "component-extraction",
-        "order": 6
+        "order": 7
       },
       "mediaOccurrences": [],
       "anchorAliases": {
         "zh": {
-          "copy-a-subtree-or-replace-it-with-an-instance": {
+          "tool-parameters": {
             "id": "doc:mcp-umg:component-extraction",
-            "anchor": "复制子树或用实例替换"
+            "anchor": "工具参数"
           }
         },
         "en": {
-          "复制子树或用实例替换": {
+          "工具参数": {
             "id": "doc:mcp-umg:component-extraction",
-            "anchor": "copy-a-subtree-or-replace-it-with-an-instance"
+            "anchor": "tool-parameters"
           }
         }
       }
@@ -16781,15 +16203,19 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "widget-styles",
-        "order": 7
+        "order": 8
       },
-      "mediaOccurrences": [],
+      "mediaOccurrences": [
+        {
+          "id": "doc:mcp-umg:widget-styles:media:1",
+          "ordinal": 1,
+          "state": "public",
+          "websiteUrl": "/media/manuals/9213290f71093e8e0a71.png",
+          "publicSha256": "9213290f71093e8e0a7128d8a16a2a186963213b4c224ab4ef7f33b25baac789"
+        }
+      ],
       "anchorAliases": {
         "zh": {
-          "widgets-supported-by-setwidgetstyle": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "setwidgetstyle-支持的控件"
-          },
           "extended-widgets": {
             "id": "doc:mcp-umg:widget-styles",
             "anchor": "扩展控件"
@@ -16798,16 +16224,24 @@
             "id": "doc:mcp-umg:widget-styles",
             "anchor": "文本与富文本限制"
           },
-          "corners-brushes-and-button-padding": {
+          "steps": {
             "id": "doc:mcp-umg:widget-styles",
-            "anchor": "圆角brush-与按钮内边距"
+            "anchor": "使用步骤"
+          },
+          "brush-text-and-button": {
+            "id": "doc:mcp-umg:widget-styles",
+            "anchor": "画刷文字与按钮"
+          },
+          "style-result": {
+            "id": "doc:mcp-umg:widget-styles",
+            "anchor": "样式效果"
+          },
+          "tool-parameters": {
+            "id": "doc:mcp-umg:widget-styles",
+            "anchor": "工具参数"
           }
         },
         "en": {
-          "setwidgetstyle-支持的控件": {
-            "id": "doc:mcp-umg:widget-styles",
-            "anchor": "widgets-supported-by-setwidgetstyle"
-          },
           "扩展控件": {
             "id": "doc:mcp-umg:widget-styles",
             "anchor": "extended-widgets"
@@ -16816,9 +16250,21 @@
             "id": "doc:mcp-umg:widget-styles",
             "anchor": "text-and-rich-text-limits"
           },
-          "圆角brush-与按钮内边距": {
+          "使用步骤": {
             "id": "doc:mcp-umg:widget-styles",
-            "anchor": "corners-brushes-and-button-padding"
+            "anchor": "steps"
+          },
+          "画刷文字与按钮": {
+            "id": "doc:mcp-umg:widget-styles",
+            "anchor": "brush-text-and-button"
+          },
+          "样式效果": {
+            "id": "doc:mcp-umg:widget-styles",
+            "anchor": "style-result"
+          },
+          "工具参数": {
+            "id": "doc:mcp-umg:widget-styles",
+            "anchor": "tool-parameters"
           }
         }
       }
@@ -16836,7 +16282,7 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "widget-themes",
-        "order": 8
+        "order": 9
       },
       "mediaOccurrences": [],
       "anchorAliases": {
@@ -16848,6 +16294,10 @@
           "apply-a-theme": {
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "应用主题"
+          },
+          "tool-parameters": {
+            "id": "doc:mcp-umg:widget-themes",
+            "anchor": "工具参数"
           }
         },
         "en": {
@@ -16858,6 +16308,10 @@
           "应用主题": {
             "id": "doc:mcp-umg:widget-themes",
             "anchor": "apply-a-theme"
+          },
+          "工具参数": {
+            "id": "doc:mcp-umg:widget-themes",
+            "anchor": "tool-parameters"
           }
         }
       }
@@ -16875,28 +16329,36 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "navigation",
-        "order": 11
+        "order": 12
       },
       "mediaOccurrences": [],
       "anchorAliases": {
         "zh": {
-          "read-rules-for-all-six-directions": {
+          "read-the-current-six-directions": {
             "id": "doc:mcp-umg:navigation",
-            "anchor": "读取六个方向的规则"
+            "anchor": "读取当前六方向"
           },
-          "preflight-and-update-selected-directions": {
+          "partial-update-and-preflight-check": {
             "id": "doc:mcp-umg:navigation",
-            "anchor": "预检与更新指定方向"
+            "anchor": "局部更新与预检"
+          },
+          "tool-parameters": {
+            "id": "doc:mcp-umg:navigation",
+            "anchor": "工具参数"
           }
         },
         "en": {
-          "读取六个方向的规则": {
+          "读取当前六方向": {
             "id": "doc:mcp-umg:navigation",
-            "anchor": "read-rules-for-all-six-directions"
+            "anchor": "read-the-current-six-directions"
           },
-          "预检与更新指定方向": {
+          "局部更新与预检": {
             "id": "doc:mcp-umg:navigation",
-            "anchor": "preflight-and-update-selected-directions"
+            "anchor": "partial-update-and-preflight-check"
+          },
+          "工具参数": {
+            "id": "doc:mcp-umg:navigation",
+            "anchor": "tool-parameters"
           }
         }
       }
@@ -16914,28 +16376,60 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "animation",
-        "order": 12
+        "order": 13
       },
       "mediaOccurrences": [],
       "anchorAliases": {
         "zh": {
-          "animation-tools": {
+          "create-read-and-delete-animations": {
             "id": "doc:mcp-umg:animation",
-            "anchor": "动画工具"
+            "anchor": "创建读取与删除动画"
           },
-          "duplicate-animations-set-ranges-and-edit-keys": {
+          "generic-property-tracks": {
             "id": "doc:mcp-umg:animation",
-            "anchor": "复制动画调整区间和设置关键帧"
+            "anchor": "通用属性轨道"
+          },
+          "material-parameter-tracks": {
+            "id": "doc:mcp-umg:animation",
+            "anchor": "材质参数轨道"
+          },
+          "event-tracks": {
+            "id": "doc:mcp-umg:animation",
+            "anchor": "事件轨道"
+          },
+          "edit-event-keyframes-precisely": {
+            "id": "doc:mcp-umg:animation",
+            "anchor": "精确编辑事件关键帧"
+          },
+          "tool-parameters": {
+            "id": "doc:mcp-umg:animation",
+            "anchor": "工具参数"
           }
         },
         "en": {
-          "动画工具": {
+          "创建读取与删除动画": {
             "id": "doc:mcp-umg:animation",
-            "anchor": "animation-tools"
+            "anchor": "create-read-and-delete-animations"
           },
-          "复制动画调整区间和设置关键帧": {
+          "通用属性轨道": {
             "id": "doc:mcp-umg:animation",
-            "anchor": "duplicate-animations-set-ranges-and-edit-keys"
+            "anchor": "generic-property-tracks"
+          },
+          "材质参数轨道": {
+            "id": "doc:mcp-umg:animation",
+            "anchor": "material-parameter-tracks"
+          },
+          "事件轨道": {
+            "id": "doc:mcp-umg:animation",
+            "anchor": "event-tracks"
+          },
+          "精确编辑事件关键帧": {
+            "id": "doc:mcp-umg:animation",
+            "anchor": "edit-event-keyframes-precisely"
+          },
+          "工具参数": {
+            "id": "doc:mcp-umg:animation",
+            "anchor": "tool-parameters"
           }
         }
       }
@@ -16953,28 +16447,28 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "commonui",
-        "order": 13
+        "order": 14
       },
       "mediaOccurrences": [],
       "anchorAliases": {
         "zh": {
-          "check-framework-availability": {
+          "steps": {
             "id": "doc:mcp-umg:commonui",
-            "anchor": "检查框架是否可用"
+            "anchor": "使用步骤"
           },
-          "configure-existing-widgets-input-and-live-instances": {
+          "tool-parameters": {
             "id": "doc:mcp-umg:commonui",
-            "anchor": "配置已有控件输入与运行时实例"
+            "anchor": "工具参数"
           }
         },
         "en": {
-          "检查框架是否可用": {
+          "使用步骤": {
             "id": "doc:mcp-umg:commonui",
-            "anchor": "check-framework-availability"
+            "anchor": "steps"
           },
-          "配置已有控件输入与运行时实例": {
+          "工具参数": {
             "id": "doc:mcp-umg:commonui",
-            "anchor": "configure-existing-widgets-input-and-live-instances"
+            "anchor": "tool-parameters"
           }
         }
       }
@@ -16992,36 +16486,28 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "mvvm",
-        "order": 14
+        "order": 15
       },
       "mediaOccurrences": [],
       "anchorAliases": {
         "zh": {
-          "check-framework-availability": {
+          "mvvm-enhanced-tools": {
             "id": "doc:mcp-umg:mvvm",
-            "anchor": "检查框架是否可用"
+            "anchor": "mvvm-增强工具"
           },
-          "read-views-add-contexts-and-validate-bindings": {
+          "tool-parameters": {
             "id": "doc:mcp-umg:mvvm",
-            "anchor": "读取视图添加上下文和验证绑定"
-          },
-          "enable-the-optional-enhanced-mvvm-module": {
-            "id": "doc:mcp-umg:mvvm",
-            "anchor": "启用-mvvm-增强模块"
+            "anchor": "工具参数"
           }
         },
         "en": {
-          "检查框架是否可用": {
+          "mvvm-增强工具": {
             "id": "doc:mcp-umg:mvvm",
-            "anchor": "check-framework-availability"
+            "anchor": "mvvm-enhanced-tools"
           },
-          "读取视图添加上下文和验证绑定": {
+          "工具参数": {
             "id": "doc:mcp-umg:mvvm",
-            "anchor": "read-views-add-contexts-and-validate-bindings"
-          },
-          "启用-mvvm-增强模块": {
-            "id": "doc:mcp-umg:mvvm",
-            "anchor": "enable-the-optional-enhanced-mvvm-module"
+            "anchor": "tool-parameters"
           }
         }
       }
@@ -17039,76 +16525,52 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "runtime-diagnostics",
-        "order": 16
+        "order": 19
       },
       "mediaOccurrences": [],
       "anchorAliases": {
         "zh": {
-          "find-the-target-runtime-instance": {
+          "steps": {
             "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "找到目标运行时实例"
+            "anchor": "使用步骤"
           },
-          "input-lists-and-operation-status": {
+          "runtime-instances-and-reading": {
             "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "输入列表与操作进度"
+            "anchor": "运行实例与读取"
           },
-          "测量-slate-cpu-工作并捕获-trace": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "测量-slate-cpu-工作并捕获-trace"
+          "input-lists-and-operation-ids": {
+            "id": "doc:mcp-umg:runtime-diagnostics",
+            "anchor": "输入列表与操作编号"
           },
-          "sample-slate-cpu-work-and-capture-a-trace": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "测量-slate-cpu-工作并捕获-trace"
+          "runtime-navigation": {
+            "id": "doc:mcp-umg:runtime-diagnostics",
+            "anchor": "运行时导航"
           },
-          "从设计态-widget-树检查复杂度": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "从设计态-widget-树检查复杂度"
-          },
-          "check-design-time-widget-tree-complexity": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "从设计态-widget-树检查复杂度"
-          },
-          "结构检查的返回值": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "结构检查的返回值"
-          },
-          "structure-inspection-results": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "结构检查的返回值"
+          "querying-and-cancelling-operations": {
+            "id": "doc:mcp-umg:runtime-diagnostics",
+            "anchor": "查询与取消操作"
           }
         },
         "en": {
-          "找到目标运行时实例": {
+          "使用步骤": {
             "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "find-the-target-runtime-instance"
+            "anchor": "steps"
           },
-          "输入列表与操作进度": {
+          "运行实例与读取": {
             "id": "doc:mcp-umg:runtime-diagnostics",
-            "anchor": "input-lists-and-operation-status"
+            "anchor": "runtime-instances-and-reading"
           },
-          "测量-slate-cpu-工作并捕获-trace": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "sample-slate-cpu-work-and-capture-a-trace"
+          "输入列表与操作编号": {
+            "id": "doc:mcp-umg:runtime-diagnostics",
+            "anchor": "input-lists-and-operation-ids"
           },
-          "sample-slate-cpu-work-and-capture-a-trace": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "sample-slate-cpu-work-and-capture-a-trace"
+          "运行时导航": {
+            "id": "doc:mcp-umg:runtime-diagnostics",
+            "anchor": "runtime-navigation"
           },
-          "从设计态-widget-树检查复杂度": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "check-design-time-widget-tree-complexity"
-          },
-          "check-design-time-widget-tree-complexity": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "check-design-time-widget-tree-complexity"
-          },
-          "结构检查的返回值": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "structure-inspection-results"
-          },
-          "structure-inspection-results": {
-            "id": "doc:mcp-umg:widget-performance",
-            "anchor": "structure-inspection-results"
+          "查询与取消操作": {
+            "id": "doc:mcp-umg:runtime-diagnostics",
+            "anchor": "querying-and-cancelling-operations"
           }
         }
       }
@@ -18330,7 +17792,7 @@
       "type": "doc",
       "slug": "mcp-umg-import-ui-fonts",
       "translationKey": "doc:mcp-umg:import-ui-fonts",
-      "title": "导入 UI 字体",
+      "title": "导入 UI 图片与字体",
       "template": "docs/templates/document.html",
       "shellId": "doc:chapter",
       "legacyRoutes": [],
@@ -18338,9 +17800,31 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "import-ui-fonts",
-        "order": 9
+        "order": 10
       },
-      "mediaOccurrences": []
+      "mediaOccurrences": [],
+      "anchorAliases": {
+        "zh": {
+          "import-and-save-a-texture": {
+            "id": "doc:mcp-umg:import-ui-fonts",
+            "anchor": "导入并保存纹理"
+          },
+          "import-and-save-limits-on-ue-5255": {
+            "id": "doc:mcp-umg:import-ui-fonts",
+            "anchor": "ue-5255-的导入与保存限制"
+          }
+        },
+        "en": {
+          "导入并保存纹理": {
+            "id": "doc:mcp-umg:import-ui-fonts",
+            "anchor": "import-and-save-a-texture"
+          },
+          "ue-5255-的导入与保存限制": {
+            "id": "doc:mcp-umg:import-ui-fonts",
+            "anchor": "import-and-save-limits-on-ue-5255"
+          }
+        }
+      }
     },
     {
       "id": "doc:mcp-umg:widget-performance",
@@ -18355,9 +17839,283 @@
         "work": "mcp-umg",
         "group": "features",
         "slug": "widget-performance",
+        "order": 20
+      },
+      "mediaOccurrences": [],
+      "anchorAliases": {
+        "zh": {
+          "returned-content": {
+            "id": "doc:mcp-umg:widget-performance",
+            "anchor": "返回内容"
+          },
+          "slate-cpu-and-trace": {
+            "id": "doc:mcp-umg:widget-performance",
+            "anchor": "slate-cpu-与-trace"
+          },
+          "performance-sampling-and-trace": {
+            "id": "doc:mcp-umg:widget-performance",
+            "anchor": "性能采样和-trace"
+          }
+        },
+        "en": {
+          "返回内容": {
+            "id": "doc:mcp-umg:widget-performance",
+            "anchor": "returned-content"
+          },
+          "slate-cpu-与-trace": {
+            "id": "doc:mcp-umg:widget-performance",
+            "anchor": "slate-cpu-and-trace"
+          },
+          "性能采样和-trace": {
+            "id": "doc:mcp-umg:widget-performance",
+            "anchor": "performance-sampling-and-trace"
+          }
+        }
+      }
+    },
+    {
+      "id": "doc:mcp-umg:quick-start",
+      "type": "doc",
+      "slug": "mcp-umg-quick-start",
+      "translationKey": "doc:mcp-umg:quick-start",
+      "title": "快速上手",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-umg",
+        "group": "getting-started",
+        "slug": "quick-start",
+        "order": 2
+      },
+      "mediaOccurrences": [],
+      "anchorAliases": {
+        "zh": {
+          "create-a-button-ui-with-a-click-message": {
+            "id": "doc:mcp-umg:quick-start",
+            "anchor": "创建一个带点击消息的按钮界面"
+          }
+        },
+        "en": {
+          "创建一个带点击消息的按钮界面": {
+            "id": "doc:mcp-umg:quick-start",
+            "anchor": "create-a-button-ui-with-a-click-message"
+          }
+        }
+      }
+    },
+    {
+      "id": "doc:mcp-umg:properties-layout",
+      "type": "doc",
+      "slug": "mcp-umg-properties-layout",
+      "translationKey": "doc:mcp-umg:properties-layout",
+      "title": "设置控件属性与布局",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-umg",
+        "group": "features",
+        "slug": "properties-layout",
+        "order": 2
+      },
+      "mediaOccurrences": [],
+      "anchorAliases": {
+        "zh": {
+          "structured-layout": {
+            "id": "doc:mcp-umg:properties-layout",
+            "anchor": "结构化布局"
+          }
+        },
+        "en": {
+          "结构化布局": {
+            "id": "doc:mcp-umg:properties-layout",
+            "anchor": "structured-layout"
+          }
+        }
+      }
+    },
+    {
+      "id": "doc:mcp-umg:state-preview",
+      "type": "doc",
+      "slug": "mcp-umg-state-preview",
+      "translationKey": "doc:mcp-umg:state-preview",
+      "title": "多状态预览",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-umg",
+        "group": "features",
+        "slug": "state-preview",
         "order": 17
       },
-      "mediaOccurrences": []
+      "mediaOccurrences": [
+        {
+          "id": "doc:mcp-umg:state-preview:media:1",
+          "ordinal": 1,
+          "state": "public",
+          "websiteUrl": "/media/manuals/9213290f71093e8e0a71.png",
+          "publicSha256": "9213290f71093e8e0a7128d8a16a2a186963213b4c224ab4ef7f33b25baac789"
+        },
+        {
+          "id": "doc:mcp-umg:state-preview:media:2",
+          "ordinal": 2,
+          "state": "public",
+          "websiteUrl": "/media/manuals/4ddce6bad2a652d249ad.png",
+          "publicSha256": "4ddce6bad2a652d249ad6e1f4b58f8f210c32318035ab795bf13bddce41b8255"
+        }
+      ],
+      "anchorAliases": {
+        "zh": {},
+        "en": {}
+      }
+    },
+    {
+      "id": "doc:mcp-umg:screenshots",
+      "type": "doc",
+      "slug": "mcp-umg-screenshots",
+      "translationKey": "doc:mcp-umg:screenshots",
+      "title": "截图与图像比较",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-umg",
+        "group": "features",
+        "slug": "screenshots",
+        "order": 18
+      },
+      "mediaOccurrences": [],
+      "anchorAliases": {
+        "zh": {
+          "capturing-the-full-ui": {
+            "id": "doc:mcp-umg:screenshots",
+            "anchor": "截取完整界面"
+          }
+        },
+        "en": {
+          "截取完整界面": {
+            "id": "doc:mcp-umg:screenshots",
+            "anchor": "capturing-the-full-ui"
+          }
+        }
+      }
+    },
+    {
+      "id": "doc:mcp-umg:version-safety",
+      "type": "doc",
+      "slug": "mcp-umg-version-safety",
+      "translationKey": "doc:mcp-umg:version-safety",
+      "title": "版本与安全边界",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-umg",
+        "group": "reference",
+        "slug": "version-safety",
+        "order": 1
+      },
+      "mediaOccurrences": [],
+      "anchorAliases": {
+        "zh": {
+          "basic-features-on-ue-5255": {
+            "id": "doc:mcp-umg:version-safety",
+            "anchor": "ue-5255-的基础功能"
+          },
+          "blueprint-requirements": {
+            "id": "doc:mcp-umg:version-safety",
+            "anchor": "蓝图适用条件"
+          },
+          "legacy-resources-and-properties": {
+            "id": "doc:mcp-umg:version-safety",
+            "anchor": "旧版资源与属性"
+          },
+          "advanced-features-on-ue-5658": {
+            "id": "doc:mcp-umg:version-safety",
+            "anchor": "ue-5658-的高级功能"
+          }
+        },
+        "en": {
+          "ue-5255-的基础功能": {
+            "id": "doc:mcp-umg:version-safety",
+            "anchor": "basic-features-on-ue-5255"
+          },
+          "蓝图适用条件": {
+            "id": "doc:mcp-umg:version-safety",
+            "anchor": "blueprint-requirements"
+          },
+          "旧版资源与属性": {
+            "id": "doc:mcp-umg:version-safety",
+            "anchor": "legacy-resources-and-properties"
+          },
+          "ue-5658-的高级功能": {
+            "id": "doc:mcp-umg:version-safety",
+            "anchor": "advanced-features-on-ue-5658"
+          }
+        }
+      }
+    },
+    {
+      "id": "doc:mcp-umg:editing-saving",
+      "type": "doc",
+      "slug": "mcp-umg-editing-saving",
+      "translationKey": "doc:mcp-umg:editing-saving",
+      "title": "编辑与保存",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-umg",
+        "group": "reference",
+        "slug": "editing-saving",
+        "order": 2
+      },
+      "mediaOccurrences": [],
+      "anchorAliases": {
+        "zh": {
+          "property-format-and-saving": {
+            "id": "doc:mcp-umg:editing-saving",
+            "anchor": "属性格式和保存"
+          },
+          "property-and-resource-syntax-on-ue-5255": {
+            "id": "doc:mcp-umg:editing-saving",
+            "anchor": "ue-5255-的属性与资源写法"
+          }
+        },
+        "en": {
+          "属性格式和保存": {
+            "id": "doc:mcp-umg:editing-saving",
+            "anchor": "property-format-and-saving"
+          },
+          "ue-5255-的属性与资源写法": {
+            "id": "doc:mcp-umg:editing-saving",
+            "anchor": "property-and-resource-syntax-on-ue-5255"
+          }
+        }
+      }
+    },
+    {
+      "id": "doc:mcp-umg:faq",
+      "type": "doc",
+      "slug": "mcp-umg-faq",
+      "translationKey": "doc:mcp-umg:faq",
+      "title": "常见问题",
+      "template": "docs/templates/document.html",
+      "shellId": "doc:chapter",
+      "legacyRoutes": [],
+      "docPage": {
+        "work": "mcp-umg",
+        "group": "reference",
+        "slug": "faq",
+        "order": 3
+      },
+      "mediaOccurrences": [],
+      "anchorAliases": {
+        "zh": {},
+        "en": {}
+      }
     },
     {
       "id": "doc:simple-file-updater:updates-2025-05-03",
@@ -19491,6 +19249,14 @@
         "titles": {
           "zh": "功能说明",
           "en": "Features"
+        }
+      },
+      {
+        "id": "reference",
+        "order": 3,
+        "titles": {
+          "zh": "参考",
+          "en": "Reference"
         }
       }
     ],

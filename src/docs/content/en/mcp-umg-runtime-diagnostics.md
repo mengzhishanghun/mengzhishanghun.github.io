@@ -11,34 +11,99 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:runtime-diagnostics
-sourceHash: 637493122d56f0186659b0cf223e2d4a1a50f6fefa24c686ef4e771e82bdf65b
+sourceHash: a8407da854edc382f97e4fb3332e181148df1157db6398eaa72cc040dda9af43
 translationStatus: translated
-generatedBodyHash: fdb7b29d8d7af5895a3fd62683f6171d18598ca8e259e7e9a0732986416d2f9b
+generatedBodyHash: 941fe19ae520ac795cba3670e4086d0aeea908d7d5f9bdab0df634c35d0cc6a5
 docPage:
   work: mcp-umg
   group: features
   slug: runtime-diagnostics
-  order: 16
+  order: 19
 ---
 
-## Find the target runtime instance
+Inspect existing UI, and operate on input, lists, and dropdowns.
 
-These tools operate on existing PIE/Game `UUserWidget` instances. Run the target page first, then find its instances with `BlueprintPath` in `ListRuntimeWidgets`. The returned `Instances[].RuntimeInstanceToken` binds to the current Widget, World, session and local player. Obtain a new token after restarting PIE or recreating the Widget. `InstanceIndex` remains available for older read-only inspections, but cannot replace a token in tools that require one. The token identifies the target instance. It does not authenticate the caller.
+**Supported versions**: Input, lists, dropdowns, and operation query and cancel require UE 5.6–5.8. Basic reads in `ListRuntimeWidgets` and `InspectWidgetRuntime` support UE 5.2–5.8 and follow [Version and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/).
+
+**Notes**: An existing runtime instance and a valid session token are required. The list hierarchy is an observation result. ComboBox support is limited to ComboBoxString, and the popup must be closed before selecting and the callback restrictions must be followed.
+
+**Before you start**: The target page is already displayed in a PIE/Game session of the editor that has MCPUMG loaded. Opening only the WBP designer does not give you a runtime instance.
+
+## Steps
+
+1. Tell the AI the WBP path, list the instances, and confirm the target window and player.
+2. Read the live state first, then specify the input, selection, or scrolling. Use a new RequestId for each new action.
+3. When an OperationId is returned, query the final state. After a PIE restart or a widget rebuild, get the instance token again.
+
+> Find the runtime instance of /Game/UI/WBP_Inventory and show a snapshot of ItemList and the current selection. Perform the selection after I choose an entry; do not send clicks or change the runtime state for now.
+
+**Result**: You get the live state, or perform input, selection, expansion, and scrolling on the specified instance. The WBP is not saved.
+
+| Tool | Description | Parameters |
+|------|------|------|
+| `ListRuntimeWidgets` | Issues short-lived tokens for running widget instances of the same class | Required: `BlueprintPath`. Optional: `Offset`, `MaxItems`. |
+| `InspectWidgetRuntime` | Reads a named running widget or a paginated WidgetTree | Required: `RuntimeInstanceToken`. Optional: `WidgetName`, `Offset`, `MaxItems`. |
+| `GetRuntimeOperation` | Queries the progress and result of a runtime operation | Required: `OperationId`. |
+| `CancelRuntimeOperation` | Requests cancellation of a runtime operation that has not finished | Required: `OperationId`. |
+| `InteractWithWidget` | Sends scoped click, wheel, text, drag, drag-and-drop, or navigation input to a running widget | Required: `RuntimeInstanceToken`, `WidgetName`, `Action`, `RequestId`. Optional: `Text`, `Direction`, `Device`, `DropWidgetName`, `WheelDelta`, `EndX`, `EndY`. |
+| `ControlWidgetList` | Views or modifies the selection, expansion, and scrolling of a running list | Required: `RuntimeInstanceToken`, `ListName`, `Action`. Optional: `IncludeHierarchy`, `RequestId`, `ItemToken`, `TargetWidgetName`. |
+| `ControlWidgetComboBox` | Reads ComboBoxString options and selection state, or natively selects an option while the popup is closed; callback restrictions must be followed | Required: `RuntimeInstanceToken`, `WidgetName`, `Action`. Optional: `Offset`, `Limit`, `RequestId`, `OptionText`, `OptionIndex`. |
+
+## Runtime Instances and Reading
+
+These tools operate on existing PIE/Game `UUserWidget` instances. Run the target page first, then use the `BlueprintPath` of `ListRuntimeWidgets` to find instances. The returned `Instances[].RuntimeInstanceToken` is bound to the current widget, World, session, and local player. After a PIE restart or a widget rebuild, get the token again. Read-only tools that accept `InstanceIndex` can still locate an instance by index; tools that require a runtime token cannot use an index instead. The token is for locating, not for authentication.
 
 ```json
 {"BlueprintPath":"/Game/UI/WBP_Inventory","Offset":0,"MaxItems":32}
 ```
 
-`InspectWidgetRuntime` uses `RuntimeInstanceToken` to read a named child widget (`WidgetName`) or page through the running WidgetTree using `Offset` and `MaxItems`. `MaxItems` defaults to 100 and has a maximum of 200. Inspect the target widget and window state before sending input.
+`InspectWidgetRuntime` uses `RuntimeInstanceToken` to read a named child widget (`WidgetName`), or uses `Offset` and `MaxItems` to read the running WidgetTree page by page. `MaxItems` defaults to 100 and is at most 200. Before any actual input operation, check the target widget and the window state.
 
-## Input, lists, and operation status
+## Input, Lists, and Operation IDs
 
-To test a button, for example, read its state on the live page, send the action to that same instance, and watch for the expected change. If the request times out or the screen stays the same, check the existing operation and current instance before sending another action.
+`InteractWithWidget` requires `RuntimeInstanceToken`, the exact `WidgetName`, `Action`, and a caller-generated `RequestId`. `Action` is `Click`, `Wheel`, `Text`, `Drag`, `DragDrop`, or `Navigate`. Provide, as needed, `WheelDelta`, `Text`, the normalized end point `EndX`/`EndY`, `DropWidgetName`, or `Direction` with an optional `Device`. Text is limited to 1–128 printable BMP characters. This tool does not provide IME, control character, or clipboard input. Input acts on the target runtime window, so confirm before executing that it is exactly the page you want to operate on.
 
-`InteractWithWidget` requires `RuntimeInstanceToken`, an exact `WidgetName`, `Action` and a caller-generated `RequestId`. `Action` is `Click`, `Wheel`, `Text`, `Drag`, `DragDrop` or `Navigate`. Depending on the action, supply `WheelDelta`, `Text`, normalized endpoint `EndX`/`EndY`, `DropWidgetName`, or `Direction` and optional `Device`. Text is limited to 1 to 128 printable BMP characters. IME, control characters and clipboard input are not supported. Input goes to the target runtime window; confirm that it is the intended page before execution.
+`ControlWidgetList` requires `RuntimeInstanceToken`, `ListName`, and `Action`. First use `Action: "Snapshot"` to get the `ItemToken` of list items. You can then use `Select`, `AddSelection`, `Deselect`, `ClearSelection`, `ScrollIntoView`, `Expand`, or `Collapse`, or, for a ScrollBox, `ScrollWidgetIntoView` with `TargetWidgetName`. Except for `Snapshot`, modifying actions require a `RequestId`. Item actions on ListView/TileView/TreeView require an `ItemToken` from the snapshot, except for `Snapshot` and `ClearSelection`. `ScrollWidgetIntoView` on a ScrollBox uses `TargetWidgetName` and does not need an ItemToken.
 
-`ControlWidgetList` requires `RuntimeInstanceToken`, `ListName` and `Action`. Start with `Action: "Snapshot"` to obtain list-item `ItemToken` values. You can then `Select`, `AddSelection`, `Deselect`, `ClearSelection`, `ScrollIntoView`, `Expand` or `Collapse`. For ScrollBox, use `ScrollWidgetIntoView` with `TargetWidgetName`. All actions except `Snapshot` require `RequestId`; all except `Snapshot` and `ClearSelection` require an `ItemToken` from the snapshot.
+The default TreeView snapshot contains the root items and the child items that correspond to the currently generated entries. The `Index` of a root item keeps the root list index; child items have `Index: -1` and `IdentitySource: "GeneratedEntry"`. Expand the parent first, wait for the page to refresh, then take a Snapshot, and you can select, scroll, expand, or collapse the generated child items. After a child item scrolls out of the generated range, is recycled by collapsing, or is removed, the old token may become invalid and you need to take a new snapshot. During a refresh, you cannot operate on child items using the old entry mapping. When `GeneratedItemsStatus: "RefreshPending"`, the snapshot provides only root items. Hidden and ungenerated child items and the parent-child relationships remain unknown, and `TreeHierarchy` returns `Unknown`. Snapshot does not proactively expand the tree or call child getters.
 
-Use a new `RequestId` for each new action, and reuse it only when retrying the exact same request. Reuse with conflicting parameters is rejected. Tools that return `OperationId` after starting can be queried with `GetRuntimeOperation` for `Status`, `Data` and errors. Status may be `Pending`, `Completed`, `Failed`, `Cancelled`, `TimedOut` or `Invalidated`; expired or unrecognized IDs return `Unknown`. `CancelRuntimeOperation` accepts only a pending `OperationId`. Cancellation may still require cleanup; `bCleanupPending` means the final state has not been confirmed. Continue querying until it finishes. Completed results are retained briefly, so do not treat `OperationId` as a permanent record.
+To read the hierarchy of collapsed, ungenerated entries, add the boolean parameter `IncludeHierarchy: true` to the TreeView `Snapshot` request. The default is `false`. ListView and TileView do not support enabling it, and other Actions do not accept this field. The read synchronously calls the tree's child getter. It does not proactively expand the tree, select entries, or generate UI.
 
-Runtime operations do not save Widget Blueprints. Design changes still require an explicit call to the appropriate save tool. Use `tools/list` from the current editor for available capabilities and parameters.
+```json
+{"RuntimeInstanceToken":"<token>","ListName":"QuestTree","Action":"Snapshot","IncludeHierarchy":true}
+```
+
+On success, `TreeHierarchy` is `ObservedTraversal`, and `Hierarchy` contains `Scope: "ProviderReturnedItems"`, `Consistency: "ObservedTraversal"`, `Complete: true`, the ordered `RootIds`, and `Nodes`. Each node provides `NodeId`, `ParentId`, `ChildIds`, `ChildIndex`, `Depth`, `ItemName`, and `ItemClass`. For a root, `ParentId` is null and `Depth` is 0, and the `ChildIndex` of a root indicates the order of the root list. Child order follows the order returned by the getter. `NodeId` identifies a node only within this result and cannot be used as an `ItemToken` for selection, expansion, or other operations. The identity scope of `Items` is still the root items and the currently generated entries.
+
+The getter should return child items following the usual read-only query convention. The result describes the hierarchy observed during this traversal and does not guarantee an atomic state of the whole tree at a single moment. It reads at most 2048 unique nodes and a depth of 64. An empty item, an invalid item, a cycle, a duplicate node, or multiple parents causes a failure. The traversal has a time budget of about 100 ms, checked before and after child queries and while processing nodes. A single query that is already running cannot be interrupted, so the request is not guaranteed to finish within that limit. A change to the token, the widget tree, the target list, the root order, or the cached Slate identity during the read, as well as a re-entrant read, terminates the request. A failure does not issue a new ItemToken. The read-only convention of the getter is upheld by the project implementation.
+
+## Runtime Navigation
+
+`Navigate` supports native Wrap cyclic navigation and Custom navigation. The directions include `Next`, `Previous`, and up, down, left, and right, and `Device` can be `Keyboard` or `Gamepad`. The target must be within the original widget tree and original window of the token. The cycle range of Wrap is determined by the navigation rules actually in effect. Directional-key Wrap requires the static rules to agree with the boundary determined by this callback, and the source path must not contain navigation simulation metadata; if these conditions are not met, the request is rejected.
+
+The Custom business delegate and its bound objects must remain valid from the start of the call until native UMG finishes converting the return value, and a non-null returned `UWidget` must also remain valid during that period. Destroying these objects or invalidating them through GC during this process is not supported. The delegate is called only once. The target must be visible, enabled, and focusable. If it returns null, or the target does not satisfy the original tree, original window, or the focus conditions above, the operation fails and does not fall back to automatic navigation. CustomBoundary and hardware/CommonUI input handling are not supported. Replacing the tree, rebuilding Slate, changing the source path or the expected focus, or revoking the token inside the callback makes the operation fail or become invalid, and clears the virtual focus of this tool.
+
+## Querying and Cancelling Operations
+
+Use a new `RequestId` for each new action. Reuse one only when retrying exactly the same request. Reuse with conflicting parameters is rejected. For tools that return an `OperationId` after starting, you can use `GetRuntimeOperation` to query `Status`, `Data`, and errors. The status can be `Pending`, `Completed`, `Failed`, `Cancelled`, `TimedOut`, or `Invalidated`; an expired or unknown ID returns `Unknown`. `CancelRuntimeOperation` accepts only an `OperationId` that is still pending. Cancellation may still need cleanup, and `bCleanupPending` indicates that the final state has not been confirmed yet; keep querying until it ends. Completed results are kept only briefly, so do not treat an `OperationId` as a permanent record.
+
+## ComboBoxString
+
+`ControlWidgetComboBox` supports only a running `UComboBoxString`. Pass `RuntimeInstanceToken`, `WidgetName`, and `Action: "Snapshot"` to read the options, `OptionCount`, `SelectedText`, `SelectedIndex`, and `IsOpen`. `Offset` defaults to 0, and `Limit` defaults to 64 with a maximum of 128. Use `NextOffset` and `bHasMore` to page. The text of options and of the current selection is returned up to 4096 characters, with a corresponding flag when truncated. Snapshot does not create Slate and does not open or close the popup.
+
+```json
+{"RuntimeInstanceToken":"<token>","WidgetName":"BallType","Action":"Snapshot","Offset":0,"Limit":32}
+```
+
+`Select` must provide a `RequestId` and provide only one of `OptionText` or `OptionIndex`. Text is matched exactly, case-sensitive, and duplicate text is rejected. The index must be a non-negative integer. Select requires the popup to be closed both at request time and at execution time. If it is open, `PopupOpen` is returned, and the tool does not close it for the caller. Selecting the same item returns `NoChange` and does not broadcast again. A transition between the same label at a different index, including labels that differ only in case, is not supported. Clearing the current selection and then reselecting the original label may also cause the native string equality check to skip the delegate; the tool rejects such transitions before the call. If the options change after queuing, read the Snapshot again and use a new `RequestId`. Select processes at most 2048 options, at most 4096 characters per option, and at most 65536 characters in total; anything over a limit is rejected.
+
+```json
+{"RuntimeInstanceToken":"<token>","WidgetName":"BallType","Action":"Select","RequestId":"choose-butterfly-1","OptionText":"蝴蝶"}
+```
+
+Before calling Select, confirm that your callbacks meet the following prerequisites. Synchronous `FieldNotify` callbacks must not re-entrantly modify the current selection or the options. Selection and content-generation callbacks must not directly or indirectly clear the options, destroy or rebuild the owning instance or the target widget, or release or rebuild its Slate resources. These scenarios are not supported. The plugin cannot preflight arbitrary callbacks and cannot guarantee that a native call that violates the prerequisites returns safely. Within these prerequisites, an ordinary `OnSelectionChanged` can change or clear the current selection, and the tool reports the result according to the actual state after a safe return.
+
+`CallbackContract` in the result repeats these prerequisites. `Backend: "NativeUMG"` and `SelectionType: "Direct"` indicate a native semantic selection and do not represent a mouse click or a Slate popup click. The tool does not inject global input and operates only within the selected instance and window. Use `GetRuntimeOperation` to query the final result. Preflight state errors are also recorded in the operation. `bNativeCallIssued` only means that the native call was issued. If a callback changes the final state or invalidates the token, the selection is not reported as successful, the delegate is not retried, and business side effects are not rolled back. Runtime selection has no Undo.
+
+
+Runtime operations do not save the Widget Blueprint and cannot be reverted with an asset-editing-style Undo.

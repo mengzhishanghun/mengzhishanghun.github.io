@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:layout
-sourceHash: 280ec47fec97f0fd962d3c26b4ab6363aff0b014ffc8457a9e0dc11cab57fd41
+sourceHash: d9714d45d97a661e47c77c018d0d33bc519efee139cf32fa91684e2155bad320
 translationStatus: translated
-generatedBodyHash: 7fe70b17fad369d8c3bdd7b3e8bcdb896a7c0c5b93ff656c93e4d255516997f3
+generatedBodyHash: 028ec88fb5b40502d672a49f3085eb3151b8a733c33dec06132d0f349a143dc3
 docPage:
   work: mcp-umg
   group: features
@@ -21,70 +21,53 @@ docPage:
   order: 1
 ---
 
-## Find widgets and edit their structure
+Create, query, and restructure the widget tree.
 
-Find the asset with `ListWidgetBlueprints`, then use `GetWidgetTree` to check the widget’s exact name and immediate parent. Use `GetWidgetProperties` to read the current values before editing the widget itself. For position or alignment changes, first check which slot type its parent uses.
+**Supported versions**: Basic Blueprints and the widget tree support UE 5.2–5.8. Inherited Blueprints and `ApplyWidgetTreePatch` require UE 5.6–5.8.
 
-| Tool | Purpose |
-| --- | --- |
-| ListWidgetBlueprints | List Widget Blueprints (convenience entry point) |
-| GetWidgetTree | Get widget tree structure |
-| GetWidgetProperties | Get widget properties |
-| SearchWidgetClasses | Search available widget classes |
-| AddWidget | Add widget |
-| RemoveWidget | Remove widget |
-| RenameWidget | Rename widget and update related bindings |
-| ReparentWidget | Move widget to new parent |
-| DuplicateWidget | Duplicate a widget subtree |
-| WrapWidget | Wrap a widget in a new parent container |
-| SetWidgetProperties | Set widget properties |
-| SetSlotProperties | Set slot properties (layout parameters) |
-| SetListViewEntryClass | Configure a validated `IUserObjectListEntry` class for ListView, TileView, or TreeView |
+UE 5.2–5.5 supports only standalone Widget Blueprints with a native parent class that pass the safety checks. See [Versions and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/) for limits such as inheritance and Blueprint dependencies.
 
-`SetListViewEntryClass` persists only the entry class. Unreal marks `UListView::ListItems` as transient, so populate items from Blueprint or runtime data with `SetListItems`/`AddItem`.
+**Notes**: `ExportWidgetSpec` can export Blueprints that meet the version conditions on UE 5.2–5.8. Widget Spec dry-run, whole-tree Patch, and incremental Patch require UE 5.6–5.8. Saving processes only the target Widget Blueprint and does not run Save All. See [Reference Image to UMG](/en/works/mcp-umg/docs/image-to-umg/) for details.
 
-## Patch, zero, or reset properties
+**Steps**
 
-`SetWidgetProperties` and `SetSlotProperties` use partial updates by default. `Properties={}` is invalid; `Padding="()"` retains existing structure members rather than zeroing them. To set zero padding, supply all four edges explicitly: `(Left=0,Top=0,Right=0,Bottom=0)`.
+1. Tell the AI the existing WBP path, or the new path to create. Have it read the current tree and the available widget classes first.
+2. Describe the target hierarchy, widget names, parent container, and the subtrees and layouts to keep when restructuring.
+3. Check the modified hierarchy and screenshot, then save the target WBP. For whole-tree or incremental Patch, export the Widget Spec and run a preflight check first.
 
-The optional `ResetToClassDefault=true` first restores only the top-level fields specified in `Properties` to their Widget/Slot class CDO defaults, then imports the supplied values. It leaves other fields and the class default object unchanged. It does not mean zero values or read overrides from parent Blueprint instances. The returned `PropertyUpdateMode` distinguishes `PatchCurrentValue` from `ResetToClassDefault`.
+> Please read the widget tree of /Game/UI/WBP_Menu, add a StartButton button under the root container, and then add a StartLabel text inside the button. If a name already exists, show the current state first and do not create duplicates or overwrite.
 
-## Set widget and slot layout
+**Result**: The new widgets or the updated hierarchy appear in the target WBP, and are written to the asset file after a successful save.
 
-`SetWidgetLayout` accepts BlueprintPath, WidgetName, Layout and optional dryRun. It modifies only the specified widget or its existing Slot. It does not wrap or reparent widgets, edit the parent, or save.
+| Tool | Description | Parameters |
+|------|------|------|
+| `ListWidgetBlueprints` | List Widget Blueprints (convenience entry) | No required parameters. Optional: `PathFilter`, `MaxResults`. |
+| `GetWidgetTree` | Get the widget tree structure | Required: `BlueprintPath`. Optional: `Offset`, `MaxItems`. |
+| `SearchWidgetClasses` | Search available widget classes | No required parameters. Optional: `Query`, `MaxResults`. |
+| `AddWidget` | Add a widget | Required: `BlueprintPath`, `WidgetClass`, `WidgetName`. Optional: `ParentName`, `InsertIndex`, `bIsVariable`. |
+| `RemoveWidget` | Remove a widget | Required: `BlueprintPath`, `WidgetName`. |
+| `RenameWidget` | Rename a widget and update related bindings | Required: `BlueprintPath`, `WidgetName`, `NewName`. |
+| `ReparentWidget` | Move a widget to a new parent | Required: `BlueprintPath`, `WidgetName`, `NewParentName`. Optional: `InsertIndex`. |
+| `DuplicateWidget` | Duplicate a widget subtree | Required: `BlueprintPath`, `WidgetName`. Optional: `NewName`, `InsertIndex`. |
+| `WrapWidget` | Wrap a widget in a new parent container | Required: `BlueprintPath`, `WidgetName`, `WrapperClass`. Optional: `WrapperName`. |
+| `CreateWidgetBlueprint` | Create a Widget Blueprint | Required: `AssetPath`. Optional: `ParentClass`, `RootWidgetClass`. |
+| `SetWidgetBlueprintSettings` | Set Widget Blueprint configuration | Required: `BlueprintPath`. Optional: `DesignWidth`, `DesignHeight`, `ParentClass`, `PaletteCategory`. |
+| `GetUIDesignCapabilities` | Get the image-to-UMG spec version, operations, and safety limits | No required parameters. |
+| `ExportWidgetSpec` | Export a stable widget structure spec, revision, and fingerprint | Required: `BlueprintPath`. |
+| `ApplyWidgetTreePatch` | dry-run or atomically apply a whole-tree or incremental Patch of Widget Spec v1 | Required: `BlueprintPath`, `schemaVersion`, `expectedRevision`, `expectedFingerprint`, `dryRun`, `requestId`, `inputHash`, `operations`. |
 
-| Layout section | Target | Parameters |
-|---|---|---|
-| sizeBox | The target itself is a SizeBox | widthOverride, heightOverride: non-negative numbers; null clears the override |
-| canvas | CanvasPanelSlot | anchors.min/max (x/y), four offsets, alignment (x/y), autoSize, zOrder |
-| box | HorizontalBoxSlot / VerticalBoxSlot | size.rule is Auto/Fill; Fill can include a positive weight; padding, hAlign, vAlign |
-| slot | Button/Border/Overlay/SizeBox/ScrollBox/HorizontalBox/VerticalBox Slot | padding, hAlign, vAlign |
+The MaxResults of ListWidgetBlueprints defaults to 100. When the result limit is exceeded, narrow PathFilter or increase the count. It does not provide Offset paging. GetWidgetTree returns 200 widgets per page by default, up to 500. GetWidgetProperties also uses paging with a default of 200 and a maximum of 500. The Query of SearchWidgetClasses can be empty, and its MaxResults defaults to 100.
 
-hAlign accepts Left/Center/Right/Fill; vAlign accepts Top/Center/Bottom/Fill. Both padding and offsets use four JSON numbers: left/top/right/bottom. The same field cannot be specified in both box and slot.
+CreateWidgetBlueprint uses the UserWidget parent class and a CanvasPanel root container by default. The actual root name is whatever the return value says. The bIsVariable of AddWidget defaults to true. ParentName can be omitted only for an empty tree. Single-child containers such as Button and Border accept only one direct child widget. When the new parent of ReparentWidget is the same as the current one, it means reordering. When changing parents, only layout fields with the same name that the new Slot supports are kept, and the root cannot be moved. DuplicateWidget cannot duplicate the root. WrapWidget can wrap the root and transfers the outer layout. SetWidgetBlueprintSettings requires at least one setting. The design width and height are non-negative finite numbers, and 0 follows the desired size. Ordinary tree operations and Patch handle dependencies differently. Do not read the reference cleanup ability of RemoveWidget as Patch allowing the removal of any referenced node.
 
-```json
-{
-  "BlueprintPath":"/Game/UI/WBP_Menu",
-  "WidgetName":"StartButton",
-  "dryRun":true,
-  "Layout":{"canvas":{
-    "anchors":{"min":{"x":0,"y":0},"max":{"x":0,"y":0}},
-    "offsets":{"left":20,"top":30,"right":170,"bottom":60},
-    "alignment":{"x":0,"y":0},"autoSize":false,"zOrder":2
-  }}
-}
-```
+## Runtime-Spawned Widgets: Use a Soft Class Load plus an Interface Message Instead of Expose on Spawn
 
-On an unstretched Canvas axis, right/bottom mean width/height. On a stretched axis, they are native UMG right/bottom margins. Coordinates are relative to the immediate parent container, not the whole screen. Setting a sizeBox override to null clears it; it does not set width or height to zero. Omitted fields retain their values.
+When a Widget Blueprint is spawned at runtime by another Blueprint (for example, spawning cards one by one in a list), Blueprint's CreateWidget expands the Expose on Spawn variable pins only when the Class pin is a constant hard class. A UserWidget class obtained through a soft load has no such pins. If the spawner hard-references the card Blueprint to get the pins, the card gains a referencer, and structural edits, animations, and some tools are blocked as a result (see [Versions and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/)).
 
-dryRun checks the parameters, types, and target compatibility without laying out the widgets. After a successful dry run, check the rendered layout for overlaps. Change dryRun to false to apply, read back with GetWidgetProperties, then check the result and save exactly that Blueprint with SaveWidgetBlueprint.
+Recommended approach:
 
-## Create, configure, and save a Widget Blueprint
+1. Create a Blueprint interface (for example `BPI_ShipCard`, with a `SetupCard` function) and make the data to pass in function parameters.
+2. The card Widget Blueprint implements the interface and writes its own variables and widgets in the function.
+3. The spawner loads the class through a soft class reference, calls CreateWidget (type UserWidget), sends it the interface message `SetupCard`, and finally calls AddChild.
 
-| Tool | Purpose |
-| --- | --- |
-| CreateWidgetBlueprint | Create Widget Blueprint |
-| SetWidgetBlueprintSettings | Set Widget Blueprint settings |
-| SaveWidgetBlueprint | Compile and save exactly one Widget Blueprint without Save All or unrelated dirty packages |
-
-To apply a tree specification, see [Build UMG from a Reference Image](/en/works/mcp-umg/docs/image-to-umg/). For style fields on existing widgets, see [Style Widgets](/en/works/mcp-umg/docs/widget-styles/).
+This way the card Blueprint has no referencers, and the spawner depends only on the interface. If a list widget uses `EntryWidgetClass`, you can use `SetWidgetProperties` to write the generated class of a compiled and saved Widget Blueprint (`/Game/…/WBP_Entry.WBP_Entry_C`) directly. It is rejected if the entry Blueprint has unsaved changes, or if its dependency chain references the Blueprint that contains the list.

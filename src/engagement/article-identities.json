@@ -1286,6 +1286,34 @@
       "translationKey": "doc:mcp-umg:widget-performance"
     },
     {
+      "id": "doc:mcp-umg:quick-start",
+      "translationKey": "doc:mcp-umg:quick-start"
+    },
+    {
+      "id": "doc:mcp-umg:properties-layout",
+      "translationKey": "doc:mcp-umg:properties-layout"
+    },
+    {
+      "id": "doc:mcp-umg:state-preview",
+      "translationKey": "doc:mcp-umg:state-preview"
+    },
+    {
+      "id": "doc:mcp-umg:screenshots",
+      "translationKey": "doc:mcp-umg:screenshots"
+    },
+    {
+      "id": "doc:mcp-umg:version-safety",
+      "translationKey": "doc:mcp-umg:version-safety"
+    },
+    {
+      "id": "doc:mcp-umg:editing-saving",
+      "translationKey": "doc:mcp-umg:editing-saving"
+    },
+    {
+      "id": "doc:mcp-umg:faq",
+      "translationKey": "doc:mcp-umg:faq"
+    },
+    {
       "id": "doc:simple-file-updater:updates-2025-05-03",
       "translationKey": "doc:simple-file-updater:updates-2025-05-03"
     },

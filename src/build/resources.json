@@ -5601,6 +5601,22 @@
       ],
       "sha256": "f89964b5043154a7c8cb1c62c17a425ecde6d7367ec22c642f8bb347ffc018b1",
       "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/media/manuals/9213290f71093e8e0a71.png",
+      "outputs": [
+        "media/manuals/9213290f71093e8e0a71.png"
+      ],
+      "sha256": "9213290f71093e8e0a7128d8a16a2a186963213b4c224ab4ef7f33b25baac789",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/media/manuals/4ddce6bad2a652d249ad.png",
+      "outputs": [
+        "media/manuals/4ddce6bad2a652d249ad.png"
+      ],
+      "sha256": "4ddce6bad2a652d249ad6e1f4b58f8f210c32318035ab795bf13bddce41b8255",
+      "mode": "frozen"
     }
   ]
 }

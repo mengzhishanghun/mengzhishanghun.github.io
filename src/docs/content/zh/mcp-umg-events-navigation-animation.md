@@ -1,5 +1,5 @@
 ---
-title: 配置 UMG 事件逻辑
+title: 配置 UMG 事件与属性绑定
 type: doc
 slug: mcp-umg-events-navigation-animation
 draft: false
@@ -13,22 +13,56 @@ docPage:
   work: mcp-umg
   group: features
   slug: events-navigation-animation
-  order: 10
+  order: 11
 lang: zh
 translationKey: doc:mcp-umg:events-navigation-animation
 ---
 
-## 事件节点与交互逻辑
+配置事件动作和控件属性绑定。
 
-先确认要处理的是哪一个事件，以及触发后希望看到什么变化。例如，给现有按钮加点击动作时，提供 Widget Blueprint 路径、按钮名称和所需动作；属性绑定可单独用 `SetPropertyBinding` 设置。
+**支持版本**：UE 5.2–5.8。
 
-选定目标 Widget Blueprint 和控件后，先用 `BindWidgetEvent` 绑定事件，再用 `AddEventActions` 设置触发后的动作。要移除绑定时，用 `UnbindWidgetEvent`。如需高级图表操作，请先[连接 MCPBlueprint](/zh/works/mcp-blueprint/docs/connect/)。
+UE 5.2–5.5 仅支持通过安全检查的独立、原生父类 Widget Blueprint；继承、蓝图依赖等限制见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。
 
-| 工具 | 用途 |
-| --- | --- |
-| BindWidgetEvent | 绑定 Widget 事件 |
-| UnbindWidgetEvent | 删除 Widget 事件绑定 |
-| AddEventActions | 添加事件动作 |
-| SetPropertyBinding | 设置 Widget 属性绑定 |
+**特殊说明**：事件动作使用插件提供的模板。高级 Blueprint 图表编辑可另用 MCPBlueprint；模板事件动作不依赖该插件。
 
-要验证实际交互，请在 PIE 中打开目标界面，再[检查运行时实例](/zh/works/mcp-umg/docs/runtime-diagnostics/)。焦点移动规则见[设置 UMG 焦点导航](/zh/works/mcp-umg/docs/navigation/)，时间轴和关键帧见[编辑 UMG 动画](/zh/works/mcp-umg/docs/animation/)。
+**使用前准备**：控件有对应可绑定事件；属性绑定还要求控件暴露为变量、属性具有绑定委托，蓝图中已有签名匹配的函数。
+
+**使用步骤**
+
+1. 提供 WBP、控件和事件名，例如 StartButton.OnClicked，并说明期望动作。
+2. 明确追加动作还是替换整条已有执行链。属性绑定则提供目标属性及已有函数名。
+3. 查看编译报告，在已运行页面中体验行为，再保存目标 WBP。
+
+> 请为 /Game/UI/WBP_Menu 的 StartButton.OnClicked 追加 PrintString，消息为“开始”，保留已有动作。如果已有相同动作，先告诉我，不要重复追加。完成后保存这个 WBP。
+
+**操作结果**：事件图出现事件与动作链，或控件属性在运行时由已有函数提供值。
+
+| 工具 | 说明 | 参数 |
+|------|------|------|
+| `BindWidgetEvent` | 绑定 Widget 事件 | 必填：`BlueprintPath`、`WidgetName`、`EventName`。 |
+| `UnbindWidgetEvent` | 删除 Widget 事件绑定 | 必填：`BlueprintPath`、`WidgetName`、`EventName`。 |
+| `AddEventActions` | 添加事件动作 | 必填：`BlueprintPath`、`WidgetName`、`EventName`、`Actions`。可选：`bReplaceExisting`。 |
+| `SetPropertyBinding` | 设置 Widget 属性绑定 | 必填：`BlueprintPath`、`WidgetName`、`PropertyName`。可选：`FunctionName`、`bRemove`。 |
+
+BindWidgetEvent 在已有绑定时返回原 NodeGuid；UnbindWidgetEvent 删除事件节点及执行链，未绑定时不修改。AddEventActions 的 bReplaceExisting 默认 false，追加到链尾；true 先删除旧链。事件节点创建是幂等的，动作追加不是。若报告 `Partial changes remain in one transaction`，先查看图表或用编辑器 Undo 撤销本次调用，不直接重复追加。
+
+| Actions 中的 Type | 其他字段与允许值 |
+|---|---|
+| PlayAnimation | AnimationName；可选 PlayMode（Forward/Reverse/PingPong）、PlaybackSpeed。 |
+| StopAnimation | AnimationName。 |
+| SetVisibility | TargetWidgetName、Visibility（Visible/Collapsed/Hidden/HitTestInvisible/SelfHitTestInvisible）。 |
+| CallFunction | FunctionName，限本蓝图已有的无参数函数或自定义事件。 |
+| PrintString | Message。 |
+
+Actions 为非空数组，按顺序执行。SetPropertyBinding 创建时需要 FunctionName；删除用 bRemove=true，可省略函数名。以下示例要求该 WBP 已有返回 FText、签名符合绑定要求的 GetTitle，且 TitleText 暴露为变量：
+
+```json
+{"BlueprintPath":"/Game/UI/WBP_Menu","WidgetName":"TitleText","PropertyName":"Text","FunctionName":"GetTitle"}
+```
+
+移除该绑定使用：
+
+```json
+{"BlueprintPath":"/Game/UI/WBP_Menu","WidgetName":"TitleText","PropertyName":"Text","bRemove":true}
+```

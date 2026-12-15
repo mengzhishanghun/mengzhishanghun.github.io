@@ -1,5 +1,5 @@
 ---
-title: Import UI Fonts
+title: Import UI Images and Fonts
 type: doc
 slug: mcp-umg-import-ui-fonts
 draft: false
@@ -11,18 +11,61 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:import-ui-fonts
-sourceHash: 38fc5b9db42e570cd94106578a40a2c9a04a9be8dce7e289516c7a7cba223adc
+sourceHash: 2d8a3f9dc722ff9b7ba400cf341678c25a90ef25dfe66e96432ab5d6a4134ef6
 translationStatus: translated
-generatedBodyHash: 6c75e5492da6fed36c46a365bf65ca476c60e9b1cc5cdfce902bb5706c381e77
+generatedBodyHash: 83896f091e4475a1183969c40482cc9299c835aa6f987c439b4df28e628b7d07
 docPage:
   work: mcp-umg
   group: features
   slug: import-ui-fonts
-  order: 9
+  order: 10
 ---
 
-## Import a FontFace and UFont
+Import images and fonts, and save UI assets.
 
-Start with a local font file and an unused `/Game` destination. After importing it, use the returned font asset path to set the font on a text widget. Save both imported assets if you want to keep using the font after reopening the project.
+**Supported versions**: UE 5.2–5.8.
 
-`ImportUIFont` imports one local `.ttf`/`.otf` as a new `/Game` FontFace and creates a matching UFont with the `_Font` suffix. The UFont's default typeface keeps a reference to that FontFace. The tool returns `FontFacePath` and `FontPath`; use the latter for `Text.font`. `SourceFile` and `AssetPath` are required; the source file limit is 64 MiB. The request is rejected if either target package already exists, is loaded as a non-empty package, or exists on disk, preventing overwrites or unintended saves. `bSave` must be a boolean and defaults to `false`; when true, it saves exactly those two packages. After a default import, use `SaveUIAsset` separately with each FontFace/UFont path to save one package at a time. The tool uses `UFontFileImportFactory`, available in UE 5.2 through 5.8 (its base-class `FactoryCreateFile` ultimately invokes FontFace's native binary factory).
+**Notes**: Images accept local PNG/JPEG, and fonts accept local TTF/OTF. Import includes budget and overwrite checks. Saving only handles the specified Texture2D, FontFace, or UFont asset packages. For texture size and save parameters, see below. For font styles, see [Common widget styles](/en/works/mcp-umg/docs/widget-styles/#text-and-rich-text-limits).
+
+**Before you start**: The source file is on the computer running UE and uses an absolute path. Images are PNG/JPEG, fonts are TTF/OTF, and the target uses a /Game asset path.
+
+**Steps**
+
+1. Provide the source file and the new asset path, and state whether overwriting an existing texture is allowed.
+2. Use the texture or font path returned by the import in styles. For text, use FontPath. FontFacePath cannot be used directly.
+3. Save the asset and the WBP that references it separately. If the font bSave is not enabled, save the FontFace and its companion UFont separately.
+
+> Import D:/UI/Logo.png on the computer running UE to /Game/UI/Textures/T_Logo, without overwriting existing assets. After it succeeds, tell me the asset path and the revision identifier. Do not save or modify any screen yet.
+
+**Result**: The image becomes a UI Texture2D. The font returns FontFacePath and the FontPath used for text styles.
+
+| Tool | Description | Parameters |
+|------|------|------|
+| `ImportUITexture` | Imports a UI Texture2D from a local PNG/JPEG, checking the file, pixel limits, and overwrite conditions | Required: `SourceFile`, `AssetPath`. Optional: `bSRGB`, `bOverwrite`, `ExpectedRevision`. |
+| `ImportUIFont` | Imports a paired FontFace and UFont asset from a local TTF/OTF | Required: `SourceFile`, `AssetPath`. Optional: `bSave`. |
+| `MZSH_SaveAssets` | Public tool: exactly saves the asset packages listed in `Assets`, including imported Texture2D, FontFace, and UFont | See [Path, property, and save conventions](/en/works/mcp-umg/docs/editing-saving/). |
+
+ImportUITexture defaults to bSRGB=true and bOverwrite=false, and does not save automatically. Overwriting requires the current ExpectedRevision. The source file of ImportUIFont is at most 64 MiB, both the FontFace and the companion UFont targets must be new packages, and bSave defaults to false. Automatic saving runs on the two packages in turn, and there is no guarantee that both succeed.
+
+## Import and save a texture
+
+The SourceFile of `ImportUITexture` is the absolute PNG/JPEG path on the computer running UE, and AssetPath is a new path under /Game that includes the asset name. The source file must be larger than 0 and at most 32 MiB. Each side is at most 8192 pixels, the total is at most 33,554,432 pixels, and the decoded size is at most 128 MiB. bSRGB defaults to true and bOverwrite defaults to false.
+
+```json
+{"SourceFile":"D:/UI/Logo.png","AssetPath":"/Game/UI/Textures/T_Logo","bSRGB":true,"bOverwrite":false}
+```
+
+Import does not save. To overwrite, you must explicitly provide bOverwrite=true and the texture's current ExpectedRevision.
+
+Save the texture with `MZSH_SaveAssets`:
+
+```json
+{"Assets":[{"AssetPath":"/Game/UI/Textures/T_Logo"}]}
+```
+
+
+## Import and save limits on UE 5.2–5.5
+
+New textures and fonts can be imported. Supported resources can be saved exactly after import. `MZSH_SaveAssets` loads assets by path. Overwriting a texture still requires `bOverwrite:true` and the current `ExpectedRevision`. On older versions, an existing target that is not yet loaded is rejected and is not treated as a new asset to overwrite.
+
+A successful import does not mean all resource packages have been saved. A font consists of a FontFace and its companion UFont. Check the result of each package, then save. Do not import again to the same path.

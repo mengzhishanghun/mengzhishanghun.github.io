@@ -11,23 +11,23 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:component-extraction
-sourceHash: 000e0f99968de2b0fb7e01d569773866ca5a2abf82fa54158925ef11e2fe399b
+sourceHash: 9c3624d2f4114873abbb4e5d685e4e72f85e1a24dd510e5ee05b02cbe3ca4b38
 translationStatus: translated
-generatedBodyHash: c820f29dcb6c1e0455b54f57e9501f49d8f70993487530fa8cec5f6a35bd91d2
+generatedBodyHash: 9b9bc8af80f5f3d0402057639cdff03b6e6f5909f1c3ed1ebf543b4e210b481f
 docPage:
   work: mcp-umg
   group: features
   slug: component-extraction
-  order: 6
+  order: 7
 ---
 
-## Copy a subtree or replace it with an instance
+Supports UE 5.6–5.8. Give the AI the source WBP, the root widget of the subtree, and the new asset path, and state whether to replace the source location. Run a preflight check on dependencies first, then execute, and finally save the new WBP and the source WBP separately.
 
-Choose the root widget of the subtree you want to reuse and an unused asset path for the component. To try out the reusable component, start with a copy. Choose replacement when you also want the current page to use the component.
+> Run a preflight check for extracting CardPanel from /Game/UI/WBP_Menu to /Game/UI/Components/WBP_Card. Copy only and keep the source page. Show the dependencies and limits first, and do not create or save anything.
 
-`ExtractWidgetComponent` extracts a specified WidgetTree subtree into a new `/Game` Widget Blueprint. The default `ReplaceSource:false` copies only and leaves the source unchanged. With `true`, one editor transaction replaces the original location with a new component instance. `InstanceName` can set the instance name, defaulting to the original widget name. The destination must be a new asset path; existing disk packages and non-empty in-memory packages are rejected.
+`ExtractWidgetComponent` extracts the specified WidgetTree subtree into a new `/Game` Widget Blueprint. The default `ReplaceSource:false` only copies and leaves the source Blueprint unchanged. When set to `true`, it replaces the source location with a new component instance in a single editor transaction, and `InstanceName` can specify the instance name (default: the original widget name). The target must be a new asset path. An existing on-disk package or a non-empty in-memory package is rejected.
 
-Copying preserves native widget properties, ordinary `bIsVariable` flags, internal child hierarchy and native Slot properties. `DependencyMode` defaults to `Reject`. `MigrateSupported` can migrate NamedSlot content inside the subtree, plus animations whose bindings are all contained within it, whose tracks are property tracks only, and which have no dynamic binding functions. Dependencies such as cross-subtree animations, non-property tracks, graph references, inherited `BindWidget`/`BindWidgetOptional`, editor delegate bindings, default focus, UI Components and custom or cross-subtree navigation remain rejected.
+The copy keeps native widget properties, ordinary `bIsVariable` flags, the internal child node hierarchy, and native slot properties. `DependencyMode` defaults to `Reject`. Choosing `MigrateSupported` migrates the NamedSlot content inside the subtree, as well as animations whose bindings are all inside the subtree, that have only property tracks, and that have no dynamic binding functions. Dependencies such as cross-subtree animations, non-property tracks, graph references, inherited `BindWidget`/`BindWidgetOptional`, editor delegate bindings, default focus, UI Components, and custom or cross-subtree navigation are still rejected.
 
 ```json
 {
@@ -38,6 +38,12 @@ Copying preserves native widget properties, ordinary `bIsVariable` flags, intern
 }
 ```
 
-Start with `dryRun:true` to inspect `WouldChange`, `Dependencies` and any `PreflightError`; then set it to `false` to create the component. The new blueprint compiles in memory. Save it with `SaveWidgetBlueprint`. If you replaced the source widget, save the source blueprint separately using its own path.
+First use `dryRun:true` to view `WouldChange`, `Dependencies`, and any `PreflightError`. After confirming, change it to `false` to create the component. The new Blueprint is compiled in memory but is not saved automatically. If the source location is replaced, the source Blueprint must also be saved. Call `MZSH_SaveAssets` on each path.
 
-The tool does not transfer the source page's business graphs into the component.
+The tool does not move the source page's business graphs into the component.
+
+## Tool parameters
+
+| Tool | Description | Parameters |
+|------|------|------|
+| `ExtractWidgetComponent` | Copies a widget subtree, or extracts it and replaces it with a new instance; can migrate supported dependencies | Required: `BlueprintPath`, `WidgetName`, `AssetPath`. Optional: `dryRun`, `ReplaceSource`, `DependencyMode`, `InstanceName`. |

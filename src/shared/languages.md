@@ -282,6 +282,13 @@ languages:
       doc:mcp-dev-tools:enhanced-input: docs/content/zh/mcp-dev-tools-enhanced-input.md
       doc:mcp-umg:import-ui-fonts: docs/content/zh/mcp-umg-import-ui-fonts.md
       doc:mcp-umg:widget-performance: docs/content/zh/mcp-umg-widget-performance.md
+      doc:mcp-umg:quick-start: docs/content/zh/mcp-umg-quick-start.md
+      doc:mcp-umg:properties-layout: docs/content/zh/mcp-umg-properties-layout.md
+      doc:mcp-umg:state-preview: docs/content/zh/mcp-umg-state-preview.md
+      doc:mcp-umg:screenshots: docs/content/zh/mcp-umg-screenshots.md
+      doc:mcp-umg:version-safety: docs/content/zh/mcp-umg-version-safety.md
+      doc:mcp-umg:editing-saving: docs/content/zh/mcp-umg-editing-saving.md
+      doc:mcp-umg:faq: docs/content/zh/mcp-umg-faq.md
       doc:simple-file-updater:updates-2025-05-03: docs/content/zh/simple-file-updater-updates-2025-05-03.md
       doc:simple-file-updater:updates-2026-04-18: docs/content/zh/simple-file-updater-updates-2026-04-18.md
       doc:p4-case-sync:updates-2025-10-16: docs/content/zh/p4-case-sync-updates-2025-10-16.md
@@ -591,6 +598,13 @@ languages:
       doc:mcp-dev-tools:enhanced-input: docs/content/en/mcp-dev-tools-enhanced-input.md
       doc:mcp-umg:import-ui-fonts: docs/content/en/mcp-umg-import-ui-fonts.md
       doc:mcp-umg:widget-performance: docs/content/en/mcp-umg-widget-performance.md
+      doc:mcp-umg:quick-start: docs/content/en/mcp-umg-quick-start.md
+      doc:mcp-umg:properties-layout: docs/content/en/mcp-umg-properties-layout.md
+      doc:mcp-umg:state-preview: docs/content/en/mcp-umg-state-preview.md
+      doc:mcp-umg:screenshots: docs/content/en/mcp-umg-screenshots.md
+      doc:mcp-umg:version-safety: docs/content/en/mcp-umg-version-safety.md
+      doc:mcp-umg:editing-saving: docs/content/en/mcp-umg-editing-saving.md
+      doc:mcp-umg:faq: docs/content/en/mcp-umg-faq.md
       doc:simple-file-updater:updates-2025-05-03: docs/content/en/simple-file-updater-updates-2025-05-03.md
       doc:simple-file-updater:updates-2026-04-18: docs/content/en/simple-file-updater-updates-2026-04-18.md
       doc:p4-case-sync:updates-2025-10-16: docs/content/en/p4-case-sync-updates-2025-10-16.md

@@ -13,12 +13,20 @@ docPage:
   work: mcp-umg
   group: features
   slug: widget-themes
-  order: 8
+  order: 9
 lang: zh
 translationKey: doc:mcp-umg:widget-themes
 ---
 
-`ExportWidgetTheme` 从指定的 Image、Border、TextBlock 或 Button 导出可移植的版本 1 主题；`ApplyWidgetTheme` 将该主题应用到另一份具有相同控件名称和类的 Widget Blueprint。导出只读取资产。应用主题时，所有改动留在内存中，记在同一个编辑器事务里，需另行保存。
+支持 UE 5.2–5.8。先指定源 WBP 和需要导出的控件名单，再给出目标 WBP；让 AI 确认目标名称、类匹配，预检应用结果后再执行并保存。
+
+> 请从 /Game/UI/WBP_MainMenu 导出 PlayButton、TitleText 的主题，预检应用到 /Game/UI/WBP_Options 的同名同类控件，保留布局。先展示结果，不修改后者。
+
+`ExportWidgetTheme` 从指定的 Image、Border、TextBlock 或 Button 导出可移植的版本 1 主题；`ApplyWidgetTheme` 将该主题应用到另一份具有相同控件名称和类的 Widget Blueprint。导出只读取资产；应用在一个事务中修改内存，不会自动保存。
+
+UE 5.2–5.5 仅支持通过安全检查的独立、原生父类 Widget Blueprint；继承、蓝图依赖等限制见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。
+
+UE 5.2–5.5 应用主题时，引用资源必须已加载且就绪；`dryRun` 也遵守同一限制，不会代为加载资源。
 
 ## 导出主题
 
@@ -34,8 +42,6 @@ translationKey: doc:mcp-umg:widget-themes
 `uv` 使用 `{"minX","minY","maxX","maxY"}` 形式；没有有效 UV 覆盖时输出 `uv: null`，重新应用时会清除目标已有的 UV 覆盖。
 
 ## 应用主题
-
-把导出的主题交给目标蓝图前，先对照两边的控件树核对名称和类。下面的示例先做预检；发现名称、类或资源不匹配时，先修正对应项，再发起正式应用。
 
 `ApplyWidgetTheme` 需要 `BlueprintPath` 和 `Theme`。主题根对象只能是 `{"version":1,"rules":[...]}`，规则数为 0 至 64；每条规则以精确的 `name` 和 UObject `class` 定位目标。可选 `dryRun: true` 使用相同的完整预检但不修改资产。
 
@@ -71,4 +77,11 @@ translationKey: doc:mcp-umg:widget-themes
 
 `style.Brush` 支持 `resource`、`drawType`、`imageSize`、`tint`、`margin`、`tiling`、`uv` 和 `outline`；`style.Text` 支持 TextBlock 的颜色、`/Game` 或 `/Engine` UFont、字号、typeface、字距、行高、换行和省略；`style.Button` 支持 `normal`、`hovered`、`pressed`、`disabled` 及 `normalPadding`、`pressedPadding`。`layout` 使用 `SetWidgetLayout` 的既有字段。未提供的字段保留当前值。
 
-未知字段、重复的名称/类组合、目标不存在、类不匹配、不兼容的样式通道、无效布局或无效资源都会拒绝整个请求。主题最多命中 256 个目标；非 dry-run 成功后请按需要调用 `SaveWidgetBlueprint` 保存。
+未知字段、重复的名称/类组合、目标不存在、类不匹配、不兼容的样式通道、无效布局或无效资源都会拒绝整个请求。主题最多命中 256 个目标；非 dry-run 成功后请按需要调用 `MZSH_SaveAssets` 保存。
+
+## 工具参数
+
+| 工具 | 说明 | 参数 |
+|------|------|------|
+| `ApplyWidgetTheme` | 预检并应用可移植的样式/主题对象 | 必填：`BlueprintPath`、`Theme`。可选：`dryRun`。 |
+| `ExportWidgetTheme` | 导出指定 Widget 的可移植样式 | 必填：`BlueprintPath`、`WidgetNames`。 |

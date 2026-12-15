@@ -13,18 +13,18 @@ docPage:
   work: mcp-umg
   group: features
   slug: component-extraction
-  order: 6
+  order: 7
 lang: zh
 translationKey: doc:mcp-umg:component-extraction
 ---
 
-## 复制子树或用实例替换
+支持 UE 5.6–5.8。先向 AI 提供源 WBP、子树根控件和新资产路径，并明确是否替换源位置。先预检依赖，再执行，最后分别保存新、源 WBP。
 
-先选中要复用的子树根控件，准备一个尚未使用的目标资产路径。如果只是试做可复用组件，先复制；如果希望当前页面也改用这个组件，再选择替换原位置。
+> 请预检从 /Game/UI/WBP_Menu 提取 CardPanel 到 /Game/UI/Components/WBP_Card，只复制，保留源页面。先展示依赖与限制，不创建或保存。
 
 `ExtractWidgetComponent` 将指定 WidgetTree 子树提取为新的 `/Game` Widget Blueprint。默认 `ReplaceSource:false` 只复制，源蓝图不变；设为 `true` 时会在一次编辑器事务中以新组件实例替换源位置，`InstanceName` 可指定实例名（默认原控件名）。目标必须是新资产路径；已有磁盘包或非空内存包都会被拒绝。
 
-复制保留原生控件属性、普通 `bIsVariable` 标记、内部子节点层级及原生 Slot 属性。`DependencyMode` 默认 `Reject`；选择 `MigrateSupported` 可迁移子树内的 NamedSlot 内容，以及绑定全部闭合于子树、只有属性轨道且没有动态绑定函数的动画。跨子树动画、非属性轨道、图表引用、继承的 `BindWidget`/`BindWidgetOptional`、编辑器委托绑定、默认焦点、UI Components、自定义或跨子树导航等依赖仍会被拒绝。
+复制保留原生控件属性、普通 `bIsVariable` 标记、内部子节点层级及原生 Slot 属性。`DependencyMode` 默认 `Reject`；选择 `MigrateSupported` 可迁移子树内的 NamedSlot 内容，以及全部绑定都位于子树内、只有属性轨道且没有动态绑定函数的动画。跨子树动画、非属性轨道、图表引用、继承的 `BindWidget`/`BindWidgetOptional`、编辑器委托绑定、默认焦点、UI Components、自定义或跨子树导航等依赖仍会被拒绝。
 
 ```json
 {
@@ -35,6 +35,12 @@ translationKey: doc:mcp-umg:component-extraction
 }
 ```
 
-先使用 `dryRun:true` 查看 `WouldChange`、`Dependencies` 及可能的 `PreflightError`；确认预检结果后改为 `false` 创建组件。新蓝图在内存中编译，需用 `SaveWidgetBlueprint` 保存。若替换了源位置，也要按源蓝图路径单独保存。
+先使用 `dryRun:true` 查看 `WouldChange`、`Dependencies` 及可能的 `PreflightError`；确认后改为 `false` 创建组件。新蓝图会在内存中编译，但不会自动保存。若替换源位置，还需保存源蓝图；对各自路径调用 `MZSH_SaveAssets`。
 
 工具不会把源页面的业务图表搬入组件。
+
+## 工具参数
+
+| 工具 | 说明 | 参数 |
+|------|------|------|
+| `ExtractWidgetComponent` | 复制 Widget 子树，或提取后以新实例替换；可迁移受支持的依赖 | 必填：`BlueprintPath`、`WidgetName`、`AssetPath`。可选：`dryRun`、`ReplaceSource`、`DependencyMode`、`InstanceName`。 |

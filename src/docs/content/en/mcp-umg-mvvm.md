@@ -11,31 +11,23 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:mvvm
-sourceHash: 75d0ccefab1646d918372b89eb810f6ce06ac3ec569aa1a924865b5cffccaadc
+sourceHash: 73d55c804df7875c175fe720d4d6a72d1b2b55d22cf52e9b81755b179f7c5b33
 translationStatus: translated
-generatedBodyHash: fbbbe4371445d60bb45cf492994363b2fda421f4e5efe9ac36f3ac8b8dd95427
+generatedBodyHash: 8ff86d96b9afb60bf24ba2140cd8f9b738e38c845a4b5de1a03619a72f634716
 docPage:
   work: mcp-umg
   group: features
   slug: mvvm
-  order: 14
+  order: 15
 ---
 
-## Check framework availability
+MVVM configuration requires UE 5.6–5.8 and a project with the corresponding plugins enabled. For the availability query, how to enable them, and the steps, see [Configure CommonUI Widgets and Input](/en/works/mcp-umg/docs/commonui/#steps).
 
-Call `GetUIFrameworkCapabilities` to check whether ModelViewViewModel (MVVM) is available in this project. The possible states are `NotInstalled`, `InstalledDisabled`, `EnabledNotLoaded` or `Available`. This query does not change project, module or asset state.
+## MVVM
 
-To use an optional framework, have the project owner manually enable its plugin as needed and restart the editor. MCPUMG does not enable plugins or load disabled modules on your behalf.
+`GetMVVMView` reads the existing Contexts and Bindings of a Widget Blueprint. It is read-only and does not create or modify MVVM data.
 
-`GetUIFrameworkCapabilities.ModelViewViewModel.State` describes native MVVM only. `EnhancedModule.OptInModuleDeclared`, `ModuleLoaded`, `CanWriteBindingsNow` and `AvailabilityReason` describe the `MCPUMGMVVM` enhanced module. The base version does not provide full Binding writes even when native MVVM is `Available`. The enhanced version requires the `MCPUMGMVVM` Editor module to be included and loaded, with the native `ModelViewViewModel` plugin enabled. Editing the package descriptor without the corresponding build artifacts does not provide these tools. Use `tools/list` from the running editor as the authority.
-
-## Read views, add contexts, and validate bindings
-
-Check whether the Widget Blueprint already has the ViewModel Context you need. Read its configuration if it exists. To create or update a full binding, check for the enhanced module as described below.
-
-Use `GetMVVMView` to see the contexts and bindings already in a Widget Blueprint. This query does not create or change MVVM data.
-
-`AddMVVMViewModelContext` adds a real ViewModel Context to an existing Widget Blueprint. `BlueprintPath`, `ViewModelClass` and `CreationType` are all required; `CreationType` accepts only `Manual` or `CreateInstance`.
+`AddMVVMViewModelContext` adds one real ViewModel Context to an existing Widget Blueprint. `BlueprintPath`, `ViewModelClass`, and `CreationType` are all required; `CreationType` can only be `Manual` or `CreateInstance`.
 
 ```json
 {
@@ -45,9 +37,9 @@ Use `GetMVVMView` to see the contexts and bindings already in a Widget Blueprint
 }
 ```
 
-The ViewModel class must implement `NotifyFieldValueChanged`, be a currently valid concrete non-Widget class, and allow the requested creation strategy. The tool does not save assets. After adding the Context, inspect it with `GetMVVMView`, then explicitly compile and save as needed.
+The ViewModel class must implement `NotifyFieldValueChanged`, be a currently valid concrete non-Widget class, and allow the requested creation policy. The tool does not save the asset. After adding, you can check the Context with `GetMVVMView`, then compile and save explicitly as needed.
 
-`ValidateMVVMBinding` is a read-only preflight and does not add, remove or modify Bindings. It validates only one direct `OneTime` property relationship with exactly matching types. The source may be a ViewModel Context or Widget; the destination must be a public writable runtime property on an existing Widget.
+`ValidateMVVMBinding` is a read-only preflight check and does not add, remove, or modify Bindings. It only validates one direct `OneTime` property relationship with exactly matching types: the source can be a ViewModel Context or a Widget, and the destination must be a public writable runtime property of an existing Widget.
 
 ```json
 {
@@ -61,16 +53,33 @@ The ViewModel class must implement `NotifyFieldValueChanged`, be a currently val
 }
 ```
 
-Functions, nested paths, static arrays, conversion functions, implicit conversions, private or EditorOnly properties, and notification-driven binding modes are outside this validator's scope.
+Functions, nested paths, static arrays, conversion functions, implicit conversions, private or EditorOnly properties, and notification-driven binding modes are outside the scope of this validator.
 
-## Enable the optional enhanced MVVM module
+### MVVM enhanced tools
 
-The enhanced module adds `GetMVVMViewDetails`, `ValidateMVVMBindingAdvanced`, `SetMVVMBinding`, `RemoveMVVMBinding`, `UpdateMVVMViewModelContext` and `RemoveMVVMViewModelContext`. First read existing Context and Binding GUIDs and fingerprints, then validate complete paths with the read-only validator. Omit `BindingId` when creating a Binding with `SetMVVMBinding`; when updating, supply both `BindingId` and the current `ExpectedFingerprint`. `SourcePath` and `DestinationPath` are non-empty ordered arrays of field names, not dot-separated strings.
+UE 5.6–5.8 also provides `GetMVVMViewDetails`, `ValidateMVVMBindingAdvanced`, `SetMVVMBinding`, `RemoveMVVMBinding`, `UpdateMVVMViewModelContext`, and `RemoveMVVMViewModelContext`. First read the GUIDs and fingerprints of the existing Contexts and Bindings, then check the full path with the read-only validator. When creating a new binding, `SetMVVMBinding` omits `BindingId`; when updating, provide both `BindingId` and the current `ExpectedFingerprint`. `SourcePath` and `DestinationPath` are non-empty arrays that list field names in order; they cannot be written as dot-separated strings.
 
 ```json
 {"BlueprintPath":"/Game/UI/WBP_Inventory","SourceType":"ViewModel","SourceName":"InventoryViewModel","SourcePath":["Title"],"DestinationWidgetName":"TitleText","DestinationPath":["Text"],"BindingMode":"OneTime"}
 ```
 
-Enhanced tools support `OneTime`, `OneWay` and native `TwoWay`. Notification-driven modes require actual FieldNotify descriptors; both ends of `TwoWay` must also be readable, writable and of the same type. Native compilers in UE 5.2 to 5.8 do not accept **TwoWay combined with conversion functions**, so the tool rejects this before writing. One-way bindings can use `SourceToDestinationConversion` to reference an existing, loaded, valid single-parameter conversion `UFunction`; provide only this field without a reverse conversion. Write tools compile and attempt Undo on failure, but do not save assets. `RemoveMVVMBinding` requires `BindingId` and `ExpectedFingerprint`. Updating or deleting a Context requires the exact `ViewModelId` and expected previous values. When deleting a Context referenced by Bindings, `CascadeBindingIds` must list exactly all dependent Binding IDs or the request is rejected. Explicitly save the Widget Blueprint afterward as needed.
+The enhanced tools support `OneTime`, `OneWay`, and native `TwoWay`. Notification-driven modes require an actual FieldNotify descriptor; for `TwoWay`, both ends must also be readable and writable and have the same type. In the supported UE versions, the native compiler does not accept **TwoWay combined with a conversion function**, so the tool rejects it before writing. A one-way binding can use `SourceToDestinationConversion` to point to an existing, loaded, single-parameter, valid conversion `UFunction`; fill in only this field and do not provide a reverse conversion. Write tools compile and try Undo on failure, but they do not save the asset. `RemoveMVVMBinding` requires `BindingId` and `ExpectedFingerprint`; updating or removing a Context requires the exact `ViewModelId` and the expected old values. When removing a Context that is referenced by bindings, `CascadeBindingIds` must list exactly all the dependent Binding IDs, otherwise the call is rejected. Finally, save the Widget Blueprint explicitly as needed.
 
-Native MVVM in UE 5.2 cannot carry notification bindings across a non-final UObject property into fields on another object. Enhanced validators and write tools reject these `OneWay` and `TwoWay` paths before modification, including cases where the object field still points to an instance of the same class. `OneTime` keeps its existing path validation. Root-level FieldNotify fields, paths traversing only structs and final UObject fields are not rejected by this restriction. UE 5.3 and later provide the corresponding native mechanism, but specific paths and project MVVM settings still need validation. In UE 5.3, an intentionally null dynamic source still produces native error logs; whether subscriptions and value updates resume after the object returns needs separate verification. `GetUIFrameworkCapabilities.ModelViewViewModel.EnhancedModule.BindingLimits.DynamicObjectSourceNotifications` reports the current engine's `EngineSupported`, `Reason` and `RequiresNativePathValidation`. Support for the mechanism does not mean every path and setting has been validated.
+In UE 5.7, for a `OneWay` binding of a manual ViewModel Context from `Nested.Label` to the `Text` property of a text widget, the source can change from object A to null and then be restored to object B. On restore, the current value of B is read, later FieldNotify of B continues to update the UI, and notifications from A no longer update the UI. This behavior is limited to the path and configuration above; restore behavior for other paths, project settings, and engine versions cannot be inferred from it. `GetUIFrameworkCapabilities.ModelViewViewModel.EnhancedModule.BindingLimits.DynamicObjectSourceNotifications` returns `EngineSupported`, `Reason`, and `RequiresNativePathValidation` for the current engine; a supported mechanism does not mean all paths and settings have been verified.
+
+## Tool parameters
+
+| Tool | Description | Parameters |
+|------|------|------|
+| `GetMVVMView` | Read the MVVM Contexts and Bindings of a Widget Blueprint | Required: `BlueprintPath`. |
+| `ValidateMVVMBinding` | Read-only validation of one direct OneTime MVVM property relationship | Required: `BlueprintPath`, `SourceType`, `SourceName`, `SourceProperty`, `DestinationWidgetName`, `DestinationProperty`, `BindingMode`. |
+| `AddMVVMViewModelContext` | Add a supported MVVM ViewModel Context | Required: `BlueprintPath`, `ViewModelClass`, `CreationType`. |
+
+| Tool | Description | Parameters |
+|------|------|------|
+| `GetMVVMViewDetails` | Read detailed information and fingerprints of Contexts and Bindings | Required: `BlueprintPath`. |
+| `ValidateMVVMBindingAdvanced` | Read-only preflight check of the full property path, binding mode, and conversion function | Required: `BlueprintPath`, `SourceType`, `SourceName`, `SourcePath`, `DestinationWidgetName`, `DestinationPath`, `BindingMode`. Optional: `SourceToDestinationConversion`. |
+| `SetMVVMBinding` | Create or precisely update an MVVM Binding | Required: `BlueprintPath`, `SourceType`, `SourceName`, `SourcePath`, `DestinationWidgetName`, `DestinationPath`, `BindingMode`. Optional: `BindingId`, `ExpectedFingerprint`, `SourceToDestinationConversion`. |
+| `RemoveMVVMBinding` | Remove a binding by Binding ID and expected fingerprint | Required: `BlueprintPath`, `BindingId`, `ExpectedFingerprint`. |
+| `UpdateMVVMViewModelContext` | Update an existing ViewModel Context by GUID | Required: `BlueprintPath`, `ViewModelId`, `ExpectedName`, `ExpectedCreationType`. Optional: `NewName`, `CreationType`. |
+| `RemoveMVVMViewModelContext` | Remove a Context by GUID and handle dependent bindings precisely | Required: `BlueprintPath`, `ViewModelId`, `ExpectedName`. Optional: `CascadeBindingIds`. |

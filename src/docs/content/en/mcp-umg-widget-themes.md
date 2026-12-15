@@ -11,21 +11,29 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:widget-themes
-sourceHash: e3aa511d4babf7e8f5844e1c054252f4fe8743c272cb1bf7e09b96b0679c2785
+sourceHash: e4872a6677661937432c022fe57fbfeb8bb8dcee14727a21fdc9c3fb9345dd00
 translationStatus: translated
-generatedBodyHash: b151e1b70c977205f484bd4354d917292d2065662ffcb933e24161d4019d2c33
+generatedBodyHash: 2dc63952bc5823b43b1da3e644230c665266ea08497b7cd9c6540aa2911f3456
 docPage:
   work: mcp-umg
   group: features
   slug: widget-themes
-  order: 8
+  order: 9
 ---
 
-`ExportWidgetTheme` exports a portable version 1 theme from specified Image, Border, TextBlock or Button widgets. `ApplyWidgetTheme` applies it to another Widget Blueprint with the same widget names and classes. Exporting only reads the asset. Applying a theme records the in-memory changes in one editor transaction. Save the asset separately.
+Supports UE 5.2–5.8. First specify the source WBP and the list of widgets to export, then give the target WBP. Have the AI confirm the target names and class matches, run a preflight check on the result of applying, and only then execute and save.
+
+> Export the theme of PlayButton and TitleText from /Game/UI/WBP_MainMenu, and run a preflight check for applying it to the widgets with the same name and class in /Game/UI/WBP_Options, keeping the layout. Show me the result first and do not modify the latter.
+
+`ExportWidgetTheme` exports a portable version 1 theme from the specified Image, Border, TextBlock, or Button. `ApplyWidgetTheme` applies that theme to another Widget Blueprint that has widgets with the same names and classes. Export only reads the asset. Apply modifies memory in a single transaction and does not save automatically.
+
+UE 5.2–5.5 only supports standalone Widget Blueprints with a native parent class that pass the safety checks. For limits such as inheritance and Blueprint dependencies, see [Versions and safety boundaries](/en/works/mcp-umg/docs/version-safety/).
+
+When applying a theme on UE 5.2–5.5, referenced resources must already be loaded and ready. `dryRun` follows the same limit and does not load resources on your behalf.
 
 ## Export a theme
 
-`BlueprintPath` and a unique `WidgetNames` array are required, with up to 64 widgets. Only fully representable styles are exported: Brush, Text, and the four Button states and padding. Dynamic Slate colors, Brush resources outside `/Game` and text resources that are not UFonts are rejected to avoid incomplete themes. Text UFonts can reside in `/Game` or `/Engine`, so the default Roboto can also be exported and reapplied. Layout is not currently exported; reapplying exported styles leaves layout unchanged.
+`BlueprintPath` and the single `WidgetNames` array are required, with at most 64 widgets. Only styles that can be fully represented are exported: Brush, Text, and the four Button states plus padding. Dynamic Slate colors, Brush resources outside `/Game`, and text resources that are not UFont are rejected, to avoid producing an incomplete theme. A text UFont can be in `/Game` or `/Engine`, so the default Roboto can also be exported and replayed. Layout is not exported at present. Re-applying exported styles does not change the layout.
 
 ```json
 {
@@ -34,13 +42,11 @@ docPage:
 }
 ```
 
-`uv` uses the form `{"minX","minY","maxX","maxY"}`. If there is no valid UV override, the output is `uv: null`, which clears an existing UV override on the target when reapplied.
+`uv` uses the form `{"minX","minY","maxX","maxY"}`. When there is no valid UV override, it outputs `uv: null`, and re-applying clears any existing UV override on the target.
 
 ## Apply a theme
 
-Before applying the exported theme, compare the widget trees and check the names and classes on both sides. The example below runs a preflight. Correct any name, class, or resource mismatch before applying the theme.
-
-`ApplyWidgetTheme` requires `BlueprintPath` and `Theme`. The theme root must be `{"version":1,"rules":[...]}`, with 0 to 64 rules. Each rule addresses its target by exact `name` and UObject `class`. Optional `dryRun: true` performs the same complete preflight without changing the asset.
+`ApplyWidgetTheme` requires `BlueprintPath` and `Theme`. The theme root object can only be `{"version":1,"rules":[...]}`, with 0 to 64 rules. Each rule locates its target by an exact `name` and UObject `class`. The optional `dryRun: true` runs the same full preflight check but does not modify the asset.
 
 ```json
 {
@@ -72,6 +78,13 @@ Before applying the exported theme, compare the widget trees and check the names
 }
 ```
 
-`style.Brush` supports `resource`, `drawType`, `imageSize`, `tint`, `margin`, `tiling`, `uv` and `outline`. `style.Text` supports TextBlock color, `/Game` or `/Engine` UFonts, font size, typeface, letter spacing, line height, wrapping and ellipsis. `style.Button` supports `normal`, `hovered`, `pressed`, `disabled`, `normalPadding` and `pressedPadding`. `layout` uses the existing `SetWidgetLayout` fields. Omitted fields retain their current values.
+`style.Brush` supports `resource`, `drawType`, `imageSize`, `tint`, `margin`, `tiling`, `uv`, and `outline`. `style.Text` supports the TextBlock color, a `/Game` or `/Engine` UFont, font size, typeface, letter spacing, line height, wrapping, and ellipsis. `style.Button` supports `normal`, `hovered`, `pressed`, `disabled`, plus `normalPadding` and `pressedPadding`. `layout` uses the existing fields of `SetWidgetLayout`. Fields that are not provided keep their current values.
 
-Unknown fields, duplicate name/class pairs, missing targets, class mismatches, incompatible style channels, invalid layouts or invalid resources reject the entire request. A theme can match at most 256 targets. After a successful non-dry-run call, use `SaveWidgetBlueprint` when ready to save.
+An unknown field, a duplicate name/class combination, a missing target, a class mismatch, an incompatible style channel, an invalid layout, or an invalid resource rejects the whole request. A theme can hit at most 256 targets. After a non-dry-run success, call `MZSH_SaveAssets` to save as needed.
+
+## Tool parameters
+
+| Tool | Description | Parameters |
+|------|------|------|
+| `ApplyWidgetTheme` | Runs a preflight check and applies a portable style/theme object | Required: `BlueprintPath`, `Theme`. Optional: `dryRun`. |
+| `ExportWidgetTheme` | Exports the portable style of the specified widgets | Required: `BlueprintPath`, `WidgetNames`. |

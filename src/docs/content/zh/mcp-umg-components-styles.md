@@ -13,18 +13,28 @@ docPage:
   work: mcp-umg
   group: features
   slug: components-styles
-  order: 5
+  order: 6
 lang: zh
 translationKey: doc:mcp-umg:components-styles
 ---
 
-## 组件实例与 Named Slot
+支持 UE 5.6–5.8。向 AI 提供宿主 WBP、组件实例名、目标槽名或已有条目 WBP 路径；区分修改宿主中的实例和修改组件类默认值。
 
-这些步骤适用于已有组件实例。如果还没有组件，可先用 `ExtractWidgetComponent` 把现有子树提取成独立组件。
+> 请先读取 /Game/UI/WBP_Page 的 DetailsArea，预检在它公开且为空的 Header 命名槽中创建 Txt_DetailsHeader 文本。保留组件类默认值及其他槽，先不执行或保存。
 
-### 创建或替换 Named Slot 内容
+## 设置列表条目类
 
-先查宿主实例和槽里当前放的控件。下面的请求适用于空的 `Header` 槽；如果槽里已有内容，先核对当前控件名，再选择替换或清空。
+1. 在编辑器中准备条目 WBP，例如 WBP_ItemEntry，添加 IUserObjectListEntry 接口，并实现 OnListItemObjectSet 所需的展示逻辑，成功编译。
+2. 让 AI 确认目标是 ListView、TileView 或 TreeView，再用 SetListViewEntryClass 指定该条目 WBP。
+3. 保存宿主 WBP。列表数据由项目 Blueprint 或运行逻辑通过 SetListItems/AddItem 填充。
+
+```json
+{"BlueprintPath":"/Game/UI/WBP_Page","WidgetName":"ItemList","EntryWidgetBlueprintPath":"/Game/UI/WBP_ItemEntry"}
+```
+
+该操作设置 EntryWidgetClass 并编译，不自动保存，也不写入瞬态 ListItems。条目类必须实现 IUserObjectListEntry，循环 WBP 引用会被拒绝。
+
+## 为 Named Slot 创建内容
 
 `SetNamedSlotContent` 在指定 Widget Blueprint 的控件树中查找 `HostWidgetName`，对其 `SlotName` 执行 `Create`（默认）、`Replace`、`Clear` 或 `Move`。宿主可以是原生实现 `INamedSlotInterface` 的控件，也可以是已经成功编译、公开 Named Slot 的嵌套 UserWidget。
 
@@ -40,11 +50,11 @@ translationKey: doc:mcp-umg:components-styles
 }
 ```
 
-先以 `dryRun: true` 检查宿主、槽名、类、名称、编译状态和循环引用，再将它改为 `false` 执行。成功后使用 `GetWidgetTree` 或 `GetWidgetProperties` 读回，并显式调用 `SaveWidgetBlueprint`；工具自身不会保存。
+先以 `dryRun: true` 检查宿主、槽名、类、名称、编译状态和循环引用，再将它改为 `false` 执行。成功后使用 `GetWidgetTree` 或 `GetWidgetProperties` 读回，并显式调用 `MZSH_SaveAssets`；工具自身不会保存。
 
 `Create` 要求目标槽为空；`Replace` 和 `Clear` 必须提供当前内容的 `ExpectedContentName`，以防状态过期。`Move` 用 `ExistingWidgetName` 指定同一控件树内的现有控件，目标槽须为空。先按操作执行 dry run，核对依赖与返回状态，再应用并保存。
 
-### 设置嵌套 UserWidget 的实例属性
+## 设置嵌套 UserWidget 的实例参数
 
 `SetWidgetInstanceProperties` 修改宿主 Widget Blueprint 控件树里某个嵌套 UserWidget 实例的可编辑字段。它不会修改被引用 Widget Blueprint 的类默认值，不会调用任意函数，也不会写入业务 Data Asset。
 
@@ -61,6 +71,12 @@ translationKey: doc:mcp-umg:components-styles
 
 字段必须在该实例上可编辑，值使用 UE 文本格式。变量不必标记 `ExposeOnSpawn`；是否可写取决于编辑器属性标记和 `CanEditChange`。`ResetToClassDefault: true` 会先从嵌套控件类默认对象取得每个指定字段的默认值，再导入传入文本。空 `Properties`、结构关系字段和所有值均未变化的调用会被拒绝。
 
-执行后读回目标实例属性，再调用 `SaveWidgetBlueprint`。保存后关闭并重新打开资产，实例参数与 Named Slot 内容应保持不变。
+执行后可在宿主 WBP 中查看该实例的参数，再调用 `MZSH_SaveAssets` 保存宿主；被引用组件的类默认值保持不变。
 
-若要把另一段子树也做成独立组件，另用 `ExtractWidgetComponent` 处理。
+## 工具参数
+
+| 工具 | 说明 | 参数 |
+|------|------|------|
+| `SetListViewEntryClass` | 为 ListView、TileView 或 TreeView 配置经过校验的 `IUserObjectListEntry` 条目类 | 必填：`BlueprintPath`、`WidgetName`、`EntryWidgetBlueprintPath`。 |
+| `SetWidgetInstanceProperties` | 设置嵌套 UserWidget 实例的可编辑属性 | 必填：`BlueprintPath`、`WidgetName`、`Properties`。可选：`ResetToClassDefault`。 |
+| `SetNamedSlotContent` | 创建、替换、清空或移动 Named Slot 内容 | 必填：`BlueprintPath`、`HostWidgetName`、`SlotName`。可选：`WidgetClass`、`WidgetName`、`Operation`、`ExpectedContentName`、`ExistingWidgetName`、`bIsVariable`、`dryRun`。 |

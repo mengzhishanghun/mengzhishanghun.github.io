@@ -20,81 +20,70 @@ translationKey: doc:mcp-umg:connect
 
 ## 开发状态与要求
 
-MCPUMG 是开发中的 Unreal Engine 编辑器插件。它通过 MCP（模型上下文协议）让 AI 客户端读取、创建和编辑 Widget 树、属性、插槽、动画和事件。UE 5.2–5.8 相关版本仍在开发，各版本的测试尚未全部完成，兼容性待确认。
+本插件仍在开发中，尚非最终版本。更多功能正在全力开发，敬请期待。
 
-- Unreal Engine 5.2+
-- 仅限编辑器
-- 可选：[MCPBlueprint](/zh/works/mcp-blueprint/docs/connect/)，用于 Blueprint 图表编辑（Widget 事件逻辑的高级图表操作会调用 MCPBlueprint 工具）
+- Unreal Engine 5.2–5.8，仅限编辑器。
+- 目前只在 Windows 上完成构建和运行验证；macOS 与 Linux 已声明，尚未实测。
+- 可选：[MCPBlueprint](/zh/works/mcp-blueprint/docs/connect/)，用于编译、保存和高级蓝图图表编辑；事件动作模板不依赖 MCPBlueprint。
 
 如有问题或反馈，请访问[统一联系页面](https://mzsh.me/contact/)，添加我的微信。
 
-## 安装与更新
+## 安装与启用
 
-1. 关闭所有正在使用目标引擎版本的 Unreal Editor 实例。
-2. 选择与引擎版本匹配的 MCPUMG 安装包，将其内容复制到该引擎安装目录下的 `Engine/Plugins/Marketplace/MCPUMG`。
-3. 打开复制后的 `MCPUMG.uplugin`，保留 `"Installed": true`，并添加或设置 `"EnabledByDefault": true`；打包后处理可能会移除此字段。
-4. 重启编辑器。除非在项目设置中关闭 `bAutoStart`，插件会自动启动。
 
-更新 MCPUMG 时，请先关闭编辑器，再使用匹配版本的新安装包完整替换现有 `MCPUMG` 目录。不要混用不同引擎版本的文件。
+**安装：** 插件发售后，可在 Epic Games 启动器中将 MCPUMG 安装到所用的 UE 版本，启动器会自动放入对应引擎的插件目录。
 
-## 配置
+**启用：** 在 **Edit → Plugins** 中搜索 **MCP UMG**，确认已启用；如有提示，重启编辑器。
 
-项目设置 > 插件 > MCPUMG：
+## 连接 AI 客户端
 
-| 设置 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| Port | int32 | 8765 | HTTP 端口（被占用时自动递增，最多重试 10 次） |
-| bAutoStart | bool | true | 编辑器启动时自动启动服务器 |
-| RequestTimeoutSeconds | int32 | 30 | 工具执行超时时间 |
-| CompileTimeoutSeconds | int32 | 120 | 编译超时时间 |
+在支持 MCP 的客户端中添加统一服务地址 `http://127.0.0.1:8760/mcp`，即可使用同一编辑器中已启动的 MZSH MCP 插件。UMG 工具在此入口使用 `UMG_` 前缀，例如 `UMG_ListWidgetBlueprints`。
 
-## MCP 连接
+只需要 MCPUMG 时，可连接 `http://127.0.0.1:8760/mcp/umg`，工具保留原名，例如 `ListWidgetBlueprints`。插件默认随编辑器启动；配置端口被占用时，依次尝试后续 19 个端口，上限为 65535。自动选择不会改写配置。
 
-先打开要操作的 Unreal 项目，再从编辑器工具栏确认实际 MCP URL。客户端连上后，先核对下面的会话信息，再尝试读取 Widget 树。
+多个编辑器同时运行时，在任一汇总入口调用 `MZSH_ListInstances`，按工程路径和 PID 选择实例，再用结果中的 `port` 连接 `http://127.0.0.1:<port>/mcp` 并重新 initialize。实际端口也可在日志和设置页查看。实例记录写在 `%LOCALAPPDATA%\MZSH\MCP\Instances`，正常退出后会清理。参与共用端口的 MZSH MCP 插件都需要版本足够新，支持自动端口；较旧的插件不能保证跟随回退端口。
 
-插件会在 Unreal Editor 内运行 HTTP 服务器，AI 客户端通过 MCP 协议连接。
+不会配置时，填写客户端名称和实际地址，把下面这段话发给 AI：
 
-**MCP URL**：`http://127.0.0.1:8765/mcp`
+> 我使用【客户端名称】，需要连接 MCPUMG，服务地址是 http://127.0.0.1:8760/mcp。请按这个客户端实际支持的方式指导我配置。连接后先确认当前项目，再列出 /Game/UI 下的 Widget Blueprint。只查询，不修改或保存。
 
-编辑器打开时服务器会自动启动（可通过 `bAutoStart` 配置）。如果 8765 端口被占用，插件会自动递增端口，工具栏将显示实际 URL。
+连接成功后，客户端应能显示插件工具。多个编辑器同时运行时，先核对连接时返回的项目名称、工程文件与引擎版本，再修改资产。MCPUMG 没有身份认证功能，请仅向可信客户端开放服务。
 
-### Claude Code
+### 发现编辑器实例
 
-用户范围的配置存放在 `~/.claude.json`；项目范围的配置使用项目根目录的 `.mcp.json`。在所选范围添加下面的 HTTP 服务器条目，并将示例 URL 换成工具栏显示的实际地址：
+`MZSH_ListInstances` 只在汇总入口 `/mcp` 提供，不使用 `UMG_` 前缀，参数为空对象 `{}`。返回的 `instances` 数组包含 `projectFile`、`projectName`、`engineVersion`、`pid`、`port`、`sessionId`、`startedAt` 和 `plugins`；其中 `port` 是实际监听端口，`plugins` 列出该实例中已启动的插件短名。
 
-```json
-{
-  "mcpServers": {
-    "ue-umg": {
-      "type": "http",
-      "url": "http://127.0.0.1:8765/mcp"
-    }
-  }
-}
-```
+例如，选中记录的 `port` 为 `8761` 时，统一连接地址是 `http://127.0.0.1:8761/mcp`，只连接 UMG 时使用 `http://127.0.0.1:8761/mcp/umg`。连接后重新核对工程和插件会话；发现记录中的 `sessionId` 不能作为 MCPUMG 的工具调用令牌。
 
-### 其他 AI 客户端
 
-Cursor、Windsurf、VS Code Copilot 等 MCP 客户端的配置方式各不相同。服务器 URL 保持一致，具体添加 MCP 服务器的方法请查阅所用 AI 工具的文档。
+### 公共 MZSH_ 工具
 
-## 确认连接的是目标项目
+同一编辑器里的 MZSH MCP 插件共用 11 个 `MZSH_` 工具，只出现一份，在汇总入口和 `/mcp/umg` 中都以完整名称提供：
 
-`initialize` 返回 `_meta.mcpumgContext`：ProjectFile、ProjectName、EngineVersion、PluginVersion、ProcessId、ActualPort、SessionId。端口可因占用而变化，使用返回值确认实际项目。SessionId 绑定服务器对象生命周期，重建服务器对象后改变。
+| 类别 | 工具 | 与 MCPUMG 的关系 |
+|---|---|---|
+| 保存与编辑器 | `MZSH_SaveAssets`、`MZSH_OpenAsset`、`MZSH_CloseAsset` | UMG 的保存检查通过插件登记的规则加入：Widget Blueprint 有编译错误、旧版不受支持，以及图片字体包不在 `/Game` 或含有其他资产时，该包被跳过并给出原因码；`CompileBeforeSave:true` 先编译。 |
+| 撤销 | `MZSH_Undo`、`MZSH_Redo` | 撤回或重做 UMG 编辑使用的 UE 原生事务；可用 `ExpectedTransactionName` 防止撤回错误的操作。 |
+| 截图 | `MZSH_CaptureWidget`、`MZSH_CompareImages`、`MZSH_CaptureViewport`、`MZSH_CaptureEditor`、`MZSH_CaptureGraph`、`MZSH_CaptureThumbnail` | `MZSH_CaptureWidget` 取代 `CaptureWidgetScreenshot`，`MZSH_CompareImages` 取代 `CompareUIImages`；截图需要有渲染的编辑器，无渲染环境（NullRHI、命令行）会明确拒绝而不崩溃。UE5.2–5.5 上 `MZSH_CaptureWidget` 对继承或有蓝图依赖等不满足编辑条件的 Widget Blueprint 会拒绝，见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。 |
 
-后续调用可以在 **params._meta** 中携带令牌；不要把它放入业务 arguments。
+旧的 `SaveUIAsset`、`SaveWidgetBlueprint`、`CaptureWidgetScreenshot`、`CompareUIImages` 已移除，由上表中的公共工具取代。运行界面截图 `CaptureRuntimeWidgetScreenshot` 与临时预览工具仍由 MCPUMG 提供。
 
-```json
-{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"GetWidgetTree","arguments":{"BlueprintPath":"/Game/UI/WBP_Menu"},"_meta":{"MCPUMGExpectedSessionId":"从initialize读取"}}}
-```
+## 服务器设置
 
-错误类型或过期令牌在工具执行前拒绝。省略令牌兼容旧客户端；这是防止误操作其他编辑器的检查，不是身份认证机制。
+打开 **Project Settings → Plugins → MCP UMG**。
 
-## 首次读取 Widget 树
+| 设置 | 作用 | 默认值与范围 |
+|---|---|---|
+| Port | 当前项目内所有 MZSH MCP 插件的共用配置端口，修改后服务尝试切换；候选范围均不可用时保留原入口。 | 默认 8760，范围 1024–65535。 |
+| Actual Port / Server Status | 实际监听端口和运行状态，每秒更新，只读，不写入配置。 | 未运行时端口为 0。 |
+| bAutoStart | 随编辑器启动服务。 | 默认 true。 |
+| RequestTimeoutSeconds | 普通工具的执行等待超时，单位秒。 | 默认 30，范围 5–600。 |
+| CompileTimeoutSeconds | 编译类工具的独立等待超时，单位秒。 | 默认 120，范围 30–1200。 |
 
-连接后，确认客户端的 `tools/list` 返回 MCPUMG 工具。用 `ListWidgetBlueprints` 查找目标资产，再用 `GetWidgetTree` 读取结构。参见[编辑 Widget 树](/zh/works/mcp-umg/docs/layout/)。基础版有 71 个工具；主动启用 MVVM 增强模块后另增 6 个。
+## 连接到正确的项目
 
-## 工具版本与保存排查
+连接时返回的项目上下文包含 ProjectFile、ProjectName、EngineVersion、PluginVersion、ProcessId、ConfiguredPort、ActualPort、SessionId。统一入口按插件分别返回会话；多个编辑器同时运行时，先核对工程文件和版本，再修改资产。发现记录的 sessionId 与插件 SessionId 分别标识实例和插件服务，不能互相替代。
 
-- 运行时能力以当前编辑器返回的 `tools/list` 为准。更新源码或安装包后，已经运行的编辑器不会自动换用新 DLL；工具数量不符时先核对部署目录并重启目标编辑器。
-- `SaveWidgetBlueprint` 保存失败时检查项目日志的 `LogSavePackage`。Windows `Error 32` 通常表示同一项目仍有旧 `-game`、PIE 或第二编辑器进程占用资产；只关闭命令行明确指向该项目的遗留进程，再重试精确保存。
-- Patch 已成功而保存失败时，不要改用 Save All、外部覆盖或重复 Patch。解除文件锁后直接重试 `SaveWidgetBlueprint`，避免重复执行已生效的内存修改。
+支持会话校验的客户端可沿用连接返回的 SessionId，避免把后续操作发送到另一个编辑器。会话失效时先重新确认连接目标；不要把会话字段混入工具业务参数。
+
+旧客户端仍可不携带会话令牌。令牌用于核对目标会话，不提供身份认证。

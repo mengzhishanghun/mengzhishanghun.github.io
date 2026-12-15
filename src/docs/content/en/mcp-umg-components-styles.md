@@ -11,25 +11,35 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:components-styles
-sourceHash: 31f2cbd6fc08bf5da76158ab13f97a729b4c27d83805e7423731e7b110e9d905
+sourceHash: e3355c0c9b171474d2bee9befd4ae4b3a300c27365c21dacda9d6919da348756
 translationStatus: translated
-generatedBodyHash: df94c9f8aa865cb1f7b6b23a9b20ee4b252ebf02e8ca0696d698816e61da0cba
+generatedBodyHash: c9af8375dfa64de83e8415bcc5e1047c862a2e7b2c0dd16ff18a00693c036d5a
 docPage:
   work: mcp-umg
   group: features
   slug: components-styles
-  order: 5
+  order: 6
 ---
 
-## Component instances and Named Slots
+Supports UE 5.6–5.8. Give the AI the host WBP, the component instance name, the target slot name, or the path of an existing entry WBP. Distinguish between modifying an instance in the host and modifying the component class defaults.
 
-These steps apply to component instances already in the tree. If you do not have a component yet, use `ExtractWidgetComponent` to turn an existing subtree into one.
+> First read DetailsArea in /Game/UI/WBP_Page, and run a preflight check for creating a Txt_DetailsHeader text in its public, empty Header Named Slot. Keep the component class defaults and the other slots. Do not execute or save yet.
 
-### Create or replace Named Slot content
+## Set the list entry class
 
-Check the host instance and what is currently in the slot. The request below is for an empty `Header` slot. If it already contains a widget, check that widget’s name before choosing to replace it or clear the slot.
+1. In the editor, prepare an entry WBP such as WBP_ItemEntry, add the IUserObjectListEntry interface, implement the display logic required by OnListItemObjectSet, and compile it successfully.
+2. Have the AI confirm whether the target is a ListView, TileView, or TreeView, then use SetListViewEntryClass to assign that entry WBP.
+3. Save the host WBP. The list data is filled by the project's Blueprint or runtime logic through SetListItems/AddItem.
 
-`SetNamedSlotContent` finds `HostWidgetName` in the specified Widget Blueprint tree and performs `Create` (default), `Replace`, `Clear` or `Move` on its `SlotName`. The host may be a native widget implementing `INamedSlotInterface` or a successfully compiled nested UserWidget that exposes Named Slots.
+```json
+{"BlueprintPath":"/Game/UI/WBP_Page","WidgetName":"ItemList","EntryWidgetBlueprintPath":"/Game/UI/WBP_ItemEntry"}
+```
+
+This operation sets EntryWidgetClass and compiles. It does not save automatically and does not write the transient ListItems. The entry class must implement IUserObjectListEntry, and circular WBP references are rejected.
+
+## Create content for a Named Slot
+
+`SetNamedSlotContent` finds `HostWidgetName` in the widget tree of the specified Widget Blueprint and performs `Create` (default), `Replace`, `Clear`, or `Move` on its `SlotName`. The host can be a widget that natively implements `INamedSlotInterface`, or a nested UserWidget that has compiled successfully and exposes a Named Slot.
 
 ```json
 {
@@ -43,13 +53,13 @@ Check the host instance and what is currently in the slot. The request below is 
 }
 ```
 
-Start with `dryRun: true` to check the host, slot name, class, name, compilation state and circular references, then change it to `false` to apply. After success, read back with `GetWidgetTree` or `GetWidgetProperties` and explicitly call `SaveWidgetBlueprint`; the tool does not save.
+First use `dryRun: true` to check the host, slot name, class, name, compile state, and circular references, then change it to `false` to execute. After success, read back with `GetWidgetTree` or `GetWidgetProperties` and call `MZSH_SaveAssets` explicitly. The tool does not save by itself.
 
-`Create` requires an empty target slot. `Replace` and `Clear` require the current content's `ExpectedContentName` to guard against stale state. `Move` uses `ExistingWidgetName` to identify an existing widget in the same tree, and requires an empty destination slot. Run a dry run for the chosen operation, check dependencies and the returned status, then apply and save.
+`Create` requires the target slot to be empty. `Replace` and `Clear` must provide the `ExpectedContentName` of the current content, to guard against stale state. `Move` uses `ExistingWidgetName` to specify an existing widget in the same widget tree, and the target slot must be empty. Run a dry run for the operation first, check the dependencies and the returned status, then apply and save.
 
-### Set nested UserWidget instance properties
+## Set instance parameters of a nested UserWidget
 
-`SetWidgetInstanceProperties` edits writable fields on a nested UserWidget instance in the host Widget Blueprint tree. It does not change the referenced Widget Blueprint's class defaults, call arbitrary functions or write business Data Assets.
+`SetWidgetInstanceProperties` modifies the editable fields of a nested UserWidget instance in the widget tree of the host Widget Blueprint. It does not modify the class defaults of the referenced Widget Blueprint, does not call arbitrary functions, and does not write business Data Assets.
 
 ```json
 {
@@ -62,8 +72,14 @@ Start with `dryRun: true` to check the host, slot name, class, name, compilation
 }
 ```
 
-Fields must be editable on the instance, and values use UE text format. Variables do not need `ExposeOnSpawn`; writability depends on editor property flags and `CanEditChange`. With `ResetToClassDefault: true`, each specified field first receives its default from the nested widget class default object, then imports the supplied text. Empty `Properties`, structural relationship fields and calls in which every value is unchanged are rejected.
+The field must be editable on that instance, and the value uses UE text format. The variable does not need to be marked `ExposeOnSpawn`. Whether it is writable depends on the editor property flags and `CanEditChange`. `ResetToClassDefault: true` first takes the default value of each specified field from the nested widget class default object, then imports the supplied text. Calls with empty `Properties`, structural relationship fields, or values that are all unchanged are rejected.
 
-Read back the instance properties after execution, then call `SaveWidgetBlueprint`. Instance parameters and Named Slot content should persist after saving, closing and reopening the asset.
+After execution, you can view the instance's parameters in the host WBP, then call `MZSH_SaveAssets` to save the host. The class defaults of the referenced component stay unchanged.
 
-To turn another part of the tree into its own component, use `ExtractWidgetComponent` separately.
+## Tool parameters
+
+| Tool | Description | Parameters |
+|------|------|------|
+| `SetListViewEntryClass` | Configures a validated `IUserObjectListEntry` entry class for a ListView, TileView, or TreeView | Required: `BlueprintPath`, `WidgetName`, `EntryWidgetBlueprintPath`. |
+| `SetWidgetInstanceProperties` | Sets the editable properties of a nested UserWidget instance | Required: `BlueprintPath`, `WidgetName`, `Properties`. Optional: `ResetToClassDefault`. |
+| `SetNamedSlotContent` | Creates, replaces, clears, or moves Named Slot content | Required: `BlueprintPath`, `HostWidgetName`, `SlotName`. Optional: `WidgetClass`, `WidgetName`, `Operation`, `ExpectedContentName`, `ExistingWidgetName`, `bIsVariable`, `dryRun`. |
