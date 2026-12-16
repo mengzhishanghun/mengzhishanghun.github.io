@@ -13667,23 +13667,19 @@
         "zh": {
           "development-status-and-requirements": {
             "id": "doc:mcp-umg:connect",
-            "anchor": "开发状态与要求"
+            "anchor": "要求"
           },
           "概述": {
             "id": "doc:mcp-umg:connect",
-            "anchor": "开发状态与要求"
-          },
-          "要求": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "开发状态与要求"
+            "anchor": "要求"
           },
           "overview": {
             "id": "doc:mcp-umg:connect",
-            "anchor": "开发状态与要求"
+            "anchor": "要求"
           },
           "requirements": {
             "id": "doc:mcp-umg:connect",
-            "anchor": "开发状态与要求"
+            "anchor": "要求"
           },
           "installation-and-activation": {
             "id": "doc:mcp-umg:connect",
@@ -13708,28 +13704,28 @@
           "connecting-to-the-correct-project": {
             "id": "doc:mcp-umg:connect",
             "anchor": "连接到正确的项目"
+          },
+          "开发状态与要求": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "要求"
           }
         },
         "en": {
           "开发状态与要求": {
             "id": "doc:mcp-umg:connect",
-            "anchor": "development-status-and-requirements"
+            "anchor": "requirements"
           },
           "概述": {
             "id": "doc:mcp-umg:connect",
-            "anchor": "development-status-and-requirements"
+            "anchor": "requirements"
           },
           "要求": {
             "id": "doc:mcp-umg:connect",
-            "anchor": "development-status-and-requirements"
+            "anchor": "requirements"
           },
           "overview": {
             "id": "doc:mcp-umg:connect",
-            "anchor": "development-status-and-requirements"
-          },
-          "requirements": {
-            "id": "doc:mcp-umg:connect",
-            "anchor": "development-status-and-requirements"
+            "anchor": "requirements"
           },
           "安装与启用": {
             "id": "doc:mcp-umg:connect",
@@ -13754,6 +13750,10 @@
           "连接到正确的项目": {
             "id": "doc:mcp-umg:connect",
             "anchor": "connecting-to-the-correct-project"
+          },
+          "development-status-and-requirements": {
+            "id": "doc:mcp-umg:connect",
+            "anchor": "requirements"
           }
         }
       }

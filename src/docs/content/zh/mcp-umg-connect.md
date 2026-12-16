@@ -18,9 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:connect
 ---
 
-## 开发状态与要求
-
-本插件仍在开发中，尚非最终版本。更多功能正在全力开发，敬请期待。
+## 要求
 
 - Unreal Engine 5.2–5.8，仅限编辑器。
 - 目前只在 Windows 上完成构建和运行验证；macOS 与 Linux 已声明，尚未实测。

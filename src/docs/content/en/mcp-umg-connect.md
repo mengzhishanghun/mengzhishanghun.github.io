@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:connect
-sourceHash: 691f052c23b35d523fffa27926846559e77a8462473a364e95be98ecb29a227a
+sourceHash: 910c97801ec15182c59acbe61e8f8f8630f1079840f11dca8624711ee1e93da0
 translationStatus: translated
-generatedBodyHash: 3718b0aac8f0f7dbe430325c4b20968c1bc5222982757d9c9f79d93710d78739
+generatedBodyHash: 4a69edf2682083318140975bc003c821bfa40330ed7d3b597e5d814b6a256eba
 docPage:
   work: mcp-umg
   group: getting-started
@@ -21,9 +21,7 @@ docPage:
   order: 1
 ---
 
-## Development Status and Requirements
-
-This plugin is still in development and is not the final version. More features are under active development. Stay tuned.
+## Requirements
 
 - Unreal Engine 5.2–5.8, editor only.
 - Build and runtime verification is currently complete on Windows only. macOS and Linux are declared but not yet tested.

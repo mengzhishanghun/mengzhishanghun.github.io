@@ -31,8 +31,6 @@ MCPUMG 是一款 Unreal Engine 编辑器插件。启用后，它在本机提供 
 
 演示视频及截图中的界面由 AI 通过 MCPUMG 搭建，蓝图逻辑通过 MCPBlueprint 编排，图片素材由 GPT 生成；画面来自 Unreal Engine 实际运行效果。
 
-本插件仍在开发中，尚非最终版本。更多功能正在全力开发，敬请期待。
-
 [安装并连接 MCPUMG](/zh/works/mcp-umg/docs/connect/) · [快速上手](/zh/works/mcp-umg/docs/quick-start/)
 
 ## 主要功能
