@@ -18,9 +18,9 @@ tags:
   - Simple series
 lang: en
 translationKey: simple-level-seq-smooth
-sourceHash: 1204734ee0be576274510f2e9df2b6b29a09ed0f9fc024b1f0711ec9ffc28896
+sourceHash: 2ac6ea7e3a12e36497e7d72c642be3251aa6fc653cf274cced603469fa474138
 translationStatus: translated
-generatedBodyHash: fbe477c43637fd7c03dc84dcc65cf83e96a1236df3e1dd39132aae8873546492
+generatedBodyHash: da45735df659497c4b265587f5cdc4eb44ef53b85dfb78e6f028d53478d92866
 workInfo:
   channels:
     - kind: sale
@@ -81,8 +81,8 @@ See the [usage guide](/en/works/simple-level-seq-smooth/docs/smooth-curves/) for
 
 ## Compatibility
 
-- Unreal Engine 5.2–5.8
-- Version 1.1.0 (Version 2)
+- Unreal Engine 5.2–5.9
+- Version 1.2.0
 
 ## Contact and Support
 

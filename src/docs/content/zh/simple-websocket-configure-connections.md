@@ -19,8 +19,8 @@ translationKey: doc:simple-websocket:configure-connections
 
 ## 兼容性
 
-- Unreal Engine 5.2–5.8
-- 版本 1.1.0（Version 2）
+- Unreal Engine 5.2–5.9
+- 版本 1.2.0
 
 ## 界面语言
 

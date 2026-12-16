@@ -89,7 +89,7 @@ JSON 选型、转换 API、数值格式与异步同步的处理见[使用文档]
 
 ## 兼容性
 
-- Unreal Engine 5.2–5.8
+- Unreal Engine 5.2–5.9
 
 ## 联系与支持
 

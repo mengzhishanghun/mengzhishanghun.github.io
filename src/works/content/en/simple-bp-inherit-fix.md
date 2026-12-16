@@ -17,9 +17,9 @@ tags:
   - Simple series
 lang: en
 translationKey: simple-bp-inherit-fix
-sourceHash: 5d8daff3bc9f3a75b2978d689ef629bcff7f11d84e3e6a125a67965756fea2ad
+sourceHash: c2f86e0146bacdbb6e67bccfc88a077935d483c6f23a692ec365733f41256588
 translationStatus: translated
-generatedBodyHash: 974dec6056db37d5159f2674049ffe0882868a5e58bfa73bae46f547fa6b6672
+generatedBodyHash: fa6d207d5c494062b639d539885a44c5594bdffff7cc03bff1e9705de024c4ef
 workInfo:
   channels:
     - kind: sale
@@ -91,4 +91,4 @@ For usage questions or collaboration inquiries, visit the contact page.
 
 ## Compatibility
 
-Supports Unreal Engine 5.2–5.8.
+Supports Unreal Engine 5.2–5.9.

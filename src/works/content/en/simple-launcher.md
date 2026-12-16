@@ -17,9 +17,9 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770928
 lang: en
 translationKey: simple-launcher
-sourceHash: 521ed6d64a53197d5d5e1139355b100150d0cdce65351b2d5c4acaee7ca6e00d
+sourceHash: d8e2877f0f85a399979200dd699e930403d976f2dcd0e6b6d8e48d0429150a9c
 translationStatus: translated
-generatedBodyHash: e2e9789ac982468bf3384de22fda18dc8d19a7ffd0447cf41bb2063953e78d85
+generatedBodyHash: 6f56f16b944b48303c8d63d4862b22bcf3cd462f8ab85c7e75160ba9112192e9
 workInfo:
   channels:
     - kind: sale
@@ -86,8 +86,8 @@ See the [usage guide](/en/works/simple-launcher/docs/presets/) for steps and par
 
 ## Compatibility
 
-- Unreal Engine 5.2–5.8
-- Version 1.1.0 (Version 2)
+- Unreal Engine 5.2–5.9
+- Version 1.2.0
 
 ## Supported Platforms
 

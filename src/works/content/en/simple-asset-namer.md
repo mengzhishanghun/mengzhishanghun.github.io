@@ -18,9 +18,9 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770922
 lang: en
 translationKey: simple-asset-namer
-sourceHash: d4ee46bae01f94681f822268ff2b8313576a1e41bc8e342cab00d19cb29214a7
+sourceHash: 3640d9a0f56ebcc347d628af18182007c96c47b08c653ffaf816a375162f15fc
 translationStatus: translated
-generatedBodyHash: 6ee83a5644f6076b735c762eb80871c3899161c3dee0a2e08fd398003cb06f72
+generatedBodyHash: 18fa15fb5406148c0cc3003abcaf2d4a818ff183a0be45a4e9b4de4c3e6500a9
 workInfo:
   channels:
     - kind: sale
@@ -79,7 +79,7 @@ See the [usage guide](/en/works/simple-asset-namer/docs/naming-rules/) for steps
 
 ## Compatibility and Support
 
-Supports Unreal Engine 5.2–5.8.
+Supports Unreal Engine 5.2–5.9.
 
 For usage questions or collaboration inquiries, visit the contact page.
 

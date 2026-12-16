@@ -18,9 +18,9 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/20159718
 lang: en
 translationKey: ai-data-asset
-sourceHash: 4f4a1290a4b8c0880cb340a3accbcc0329e7c5ab320b7aad66fce22da9555cbb
+sourceHash: 80a67715f60ae9c2e614cac6b2466601a75b1d623ce87d2eb9844204d0ea2dd0
 translationStatus: translated
-generatedBodyHash: e12315e0f900afbf193dde632d2bb2f1f5070e8e8c9220c5ec66c4e596b121a9
+generatedBodyHash: d134dcdcfb2545014897af70de5dbaa632d9f030f82339686885b29305a9dbc2
 workInfo:
   channels:
     - kind: sale
@@ -92,7 +92,7 @@ See the [user manual](/en/works/ai-data-asset/docs/sync/) for JSON selection, co
 
 ## Compatibility
 
-- Unreal Engine 5.2–5.8
+- Unreal Engine 5.2–5.9
 
 ## Contact and Support
 

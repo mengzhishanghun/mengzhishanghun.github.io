@@ -10,9 +10,9 @@ workIds:
   - simple-tcp-server
 lang: en
 translationKey: doc:simple-tcp-server:listen
-sourceHash: d402ed03b8b1c777b1c691a58772d0d8e3380f5cc48924421400ab902c46e1a6
+sourceHash: e257631a039a4ef2680403a4b2373d5dfb9b993c8e5dbb0b9733887058d49154
 translationStatus: translated
-generatedBodyHash: 8e7b9f979dd95dffc463cc18d8be08c987c629d3cd83493ef522a56cef45d364
+generatedBodyHash: fdac1305346393e9b9af6932317f169222c9ccc63a2a16a5868198bc7326acc4
 docPage:
   work: simple-tcp-server
   group: getting-started
@@ -22,8 +22,8 @@ docPage:
 
 ## Compatibility
 
-- Unreal Engine 5.2–5.8
-- Version 1.1.0 (Version 2)
+- Unreal Engine 5.2–5.9
+- Version 1.2.0
 
 ## Interface language
 

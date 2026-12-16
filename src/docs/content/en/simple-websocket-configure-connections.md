@@ -10,9 +10,9 @@ workIds:
   - simple-websocket
 lang: en
 translationKey: doc:simple-websocket:configure-connections
-sourceHash: 7433fbc19b89fd5766b2587c47ded3cb5c788ff3c4f3e1255a123f9c6c8139bb
+sourceHash: 5bb895861a68baf6ed98c7be68cd7e7e188b4104c1721037be9a5f1107ba540d
 translationStatus: translated
-generatedBodyHash: 7bdbbdabd44745e33650c245124ce24558344673136a8b8b13f0bd2d2759e8d6
+generatedBodyHash: 539efe4737e0cd426c0712cb74e375f2ce2b5c5c427063d081e2d8a1041918ce
 docPage:
   work: simple-websocket
   group: getting-started
@@ -22,8 +22,8 @@ docPage:
 
 ## Compatibility
 
-- Unreal Engine 5.2–5.8
-- Version 1.1.0 (Version 2)
+- Unreal Engine 5.2–5.9
+- Version 1.2.0
 
 ## Interface language
 

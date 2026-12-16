@@ -78,8 +78,8 @@ SimpleLevelSeqSmooth 为 Unreal Engine 的 Level Sequence 提供数据滤波与�
 
 ## 兼容性
 
-- Unreal Engine 5.2–5.8
-- 版本 1.1.0（Version 2）
+- Unreal Engine 5.2–5.9
+- 版本 1.2.0
 
 ## 联系与支持
 

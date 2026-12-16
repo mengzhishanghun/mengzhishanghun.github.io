@@ -18,9 +18,9 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19204715
 lang: en
 translationKey: simple-static-mesh-merger
-sourceHash: c5c3ac525c300b670d2cd87b8d080829c2a8bc698fc12391795f71003172f5fe
+sourceHash: cf83662e769cbb83a480d1a32e64ceebffdc344a46b9473c5211192ffa068b00
 translationStatus: translated
-generatedBodyHash: 61bceb9155bc65fa9a7e7321b5fd321a51006d97568187a1f02e5bc21bb6ddce
+generatedBodyHash: 5f753cd8dabba272000e3356d2ee0a0a7e2d57dcef6d80e0494e7ad20192bf2c
 workInfo:
   channels:
     - kind: sale
@@ -85,8 +85,8 @@ See the [user guide](/en/works/simple-static-mesh-merger/docs/merge-actors/) for
 
 ## Compatibility, Language, and Support
 
-- Unreal Engine 5.2–5.8
-- Version 1.1.0 (Version 2)
+- Unreal Engine 5.2–5.9
+- Version 1.2.0
 
 Open **Edit → Project Settings**, select the SimpleStaticMeshMerger settings page, and set **Language** to **English** or **Chinese**. English is the default. Available user-facing UI, tooltips, notifications, and functional logs update immediately without restarting the editor. Public API names and module startup/shutdown logs remain in English.
 

@@ -18,9 +18,9 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770934
 lang: en
 translationKey: simple-byte-conversion
-sourceHash: 035c5e4f4bf25cf4de722ff362f45b2c2f2d59ce5075d768786bdf4e299a8264
+sourceHash: e5a66777c18642e18da83a10ad7ee26a4df154229abca41b0cadb6ccf797494c
 translationStatus: translated
-generatedBodyHash: 6098ca5a41cdd9781ee5b37e643cbc0dc573a5eea7a0c8242369c46e93aee2de
+generatedBodyHash: 0ede9526772f841509874108addb38afee6ab72ef548c1bec033bd2dc57911bf
 workInfo:
   channels:
     - kind: sale
@@ -85,7 +85,7 @@ See the [usage guide](/en/works/simple-byte-conversion/docs/primitive-bytes/) fo
 
 ## Compatibility, Language, and Support
 
-Supports Unreal Engine 5.2–5.8.
+Supports Unreal Engine 5.2–5.9.
 
 Open **Edit → Project Settings**, go to SimpleByteConversion settings, and set **Language** to **English** or **Chinese**. English is the default. User-facing interfaces, prompts, notifications, and functional logs update immediately without restarting the editor; public API names and module startup/shutdown logs always remain in English.
 

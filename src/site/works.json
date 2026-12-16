@@ -1,5 +1,21 @@
 {
-  "说明": "作品详情标题区的引擎版本与平台。只填作品正文或 .uplugin 已写明的数据；没有数据的作品不显示这一行。",
+  "说明": "作品详情标题区的引擎版本与平台。只填作品正文或 .uplugin 已写明的数据；没有数据的作品不显示这一行。review 表示该版本已提交 Fab 审核：作品页和文档页顶部显示审核提示，审核通过后删除。",
   "mcp-blueprint": {"engines": "UE 5.2 – 5.8", "platforms": ["Win64", "Mac", "Linux"]},
-  "mcp-umg": {"engines": "UE 5.2 – 5.8"}
+  "mcp-umg": {"engines": "UE 5.2 – 5.8"},
+  "ai-data-asset": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-websocket": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-udp": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-tcp-server": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-tcp-client": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-static-mesh-merger": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-ssh-tunnel": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-level-seq-smooth": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-input-simulator": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-byte-conversion": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-bp-inherit-fix": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "0.3.0", "date": "2026-12-17"}},
+  "simple-auto-enum": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-asset-namer": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-asset-cleaner": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "0.2.0", "date": "2026-12-17"}},
+  "simple-launcher": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}},
+  "simple-config-exclude": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-17"}}
 }

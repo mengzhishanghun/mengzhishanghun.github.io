@@ -18,9 +18,9 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19183435
 lang: en
 translationKey: simple-asset-cleaner
-sourceHash: 823e563838cdd5b01e5769bffd36744e4204bbf29d3f3863d61e5a0dd75977a0
+sourceHash: 9f6dafd05e60d84f47a16db76840ad78811abc97070a3d35e6cc41bc40d67453
 translationStatus: translated
-generatedBodyHash: fab8fb7dd48d2d45ce68c660a166f3cf6c6658c59d65855bb02dbf1aaff35e03
+generatedBodyHash: 2462b6780b8dbd43c3fe78bb3dabf97dc34ae8ab0837898dc0e2e173a531920b
 workInfo:
   channels:
     - kind: sale
@@ -91,7 +91,7 @@ For operation steps and parameter details, see the [user guide](/en/works/simple
 
 ## Compatibility and Support
 
-Supports Unreal Engine 5.2–5.8. The plugin has been tested on Windows; support for other platforms is theoretical. When reporting an issue, include the engine version, source control system, a screenshot of the settings, and output with verbose logging enabled.
+Supports Unreal Engine 5.2–5.9. The plugin has been tested on Windows; support for other platforms is theoretical. When reporting an issue, include the engine version, source control system, a screenshot of the settings, and output with verbose logging enabled.
 
 For usage questions or collaboration inquiries, visit the contact page.
 

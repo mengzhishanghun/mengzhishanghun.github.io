@@ -18,9 +18,9 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770939
 lang: en
 translationKey: simple-input-simulator
-sourceHash: f928bca7df186f2489456c1e5d54cf6226c36786f51eb43e6b24dac3237fa4b8
+sourceHash: a1ddc9f60e02543e70a6889d20b78a1a46589d4b5761176b0e4947aed1a5992e
 translationStatus: translated
-generatedBodyHash: 9b73c01c52cfc77fdd320235676ccda2a5f0201462e38a877cc144c164768c13
+generatedBodyHash: 2f4bf4509a04854bdc19a691ac39e22ca88fd9374ddcacb7039fb084a1c0fadf
 workInfo:
   channels:
     - kind: sale
@@ -89,4 +89,4 @@ For usage questions or collaboration, please visit the contact page.
 
 ## Compatibility
 
-Supports Unreal Engine 5.2–5.8.
+Supports Unreal Engine 5.2–5.9.

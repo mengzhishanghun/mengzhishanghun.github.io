@@ -10,9 +10,9 @@ workIds:
   - simple-tcp-client
 lang: en
 translationKey: doc:simple-tcp-client:enable-plugin
-sourceHash: c12c27e9226f268687d0624ed6a22db68908f0a7e2501465a5898f6393f44ebe
+sourceHash: 4e3a5a2848f5f8ea32dab53920ad69f2594a20561b9866319ede12457b886b5f
 translationStatus: translated
-generatedBodyHash: 729676dc385049e4585e00d57f4aa023c66ad031dab49aa41fae0e4b941278b4
+generatedBodyHash: 47b3af6c2b9c3b5771f799261b6b516778e887cca5f95e28412c1098a76e6cc1
 docPage:
   work: simple-tcp-client
   group: getting-started
@@ -22,8 +22,8 @@ docPage:
 
 ## Compatibility
 
-- Unreal Engine 5.2–5.8
-- Version 1.1.0 (Version 2)
+- Unreal Engine 5.2–5.9
+- Version 1.2.0
 
 ## Interface language
 

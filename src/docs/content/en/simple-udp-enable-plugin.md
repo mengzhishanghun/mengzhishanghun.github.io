@@ -10,9 +10,9 @@ workIds:
   - simple-udp
 lang: en
 translationKey: doc:simple-udp:enable-plugin
-sourceHash: 8589f8edfe6c513bc1adb835684645b54ff844ab7f6419fadfb291482d7ee337
+sourceHash: b30df25ccab28ae358a4a381f6364a399f5269d8f177a62bda75d0dc79598899
 translationStatus: translated
-generatedBodyHash: 25d251f403ffe0a9a3aa19b632dd6256157f3dc3dca86fd5f351c2f4fbcd0320
+generatedBodyHash: d4392af8664526f71d52b37c3a4de5036b35075b73dd80b99de0177fdd534e51
 docPage:
   work: simple-udp
   group: getting-started
@@ -22,8 +22,8 @@ docPage:
 
 ## Compatibility
 
-- Unreal Engine 5.2–5.8
-- Version 1.1.0 (Version 2)
+- Unreal Engine 5.2–5.9
+- Version 1.2.0
 
 ## Interface language
 

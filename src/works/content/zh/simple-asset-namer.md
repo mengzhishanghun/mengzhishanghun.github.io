@@ -76,7 +76,7 @@ SimpleAssetNamer 为 UE 资产提供基于类型和路径的命名规则。它�
 
 ## 兼容性与使用支持
 
-支持 Unreal Engine 5.2–5.8。
+支持 Unreal Engine 5.2–5.9。
 
 如有使用问题或合作需求，请前往联系页面。
 

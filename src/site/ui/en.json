@@ -16,6 +16,7 @@
   "less": "Show less",
   "empty": "Nothing matched. Try another keyword.",
   "status": {"fab": "On Fab", "sale": "For sale", "github": "Open source", "open-source": "Open source", "developing": "In development"},
+  "review": "This documentation covers version {version}, which was submitted to Fab for review on {date}. It can be downloaded once approved; review is expected to take 3–5 business days. To check your installed version: in the Unreal Editor open Edit → Plugins and search for the plugin name; the version is shown on the plugin card.",
   "actions": {
     "fab": "Buy on Fab ↗",
     "sale": "Buy ↗",

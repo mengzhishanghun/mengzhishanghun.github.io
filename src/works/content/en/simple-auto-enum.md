@@ -18,9 +18,9 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19136345
 lang: en
 translationKey: simple-auto-enum
-sourceHash: 5ed7b1b1951ea17e3f06b238dd58ff931ac7cfae6a8c4a4c7507ac6772a840a9
+sourceHash: 2f2de98b2a8770f436e1f78cfc5c14491f3820489a92f9184c05fc818f1477d2
 translationStatus: translated
-generatedBodyHash: abbd332aadf33c2a4f274db9f0ffbd0b89d18a42e372b269a8f46f704af70fb2
+generatedBodyHash: 26a992904addd1716bec4d4ea753d1e6e704fa283f8075111ecc836235a50ba8
 workInfo:
   channels:
     - kind: sale
@@ -89,7 +89,7 @@ After enum names or positions change, values in Blueprint functions may not upda
 
 ## Compatibility, Language, and Support
 
-Supports Unreal Engine 5.2–5.8.
+Supports Unreal Engine 5.2–5.9.
 
 Open **Edit → Project Settings**, go to SimpleAutoEnum settings, and set **Language** to **English** or **Chinese**. English is the default. User-facing interfaces, prompts, notifications, and functional logs update immediately without restarting the editor; public API names and module startup/shutdown logs always remain in English.
 

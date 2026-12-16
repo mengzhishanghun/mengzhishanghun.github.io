@@ -10,9 +10,9 @@ workIds:
   - simple-ssh-tunnel
 lang: en
 translationKey: doc:simple-ssh-tunnel:connect
-sourceHash: 4e747ee5b728e8decbd17f2b6eab09070e65445386d89772b3f648744d34662b
+sourceHash: 9bab2809253bc092065b220fec77544e58f7f668c69f8286e8353588ad77490f
 translationStatus: translated
-generatedBodyHash: e2199a744b715a4e5f272aa42d17257b395c624f58e31685e4d1eb33a6dc9918
+generatedBodyHash: ef0f0446998b0ab713b6f498fc7cba8e0c04c7450afe61409aa497cc956f876e
 docPage:
   work: simple-ssh-tunnel
   group: getting-started
@@ -28,8 +28,8 @@ Set the connection parameters in Project Settings and manage tunnels in Blueprin
 
 ## Compatibility
 
-- Unreal Engine 5.2–5.8
-- Version 1.1.0 (Version 2)
+- Unreal Engine 5.2–5.9
+- Version 1.2.0
 
 ## Connection parameters
 

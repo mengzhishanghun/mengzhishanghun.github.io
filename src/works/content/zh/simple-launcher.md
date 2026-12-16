@@ -83,8 +83,8 @@ SimpleLauncher 在 UE 游戏中以命名预设管理外部程序。项目可以�
 
 ## 兼容性
 
-- Unreal Engine 5.2–5.8
-- 版本 1.1.0（Version 2）
+- Unreal Engine 5.2–5.9
+- 版本 1.2.0
 
 ## 支持的平台
 

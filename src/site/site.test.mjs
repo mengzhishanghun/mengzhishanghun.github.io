@@ -73,3 +73,16 @@ test('contact copies the WeChat ID and email, support switches between both QR c
   assert.ok(attr(support,'src').includes(sources[0]),'first QR shown by default');
   for(const source of sources)assert.ok(exists(source),source);
 });
+
+test('works under Fab review show the review note on the work page and every doc page',()=>{
+  const facts=JSON.parse(fs.readFileSync(fileURLToPath(new URL('./works.json',import.meta.url)),'utf8'));
+  for(const [slug,info] of Object.entries(facts))for(const locale of ['zh','en']){
+    const dir=path.join(root,locale,'works',slug);if(!fs.existsSync(path.join(dir,'index.html')))continue;
+    const docs=fs.existsSync(path.join(dir,'docs'))?fs.readdirSync(path.join(dir,'docs'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>`${locale}/works/${slug}/docs/${d.name}/index.html`):[];
+    for(const page of [`${locale}/works/${slug}/index.html`,...docs]){
+      const html=read(page),notes=html.match(/class="callout review-note"/g)||[];
+      assert.equal(notes.length,info?.review?1:0,page);
+      if(info?.review)assert.ok(html.includes(info.review.version)&&html.includes(info.review.date),page);
+    }
+  }
+});

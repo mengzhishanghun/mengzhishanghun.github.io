@@ -87,4 +87,4 @@ CreationMethod、继承链与 SCS / ICH 的排查和修复原理见[使用文档
 
 ## 兼容性
 
-支持 Unreal Engine 5.2–5.8。
+支持 Unreal Engine 5.2–5.9。
