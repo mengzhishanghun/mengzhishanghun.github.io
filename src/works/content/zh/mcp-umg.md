@@ -9,6 +9,8 @@ categoryOrder: 0
 order: 23
 workInfo:
   channels:
+    - kind: sale
+      href: https://www.fab.com/listings/a097dd8d-9cad-47e2-815d-c40bc2d3110b
     - kind: docs
       href: /zh/works/mcp-umg/docs/connect/
 featured: false
