@@ -315,10 +315,11 @@ h2{font-size:26px!important}
 .blk{padding:44px 0}.start{padding:44px 0}
 .hero .wrap,.start .wrap,.split,.c-hero,.chk,.sp-main,.feat,.ft-grid{grid-template-columns:1fr!important;gap:24px}
 .cases,.cases3,.blog,.posts3,.pick,.ent,.grid3,.pay,.qgrid,.grid2,.uses,.chk ol{grid-template-columns:1fr!important;gap:14px}
-.works,.free,.steps{grid-template-columns:1fr 1fr!important;gap:12px}
+.works{grid-template-columns:1fr!important;gap:14px}
+.free,.steps{grid-template-columns:1fr 1fr!important;gap:12px}
 .steps{gap:0}
 .works>*,.free>*,.steps>*,.cases>*,.cases3>*,.posts3>*,.blog>*{min-width:0}
-.work h3{font-size:15px;overflow-wrap:anywhere}
+.work h3{overflow-wrap:anywhere}
 .sh,.ft-cta,.cta-band{flex-direction:column;align-items:flex-start;gap:16px}
 .gh{flex-wrap:wrap;gap:4px 10px}.gh h2{font-size:22px!important}
 .bar .wrap{height:auto;flex-wrap:wrap;gap:8px;padding:12px 20px!important}
