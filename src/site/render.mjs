@@ -1,4 +1,4 @@
-// 新版展示层：按页面类型直接生成 HTML，不再读取冻结模板。
+// 展示层：所有页面按类型直接生成 HTML，没有模板文件。
 // 正文仍由 build.mjs 的 renderBody 产出；这里只负责外壳、列表和详情页结构。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,9 +6,13 @@ import {fileURLToPath} from 'node:url';
 import {enhanceWorkBody,enhanceCaseBody,enhanceProse} from './enhance.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
-export const ui=Object.fromEntries(['zh','en'].map(code=>[code,JSON.parse(fs.readFileSync(path.join(here,'ui',code+'.json'),'utf8'))]));
+// 界面文案按语言放在 ui/<code>.json；以后加新语言须先写 ui/<code>.json，缺少时构建直接失败。
+export const ui=Object.fromEntries(fs.readdirSync(path.join(here,'ui')).filter(file=>/^[a-z]{2,3}(?:-[A-Za-z0-9]+)*\.json$/.test(file)).map(file=>[file.slice(0,-5),JSON.parse(fs.readFileSync(path.join(here,'ui',file),'utf8'))]));
+const missingKeys=(base,other,prefix='')=>Object.keys(base).flatMap(key=>!Object.hasOwn(other,key)?[prefix+key]:base[key]&&typeof base[key]==='object'&&!Array.isArray(base[key])&&other[key]&&typeof other[key]==='object'?missingKeys(base[key],other[key],prefix+key+'.'):[]);
+for(const [code,copy] of Object.entries(ui)){const missing=missingKeys(ui.zh,copy);if(missing.length)throw Error('界面文案缺项: ui/'+code+'.json 缺少 '+missing.slice(0,5).join(', ')+(missing.length>5?' 等 '+missing.length+' 项':''));}
+export function requireUI(code){if(!ui[code])throw Error('缺少界面文案: ui/'+code+'.json；以后加新语言须先写 ui/'+code+'.json');return ui[code];}
 const workFacts=JSON.parse(fs.readFileSync(path.join(here,'works.json'),'utf8'));
-const reviewNote=(t,slug)=>{const r=workFacts[slug]?.review;return r?`<p class="callout review-note" role="note" data-pagefind-ignore>${esc(t.review.replaceAll('{version}',r.version).replaceAll('{date}',r.date))}</p>`:'';};
+const reviewNote=(t,slug)=>{const r=workFacts[slug]?.review;return r?`<p class="callout review-note" role="note">${esc(t.review.replaceAll('{version}',r.version).replaceAll('{date}',r.date))}</p>`:'';};
 export const clientFiles={'assets/site/site.css':path.join(here,'client/site.css'),'assets/site/site.js':path.join(here,'client/site.js')};
 
 const esc=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,14 +25,9 @@ const icon={
   heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
 };
 const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works-index','works'],['page:blog-index','blog']];
-// 中英文页都用新外壳；其他语言仍走旧模板。
 const listPages=['page:works-index','page:cases-index','page:blog-index','page:home','page:contact','page:support'];
-// Umami 统计：旧模板里写死在 head，新外壳沿用同一站点与写法（analytics/inject.mjs 按这个标签识别）。
+// Umami 统计：写法与 analytics/inject.mjs 识别的标签一致；404 页不计入统计（沿用旧规则）。
 const analytics='<script defer src="/assets/analytics.js" data-mzsh-analytics data-website-id="9cca2387-fae9-4a77-8e5e-40dfd9897fce"></script>';
-// 站点缺少外壳依赖的固定页面（如测试用的精简站点）时整站回落旧模板。
-const readyCache=new WeakMap();
-const ready=entries=>{if(!entries)return true;if(!readyCache.has(entries))readyCache.set(entries,listPages.every(id=>entries.some(item=>item.id===id)));return readyCache.get(entries);};
-export const handles=(entry,locale,entries)=>['zh','en'].includes(locale)&&ready(entries)&&(listPages.includes(entry.id)||['work','blog','case'].includes(entry.type)||Boolean(entry.docPage));
 
 function asset(ctx,url){const v=ctx.versions.get(url);return url+(v?'?v='+v:'');}
 function route(ctx,id){const target=ctx.entries.find(item=>item.id===id);if(!target)throw Error('新版外壳目标缺失: '+id);return ctx.localeRoute(target,ctx.locale);}
@@ -60,7 +59,7 @@ export function layout(ctx,{title,description,main,cta,article=false,bodyClass='
   const t=ui[ctx.locale],lang=ctx.config.languages.find(l=>l.code===ctx.locale).htmlLang,url=ctx.urls[ctx.locale];
   const alternates=ctx.config.languages.map(l=>`<link rel="alternate" hreflang="${l.code}" href="https://mzsh.me${esc(ctx.urls[l.code])}">`).join('');
   const engagement=article?`<link rel="stylesheet" href="${asset(ctx,'/assets/site-ui/engagement.css')}"><script defer src="${asset(ctx,'/assets/site-ui/engagement.js')}"></script>`:'';
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0d0e12">${noindex?'<meta name="robots" content="noindex">':''}<link rel="canonical" href="https://mzsh.me${esc(url)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(t.rss)}" href="/${ctx.locale}/blog/rss.xml">${alternates}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="https://mzsh.me${esc(url)}"><link rel="stylesheet" href="${asset(ctx,'/assets/site/site.css')}"><script defer src="${asset(ctx,'/assets/site/site.js')}"></script>${analytics}${engagement}</head><body class="${esc(bodyClass)}">${header(ctx)}<main id="main" class="pg">${main}</main>${footer(ctx,cta)}<script type="application/json" data-site-language>${json(ctx.runtime)}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0d0e12">${noindex?'<meta name="robots" content="noindex">':''}<link rel="canonical" href="https://mzsh.me${esc(url)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(t.rss)}" href="/${ctx.locale}/blog/rss.xml">${alternates}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="https://mzsh.me${esc(url)}"><link rel="stylesheet" href="${asset(ctx,'/assets/site/site.css')}"><script defer src="${asset(ctx,'/assets/site/site.js')}"></script>${bodyClass==='p-404'?'':analytics}${engagement}</head><body class="${esc(bodyClass)}">${header(ctx)}<main id="main" class="pg">${main}</main>${footer(ctx,cta)}<script type="application/json" data-site-language>${json(ctx.runtime)}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>`;
 }
 
 // 状态胶囊：在售/开源渠道按域名区分 Fab、GitHub。
@@ -161,7 +160,7 @@ export function workDetail(ctx){
   const buttons=info.channels.map((c,i)=>{const kind=c.kind==='docs'?'docs':channelKind(c),external=/^https?:/.test(c.href);return `<a class="btn ${i===0?'btn-b':'btn-g'}" href="${esc(c.href)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${esc(t.actions[kind]||t.actions[c.kind])}</a>`;}).join('');
   const cover=workCover(data);
   const hero=`<section class="d-hero"><div class="wrap d-head"><div><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.works)}</a><i>/</i>${esc(t.works.series[seriesId])}</div><h1>${esc(data.title)}</h1>${tags[0]?`<p class="d-sub">${esc(tags[0])}</p>`:''}<p class="lead">${esc(data.description||'')}</p><div class="d-tags">${st.map(([kind,label])=>`<span class="d-st d-st-${esc(kind)}">● ${esc(label)}</span>`).join('')}${tags.slice(1).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${spec.length?`<div class="d-meta d-spec">${spec.map(v=>`<span>${esc(v)}</span>`).join('<i></i>')}</div>`:''}<div class="d-act">${buttons}${mobileActions(ctx)}</div></div><div class="d-cover"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure></div></div></section>`;
-  const main=hero+`<div class="wrap d-body"><article class="prose" data-pagefind-body>${reviewNote(t,entry.slug)}${enhanceProse(enhanceWorkBody(ctx.body.code))}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
+  const main=hero+`<div class="wrap d-body"><article class="prose">${reviewNote(t,entry.slug)}${enhanceProse(enhanceWorkBody(ctx.body.code))}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+(tags[0]?' · '+tags[0]:'')+' · '+t.siteName,description:data.description||'',main,cta:'work',article:true,bodyClass:'p-work'});
 }
 
@@ -204,8 +203,8 @@ export function postDetail(ctx){
   const meta=[entry.original?`<span>${esc(t.blog.reprint)}</span>`:'',entry.original&&data.author?esc(t.blog.author.replace('{name}',data.author)):'',source,esc(date),esc(t.blog.minutes.replace('{n}',readingMinutes(entry,ctx.locale,code)))].filter(Boolean).join('<i></i>');
   const hero=`<section class="d-hero"><div class="wrap narrow"><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.blog)}</a>${groupName?`<i>/</i>${esc(groupName)}`:''}</div><h1>${esc(data.title)}</h1>${data.description?`<p class="lead">${esc(data.description)}</p>`:''}<div class="d-meta">${meta}</div><div class="d-act">${mobileActions(ctx)}</div></div></section>`;
   const related=relatedPosts(ctx,entry);
-  const rel=related.length?`<div class="rel" data-pagefind-ignore><h2 class="rel-h">${esc(t.blog.related)}</h2><div class="posts3">${related.map(item=>postCard(ctx,item)).join('')}</div></div>`:'';
-  const main=hero+`<div class="wrap d-body"><article class="prose"${entry.original?'':' data-pagefind-body'}>${enhanceProse(code)}${rel}</article>${sidebar(ctx,{headings,back})}</div>`;
+  const rel=related.length?`<div class="rel"><h2 class="rel-h">${esc(t.blog.related)}</h2><div class="posts3">${related.map(item=>postCard(ctx,item)).join('')}</div></div>`:'';
+  const main=hero+`<div class="wrap d-body"><article class="prose">${enhanceProse(code)}${rel}</article>${sidebar(ctx,{headings,back})}</div>`;
   return layout(ctx,{title:data.title+' · '+t.siteName,description:data.description||'',main,cta:'post',article:true,bodyClass:'p-post',noindex:Boolean(entry.original)});
 }
 
@@ -215,7 +214,7 @@ export function caseDetail(ctx){
   const {note,body}=enhanceCaseBody(ctx.body.code);
   const cover=data.websiteCoverUrl;
   const hero=`<section class="d-hero"><div class="wrap d-head"><div><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.cases)}</a><i>/</i>${esc(group.name)}</div><h1>${esc(data.title)}</h1>${data.description?`<p class="lead">${esc(data.description)}</p>`:''}${tags.length?`<div class="d-tags">${tags.map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>`:''}<div class="d-act"><a class="btn btn-b" href="${route(ctx,'page:contact')}">${esc(t.cases.talk)}</a>${mobileActions(ctx)}</div></div><div class="d-cover"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure>${note?`<p class="d-note">${note}</p>`:''}</div></div></section>`;
-  const main=hero+`<div class="wrap d-body"><article class="prose" data-pagefind-body>${body}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
+  const main=hero+`<div class="wrap d-body"><article class="prose">${body}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+' · '+t.cases.title+' · '+t.siteName,description:data.description||'',main,cta:'case',article:true,bodyClass:'p-case'});
 }
 
@@ -238,7 +237,7 @@ export function docPage(ctx){
   const crumb=`<div class="crumb"><a href="${esc(doc.back.href)}">${esc(workTitle)}</a><i>/</i>${esc(d.title)}${group?`<i>/</i>${esc(group.title)}`:''}</div>`;
   const pnItem=(item,label,rel,cls)=>item?`<a class="pn-n ${cls}" href="${esc(item.href)}" rel="${rel}"><small>${esc(label)}</small>${rel==='prev'?'← ':''}${esc(item.title)}${rel==='next'?' →':''}</a>`:'<span></span>';
   const pn=doc.previous||doc.next?`<nav class="pn" aria-label="${esc(d.title)}">${pnItem(doc.previous,d.previous,'prev','pn-p')}${pnItem(doc.next,d.next,'next','pn-x')}</nav>`:'';
-  const article=`<article class="prose doc-body" data-pagefind-body>${crumb}${hasTitle?'':`<h1 class="d-h1">${esc(data.title)}</h1>`}<details class="dn-m"><summary>${esc(d.menu)}</summary>${tree}</details>${reviewNote(t,entry.docPage.work)}${enhanceProse(ctx.body.code)}${pn}</article>`;
+  const article=`<article class="prose doc-body">${crumb}${hasTitle?'':`<h1 class="d-h1">${esc(data.title)}</h1>`}<details class="dn-m"><summary>${esc(d.menu)}</summary>${tree}</details>${reviewNote(t,entry.docPage.work)}${enhanceProse(ctx.body.code)}${pn}</article>`;
   const back={href:doc.back.href};
   const main=`<div class="wrap docs">${nav}${article}${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+' · '+workTitle+' '+d.title+' · '+t.siteName,description:docDescription(data,ctx.body.code),main,cta:'docs',article:true,bodyClass:'p-doc'});
@@ -303,7 +302,15 @@ export function supportPage(ctx){
   return layout(ctx,{title:s.title+' · '+t.siteName,description:s.description,main,cta:'support',bodyClass:'p-support'});
 }
 
+export function notFoundPage(ctx){
+  const t=ui[ctx.locale],n=t.notFound;
+  const main=`<section class="phero"><div class="wrap"><div class="eyebrow">404</div><h1>${esc(n.h1)}</h1><p class="lead">${esc(n.lead)}</p><div class="cta"><a class="btn btn-b" href="${route(ctx,'page:home')}">${esc(n.home)}</a></div></div></section>`;
+  return layout(ctx,{title:n.title+' · '+t.siteName,description:n.description,main,cta:'none',bodyClass:'p-404',noindex:true});
+}
+
 export function renderPage(ctx){
+  requireUI(ctx.locale);
+  if(ctx.entry.id==='page:not-found')return notFoundPage(ctx);
   if(ctx.entry.id==='page:home')return homePage(ctx);
   if(ctx.entry.id==='page:contact')return contactPage(ctx);
   if(ctx.entry.id==='page:support')return supportPage(ctx);
@@ -314,5 +321,5 @@ export function renderPage(ctx){
   if(ctx.entry.type==='work')return workDetail(ctx);
   if(ctx.entry.type==='blog')return postDetail(ctx);
   if(ctx.entry.type==='case')return caseDetail(ctx);
-  return null;
+  throw Error('新版外壳不认识的页面: '+ctx.entry.id);
 }

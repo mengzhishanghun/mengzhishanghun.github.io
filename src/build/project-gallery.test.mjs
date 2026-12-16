@@ -10,13 +10,14 @@ import {projectImageViewers} from './media.mjs';
 const api=await import('./project-gallery.mjs').catch(()=>({}));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 test('page-only builds do not require a project gallery registry',t=>{const site=fs.mkdtempSync(path.join(os.tmpdir(),'gallery-page-'));t.after(()=>fs.rmSync(site,{recursive:true,force:true}));assert.equal(api.loadProjectGalleries({site,entries:[{id:'page:home',type:'page'}],codes:['zh']}).size,0);});
+function heroPng(){const b=Buffer.alloc(24);Buffer.from([137,80,78,71,13,10,26,10]).copy(b);b.write('IHDR',12,'ascii');b.writeUInt32BE(1600,16);b.writeUInt32BE(800,20);return b;}
 function fixture(t){
   const site=fs.mkdtempSync(path.join(os.tmpdir(),'gallery-'));t.after(()=>fs.rmSync(site,{recursive:true,force:true}));
   fs.mkdirSync(path.join(site,'src/build'),{recursive:true});fs.writeFileSync(path.join(site,'src/hero.html'),'<figure class="project-hero-media"><img src="/media/hero.png" width="1600" height="800"></figure>');
-  const files=['hero.png','detail.png','video.mp4'].map(name=>{fs.writeFileSync(path.join(site,name),name);return {source:name,outputs:['media/'+name],sha256:sha(name),mode:'frozen'};});
+  const files=['hero.png','detail.png','video.mp4'].map(name=>{const data=name==='hero.png'?heroPng():name;fs.writeFileSync(path.join(site,name),data);return {source:name,outputs:['media/'+name],sha256:sha(data),mode:'frozen'};});
   fs.writeFileSync(path.join(site,'src/build/resources.json'),JSON.stringify({version:1,files}));
   fs.writeFileSync(path.join(site,'src/build/project-media-grants.json'),JSON.stringify({version:1,grants:[]}));
-  const entry={id:'work:one',type:'work',template:'hero.html',sources:{zh:{data:{title:'示例',workInfo:{channels:[{kind:'sale',href:'https://www.fab.com/listings/one'}]}}}},mediaOccurrences:[{id:'work:one:media:1',state:'public',websiteUrl:'/media/detail.png',publicSha256:sha('detail.png')},{id:'work:one:media:2',state:'withheld'}]};
+  const entry={id:'work:one',type:'work',cover:{websiteUrl:'/media/hero.png'},sources:{zh:{data:{title:'示例',workInfo:{channels:[{kind:'sale',href:'https://www.fab.com/listings/one'}]}}}},mediaOccurrences:[{id:'work:one:media:1',state:'public',websiteUrl:'/media/detail.png',publicSha256:sha('detail.png')},{id:'work:one:media:2',state:'withheld'}]};
   return {site,entry,files,config:{version:1,labels:{zh:{cover:'封面示意图',image:'项目图片',video:'项目视频'}},galleries:[{entryId:entry.id,items:[{id:'cover',hero:true},{id:'detail',occurrenceId:'work:one:media:1'}]}]}};
 }
 test('gallery resolves only its own public images and preserves a single-image fallback',t=>{

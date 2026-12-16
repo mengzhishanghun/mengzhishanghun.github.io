@@ -40,7 +40,7 @@ node src/import/test-cases.mjs
 
 ## 作品文档章节
 
-在构建清单登记 `docPage: {work, group, slug, order}` 和 `docGroups[work]`。`work` 使用作品 slug，`group` 使用稳定的分组 ID，`order` 使用正整数。各分组须提供所有启用语言的标题。章节的 `id` 和 `translationKey` 都使用 `doc:<work>:<chapter>`，全局 `slug` 使用 `<work>-<chapter>`。清单中的章节使用共享模板 `docs/templates/document.html`，`legacyRoutes` 留空；各语言公共文案在 `shellSlots['doc:chapter']` 中提供 `toc`、`previous`、`next`、`works`。
+在构建清单登记 `docPage: {work, group, slug, order}` 和 `docGroups[work]`。`work` 使用作品 slug，`group` 使用稳定的分组 ID，`order` 使用正整数。各分组须提供所有启用语言的标题。章节的 `id` 和 `translationKey` 都使用 `doc:<work>:<chapter>`，全局 `slug` 使用 `<work>-<chapter>`。清单中的章节由新版外壳 `src/site/render.mjs` 渲染，`legacyRoutes` 留空；界面文案在 `src/site/ui/<code>.json` 中提供。
 
 章节网址为 `/<locale>/works/<work>/docs/<chapter>/`。调整分组或顺序时，请保留已有章节的 ID 和 slug。旧手册在 `redirect.anchorOverrides[locale]` 中可将旧锚点映射到 `{id, anchor?}`，指向同一语言的章节。指定 `anchor` 时，页内目标必须存在且唯一。
 

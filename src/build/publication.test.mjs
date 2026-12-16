@@ -33,14 +33,11 @@ test('development blogs are removed individually from routes, category membershi
 test('removed list cards do not grant resource sharing, but public article bodies do',t=>{
  const site=fs.mkdtempSync(path.join(os.tmpdir(),'publication-resource-'));t.after(()=>fs.rmSync(site,{recursive:true,force:true}));fs.mkdirSync(path.join(site,'src'));
  const hidden=item('case:robot','case','开发中');hidden.cover={websiteUrl:'/assets/robot.png'};
- const index={...item('page:cases-index','page'),template:'cases.html',mediaOccurrences:[{state:'public',websiteUrl:'/assets/robot.png'}]};
- fs.writeFileSync(path.join(site,'src/cases.html'),'<a data-content-card data-slug="robot" href="/case/robot/"><img src="/assets/robot.png"></a>');
+ const index={...item('page:cases-index','page'),mediaOccurrences:[{state:'public',websiteUrl:'/assets/robot.png'}]};
  const options={site,entries:[hidden,index],config:{primary:'zh'}};
  assert.ok(projectPublication(options).hiddenResources.has('/assets/robot.png'));
  const article=item('doc:guide','doc');article.mediaOccurrences=[{state:'public',websiteUrl:'/assets/robot.png'}];
  assert.equal(projectPublication({...options,entries:[...options.entries,article]}).hiddenResources.has('/assets/robot.png'),false);
- fs.writeFileSync(path.join(site,'src/cases.html'),'<img src="/assets/robot.png">');
- assert.equal(projectPublication(options).hiddenResources.has('/assets/robot.png'),false);
 });
 test('removing hidden links preserves nested strong and emphasis markup',()=>{
  const projection=projectPublication({entries:[item('work:prototype','work','开发中')],config:{primary:'zh'}});

@@ -51,29 +51,6 @@ test('functional image links keep their destination and gain a separate enlargem
   const x=project('<a href="https://example.com/download" download><img src="/assets/download.png" alt="Download"></a>','zh');
   const links=x.nodes.filter(n=>n.tagName==='a');assert.equal(attrs(links[0]).href,'https://example.com/download');assert.ok(Object.hasOwn(attrs(links[0]),'download'));assert.equal(attrs(links[1]).href,'/assets/download.png');assert.equal(attrs(links[1])['aria-label'],'放大查看图片：Download');assert.equal(links[0].parentNode,links[1].parentNode);
 });
-test('case covers have byte-verified dimensions available before lazy images load',async()=>{
-  const frozen=new URL('../shared/compat/_astro/media-dimensions.BM-KTszl.js',import.meta.url);
-  const source=fs.readFileSync(new URL('../shared/i18n/client/media-dimensions.js',import.meta.url),'utf8').replace("from '/_astro/media-dimensions.BM-KTszl.js'",'from '+JSON.stringify(frozen.href));
-  const {default:dimensions}=await import('data:text/javascript,'+encodeURIComponent(source));
-  for(const url of ['/assets/cases/blueprint-inheritance-repair.png','/assets/cases/data-asset-json-sync.png','/assets/cases/metahuman-animation-clipping.png']) {
-    const bytes=fs.readFileSync(resourcePath(fileURLToPath(new URL('../../',import.meta.url)),url.slice(1)));
-    assert.deepEqual(dimensions[url],{width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20)});
-  }
-});
-test('homepage and gallery covers navigate to detail pages instead of opening the viewer',()=>{
-  for(const file of ['home/templates/page--home.html','works/templates/page--works-index.html','cases/templates/page--cases-index.html']) {
-    const x=project(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'));
-    const images=x.nodes.filter(n=>attrs(n)['data-media-image']!==undefined);
-    assert.equal(images.length,0,file);
-    const covers=x.nodes.filter(n=>n.tagName==='img'&&!x.nodes.some(p=>(attrs(p).class||'').includes('hero-backdrop')&&p.childNodes?.includes(n)));
-    assert.ok(covers.length>0,file);
-    for(const card of x.nodes.filter(n=>Object.hasOwn(attrs(n),'data-content-card'))){assert.equal(card.tagName,'a');assert.ok(attrs(card).href,file+' card destination');}
-    for(const panel of x.nodes.filter(n=>Object.hasOwn(attrs(n),'data-feature-panel'))){
-      const title=panel.childNodes.find(n=>(attrs(n).class||'').split(/\s+/).includes('feature-copy'));
-      assert.ok(title,file+' feature retains its native detail link');
-    }
-  }
-});
 test('published raster content images expose byte-verified dimensions before lazy loading',()=>{
   const manifest=JSON.parse(fs.readFileSync(new URL('./manifest.json',import.meta.url)));
   const site=fileURLToPath(new URL('../../',import.meta.url)),validated=preflight({manifest,site});

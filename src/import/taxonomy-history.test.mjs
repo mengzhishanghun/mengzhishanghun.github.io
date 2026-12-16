@@ -77,12 +77,6 @@ test('external reprints need not exist and absent reprint configuration preserve
  x.config.reprints=[{id:'reprint:external',source:'网站/005-转载/not-present.md'}];const external=x.run();
  delete x.config.reprints;assert.deepEqual(x.run(),external);assert.deepEqual(external.sections.blog.categories.map(c=>c.name),['Notes']);
 });
-test('bootstrap refuses hiding a category already published in the legacy index template',t=>{
- const x=reprintCategoryFixture(t),template=path.join(x.vault,'src/blog/templates/page--blog-index.html');
- fs.mkdirSync(path.dirname(template),{recursive:true});fs.writeFileSync(template,'<div data-content-group data-category="old-reprints" data-category-name="转载"></div>');
- const output=path.join(x.vault,'src/blog/public.md');fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,'{}');
- assert.throws(()=>createTaxonomy({site:x.vault,vault:x.vault,config:x.config,manifest:x.manifest,parseSource:raw=>({data:JSON.parse(raw)})}),/公开分类/);
-});
 
 
 test('pending sources require exact local authorization without creating empty public categories or queries',t=>{

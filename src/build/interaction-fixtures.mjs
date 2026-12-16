@@ -20,12 +20,3 @@ export function generatedPage(relative='zh/blog/cnblogs-19136316/index.html',tra
   const closest=(node,selector)=>{for(let parent=node;parent;parent=parent.parentNode)if(selector.split(',').some(part=>matches(parent,part.trim())))return parent;};
   return {tree,nodes,select,attrs,matches,copy,closest};
 }
-
-export function toolbarGeometry(docs=false) {
-  const css=fs.readFileSync(new URL('../../'+(process.env.SITE_OUTPUT||'dist/site')+(docs?'/docs/_astro/common.citybP12.css':'/_astro/MasterDetail.CHMC8WZC.css'),import.meta.url),'utf8');
-  const sticky=css.match(/mobile-outline\[data-ready\]\{([^}]+)\}/)?.[1];
-  const controls=css.match(/mobile-outline\[data-ready\] \.outline-mobile-controls\{([^}]+)\}/)?.[1];
-  const button=css.match(/mobile-outline\[data-ready\] \.outline-mobile-toggle,\.outline-mobile-controls \.outline-mobile-back\{([^}]+)\}/)?.[1];
-  if(!sticky?.includes('position:sticky') || !controls || !button)throw Error('generated toolbar CSS contract is missing');
-  return Number(button.match(/min-height:(\d+)px/)[1])+2*Number(controls.match(/padding:(\d+)px 0/)[1]);
-}

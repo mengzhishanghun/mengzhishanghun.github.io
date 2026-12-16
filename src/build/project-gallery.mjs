@@ -3,8 +3,9 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {parse} from 'parse5';
 import {attrs,walk,applyEdits} from './extract-dom.mjs';
-import {resourcePath,regularPath,safeRelative} from './resources.mjs';
+import {resourcePath,safeRelative} from './resources.mjs';
 import {languageCode} from './languages.mjs';
+import {mediaInfo} from '../import/project-media.mjs';
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fields(value,allowed){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!allowed.includes(key)))throw new Error('图库字段无效');}
@@ -38,9 +39,9 @@ export function loadProjectGalleries({site,entries,codes,config}){
   const configured=new Map();for(const gallery of config.galleries){fields(gallery,['entryId','items']);if(configured.has(gallery.entryId)||!Array.isArray(gallery.items)||!gallery.items.length)throw new Error('图库ID重复或媒体为空');if(!entries.some(e=>e.id===gallery.entryId&&['work','case'].includes(e.type)))throw new Error('图库作品不存在');configured.set(gallery.entryId,gallery.items);}
   const galleries=new Map();galleries.labels=labels;
   for(const entry of entries.filter(e=>['work','case'].includes(e.type))){
-    const template=fs.readFileSync(regularPath(path.join(site,'src'),entry.template),'utf8');
-    const figure=heroFigure(template);let original;walk(figure,node=>{if(node.tagName==='img'&&!original)original=attrs(node);});if(!original)throw new Error('图库原图缺失: '+entry.id);
-    checked(original.src);const base={id:'cover',kind:'image',websiteUrl:original.src,width:Number(original.width)||undefined,height:Number(original.height)||undefined,cover:true};
+    const coverURL=entry.cover?.websiteUrl;if(typeof coverURL!=='string')throw new Error('图库原图缺失: '+entry.id);
+    checked(coverURL);const size=mediaInfo(fs.readFileSync(resourcePath(site,coverURL.slice(1))),path.posix.extname(coverURL));
+    const base={id:'cover',kind:'image',websiteUrl:coverURL,width:size.width||undefined,height:size.height||undefined,cover:true};
     const salePages=new Set(Object.values(entry.sources||{}).flatMap(source=>(source.data.workInfo?.channels||[]).filter(c=>c.kind==='sale'&&/^https:\/\/(?:www\.)?fab\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?listings\/[a-zA-Z0-9-]+\/?$/.test(c.href)).map(c=>c.href)));
     const external=(item,poster=false)=>{
       fields(item,poster?['websiteUrl','sha256','sourcePage','width','height','alt']:['id','kind','websiteUrl','sha256','sourcePage','width','height','alt','poster']);

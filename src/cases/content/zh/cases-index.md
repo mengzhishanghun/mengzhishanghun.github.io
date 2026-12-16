@@ -4,7 +4,6 @@ type: page
 slug: cases-index
 draft: false
 sitePublish: true
-template: cases/index.html
 lang: zh
 translationKey: cases-index
 ---

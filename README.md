@@ -33,7 +33,7 @@ node src/import/import.mjs --vault "中文笔记库路径"
 修改后构建网站，再验证作品元数据与生成的双语作品页面：
 
 ```powershell
-node --test src/works/metadata.test.mjs src/import/projection.test.mjs
+node --test src/import/projection.test.mjs
 $env:SITE_OUTPUT = 'dist/site'
 node --test src/works/metadata-output.test.mjs
 ```

@@ -4,10 +4,9 @@ type: page
 slug: not-found
 draft: false
 sitePublish: true
-template: docs/404.html
 lang: en
 translationKey: not-found
-sourceHash: dd2d1b1dd8ac338efc3bf9d0e60bf2e1b1e3382702c5bb77e65dc92d2f8e8d8c
+sourceHash: 18822be5996f185f37065327188faa2fee83f99b64bf86ce0bd7bcf4e55f2125
 translationStatus: translated
 generatedBodyHash: 1bb1a8d3deb15307967e6c8e5ba8476e101df2f7e4798c4bd28a5d485ea5434f
 ---

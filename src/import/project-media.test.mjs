@@ -16,14 +16,13 @@ test('media approval and publication accept 100 MB files without an aggregate by
 });
 function fixture(t){
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'ob-media-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));const site=path.join(root,'site'),vault=path.join(root,'vault');
- for(const dir of ['src/import','src/build','src/cases','src/templates','src/media'])fs.mkdirSync(path.join(site,dir),{recursive:true});fs.mkdirSync(vault);
+ for(const dir of ['src/import','src/build','src/cases','src/media'])fs.mkdirSync(path.join(site,dir),{recursive:true});fs.mkdirSync(vault);
  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aXioAAAAASUVORK5CYII=','base64');
  fs.writeFileSync(path.join(vault,'cover.png'),png);fs.writeFileSync(path.join(vault,'detail.png'),png);fs.writeFileSync(path.join(site,'src/media/cover.png'),png);
- fs.writeFileSync(path.join(site,'src/templates/a.html'),'<figure class="project-hero-media"><img src="/media/cover.png" width="1" height="1"></figure>');
  const record={id:'case:a',kind:'case',lang:'zh',source:'a.md',output:'cases/a.md',images:[]};const config={version:1,primary:'zh',records:[record,{...record,id:'case:unselected',source:'missing.md',output:'cases/missing.md'}]};
  fs.writeFileSync(path.join(vault,'a.md'),sourceText({title:'A',cover:'cover.png',gallery:['detail.png']},'Body'));
  const write=(name,value)=>fs.writeFileSync(path.join(site,'src/build',name+'.json'),JSON.stringify(value));
- write('manifest',{version:1,entries:[{id:'case:a',type:'case',template:'templates/a.html',legacyRoutes:['/cases/a/']},{id:'case:unselected',type:'case',slug:'unselected',legacyRoutes:['/cases/unselected/']}]});write('resources',{version:1,files:[{source:'src/media/cover.png',outputs:['media/cover.png'],sha256:sha(png),mode:'frozen'}]});
+ write('manifest',{version:1,entries:[{id:'case:a',type:'case',cover:{websiteUrl:'/media/cover.png',sha256:sha(png)},legacyRoutes:['/cases/a/']},{id:'case:unselected',type:'case',slug:'unselected',legacyRoutes:['/cases/unselected/']}]});write('resources',{version:1,files:[{source:'src/media/cover.png',outputs:['media/cover.png'],sha256:sha(png),mode:'frozen'}]});
  write('project-media-grants',{version:1,grants:[]});write('project-galleries',{version:1,labels:{zh:{image:'图片',video:'视频',cover:'封面'},en:{image:'Image',video:'Video',cover:'Cover'}},galleries:[]});
  const sync=path.join(site,'src/import/000-sync.local');fs.writeFileSync(sync,sourceText(config,''));return {site,vault,sync,config,write,png,run:opts=>importContent({site,vault,only:['case:a'],...opts})};
 }

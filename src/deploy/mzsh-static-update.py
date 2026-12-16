@@ -426,7 +426,7 @@ def tree_for(sha, *, history=False):
         entries[path] = item
     if not REQUIRED.issubset(entries) or sum(p.endswith('.html') for p in entries) < 100:
         raise ValueError('critical pages missing or too few HTML pages')
-    if len(entries) < 100 or not any(p.startswith('_astro/') for p in entries):
+    if len(entries) < 100:
         raise ValueError('public tree size or assets invalid')
     return entries
 

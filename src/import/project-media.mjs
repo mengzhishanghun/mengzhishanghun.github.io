@@ -1,8 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {parse} from 'parse5';
-import {walk,attrs} from '../build/extract-dom.mjs';
 import {regularPath,safeRelative} from '../build/resources.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const json=value=>JSON.stringify(value,null,2)+'\n';
@@ -33,7 +31,7 @@ export function createMediaPlan({site,vault,manifest}){
   const files=new Map(),initial=new Map();
  const load=()=>registries??=Object.fromEntries(names.map(name=>{const file=regularPath(site,'src/build/'+name+'.json'),bytes=fs.readFileSync(file);initial.set(file,bytes);return [name,JSON.parse(bytes)];}));
  function existing(url){if(typeof url!=='string'||!/^\/(?:assets|media|_astro)\/[A-Za-z0-9_./-]+$/.test(url))throw Error('媒体公开地址越界');safeRelative(url.slice(1));const resources=load().resources.files,found=resources.filter(r=>r.outputs.includes(url.slice(1)));if(found.length!==1)throw Error('媒体公开资源未精确登记');const resource=found[0],file=path.join(site,resource.source);if(!files.has(file))regularPath(site,resource.source);if(!initial.has(file))initial.set(file,fs.readFileSync(file));const bytes=files.get(file)??initial.get(file);if(hash(bytes)!==resource.sha256)throw Error('媒体公开hash漂移');return {resource,bytes,sha256:hash(bytes)};}
- function coverURL(record,entry){if(record.cover)return record.cover.websiteUrl;const template=fs.readFileSync(regularPath(path.join(site,'src'),entry.template),'utf8');const urls=[];walk(parse(template),node=>{if(node.tagName==='figure'&&(attrs(node).class||'').split(/\s+/).includes('project-hero-media'))walk(node,child=>{if(child.tagName==='img')urls.push(attrs(child).src);});});if(urls.length!==1)throw Error('封面模板不能唯一定位');return urls[0];}
+ function coverURL(record,entry){const cover=record.cover||entry.cover;if(!cover?.websiteUrl)throw Error('封面登记缺失: '+entry.id);return cover.websiteUrl;}
  function itemMedia(item,entry){
    if(item.hero)return null;
    if(item.occurrenceId){const occurrence=entry.mediaOccurrences?.find(o=>o.id===item.occurrenceId&&o.state==='public');if(!occurrence)throw Error('既有图库occurrence授权漂移');return {websiteUrl:occurrence.websiteUrl,sha256:occurrence.publicSha256};}

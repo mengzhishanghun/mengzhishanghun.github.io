@@ -1,6 +1,7 @@
 {
   "siteName": "Xiao Mao",
   "rss": "Xiao Mao's Blog RSS",
+  "notFound": {"title": "Page not found", "h1": "Page not found", "lead": "Nothing exists at this address. It may have moved, or the link may be mistyped.", "home": "Back to home", "description": "Page not found"},
   "nav": {"home": "Home", "cases": "Cases", "works": "Works", "blog": "Blog"},
   "contact": "Work with me",
   "support": "Support",
@@ -16,7 +17,7 @@
   "less": "Show less",
   "empty": "Nothing matched. Try another keyword.",
   "status": {"fab": "On Fab", "sale": "For sale", "github": "Open source", "open-source": "Open source", "developing": "In development"},
-  "review": "This documentation covers version {version}, which was submitted to Fab for review on {date}. It can be downloaded once approved; review is expected to take 3–5 business days. To check your installed version: in the Unreal Editor open Edit → Plugins and search for the plugin name; the version is shown on the plugin card.",
+  "review": "This documentation covers version {version}, which was submitted to Fab for review on {date}. Review usually takes 3–5 business days. If the plugin is not yet available on Fab, or Fab still offers an older version, review is not finished yet. To check your installed version: in the Unreal Editor open Edit → Plugins and search for the plugin name; the version is shown on the plugin card.",
   "actions": {
     "fab": "Buy on Fab ↗",
     "sale": "Buy ↗",

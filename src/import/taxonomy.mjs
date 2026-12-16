@@ -1,8 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {parse} from 'parse5';
-import {attrs,walk} from '../build/extract-dom.mjs';
 import {regularPath,safeRelative} from '../build/resources.mjs';
 import {validateDocumentSourcePath} from '../build/work-documents.mjs';
 import {normalizeDocumentSource} from './document-source.mjs';
@@ -95,13 +93,7 @@ export function createTaxonomy({site,vault,config,manifest,parseSource,previous}
       if(legacyQueries[category.id]&&JSON.stringify([...legacyQueries[category.id].entities].sort())!==JSON.stringify([...query.entities].sort()))throw Error('历史分类ID集合冲突');
       legacyQueries[category.id]=query;
     }
-    const folder=type==='work'?'works':type==='case'?'cases':type;
-    const template=path.join(site,`src/${folder}/templates/page--${folder}-index.html`);
     let entityOrder=previous?.sections?.[type]?.entityOrder?.filter(keepEntity);
-    if(!previous&&type!=='doc'&&fs.existsSync(template))walk(parse(fs.readFileSync(template,'utf8')),node=>{
-      const a=attrs(node);if(a['data-content-group']!==undefined)legacyQueries[a['data-category']]={name:a['data-category-name'],entities:[]};
-      if(a['data-content-index-data']!==undefined)entityOrder=JSON.parse(node.childNodes.map(n=>n.value||'').join('')).map(r=>type+':'+r.slug);
-    });
     if(type==='blog')assertNoPublicReprints({legacyQueries});
     if(!retired)sections[type]={categories:type==='blog'?categories.filter(category=>!hiddenDirectories.has(category.directory)):categories,legacyQueries,entityOrder:entityOrder||manifest.entries.filter(e=>e.type===type&&!e.docPage).map(e=>e.id)};
     const scan=dir=>{for(const item of fs.readdirSync(path.join(vault,dir),{withFileTypes:true})){

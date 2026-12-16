@@ -95,62 +95,9 @@ test('chapter Markdown renders native headings and anchors without legacy headin
   assert.deepEqual(actual,expected);
 });
 
-test('chapter outline shows only real H2 and H3 in order without changing the body anchor list',()=>{
-  const headings=[{depth:1,slug:'title',text:'Title'},{depth:2,slug:'范围',text:'Scope & limits'},{depth:3,slug:'exceptions',text:'Exceptions'},{depth:4,slug:'deep-link',text:'Deep link'},{depth:2,slug:'use',text:'Use'}];
-  const outline=build.outline(headings,[2,3]),links=[],nodes=[];
-  walk(parseFragment(outline),node=>{if(node.tagName==='li')nodes.push(node);if(node.tagName==='a')links.push(attrs(node).href);});
-  assert.deepEqual(links,['#%E8%8C%83%E5%9B%B4','#exceptions','#use']);
-  assert.deepEqual(nodes.map(node=>attrs(node)['data-heading-depth']),['2','3','2']);
-  assert.equal(nodes[1].parentNode.parentNode,nodes[0]);
-  assert.equal(headings[3].slug,'deep-link');assert.equal(headings.length,5);
-});
-
-test('chapter chrome reuses the existing works header, menu, skip and footer',()=>{
-  const root=new URL('../',import.meta.url),template=fs.readFileSync(new URL('works/templates/page--works-index.html',root),'utf8'),files=documents.documentChrome(template);
-  for(const locale of codes){
-    const copy=readSource(fileURLToPath(root),`shared/i18n/${locale}/000-texts.md`,'copy').data;
-    const chapterTemplate=fs.readFileSync(new URL('docs/templates/document.html',root),'utf8');
-    const slots={toc:'Contents',previous:'Previous',next:'Next',works:'Works',documents:'Documentation',backToWork:'Back'};
-    const layout=documentLayout(first,locale,entries,documentCatalog(entries,groups,codes),localeRoute);
-    const rendered=documents.renderDocumentSlots(chapterTemplate,layout,first.sources[locale].data,slots,copy.shellSlots['page:works-index'],files,{outline:'<li id="outline-sample">Sample</li>',bodyHasTitle:false,body:'<h2>Heading</h2><p><img src="/image.png" alt="Image"></p><p>Plain <code>command</code> <strong>&amp; clear.</strong></p>'});
-    assert.match(rendered,/<meta name="description" content="Plain command &amp; clear\.">/);
-    const tags={};walk(parse(rendered),node=>{const a=attrs(node);if(node.tagName==='header'&&a.class==='site-header')tags.header=node;if(node.tagName==='footer'&&a.class==='site-footer')tags.footer=node;if(a['data-menu-toggle']!==undefined)tags.menu=node;if(node.tagName==='main')tags.main=node;if(a.id==='outline-sample')tags.outline=node;if(a.rel==='next')tags.next=node;});
-    assert.doesNotMatch(rendered,/\{\{doc:/);assert.ok(tags.header&&tags.footer&&tags.menu&&tags.outline&&tags.next);
-    assert.equal(attrs(tags.header)['data-astro-transition-persist'],'site-header');
-    assert.equal(attrs(tags.main).class,'site-chrome-main');assert.equal(tags.footer.parentNode,tags.header.parentNode);
-    assert.match(rendered,/>Back<\/a>/);assert.match(rendered,/Documentation/);assert.doesNotMatch(rendered,/rel="prev"/);
-    const nodes=[];walk(parse(rendered),node=>nodes.push(node));
-    const hasClass=(node,name)=>(attrs(node).class||'').split(/\s+/).includes(name);
-    const sidebar=nodes.find(node=>hasClass(node,'work-doc-sidebar'));
-    const content=nodes.find(node=>hasClass(node,'work-doc-content'));
-    const sidebarNodes=[];walk(sidebar,node=>sidebarNodes.push(node));
-    assert.ok(!sidebarNodes.some(node=>node.tagName==='details'||node.tagName==='summary'),'chapter navigation must always be expanded');
-    const interaction=nodes.find(node=>attrs(node)['data-work-doc-engagement']!==undefined);
-    assert.equal(interaction.parentNode,content,'interaction toolbar belongs to the article, not the chapter sidebar');
-  }
-});
 
 
-test('chapter reading follows the site scroll frame and selects the final heading at the bottom',()=>{
-  const events=new Map(),windowEvents=new Map(),state={scrollTop:0,outerScrolls:0};
-  const frame={clientHeight:300,scrollHeight:680,get scrollTop(){return state.scrollTop;},getBoundingClientRect:()=>({top:72}),addEventListener:(name,fn)=>events.set(name,fn)};
-  const sidebar={clientHeight:60,scrollHeight:150,scrollTop:0,style:{setProperty(){}},getBoundingClientRect:()=>({top:100,bottom:160,height:60})};
-  const links=[0,48,108].map((top,i)=>({hash:'#h'+i,getAttribute(name){return this[name];},setAttribute(name,value){this[name]=value;},removeAttribute(name){delete this[name];},addEventListener(){},getBoundingClientRect(){return {top:100+top-sidebar.scrollTop,bottom:124+top-sidebar.scrollTop};}}));
-  const headings=[100,310,560].map(top=>({getBoundingClientRect:()=>({top:72+top-state.scrollTop})}));
-  let Reading,sequence=0;const queue=new Map();const window={addEventListener:(name,fn)=>windowEvents.set(name,fn)};
-  const document={getElementById:id=>headings[Number(id.slice(1))]};
-  const source=new URL('../shared/i18n/scripts/_astro/ReadingEnhancements.astro_astro_type_script_index_0_lang.jfxlepAz.js',import.meta.url);
-  vm.runInNewContext(fs.readFileSync(source,'utf8'),{window,document,location:{hash:''},history:{state:null},HTMLElement:class{},AbortController,customElements:{get:()=>undefined,define:(_,ctor)=>Reading=ctor},requestAnimationFrame:fn=>(queue.set(++sequence,fn),sequence),cancelAnimationFrame:id=>queue.delete(id)});
-  function flush(){for(const [id,fn]of [...queue]){queue.delete(id);fn();}}
-  const reading=new Reading();
-  reading.closest=()=>frame;reading.querySelectorAll=selector=>selector==='.article-outline a'?links:[];
-  reading.querySelector=selector=>selector==='.article-sidebar'||selector==='[data-work-doc-outline]'?sidebar:selector==='[data-copy-status]'?{}:null;
-  reading.connectedCallback();flush();
-  assert.equal(links[0]['aria-current'],'location');assert.equal(windowEvents.has('scroll'),false);
-  state.scrollTop=240;events.get('scroll')();flush();assert.equal(links[1]['aria-current'],'location');assert.equal(links[0]['aria-current'],undefined);
-  state.scrollTop=380;events.get('scroll')();flush();assert.equal(links[2]['aria-current'],'location');assert.equal(links[1]['aria-current'],undefined);
-  assert.ok(sidebar.scrollTop>0);assert.equal(state.scrollTop,380);
-});
+
 
 
 test('canonical chapter restores migrated hashes on load, Astro navigation and hash changes',()=>{

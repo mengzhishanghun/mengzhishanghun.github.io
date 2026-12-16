@@ -4,10 +4,9 @@ type: page
 slug: contact
 draft: false
 sitePublish: true
-template: contact/index.html
 lang: en
 translationKey: contact
-sourceHash: ce23e3dad2df771c062fa36d10ffb7714478760fa17f511dfc2586509163a9b8
+sourceHash: 09906f48b198cd83367874c0679076099eacf84c17be5ac5af4ef10015ad1e62
 translationStatus: translated
 generatedBodyHash: 4b7c4bb93e5f2b6a1d006aafd134589f3a6c85550d11a0624b0cdf433c695544
 ---

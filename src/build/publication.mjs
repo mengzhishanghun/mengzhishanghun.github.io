@@ -1,8 +1,5 @@
 import {parse} from 'parse5';
-import fs from 'node:fs';
-import path from 'node:path';
 import {attrs,walk,applyEdits} from './extract-dom.mjs';
-import {regularPath} from './resources.mjs';
 export const isDeveloping=(entry,primary='zh')=>['work','case','blog'].includes(entry.type)&&(entry.sources[primary].data.status==='开发中'||entry.sources[primary].data.workInfo?.stage==='developing');
 const route=(entry,code)=>'/'+code+(entry.legacyRoutes[0]==='/'?'/':entry.legacyRoutes[0].replace(/^\/docs\/(?:zh|en)\//,'/docs/'));
 export function projectPublication({entries,config,redirects=[] ,galleries=new Map(),site}){
@@ -15,15 +12,12 @@ export function projectPublication({entries,config,redirects=[] ,galleries=new M
  });
  const hiddenRoutes=new Set([...hidden.flatMap(e=>[...e.legacyRoutes,...e.languageCodes.map(code=>route(e,code))]),...redirects.filter(a=>hiddenIDs.has(a.id)).map(a=>a.route)]);
  const owners=new Map(),own=(url,id)=>{if(!url)return;const ids=owners.get(url)||new Set();ids.add(id);owners.set(url,ids);};
+ const hiddenMedia=new Set(hidden.flatMap(e=>[e.cover?.websiteUrl,...(e.mediaOccurrences||[]).map(o=>o.websiteUrl),...(galleries.get(e.id)||[]).flatMap(item=>[item.websiteUrl,item.poster?.websiteUrl])]).filter(Boolean));
  for(const entry of entries){
-  let displayed;
-  if(['page:works-index','page:cases-index','page:blog-index'].includes(entry.id)&&entry.mediaOccurrences?.length){
-   const html=fs.readFileSync(regularPath(path.join(site,'src'),entry.template),'utf8');
-   const filtered=filterPublicationHTML(html,{hidden,hiddenRoutes,hiddenResources:new Set()});displayed=new Set();
-   walk(parse(filtered),node=>{const a=attrs(node);for(const key of ['src','poster','href'])if(a[key])displayed.add(a[key]);for(const value of (a.srcset||'').split(',')){const url=value.trim().split(/\s+/)[0];if(url)displayed.add(url);}});
-  }
+  // 索引页只展示未隐藏条目的卡片：隐藏条目的媒体不算索引页占有。
+  const indexPage=['page:works-index','page:cases-index','page:blog-index'].includes(entry.id)&&entry.mediaOccurrences?.length;
   own(entry.cover?.websiteUrl,entry.id);
-  for(const occurrence of entry.mediaOccurrences||[])if(occurrence.state==='public'&&(!displayed||displayed.has(occurrence.websiteUrl)))own(occurrence.websiteUrl,entry.id);
+  for(const occurrence of entry.mediaOccurrences||[])if(occurrence.state==='public'&&(!indexPage||!hiddenMedia.has(occurrence.websiteUrl)))own(occurrence.websiteUrl,entry.id);
   for(const item of galleries.get(entry.id)||[]){own(item.websiteUrl,entry.id);own(item.poster?.websiteUrl,entry.id);}
  }
  const hiddenResources=new Set([...owners].filter(([,ids])=>[...ids].every(id=>hiddenIDs.has(id))).map(([url])=>url));

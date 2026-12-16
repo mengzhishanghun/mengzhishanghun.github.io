@@ -1,13 +1,9 @@
-import {parse,parseFragment} from 'parse5';
-import {attrs,walk} from './extract-dom.mjs';
-
 const slugPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const fields=(value,keys)=>object(value)&&Object.keys(value).length===keys.length&&keys.every(key=>Object.hasOwn(value,key));
 const slug=value=>typeof value==='string'&&slugPattern.test(value);
 const order=value=>Number.isSafeInteger(value)&&value>0;
 const text=value=>typeof value==='string'&&value.trim()&&!/[\u0000-\u001f]/.test(value);
-const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
 export function assertDocPage(page){
   if(!fields(page,['work','group','slug','order'])||![page.work,page.group,page.slug].every(slug)||!order(page.order))throw Error('文档章节元数据无效');
@@ -34,7 +30,7 @@ export function documentCatalog(entries,groups={},codes){
   for(const entry of entries.filter(item=>item.docPage!==undefined)){
     const page=entry.docPage;assertDocPage(page);
     const id=`doc:${page.work}:${page.slug}`,publicSlug=`${page.work}-${page.slug}`;
-    if(entry.type!=='doc'||entry.id!==id||entry.translationKey!==id||entry.slug!==publicSlug||chapterSlugs.has(publicSlug)||entries.some(other=>other!==entry&&other.slug===publicSlug)||entry.template!=='docs/templates/document.html'||!Array.isArray(entry.legacyRoutes)||entry.legacyRoutes.length)throw Error('章节身份、模板或旧链无效: '+entry.id);
+    if(entry.type!=='doc'||entry.id!==id||entry.translationKey!==id||entry.slug!==publicSlug||chapterSlugs.has(publicSlug)||entries.some(other=>other!==entry&&other.slug===publicSlug)||!Array.isArray(entry.legacyRoutes)||entry.legacyRoutes.length)throw Error('章节身份、模板或旧链无效: '+entry.id);
     chapterSlugs.add(publicSlug);
     const group=catalog.get(page.work)?.find(item=>item.id===page.group);
     if(!group)throw Error('章节分组未登记: '+entry.id);
@@ -55,42 +51,6 @@ export function documentLayout(entry,locale,entries,catalog,route){
   const groups=catalog.get(entry.docPage.work).map(group=>({title:group.titles[locale],chapters:group.chapters.map(item=>({href:route(item,locale),title:item.sources[locale].data.title,current:item.id===entry.id}))}));
   const chapters=groups.flatMap(group=>group.chapters),index=chapters.findIndex(item=>item.current);
   return {groups,back:{href:route(back,locale),title:work?.sources[locale].data.title},previous:chapters[index-1]??null,next:chapters[index+1]??null};
-}
-
-export function documentChrome(html){
-  const fragments={};
-  walk(parse(html,{sourceCodeLocationInfo:true}),node=>{
-    const classes=(attrs(node).class||'').split(/\s+/),inChrome=(node.parentNode&&attrs(node.parentNode).class||'').split(/\s+/).includes('site-chrome');
-    let name;
-    if(inChrome&&node.tagName==='a'&&classes.includes('skip-link'))name='skip';
-    if(inChrome&&node.tagName==='header'&&classes.includes('site-header'))name='header';
-    if(inChrome&&node.tagName==='footer'&&classes.includes('site-footer'))name='footer';
-    if(node.tagName==='script'&&node.childNodes.some(child=>child.value?.includes('dataset.siteChromeBound')))name='menu';
-    if(!name)return;
-    if(fragments[name])throw Error('作品导航外壳重复: '+name);
-    const {startOffset,endOffset}=node.sourceCodeLocation;
-    fragments[name]=html.slice(startOffset,endOffset);
-  });
-  for(const name of ['skip','header','footer','menu'])if(!fragments[name])throw Error('作品导航外壳缺失: '+name);
-  return fragments;
-}
-
-export function renderDocumentSlots(html,layout,source,slots,workCopy,chrome,{outline,bodyHasTitle,body=''}){
-  const link=item=>`<a href="${escape(item.href)}"${item.current?' aria-current="page"':''}>${escape(item.title)}</a>`;
-  const adjacent=(item,label,rel)=>item?`<a href="${escape(item.href)}" rel="${rel}"><span>${escape(label)}</span>${escape(item.title)}</a>`:'';
-  const localize=fragment=>fragment.replace(/\{\{text:([^}]+)\}\}/g,(_,key)=>{
-    if(!text(workCopy?.[key]))throw Error('作品导航外壳文案缺失: '+key);
-    return escape(workCopy[key]);
-  });
-  const name=escape(layout.back.title??slots.works),label=escape(slots.documents??slots.toc),toc=escape(slots.toc);
-  let description=source.description?.trim();
-  if(!description){
-    const content=node=>node.nodeName==='#text'?node.value:['script','style','pre'].includes(node.tagName)?'':(node.childNodes||[]).map(content).join('');
-    walk(parseFragment(body),node=>{if(!description&&node.tagName==='p')description=content(node).replace(/\s+/gu,' ').trim();});
-    description=[...(description||source.title)].slice(0,160).join('');
-  }
-  const values={...Object.fromEntries(Object.entries(chrome).map(([slot,fragment])=>[slot,localize(fragment)])),title:escape(source.title),description:escape(description),heading:bodyHasTitle?'':`<h1>${escape(source.title)}</h1>`,backHref:escape(layout.back.href),backLabel:escape(slots.backToWork??slots.works),workTitle:name,documents:label,tree:layout.groups.map(group=>`<li><span>${escape(group.title)}</span><ul>${group.chapters.map(chapter=>`<li>${link(chapter)}</li>`).join('')}</ul></li>`).join(''),adjacent:adjacent(layout.previous,slots.previous,'prev')+adjacent(layout.next,slots.next,'next'),outline:outline?`<aside class="article-sidebar work-doc-outline" data-work-doc-outline data-pagefind-ignore><details class="work-doc-outline-details" open><summary>${toc}</summary><nav class="article-outline" aria-label="${toc}"><ol class="outline-tree">${outline}</ol></nav></details></aside>`:''};
-  return html.replace(/\{\{doc:(\w+)\}\}/g,(_,key)=>{if(!Object.hasOwn(values,key))throw Error('章节模板槽无效: '+key);return values[key];});
 }
 
 export function parseDocumentFilename(name){

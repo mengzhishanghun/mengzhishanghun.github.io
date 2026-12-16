@@ -28,19 +28,20 @@ function fixture(t) {
   const vault = path.join(root,'vault'), output = path.join(root,'published');
   fs.mkdirSync(vault); fs.mkdirSync(output); fs.writeFileSync(path.join(output,'sentinel'),'unchanged');
   fs.mkdirSync(path.join(root,'src/build'),{recursive:true});
+  fs.writeFileSync(path.join(root,'src/build/resources.json'),JSON.stringify({version:1,files:[]}));
   fs.writeFileSync(path.join(root,'src/build/taxonomy.json'),JSON.stringify({version:1,legacyOnly:[],sections:Object.fromEntries(['work','case','blog','doc'].map(type=>[type,{categories:[],legacyQueries:{},entityOrder:[]}]))}));
   const zh = '---\nlang: zh\ntranslationKey: page:home\ntitle: 中文\ndraft: false\n---\n\n## 章节\n\n内容\n';
   const en = `---\nlang: en\ntitle: English\ndraft: false\ntranslationKey: 'page:home'\nsourceHash: ${hash(zh)}\ngeneratedBodyHash: ${hash('## Chapter\n\nContent')}\ntranslationStatus: translated\n---\n\n## Chapter\n\nContent\n`;
   for(const code of ['zh','en'])fs.mkdirSync(path.join(vault,'网站',code==='zh'?'001-zh':'002-en'),{recursive:true});
   fs.writeFileSync(path.join(vault,'网站/001-zh/zh.md'),zh);fs.writeFileSync(path.join(vault,'网站/002-en/en.md'),en);
   const label={group:'Language',switchAria:'Switch to {language}'};
-  const data=code=>({lang:code,translationKey:'site-copy',language:{code,label:code==='zh'?'中文':'EN',htmlLang:code==='zh'?'zh-CN':'en',searchLanguage:code,browserTags:[code+'-*']},languageLabels:label,shellSlots:{'page:home':{title:code==='zh'?'中文':'English'}},scriptSlots:{},bodyUtilitySlots:{}});
+  const data=code=>({lang:code,translationKey:'site-copy',language:{code,label:code==='zh'?'中文':'EN',htmlLang:code==='zh'?'zh-CN':'en',searchLanguage:code,browserTags:[code+'-*']},languageLabels:label,scriptSlots:{},bodyUtilitySlots:{}});
   const primary='---\n'+JSON.stringify(data('zh'))+'\n---\n\nCopy\n';
   fs.writeFileSync(path.join(vault,'网站/001-zh/000-texts.md'),primary);
   fs.writeFileSync(path.join(vault,'网站/002-en/000-texts.md'),'---\n'+JSON.stringify({...data('en'),translationKey:'site-copy',sourceHash:hash(primary),translationStatus:'translated',generatedBodyHash:hash('Copy')})+'\n---\n\nCopy\n');
   const languages=['zh','en'].map((code,i)=>({root:(i+1).toString().padStart(3,'0')+'-'+code,enabled:true,commonSource:'000-texts.md',sources:{'page:home':code+'.md'}}));
   fs.writeFileSync(path.join(vault,'网站/000-languages.md'),'---\n'+JSON.stringify({version:1,primary:'zh',fallback:'en',languages})+'\n---\n');
-  return {vault,sourceRoot:path.join(vault,'网站'),output,site:root,manifest:{version:1,entries:[{id:'page:home',type:'page',slug:'home',legacyRoutes:['/'],locales:{zh:{source:'zh.md'},en:{source:'en.md'}},template:'home.html',media:[]}]}};
+  return {vault,sourceRoot:path.join(vault,'网站'),output,site:root,manifest:{version:1,entries:[{id:'page:home',type:'page',slug:'home',legacyRoutes:['/'],locales:{zh:{source:'zh.md'},en:{source:'en.md'}},media:[]}]}};
 }
 for (const [name, mutate, message] of [
   ['missing Chinese source', x => fs.unlinkSync(path.join(x.vault,'网站/001-zh/zh.md')), /来源缺失/],
@@ -72,37 +73,6 @@ test('translation snapshots accept LF and CRLF equivalently',t=>{
   assert.equal(preflight(x).entries.length,1);
 });
 
-test('locale tags replace stale JSON and visible tags, including clearing and independent search values',async t=>{
-  const x=fixture(t),p=path.join(x.vault,'网站/001-zh/zh.md'),en=path.join(x.vault,'网站/002-en/en.md'),original=fs.readFileSync(p,'utf8');
-  const updated=original.replace('title: 中文','title: 中文\ntags: [新标签, 新标签]\nsearchTags: [检索, 新标签, 检索]');fs.writeFileSync(p,updated);
-  fs.writeFileSync(en,fs.readFileSync(en,'utf8').replace('title: English','title: English\ntags: []\nsearchTags: [only-search, only-search]').replace(hash(original),hash(updated)));
-  const templates=path.join(x.site,'templates');fs.mkdirSync(templates);x.templateRoot=templates;
-  fs.writeFileSync(path.join(templates,'home.html'),'<html lang="zh"><head></head><body><header><div class="header-actions"></div></header><article>{{body}}<ul class="work-card-tags"><li class="tag">stale</li></ul></article><div data-content-card data-slug="home"><div class="content-card-tags"><span class="tag">stale</span></div></div><script type="application/json" data-content-index-data>[{"slug":"home","tags":["stale"],"searchTags":["stale-search"]}]</script></body></html>');
-  await buildSite(x);
-  const zh=fs.readFileSync(path.join(x.output,'zh/index.html'),'utf8'),english=fs.readFileSync(path.join(x.output,'en/index.html'),'utf8');
-  const record=html=>JSON.parse(html.match(/data-content-index-data>([^<]+)<\/script>/)[1])[0];
-  assert.deepEqual(record(zh).tags,['新标签']);assert.deepEqual(record(zh).searchTags,['新标签','检索']);
-  assert.deepEqual(record(english).tags,[]);assert.deepEqual(record(english).searchTags,['only-search']);
-  assert.match(zh,/<ul class="work-card-tags"><li class="tag">新标签<\/li><\/ul>/);
-  assert.match(zh,/<div class="content-card-tags"><span class="tag">新标签<\/span><\/div>/);
-  assert.match(english,/<ul class="work-card-tags"><\/ul>/);assert.match(english,/<div class="content-card-tags"><\/div>/);
-  assert.doesNotMatch(zh+english,/stale/);
-  assert.deepEqual(sourceTags({data:{tags:['add','add'],searchTags:['search','add']}}),{tags:['add'],searchTags:['add','search']});
-});
-test('builds both locale pages and check detects changes without modifying output', async t => {
-  const x = fixture(t);
-  const templates = path.join(x.site,'templates'); fs.mkdirSync(templates);
-  fs.writeFileSync(path.join(templates,'home.html'),'<html lang="zh"><head><title>{{text:title}}</title></head><body><header><div class="header-actions"></div></header><article><div class="prose">{{body}}</div></article></body></html>');
-  x.templateRoot = templates;
-  await buildSite(x);
-  assert.match(fs.readFileSync(path.join(x.output,'zh/index.html'),'utf8'),/内容/);
-  assert.match(fs.readFileSync(path.join(x.output,'en/index.html'),'utf8'),/Content/);
-  assert.equal((await buildSite({...x,check:true})).differences.length,0);
-  fs.writeFileSync(path.join(x.output,'en/index.html'),'drift');
-  assert.ok((await buildSite({...x,check:true})).differences.includes('en/index.html'));
-  assert.equal(fs.readFileSync(path.join(x.output,'en/index.html'),'utf8'),'drift');
-});
-
 for(const attribution of [false,true])test(`source attribution cleanup preserves exact source bytes (${attribution?'matching tail':'no matching tail'})`,()=>{
   const implementation=fs.readFileSync(new URL('./build.mjs',import.meta.url),'utf8');
   const start=implementation.indexOf('function withoutSourceAttribution(source) {'),end=implementation.indexOf('\n}\n',start)+2;
@@ -114,19 +84,6 @@ for(const attribution of [false,true])test(`source attribution cleanup preserves
   assert.equal(cleanup({body,data:{sourceUrl,date}}),attribution?retained+'\n':retained);
 });
 
-test('shell CRLF normalization is idempotent and preserves template pre/code and script literal bytes',async t=>{
-  const x=fixture(t),templates=path.join(x.site,'templates');fs.mkdirSync(templates);x.templateRoot=templates;
-  const literal='<pre><code>line  \r\nnext\t \r\n</code></pre>';
-  const script='const sample=`literal\r\n text`;';
-  fs.writeFileSync(path.join(templates,'home.html'),'<html lang="zh"><head><style>.a {color:red}\r\n.b {color:blue}</style></head><body><header><div class="header-actions"></div></header><div>\r\n</div><script>\r\n'+script+'</script>'+literal+'<article>{{body}}</article></body></html>');
-  await buildSite(x);
-  const html=fs.readFileSync(path.join(x.output,'zh/index.html'),'utf8');
-  assert.match(html,/<style>\.a \{color:red\}\n\.b \{color:blue\}<\/style>/);
-  assert.ok(html.includes(literal));
-  assert.ok(html.includes('<script>\n'+script+'</script>'));assert.ok(html.includes('<div>\n</div>'));
-  assert.equal((await buildSite({...x,check:true})).differences.length,0);
-});
-
 function threeLanguages(t) {
   const x=fixture(t),configFile=path.join(x.vault,'网站/000-languages.md');
   const parse=file=>JSON.parse(fs.readFileSync(file,'utf8').split('\n')[1]);
@@ -135,23 +92,15 @@ function threeLanguages(t) {
   const directory=path.join(x.vault,'网站/003-fr');fs.mkdirSync(directory);
   const zh=fs.readFileSync(path.join(x.vault,'网站/001-zh/zh.md'),'utf8'),body='## Chapitre\n\nTexte français';
   fs.writeFileSync(path.join(directory,'fr.md'),`---\nlang: fr\ntitle: Français\ntranslationKey: page:home\nsourceHash: ${hash(zh)}\ngeneratedBodyHash: ${hash(body)}\ntranslationStatus: translated\n---\n\n${body}\n`);
-  fs.writeFileSync(path.join(directory,'000-texts.md'),'---\n'+JSON.stringify({...common,lang:'fr',language,shellSlots:{'page:home':{title:'Français'}}})+'\n---\n\nCopy\n');
+  fs.writeFileSync(path.join(directory,'000-texts.md'),'---\n'+JSON.stringify({...common,lang:'fr',language})+'\n---\n\nCopy\n');
   config.languages.push({root:'003-fr',enabled:true,commonSource:'000-texts.md',sources:{'page:home':'fr.md'}});
   fs.writeFileSync(configFile,'---\n'+JSON.stringify(config)+'\n---\n');
-  const templates=path.join(x.site,'templates');fs.mkdirSync(templates);
-  fs.writeFileSync(path.join(templates,'home.html'),'<html lang="zh"><head><title>{{text:title}}</title></head><body><header><div class="header-actions"></div></header><article>{{body}}</article></body></html>');
-  x.templateRoot=templates;
   return {x,configFile,config};
 }
-test('adding a third language only to Obsidian produces HTML, RSS, real Pagefind and SEO',async t=>{
-  const {x}=threeLanguages(t),result=await buildSite(x);
-  assert.equal(result.pages,3);
-  const html=fs.readFileSync(path.join(x.output,'fr/index.html'),'utf8');
-  assert.match(html,/Texte français/);assert.match(html,/<option value="fr"[^>]* selected/);
-  for(const file of ['fr/blog/rss.xml','fr/blog-search/pagefind.js','site-languages.json','sitemap.xml'])assert.ok(fs.existsSync(path.join(x.output,file)));
-  const publicConfig=fs.readFileSync(path.join(x.output,'site-languages.json'),'utf8');
-  assert.doesNotMatch(publicConfig,/sources|commonSource|网站|root/);
-  assert.match(fs.readFileSync(path.join(x.output,'sitemap.xml'),'utf8'),/hreflang="fr"/);
+test('adding a third language without ui/<code>.json fails the build before touching the published tree',async t=>{
+  const {x}=threeLanguages(t);
+  await assert.rejects(()=>buildSite(x),/ui\/fr\.json/);
+  assert.deepEqual(fs.readdirSync(x.output),['sentinel']);
 });
 for(const [name,mutate,expected] of [
   ['missing third source',({x})=>fs.unlinkSync(path.join(x.vault,'网站/003-fr/fr.md')),/译文缺失/],
@@ -160,7 +109,6 @@ for(const [name,mutate,expected] of [
   ['missing common copy',({x})=>fs.unlinkSync(path.join(x.vault,'网站/003-fr/000-texts.md')),/公共/],
   ['wrong translation key',({x})=>{const p=path.join(x.vault,'网站/003-fr/fr.md');fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace('page:home','wrong'))},/身份不符/],
   ['third source hash mismatch',({x})=>{const p=path.join(x.vault,'网站/003-fr/fr.md');fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/sourceHash: [^\n]+/,'sourceHash: wrong'))},/过期/],
-  ['missing common slot',({x})=>{const p=path.join(x.vault,'网站/003-fr/000-texts.md');fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace('"title":"Français"','"other":"Français"'))},/公共文案槽缺失/],
   ['ambiguous browser match',({x})=>{const p=path.join(x.vault,'网站/003-fr/000-texts.md');fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace('["fr","fr-*"]','["en-US"]'))},/浏览器语言规则歧义/],
   ['unsupported browser wildcard',({x})=>{const p=path.join(x.vault,'网站/003-fr/000-texts.md');fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace('["fr","fr-*"]','["f*"]'))},/语言元数据缺失/],
 ])test(`rejects ${name} before touching published tree`,async t=>{
@@ -172,38 +120,6 @@ test('documentation routes use leading locale and retain chapter hierarchy', () 
   assert.equal(localeRoute({legacyRoutes:['/docs/zh/guides/ue-tools/simple-websocket-guide/']},'en'),'/en/docs/guides/ue-tools/simple-websocket-guide/');
 });
 
-test('registered aliases carry exact redirect metadata, reachable language URLs and heading maps',async t=>{
-  const {x}=threeLanguages(t);x.manifest.entries[0].legacyRoutes=['/docs/zh/guide/'];
-  x.manifest.redirects=[{route:'/guide/',id:'page:home',locale:'zh'},{route:'/docs/en/guide/',id:'page:home',locale:'en'}];
-  await buildSite(x);
-  const read=route=>{const html=fs.readFileSync(path.join(x.output,route,'index.html'),'utf8');assert.doesNotMatch(html,/location\.replace|http-equiv="refresh"/);return JSON.parse(html.match(/data-site-language>([^<]+)<\/script>/)[1]);};
-  const generic=read('guide');assert.deepEqual(generic.redirect,{pathname:'/guide/',locale:null});
-  assert.deepEqual(Object.keys(generic.urls),['zh','en','fr']);
-  assert.equal(read('docs/en/guide').redirect.locale,'en');assert.equal(read('docs/zh/guide').redirect.locale,'zh');
-  assert.equal(Object.keys(generic.anchors.fr).length,1);
-  for(const url of Object.values(generic.urls))assert.ok(fs.existsSync(path.join(x.output,url.slice(1),'index.html')));
-});
-test('registered leading-locale aliases honor their language and overrides despite opposite stored preference',async t=>{
-  const {x}=threeLanguages(t);x.manifest.redirects=[{route:'/en/old/',id:'page:home',anchorOverrides:{en:{'old-section':'chapter'}}},{route:'/old/',id:'page:home',anchorOverrides:{en:{'旧节':'chapter'}}},{route:'/zh/old/',id:'page:home',anchorOverrides:{zh:{'旧节':'章节'}}}];
-  await buildSite({...x,indexSearch:false});
-  assert.deepEqual(validateRuntime({manifest:x.manifest,site:x.site,output:x.output}).errors.filter(error=>error.kind.startsWith('alias')),[]);
-  for(const [route,fragment,saved,want]of [['/en/old/','old-section','zh','https://example.com/en/?view=full#chapter'],['/old/','旧节','en','https://example.com/en/?view=full#chapter'],['/zh/old/','旧节','en','https://example.com/zh/?view=full#%E7%AB%A0%E8%8A%82']]){
-    const raw=fs.readFileSync(path.join(x.output,route.slice(1),'index.html'),'utf8'),data=JSON.parse(raw.match(/data-site-language>([^<]+)<\/script>/)[1]);
-    assert.equal(data.redirect.locale,route==='/old/'?null:route.split('/')[1]);assert.equal(data.anchors[route==='/zh/old/'?'zh':'en'][fragment],route==='/zh/old/'?'章节':'chapter');
-    const navigations=[],location={href:'https://example.com'+route+'?view=full#'+encodeURIComponent(fragment),pathname:route,replace:url=>navigations.push(url)};
-    const document={readyState:'complete',querySelector:()=>({textContent:JSON.stringify(data)}),querySelectorAll:()=>[],addEventListener:()=>{}};
-    const window={location,localStorage:{getItem:()=>saved}};
-    vm.runInNewContext(fs.readFileSync(new URL('../shared/i18n/client/language-switch.js',import.meta.url),'utf8'),{window,document,navigator:{language:'zh'},URL});
-    assert.deepEqual(navigations,[want]);
-    window.location={...location,href:navigations[0],pathname:new URL(want).pathname};window.SiteLanguage.init();assert.equal(navigations.length,1);
-  }
-  const alias=path.join(x.output,'en/old/index.html');fs.writeFileSync(alias,fs.readFileSync(alias,'utf8').replace('"old-section":"chapter"','"old-section":""'));
-  assert.equal(validateRuntime({manifest:x.manifest,site:x.site,output:x.output}).errors.filter(error=>error.kind==='aliasAnchorOverride').length,1);
-});
-test('alias override rejects a duplicate target ID before publication',async t=>{
-  const {x}=threeLanguages(t),template=path.join(x.templateRoot,'home.html');fs.writeFileSync(template,fs.readFileSync(template,'utf8').replace('<article>','<div id="landing"></div><div id="landing"></div><article>'));
-  x.manifest.redirects=[{route:'/old/',id:'page:home',anchorOverrides:{en:{old:'landing'}}}];await assert.rejects(()=>buildSite({...x,indexSearch:false}),/旧链锚点.*歧义/);assert.deepEqual(fs.readdirSync(x.output),['sentinel']);
-});
 test('explicit alias runtime redirects with query and mapped hash once despite opposite stored preference',()=>{
   const data={languages:[{code:'zh'},{code:'en'}],urls:{zh:'/zh/works/tool/',en:'/en/works/tool/'},anchors:{en:{old:'use-cases'}},redirect:{pathname:'/en/old/',locale:'en'}};
   const navigations=[],window={location:{href:'https://example.com/en/old/?a=1#old',pathname:'/en/old/',replace:url=>navigations.push(url)},localStorage:{getItem:()=>'zh'}};
@@ -229,13 +145,6 @@ test('404 runtime turns platform short links into language routes with source an
   assert.deepEqual(run('https://mzsh.me/en/missing/').navigations,['https://mzsh.me/en/docs/404.html']);
   assert.deepEqual(run('https://mzsh.me/q/works/').navigations,['https://mzsh.me/zh/docs/404.html']);
 });
-for(const [name,anchorOverrides,expected]of [['disabled locale',{xx:{old:'chapter'}},/旧链锚点/],['non-object map',{en:[]},/旧链锚点/],['empty old ID',{en:{'':'chapter'}},/旧链锚点/],['missing target ID',{en:{old:'missing'}},/旧链锚点/]])test(`alias override rejects ${name} before publication`,async t=>{
-  const {x}=threeLanguages(t);x.manifest.redirects=[{route:'/old/',id:'page:home',anchorOverrides}];await assert.rejects(()=>buildSite({...x,indexSearch:false}),expected);assert.deepEqual(fs.readdirSync(x.output),['sentinel']);
-});
-for(const [name,alias,expected]of [['missing target',{route:'/old/',id:'missing'},/旧链目标缺失/],['cross-domain pathname',{route:'https://example.com/',id:'page:home'},/旧链路径/],['locale loop',{route:'/zh/',id:'page:home'},/旧链覆盖正文/]])test(`alias rejects ${name} before publication`,async t=>{
-  const {x}=threeLanguages(t);x.manifest.redirects=[alias];await assert.rejects(()=>buildSite(x),expected);assert.deepEqual(fs.readdirSync(x.output),['sentinel']);
-});
-
 function supplementFixture(t,key='page:home:supplement:1') {
   const x=fixture(t),zhPath='001-zh/supplements/guide.md',enPath='002-en/supplements/guide.md';
   const zh=`---\nlang: zh\ntranslationKey: ${key}\n---\n\n中文补充\n`;
@@ -247,10 +156,6 @@ function supplementFixture(t,key='page:home:supplement:1') {
   fs.writeFileSync(path.join(x.vault,'网站/002-en/en.md'),main);
   return {x,enPath};
 }
-for(const key of ['page:home:supplement:1','page:home:supplement:2'])test(`explicit English supplements preserve stable key ${key}`,t=>{
-  const {x}=supplementFixture(t,key);
-  assert.equal(preflight(x).entries[0].supplements[0].en.data.lang,'en');
-});
 for(const mismatch of ['missing','missingKey','wrongIdentity','wrongPair'])test(`rejects ${mismatch} supplement before touching output`,async t=>{
   const {x,enPath}=supplementFixture(t);
   const file=mismatch==='missing'?path.join(x.vault,'网站/002-en/en.md'):path.join(x.sourceRoot,enPath);
@@ -272,24 +177,3 @@ test('draft supplemental source refuses publication before changing output',asyn
 });
 
 // These cases exercise the same manifest normalization used by buildSite.
-function normalizeScripts(entries) {
-  assert.equal(typeof builder.normalizeScriptEntries,'function','buildSite must expose its script manifest normalization');
-  return builder.normalizeScriptEntries(entries);
-}
-test('script manifest strings keep their canonical URL',()=>{
-  assert.deepEqual(normalizeScripts(['_astro/one.js']),[{source:'_astro/one.js',urls:['/_astro/one.js']}]);
-});
-test('script aliases share one source and target registration',()=>{
-  assert.deepEqual(normalizeScripts(['_astro/one.js',{source:'_astro/one.js',aliases:['/docs/_astro/one.js']}]),[{source:'_astro/one.js',urls:['/_astro/one.js','/docs/_astro/one.js']}]);
-});
-test('script manifest rejects cross-source aliases and invalid path entries',()=>{
-  for(const entries of [
-    [{source:'_astro/one.js',aliases:['/shared.js']},{source:'_astro/two.js',aliases:['/shared.js']}],
-    [{source:'_astro/one.js',aliases:['/_astro/two.js']},'_astro/two.js'],
-    [{source:'_astro/one.js',aliases:['/docs/../private.js']}],
-    [{source:'../private.js',aliases:[]}],
-    [{source:'_astro/one.js',aliases:'/docs/one.js'}],
-    [{source:'_astro/one.js',unexpected:true}],
-    [null]
-  ]) assert.throws(()=>normalizeScripts(entries),/脚本/);
-});

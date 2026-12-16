@@ -120,11 +120,12 @@ class PublicTreeTests(unittest.TestCase):
         self.assertEqual(len(result), 801)
         self.assertEqual(sum(path.endswith('.html') for path in result), 301)
 
-    def test_missing_astro_assets_still_rejected(self):
+    def test_tree_without_astro_assets_accepted(self):
+        # 新版外壳不再产出 _astro/，旧页面所需的历史哈希资产由归档补入发布目录。
         entries, bodies = fixture(self.m, html=100)
         without_assets = [item for item in entries if not item['path'].startswith('_astro/')]
-        with self.assertRaisesRegex(ValueError, 'public tree size or assets invalid'):
-            self.tree(without_assets, bodies)
+        result = self.tree(without_assets, bodies)
+        self.assertFalse(any(path.startswith('_astro/') for path in result))
 
     def test_source_and_private_metadata_do_not_enter_public_validation(self):
         entries = self.entries + [
