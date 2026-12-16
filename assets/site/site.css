@@ -699,3 +699,4 @@ button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 /* 代码块内的 code 不套行内代码的底色和边框（否则每行一个黑框）；底色统一为站内卡片色 */
 .prose pre code{background:none;border:0;padding:0;border-radius:0;font-size:inherit;display:block}
 .prose pre.astro-code{background-color:var(--card)!important}
+.review-note{margin:0 0 22px;background:rgba(224,184,90,.07);border-color:rgba(224,184,90,.32);color:#ecdcb4}
