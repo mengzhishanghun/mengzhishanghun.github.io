@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "61b0d0a413818181df1ce7e66c019c5f78be3270",
+  "sourceCommit": "bfb03e7bd9cfc96dfd699f6febc349dbc586543e",
   "manifestPath": "src/deploy/release-manifest.json",
-  "manifestSha256": "7c40bb72f73fc7366af5f864edb6650ce73716a6fd7b2d1a13ad7bbf688cb6cf"
+  "manifestSha256": "f3f114529be98b11a9faca4a9024d25c5d0906a522713025fb2034bc36329d4b"
 }
