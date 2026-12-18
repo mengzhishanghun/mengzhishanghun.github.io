@@ -2160,8 +2160,8 @@
     {
       "path": "en/works/mcp-blueprint/index.html",
       "size": 34473,
-      "gitBlob": "4eceb4ae2c4096d11154a30deef7764cf874b352",
-      "sha256": "96783ee1dcb480305b1c10a0ae6d61e713ee1b63e744e5f33c53aedc7bb98d54",
+      "gitBlob": "f9a8873b0e2d6f2e8ae637fda3c3fc840d7c8af5",
+      "sha256": "c6bbea100c30bc14c4b37670c7911c26cf242cfce5a67b53fe1b6acf882400e9",
       "target": "both"
     },
     {
@@ -6948,8 +6948,8 @@
     {
       "path": "zh/works/mcp-blueprint/index.html",
       "size": 32195,
-      "gitBlob": "8f00c9c2e1c3b26f6354a5e7524f7cb82bbd4f71",
-      "sha256": "353cc420e3708f38cf8071ec99ff7115003164cda887b6cf2496535570f524ff",
+      "gitBlob": "574d5cf0f49856673a9cfeb70b1ed55b2d5d6f0a",
+      "sha256": "fc064a16b8b61c023b279d388203718f3420db266a7b165ed793e2824fae27e3",
       "target": "both"
     },
     {

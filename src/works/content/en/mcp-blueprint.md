@@ -11,7 +11,7 @@ status: On sale
 workInfo:
   channels:
     - kind: sale
-      href: https://www.fab.com/listings/22073900-edb6-456b-b840-753db7205713
+      href: https://www.fab.com/listings/59bb9c7e-6448-4f68-b51f-ca63a3f9ad6e
     - kind: docs
       href: /en/works/mcp-blueprint/docs/connect/
 featured: false
@@ -22,8 +22,8 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-blueprint
-sourceHash: 61557523cf4c4ce38ef9f1e54f7974e544b0330c8f6b0cf21f99c98c11b7ae07
-generatedBodyHash: ace8e5a80909a1a003329158048c361c8b0e84ca5be7aa00d33f6987be4c6714
+sourceHash: a74b1a0921203661f850770df5e060d542e648f4619161e59caf579c6e4d3ac2
+generatedBodyHash: e7e9859e5b68acf40dc854ef45a0ee8915c8e7a4ac579621166b79593920d6eb
 translationStatus: translated
 coverAlt: MCPBlueprint cover
 websiteCoverUrl: /media/covers/works/mcp-blueprint-20261101.webp
@@ -37,7 +37,7 @@ You can ask the AI to find Blueprints, understand graph structure, and create no
 
 The mini-game in the demo video was built by an AI that orchestrated Blueprint logic through MCPBlueprint. The footage comes from Unreal Engine running the game.
 
-[Install and connect MCPBlueprint](/en/works/mcp-blueprint/docs/connect/) · [Buy on Fab](https://www.fab.com/listings/22073900-edb6-456b-b840-753db7205713)
+[Install and connect MCPBlueprint](/en/works/mcp-blueprint/docs/connect/) · [Buy on Fab](https://www.fab.com/listings/59bb9c7e-6448-4f68-b51f-ca63a3f9ad6e)
 
 ## Main features
 
@@ -143,7 +143,7 @@ Besides the 39 Blueprint tools, both endpoints also provide 11 general `MZSH_` t
 
 ## Purchase and documentation
 
-The plugin is on sale on the [Fab listing](https://www.fab.com/listings/22073900-edb6-456b-b840-753db7205713). For your first session, start with [Install and connect MCPBlueprint](/en/works/mcp-blueprint/docs/connect/).
+The plugin is on sale on the [Fab listing](https://www.fab.com/listings/59bb9c7e-6448-4f68-b51f-ca63a3f9ad6e). For your first session, start with [Install and connect MCPBlueprint](/en/works/mcp-blueprint/docs/connect/).
 
 The documentation is organized by feature and covers assets and graphs, members and types, class structure, and reference material. Each guide explains how to use the feature, the required parameters, and the limits.
 

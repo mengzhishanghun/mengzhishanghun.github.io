@@ -11,7 +11,7 @@ status: 在售
 workInfo:
   channels:
     - kind: sale
-      href: https://www.fab.com/listings/22073900-edb6-456b-b840-753db7205713
+      href: https://www.fab.com/listings/59bb9c7e-6448-4f68-b51f-ca63a3f9ad6e
     - kind: docs
       href: /zh/works/mcp-blueprint/docs/connect/
 featured: false
@@ -34,7 +34,7 @@ MCPBlueprint 是一款 Unreal Engine 编辑器插件。启用后，它在本机�
 
 演示视频中的小游戏由 AI 通过 MCPBlueprint 编排蓝图逻辑，画面来自 Unreal Engine 实际运行效果。
 
-[安装并连接 MCPBlueprint](/zh/works/mcp-blueprint/docs/connect/) · [在 Fab 购买](https://www.fab.com/listings/22073900-edb6-456b-b840-753db7205713)
+[安装并连接 MCPBlueprint](/zh/works/mcp-blueprint/docs/connect/) · [在 Fab 购买](https://www.fab.com/listings/59bb9c7e-6448-4f68-b51f-ca63a3f9ad6e)
 
 ## 主要功能
 
@@ -140,7 +140,7 @@ UE5.7 的驻留子对象可能仍指向已标记 Garbage 的组件 Outer，无�
 
 ## 购买与文档
 
-插件已在 [Fab 商品页](https://www.fab.com/listings/22073900-edb6-456b-b840-753db7205713)发售。首次使用请从[安装并连接 MCPBlueprint](/zh/works/mcp-blueprint/docs/connect/)开始。
+插件已在 [Fab 商品页](https://www.fab.com/listings/59bb9c7e-6448-4f68-b51f-ca63a3f9ad6e)发售。首次使用请从[安装并连接 MCPBlueprint](/zh/works/mcp-blueprint/docs/connect/)开始。
 
 使用文档按功能组织，包含资产与图表、成员与类型、类结构、参考等内容。每篇说明对应功能的使用方法、必要参数和限制。
 
