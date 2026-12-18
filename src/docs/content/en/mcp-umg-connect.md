@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:connect
-sourceHash: 910c97801ec15182c59acbe61e8f8f8630f1079840f11dca8624711ee1e93da0
+sourceHash: e7d8d143375d60cd7e4e20bdda10731428ea3133965e1e69aa622e98f197e03b
 translationStatus: translated
-generatedBodyHash: 4a69edf2682083318140975bc003c821bfa40330ed7d3b597e5d814b6a256eba
+generatedBodyHash: d6a0b8d733f43ef232a96177321c0218c9a0a315ae6a9b024a08e12faf9e34fc
 docPage:
   work: mcp-umg
   group: getting-started
@@ -23,7 +23,7 @@ docPage:
 
 ## Requirements
 
-- Unreal Engine 5.2–5.8, editor only.
+- Unreal Engine 5.2–5.9, editor only.
 - Build and runtime verification is currently complete on Windows only. macOS and Linux are declared but not yet tested.
 - Optional: [MCPBlueprint](/en/works/mcp-blueprint/docs/connect/), for compiling, saving, and advanced Blueprint graph editing. Event action templates do not depend on MCPBlueprint.
 

@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:quick-start
 ---
 
-先列出已有界面资产，再读取目标控件树。以下基础操作支持 UE 5.2–5.8；UE 5.2–5.5 请使用独立、原生父类且通过安全检查的蓝图，具体条件见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。没有现成界面时，可以直接使用下方创建示例。
+先列出已有界面资产，再读取目标控件树。以下基础操作支持 UE 5.2–5.9；UE 5.2–5.5 请使用独立、原生父类且通过安全检查的蓝图，具体条件见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。没有现成界面时，可以直接使用下方创建示例。
 
 1. 打开目标 UE 工程，确认插件已启用，并连接 AI 客户端。
 2. 将下面这段话发给 AI：
@@ -45,7 +45,7 @@ translationKey: doc:mcp-umg:quick-start
 
 ## 创建一个带点击消息的按钮界面
 
-此例支持 UE 5.2–5.8，无需可选框架、自定义类或素材；UE 5.2–5.5 使用插件默认的原生 UserWidget 父类，并保持资产独立。先确认 `/Game/UI/WBP_MCPMenu` 不存在；已有同名资产时换一个新路径，并替换下文所有 AssetPath/BlueprintPath。
+此例支持 UE 5.2–5.9，无需可选框架、自定义类或素材；UE 5.2–5.5 使用插件默认的原生 UserWidget 父类，并保持资产独立。先确认 `/Game/UI/WBP_MCPMenu` 不存在；已有同名资产时换一个新路径，并替换下文所有 AssetPath/BlueprintPath。
 
 可以把这段需求发给 AI：
 

@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:navigation
-sourceHash: 621f967b252f30fc0432c4e6949dfb359f347737f1d445b0c4efb488e335e60e
+sourceHash: c5dd6cdab61c1157cdf44c0ddb00afed549aa65422c900b2e6176eff013cd974
 translationStatus: translated
-generatedBodyHash: 0f7d6ee8b6f34209b70b843fa175fd23ee1c1d8d67b7060b72cdad0e478ca96a
+generatedBodyHash: dccbc35bcbd38fd26615dd9917902b8dc901ac83ab143d83a6750c9f3262195d
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 12
 ---
 
-Supports UE 5.2–5.8. Tell the AI the WBP, the starting widget, the navigation direction, and the target. It first reads the existing six-direction configuration, then runs a preflight check on the change. Directions you do not submit stay unchanged.
+Supports UE 5.2–5.9. Tell the AI the WBP, the starting widget, the navigation direction, and the target. It first reads the existing six-direction configuration, then runs a preflight check on the change. Directions you do not submit stay unchanged.
 
 > Please read the navigation of PlayButton in /Game/UI/WBP_Menu, and run a preflight check for pointing Down at OptionsButton in the same tree, keeping the other directions as they are. After I confirm, apply the change and save.
 

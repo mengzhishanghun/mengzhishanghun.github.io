@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:version-safety
-sourceHash: 29142db00db1ea7b39877632e14a51dd57811c64fbb44cbf0786065482c6d97a
+sourceHash: 44bd2c3c4599448e8b021f0ac3e296d4381fa5eb0d32825a807ec1a20d00315b
 translationStatus: translated
-generatedBodyHash: 83dea2b3016281af7da0275ab71054990ad1202caf266c3c8b5f3feec75d9b0e
+generatedBodyHash: a43ba5187180700faa95ba1cc8edcf87cca66506c948e9a47633e641e3ddd936
 docPage:
   work: mcp-umg
   group: reference
@@ -38,7 +38,7 @@ The older versions are not query-only. The following entry points are available,
 | Asset import | `ImportUITexture`、`ImportUIFont` |
 | Runtime screenshots and basic reads | `CaptureRuntimeWidgetScreenshot`、`InspectWidgetLayout`、`InspectWidgetHitTest`、`ListRuntimeWidgets`、`InspectWidgetRuntime` |
 
-Querying capabilities or exporting a spec does not mean the corresponding advanced write tools are available on the older versions. Basic reads also do not send runtime input; `InteractWithWidget` and list and dropdown control still require UE 5.6–5.8.
+Querying capabilities or exporting a spec does not mean the corresponding advanced write tools are available on the older versions. Basic reads also do not send runtime input; `InteractWithWidget` and list and dropdown control still require UE 5.6–5.9.
 
 ## Blueprint requirements
 
@@ -56,7 +56,7 @@ Basic editing on UE 5.2–5.5 targets standalone Widget Blueprints with a native
 - When an asset is being indexed, loaded, or compiled, or when the class and template state are not yet ready, wait for the corresponding editor operation to finish, then handle the issue according to the error message.
 - Being loaded does not mean an asset can be edited or compiled; loading an asset does not lift the inheritance and dependency restrictions. A `dryRun` for content reads is also not a way to bypass the load check.
 
-`ListWidgetBlueprints` lists only asset metadata and does not load Blueprints. When you need to handle inheritance, components, or complex dependencies, use UE 5.6–5.8, isolate the engine upgrade in a version control branch, and do not overwrite assets saved in a higher version back into a lower-version project.
+`ListWidgetBlueprints` lists only asset metadata and does not load Blueprints. When you need to handle inheritance, components, or complex dependencies, use UE 5.6–5.9, isolate the engine upgrade in a version control branch, and do not overwrite assets saved in a higher version back into a lower-version project.
 
 ## Legacy resources and properties
 
@@ -66,9 +66,9 @@ Animation limit on UE 5.4 and UE 5.5: a single animation cannot contain both an 
 
 New textures and fonts can be imported. For saving and design-time screenshots, use the shared tools `MZSH_SaveAssets` and `MZSH_CaptureWidget` instead; they load assets by path and no longer reject them as "not yet loaded". On UE 5.2–5.5, `MZSH_CaptureWidget` still runs the Blueprint requirement checks above first, so Blueprints with inheritance or dependencies are rejected. Texture overwrite requires the current version identifier, and an existing target that is not yet loaded is not treated as a new asset to overwrite. For the steps, see [UI asset import](/en/works/mcp-umg/docs/import-ui-fonts/).
 
-## Advanced features on UE 5.6–5.8
+## Advanced features on UE 5.6–5.9
 
-The following features require UE 5.6–5.8 and are still subject to the prerequisites of each feature:
+The following features require UE 5.6–5.9 and are still subject to the prerequisites of each feature:
 
 - Inherited Blueprints, and the formal execution and `dryRun` of `ApplyWidgetTreePatch`.
 - Named Slot, nested instance editing, list entry class configuration, and component extraction; copying the source only is no exception.

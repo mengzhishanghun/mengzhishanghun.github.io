@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:commonui
-sourceHash: 46ce01fc2ad10585c91c633a28b1cb0e86c170c0e491cc8cd77e538def56e3e4
+sourceHash: 5c1477ba54f539b901667719b91efb56c0a2b01244ff91f87c2bb39b3fff8112
 translationStatus: translated
-generatedBodyHash: 6838b907ade33f714e3e09ceb9d2c57e4d51498bf1d7e3d5a360d754deab0d4c
+generatedBodyHash: 194e33f0c40a6e48dfe48ec10676f930e7b567c4f2d4d349667a9e41d2921bff
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 14
 ---
 
-Configuring, binding, and runtime control for CommonUI and MVVM require UE 5.6–5.8. `GetUIFrameworkCapabilities` can query capabilities in UE 5.2–5.8; a visible query entry does not mean earlier versions allow these configuration or control operations. See the relevant sections for the conditions of each feature.
+Configuring, binding, and runtime control for CommonUI and MVVM require UE 5.6–5.9. `GetUIFrameworkCapabilities` can query capabilities in UE 5.2–5.9; a visible query entry does not mean earlier versions allow these configuration or control operations. See the relevant sections for the conditions of each feature.
 
 ## Steps
 
@@ -35,7 +35,7 @@ MCPUMG can use the corresponding tools when the project has CommonUI or ModelVie
 
 To use an optional framework, the project owner must enable the plugin manually as the project requires and restart the editor. MCPUMG does not enable plugins or load disabled modules on your behalf.
 
-`GetUIFrameworkCapabilities.ModelViewViewModel.State` describes only native MVVM; `EnhancedModule.OptInModuleDeclared`, `ModuleLoaded`, `CanWriteBindingsNow`, and `AvailabilityReason` describe the `MCPUMGMVVM` enhanced module. Even if the native MVVM state is `Available`, the base version does not provide full Binding writes. The `MCPUMGMVVM` Editor module ships with the plugin. The MCPUMG plugin descriptor declares it and the engine's built-in `ModelViewViewModel` plugin dependency, and both are enabled together when you enable MCPUMG. The 6 enhanced tools are registered only in UE 5.6–5.8. Treat `tools/list` from the running editor as authoritative.
+`GetUIFrameworkCapabilities.ModelViewViewModel.State` describes only native MVVM; `EnhancedModule.OptInModuleDeclared`, `ModuleLoaded`, `CanWriteBindingsNow`, and `AvailabilityReason` describe the `MCPUMGMVVM` enhanced module. Even if the native MVVM state is `Available`, the base version does not provide full Binding writes. The `MCPUMGMVVM` Editor module ships with the plugin. The MCPUMG plugin descriptor declares it and the engine's built-in `ModelViewViewModel` plugin dependency, and both are enabled together when you enable MCPUMG. The 6 enhanced tools are registered only in UE 5.6–5.9. Treat `tools/list` from the running editor as authoritative.
 
 ## CommonUI
 

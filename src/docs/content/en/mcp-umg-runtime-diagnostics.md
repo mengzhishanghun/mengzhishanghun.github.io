@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:runtime-diagnostics
-sourceHash: a8407da854edc382f97e4fb3332e181148df1157db6398eaa72cc040dda9af43
+sourceHash: 9b7c855c0136880161268dcc724ddafc20803e5213945911b491145edd6f0699
 translationStatus: translated
-generatedBodyHash: 941fe19ae520ac795cba3670e4086d0aeea908d7d5f9bdab0df634c35d0cc6a5
+generatedBodyHash: f73ee0b8a3ff1316e15eb110625ea5151a2370757e212092becec13610fc48ae
 docPage:
   work: mcp-umg
   group: features
@@ -23,7 +23,7 @@ docPage:
 
 Inspect existing UI, and operate on input, lists, and dropdowns.
 
-**Supported versions**: Input, lists, dropdowns, and operation query and cancel require UE 5.6–5.8. Basic reads in `ListRuntimeWidgets` and `InspectWidgetRuntime` support UE 5.2–5.8 and follow [Version and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/).
+**Supported versions**: Input, lists, dropdowns, and operation query and cancel require UE 5.6–5.9. Basic reads in `ListRuntimeWidgets` and `InspectWidgetRuntime` support UE 5.2–5.9 and follow [Version and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/).
 
 **Notes**: An existing runtime instance and a valid session token are required. The list hierarchy is an observation result. ComboBox support is limited to ComboBoxString, and the popup must be closed before selecting and the callback restrictions must be followed.
 

@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:layout-inspection
-sourceHash: d572de860af636e5a1f5cb5809b755551080946102da9cf5344050ccfa54e225
+sourceHash: a76b64e93afc85f2b07e3cd6b449f3b0b6aff5d38a55450476fb18cd2e1f94d6
 translationStatus: translated
-generatedBodyHash: cba85935333e2f2cfa9d5f38149d5eba0e72349fc3393985e71901c563efefec
+generatedBodyHash: 42e3839860761bcb8990f4a279a64aee76b0f2dd6c5765d8fb164caad215e27b
 docPage:
   work: mcp-umg
   group: features
@@ -23,7 +23,7 @@ docPage:
 
 Inspect layout, hit paths, and widget tree complexity.
 
-**Supported versions**: Basic reading by `InspectWidgetLayout` and `InspectWidgetHitTest` supports UE 5.2–5.8. `InspectWidgetPerformance` requires UE 5.6–5.8.
+**Supported versions**: Basic reading by `InspectWidgetLayout` and `InspectWidgetHitTest` supports UE 5.2–5.9. `InspectWidgetPerformance` requires UE 5.6–5.9.
 
 Blueprint reading on UE 5.2–5.5 is subject to [Versions and safety boundaries](/en/works/mcp-umg/docs/version-safety/). Runtime layout and hit checks always require an existing runtime instance.
 

@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:screenshots
-sourceHash: 90177d90322380d6fb060fe579cc1095807cc1b69b1659d4b9cca808a2086ccc
+sourceHash: 3ccd4913c4621eeb57c89bdf1572f9159a67730fb108fb193c7a583beb948512
 translationStatus: translated
-generatedBodyHash: e8108649344053c632bb77a8f279d8409051322fe77aae2ff88a94ca9eeb045a
+generatedBodyHash: 7d6e434c29243543a3616b57cf094aa70b7e20213880d9ee760039a84d5c9198
 docPage:
   work: mcp-umg
   group: features
@@ -23,7 +23,7 @@ docPage:
 
 Generate previews and multi-state screenshots, and compare images.
 
-**Supported versions**: `MZSH_CaptureWidget`, `CaptureRuntimeWidgetScreenshot`, and `MZSH_CompareImages` support UE 5.2–5.8 (`MZSH_` tools are provided by the shared MCP framework and appear only once in the same editor; see the table below for parameters). `CaptureWidgetPreview` and `CaptureWidgetPreviewMatrix` require UE 5.6–5.8.
+**Supported versions**: `MZSH_CaptureWidget`, `CaptureRuntimeWidgetScreenshot`, and `MZSH_CompareImages` support UE 5.2–5.9 (`MZSH_` tools are provided by the shared MCP framework and appear only once in the same editor; see the table below for parameters). `CaptureWidgetPreview` and `CaptureWidgetPreviewMatrix` require UE 5.6–5.9.
 
 Blueprint screenshots on UE 5.2–5.5 are subject to [Version and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/) and do not bypass inheritance or dependency checks.
 

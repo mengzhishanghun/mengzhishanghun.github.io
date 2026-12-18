@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:widget-performance
-sourceHash: 12ed022391bedcc5da49ed6ad908a03bde309ab52374120f0783bdd4e08a8ead
+sourceHash: 90423782fc7e67e128c561a84e1fcace9cd35e2d2f7c3a0f92afa94fed5dadce
 translationStatus: translated
-generatedBodyHash: 4cd1a5056762d6a40e04957b8ee4d5dd1420043e8b622eaf0afa88f369d6d233
+generatedBodyHash: f7543c067ae203e51cb92b5778fb4f790bb2c84ecf39eadd4841478b15c688ba
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 20
 ---
 
-Supports UE 5.6–5.8. Tell the AI the WBP path and the structures you want observed, and have it read the statistics and truncation hints first, then decide whether runtime sampling is needed.
+Supports UE 5.6–5.9. Tell the AI the WBP path and the structures you want observed, and have it read the statistics and truncation hints first, then decide whether runtime sampling is needed.
 
 > Check the hierarchy, container child counts, bindings, and volatile widgets of /Game/UI/WBP_Inventory, reading at most 500 widgets. Report only structural clues; do not interpret them as measured timings, and do not modify the asset.
 
@@ -53,7 +53,7 @@ These metrics cannot provide milliseconds, CPU, GPU, memory, Slate Tick/Paint co
 
 Sample widget CPU events and capture a native Trace.
 
-**Supported versions**: UE 5.6–5.8.
+**Supported versions**: UE 5.6–5.9.
 
 **Notes**: CPU sampling requires WITH_SLATE_DEBUGGING. Prepass sampling is available from UE 5.7. Native Trace requires UE_SLATE_TRACE_ENABLED. Its capture scope is the whole process, so you must filter by the target Widget ID. It is not GPU timing and not timing exclusive to the target widget. See [Performance Sampling and Trace](/en/works/mcp-umg/docs/widget-performance/#performance-sampling-and-trace) for details.
 

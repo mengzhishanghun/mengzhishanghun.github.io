@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:events-navigation-animation
-sourceHash: 264bd345d1d7afe62883a043e6f34181e038d1025d1515017351364b8d924e74
+sourceHash: 8efd9262f33c6dd1e1ad744ab578f29a006dc704fa0975caa1ba175d406705a1
 translationStatus: translated
-generatedBodyHash: 51ccfa169c9f2036ee23f6dfceb663acbe21326ab07eaca0efe98b3dbe60235b
+generatedBodyHash: 2a1c6401d10a1b7e584dab1acbf04dfde9163f0e5bbd079b2060825b37e2a5d7
 docPage:
   work: mcp-umg
   group: features
@@ -23,7 +23,7 @@ docPage:
 
 Configure event actions and widget property bindings.
 
-**Supported versions**: UE 5.2–5.8.
+**Supported versions**: UE 5.2–5.9.
 
 UE 5.2–5.5 only supports standalone Widget Blueprints with a native parent class that pass the safety check. For restrictions such as inheritance and Blueprint dependencies, see [Version and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/).
 

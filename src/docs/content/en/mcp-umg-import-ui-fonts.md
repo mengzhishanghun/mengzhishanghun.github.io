@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:import-ui-fonts
-sourceHash: 2d8a3f9dc722ff9b7ba400cf341678c25a90ef25dfe66e96432ab5d6a4134ef6
+sourceHash: 54a8741be94a7246a31140b7b534cce8c046e261494dcc7fd1850f092b89ab81
 translationStatus: translated
-generatedBodyHash: 83896f091e4475a1183969c40482cc9299c835aa6f987c439b4df28e628b7d07
+generatedBodyHash: 6ab8dd4ae80e09e92e97c50cdf3f3bbe1ca7078a64ce4b568e5b3c7eb5e14be3
 docPage:
   work: mcp-umg
   group: features
@@ -23,7 +23,7 @@ docPage:
 
 Import images and fonts, and save UI assets.
 
-**Supported versions**: UE 5.2–5.8.
+**Supported versions**: UE 5.2–5.9.
 
 **Notes**: Images accept local PNG/JPEG, and fonts accept local TTF/OTF. Import includes budget and overwrite checks. Saving only handles the specified Texture2D, FontFace, or UFont asset packages. For texture size and save parameters, see below. For font styles, see [Common widget styles](/en/works/mcp-umg/docs/widget-styles/#text-and-rich-text-limits).
 

@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:layout
-sourceHash: d9714d45d97a661e47c77c018d0d33bc519efee139cf32fa91684e2155bad320
+sourceHash: a9b744eecd219cefd65b82c7867b8926e6d1de038f96bae66e3c26a758bfcb84
 translationStatus: translated
-generatedBodyHash: 028ec88fb5b40502d672a49f3085eb3151b8a733c33dec06132d0f349a143dc3
+generatedBodyHash: 01cd5a6820dfb0ae6e4d9e2acd2716eb73b6a1958f34cc2bcd4efe7c4f416d71
 docPage:
   work: mcp-umg
   group: features
@@ -23,11 +23,11 @@ docPage:
 
 Create, query, and restructure the widget tree.
 
-**Supported versions**: Basic Blueprints and the widget tree support UE 5.2–5.8. Inherited Blueprints and `ApplyWidgetTreePatch` require UE 5.6–5.8.
+**Supported versions**: Basic Blueprints and the widget tree support UE 5.2–5.9. Inherited Blueprints and `ApplyWidgetTreePatch` require UE 5.6–5.9.
 
 UE 5.2–5.5 supports only standalone Widget Blueprints with a native parent class that pass the safety checks. See [Versions and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/) for limits such as inheritance and Blueprint dependencies.
 
-**Notes**: `ExportWidgetSpec` can export Blueprints that meet the version conditions on UE 5.2–5.8. Widget Spec dry-run, whole-tree Patch, and incremental Patch require UE 5.6–5.8. Saving processes only the target Widget Blueprint and does not run Save All. See [Reference Image to UMG](/en/works/mcp-umg/docs/image-to-umg/) for details.
+**Notes**: `ExportWidgetSpec` can export Blueprints that meet the version conditions on UE 5.2–5.9. Widget Spec dry-run, whole-tree Patch, and incremental Patch require UE 5.6–5.9. Saving processes only the target Widget Blueprint and does not run Save All. See [Reference Image to UMG](/en/works/mcp-umg/docs/image-to-umg/) for details.
 
 **Steps**
 

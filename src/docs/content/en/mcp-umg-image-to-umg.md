@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:image-to-umg
-sourceHash: a48e5d21226985a461a72866db599f5a8af0f4dd11b7623c1ac053462eed9373
+sourceHash: 3b55900596015dd882a563ba65e695ee93442a48f14d6bdda03cd4e25c88117f
 translationStatus: translated
-generatedBodyHash: 4515bc3bb4887433ec4ce1fdbf716020f73cadb1465579dc316d4bb9c70d55d9
+generatedBodyHash: 8358c7fd8aad4d796c3f864e81bc44c7c08720adcda8455bc3e048ca42585bb0
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 3
 ---
 
-This workflow requires UE 5.6–5.8. MCPUMG does not connect to an image model inside the plugin and does not store model keys. The AI client is responsible for understanding the reference image, checking the text, splitting out reusable components, and generating a structured spec. MCPUMG is responsible for validating, building, measuring, and saving Unreal Engine assets under explicit rules.
+This workflow requires UE 5.6–5.9. MCPUMG does not connect to an image model inside the plugin and does not store model keys. The AI client is responsible for understanding the reference image, checking the text, splitting out reusable components, and generating a structured spec. MCPUMG is responsible for validating, building, measuring, and saving Unreal Engine assets under explicit rules.
 
 On UE 5.2–5.5, the AI can build a standalone UI step by step from the reference image using the basic widget, layout, style, and import tools, but it cannot run the advanced tree Patch workflow described below.
 
@@ -69,7 +69,7 @@ Nodes are identified by stable names and contain `class`, `parent`, `order`, `pr
 
 ## Importing and Saving Textures
 
-Texture import and precise saving also support UE 5.2–5.5. The full Patch workflow still requires UE 5.6–5.8. For the conditions of older-version resources, see [UI Asset Import](/en/works/mcp-umg/docs/import-ui-fonts/#import-and-save-limits-on-ue-5255).
+Texture import and precise saving also support UE 5.2–5.5. The full Patch workflow still requires UE 5.6–5.9. For the conditions of older-version resources, see [UI Asset Import](/en/works/mcp-umg/docs/import-ui-fonts/#import-and-save-limits-on-ue-5255).
 
 The SourceFile of `ImportUITexture` is the absolute PNG/JPEG path on the computer running UE, and AssetPath is a new path under /Game that includes the asset name. The source file must be larger than 0 and at most 32 MiB. Each side is at most 8192 pixels, the total pixels are at most 33,554,432, and the decoded size is at most 128 MiB. bSRGB defaults to true, and bOverwrite defaults to false.
 

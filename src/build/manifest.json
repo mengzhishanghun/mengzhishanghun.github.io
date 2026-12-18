@@ -17360,9 +17360,9 @@
             "id": "doc:mcp-umg:version-safety",
             "anchor": "旧版资源与属性"
           },
-          "advanced-features-on-ue-5658": {
+          "advanced-features-on-ue-5659": {
             "id": "doc:mcp-umg:version-safety",
-            "anchor": "ue-5658-的高级功能"
+            "anchor": "ue-5659-的高级功能"
           }
         },
         "en": {
@@ -17378,9 +17378,9 @@
             "id": "doc:mcp-umg:version-safety",
             "anchor": "legacy-resources-and-properties"
           },
-          "ue-5658-的高级功能": {
+          "ue-5659-的高级功能": {
             "id": "doc:mcp-umg:version-safety",
-            "anchor": "advanced-features-on-ue-5658"
+            "anchor": "advanced-features-on-ue-5659"
           }
         }
       }

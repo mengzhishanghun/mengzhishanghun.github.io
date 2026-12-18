@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:mvvm
-sourceHash: 73d55c804df7875c175fe720d4d6a72d1b2b55d22cf52e9b81755b179f7c5b33
+sourceHash: 74b05527bbcb617fa55204b4665852a925d60e2aaf2dca2388043ca10ebdfaf4
 translationStatus: translated
-generatedBodyHash: 8ff86d96b9afb60bf24ba2140cd8f9b738e38c845a4b5de1a03619a72f634716
+generatedBodyHash: 4ff4974b8fa66f9dbf53719fc30505ec1e27a6d39df964ca3709fb847d93853c
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 15
 ---
 
-MVVM configuration requires UE 5.6–5.8 and a project with the corresponding plugins enabled. For the availability query, how to enable them, and the steps, see [Configure CommonUI Widgets and Input](/en/works/mcp-umg/docs/commonui/#steps).
+MVVM configuration requires UE 5.6–5.9 and a project with the corresponding plugins enabled. For the availability query, how to enable them, and the steps, see [Configure CommonUI Widgets and Input](/en/works/mcp-umg/docs/commonui/#steps).
 
 ## MVVM
 
@@ -57,7 +57,7 @@ Functions, nested paths, static arrays, conversion functions, implicit conversio
 
 ### MVVM enhanced tools
 
-UE 5.6–5.8 also provides `GetMVVMViewDetails`, `ValidateMVVMBindingAdvanced`, `SetMVVMBinding`, `RemoveMVVMBinding`, `UpdateMVVMViewModelContext`, and `RemoveMVVMViewModelContext`. First read the GUIDs and fingerprints of the existing Contexts and Bindings, then check the full path with the read-only validator. When creating a new binding, `SetMVVMBinding` omits `BindingId`; when updating, provide both `BindingId` and the current `ExpectedFingerprint`. `SourcePath` and `DestinationPath` are non-empty arrays that list field names in order; they cannot be written as dot-separated strings.
+UE 5.6–5.9 also provides `GetMVVMViewDetails`, `ValidateMVVMBindingAdvanced`, `SetMVVMBinding`, `RemoveMVVMBinding`, `UpdateMVVMViewModelContext`, and `RemoveMVVMViewModelContext`. First read the GUIDs and fingerprints of the existing Contexts and Bindings, then check the full path with the read-only validator. When creating a new binding, `SetMVVMBinding` omits `BindingId`; when updating, provide both `BindingId` and the current `ExpectedFingerprint`. `SourcePath` and `DestinationPath` are non-empty arrays that list field names in order; they cannot be written as dot-separated strings.
 
 ```json
 {"BlueprintPath":"/Game/UI/WBP_Inventory","SourceType":"ViewModel","SourceName":"InventoryViewModel","SourcePath":["Title"],"DestinationWidgetName":"TitleText","DestinationPath":["Text"],"BindingMode":"OneTime"}

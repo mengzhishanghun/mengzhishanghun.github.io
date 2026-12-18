@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:batch-migration
-sourceHash: fae64deb04d6bc4a85fa3d88e85e3cb6c39d38378ba0d527910d1103ab5f41dc
+sourceHash: 264dca39a70ae746a5c8f6e12b30e537bb0faa5d3cb4b7ccacc1c3580d57fdce
 translationStatus: translated
-generatedBodyHash: 7b7b5ee9ec692c17f1dc6ba6f05d553b7ea2566fcd02d1464b185ff987c020a3
+generatedBodyHash: 78f703d76b3f2b6e52879e5f630f0c12c3eb951e90cfc51eef2752de98a5b19a
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 5
 ---
 
-This feature applies the same ordinary property change to multiple screens. It supports UE 5.2–5.8.
+This feature applies the same ordinary property change to multiple screens. It supports UE 5.2–5.9.
 
 UE 5.2–5.5 only supports standalone Widget Blueprints with a native parent class that pass the safety checks. For limits such as inheritance and Blueprint dependencies, see [Versions and safety boundaries](/en/works/mcp-umg/docs/version-safety/).
 

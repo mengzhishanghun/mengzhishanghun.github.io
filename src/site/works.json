@@ -1,7 +1,7 @@
 {
   "说明": "作品详情标题区的引擎版本与平台。只填作品正文或 .uplugin 已写明的数据；没有数据的作品不显示这一行。review 记录当前文档版本提交 Fab 审核的版本号和日期：作品页和文档页顶部显示审核提示，审核通过后保留，提交新版本时更新。",
   "mcp-blueprint": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64"], "review": {"version": "0.1.0", "date": "2026-12-18"}},
-  "mcp-umg": {"engines": "UE 5.2 – 5.8", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "0.1.0", "date": "2026-12-16"}},
+  "mcp-umg": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "0.1.0", "date": "2026-12-18"}},
   "ai-data-asset": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-16"}},
   "simple-websocket": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-16"}},
   "simple-udp": {"engines": "UE 5.2 – 5.9", "platforms": ["Win64", "Mac", "Linux"], "review": {"version": "1.2.0", "date": "2026-12-16"}},

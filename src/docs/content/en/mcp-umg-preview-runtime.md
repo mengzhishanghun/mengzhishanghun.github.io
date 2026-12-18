@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:preview-runtime
-sourceHash: 64e68ac15de63302fd68c0c42ab281732e56671e887ce7ee043e1b1d19b8753f
+sourceHash: f00fb1afb9b076769864b8ccbddb88751bc18348e86cd0afe1626eda510e092e
 translationStatus: translated
-generatedBodyHash: 871f8cb67b64a67a70d4b7163953c28ea873a16db1c838e530b3509b23b23925
+generatedBodyHash: a4fc6dd5f6d3067e02984fffe3f6c490ddd2e2fb28615825e724bd7c1f9b9c44
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 16
 ---
 
-Supports UE 5.6–5.8. Prepare a WBP that has compiled successfully and is UpToDate, then tell the AI the preview size, the temporary instance properties, and the widget overrides. These overrides apply only to the newly created temporary instance.
+Supports UE 5.6–5.9. Prepare a WBP that has compiled successfully and is UpToDate, then tell the AI the preview size, the temporary instance properties, and the widget overrides. These overrides apply only to the newly created temporary instance.
 
 > Generate a 1280×720 temporary preview of /Game/UI/WBP_Inventory, temporarily set the RenderOpacity of TitleText to 0.8, do not modify or save the original asset, and do not touch any existing runtime instance.
 

@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:components-styles
-sourceHash: e3355c0c9b171474d2bee9befd4ae4b3a300c27365c21dacda9d6919da348756
+sourceHash: f7c042152051652428141b8b273174cae95b5484b32bf0f0c276164c0b87eca3
 translationStatus: translated
-generatedBodyHash: c9af8375dfa64de83e8415bcc5e1047c862a2e7b2c0dd16ff18a00693c036d5a
+generatedBodyHash: 584b8c41615b30ae12a029fa81444aec6a3d6e62e647dbf865995e5cc244c1d7
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 6
 ---
 
-Supports UE 5.6–5.8. Give the AI the host WBP, the component instance name, the target slot name, or the path of an existing entry WBP. Distinguish between modifying an instance in the host and modifying the component class defaults.
+Supports UE 5.6–5.9. Give the AI the host WBP, the component instance name, the target slot name, or the path of an existing entry WBP. Distinguish between modifying an instance in the host and modifying the component class defaults.
 
 > First read DetailsArea in /Game/UI/WBP_Page, and run a preflight check for creating a Txt_DetailsHeader text in its public, empty Header Named Slot. Keep the component class defaults and the other slots. Do not execute or save yet.
 

@@ -35,7 +35,7 @@ translationKey: doc:mcp-umg:version-safety
 | 素材导入 | `ImportUITexture`、`ImportUIFont` |
 | 运行截图与基础读取 | `CaptureRuntimeWidgetScreenshot`、`InspectWidgetLayout`、`InspectWidgetHitTest`、`ListRuntimeWidgets`、`InspectWidgetRuntime` |
 
-查询能力或导出规格不表示对应高级写工具在旧版可用。基础读取也不发送运行时输入；`InteractWithWidget`、列表及下拉框控制仍需要 UE 5.6–5.8。
+查询能力或导出规格不表示对应高级写工具在旧版可用。基础读取也不发送运行时输入；`InteractWithWidget`、列表及下拉框控制仍需要 UE 5.6–5.9。
 
 ## 蓝图适用条件
 
@@ -53,7 +53,7 @@ UE 5.2–5.5 的基础编辑面向独立、原生父类 Widget Blueprint，例�
 - 资产正在索引、加载、编译，或类与模板状态尚未就绪时，先等对应编辑器操作完成，再按错误提示处理。
 - 已加载不等于可以编辑或编译；加载资产不能解除继承与依赖限制。针对内容读取的 `dryRun` 也不是绕过加载检查的方式。
 
-`ListWidgetBlueprints` 只列出资产元数据，不加载蓝图。需要处理继承、组件或复杂依赖时，请使用 UE 5.6–5.8，并通过版本控制分支隔离引擎升级，不把高版保存的资产覆盖回低版工程。
+`ListWidgetBlueprints` 只列出资产元数据，不加载蓝图。需要处理继承、组件或复杂依赖时，请使用 UE 5.6–5.9，并通过版本控制分支隔离引擎升级，不把高版保存的资产覆盖回低版工程。
 
 ## 旧版资源与属性
 
@@ -63,9 +63,9 @@ UE 5.4 和 UE 5.5 的动画限制：同一动画里不能同时有 Enum 轨道�
 
 新纹理和字体可以导入；保存和设计截图改用公共工具 `MZSH_SaveAssets`、`MZSH_CaptureWidget`，它们按路径载入资产，不再因“尚未加载”而拒绝。UE 5.2–5.5 上 `MZSH_CaptureWidget` 仍会先做上面的蓝图适用条件检查，继承或有依赖的蓝图会被拒绝。纹理覆盖要求当前版本标识，尚未加载的已有目标不会被当作新资产覆盖。步骤见[UI 资源导入](/zh/works/mcp-umg/docs/import-ui-fonts/)。
 
-## UE 5.6–5.8 的高级功能
+## UE 5.6–5.9 的高级功能
 
-以下功能需要 UE 5.6–5.8，并仍受对应功能自身的前置条件限制：
+以下功能需要 UE 5.6–5.9，并仍受对应功能自身的前置条件限制：
 
 - 继承蓝图、`ApplyWidgetTreePatch` 的正式执行与 `dryRun`。
 - Named Slot、嵌套实例编辑、列表条目类配置与组件提取；仅复制来源也不例外。

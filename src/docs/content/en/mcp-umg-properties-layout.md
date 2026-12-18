@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:properties-layout
-sourceHash: 07589f211af62040b1dd6da7fa6d345b0d2b2e57bde2b2d0288d9cfd6252b703
+sourceHash: db73de49bba6c48481b2b3ee1e3882dadff5bcd581ee3b2cad94c8f6d22f494c
 translationStatus: translated
-generatedBodyHash: 3838454e87455f4f08a7475753cc3d6d24bc8f515691015c2993851cd2d78205
+generatedBodyHash: 6fbebaf355f7e5d1183111d95e7835b903c6a2c1a1f1a95ed927c89218afb684
 docPage:
   work: mcp-umg
   group: features
@@ -23,7 +23,7 @@ docPage:
 
 Edit widget properties, slot layout, and navigation.
 
-**Supported versions**: UE 5.2–5.8.
+**Supported versions**: UE 5.2–5.9.
 
 UE 5.2–5.5 supports only standalone Widget Blueprints with a native parent class that pass the safety checks. See [Versions and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/) for limits such as inheritance and Blueprint dependencies.
 

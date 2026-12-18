@@ -20,7 +20,7 @@ translationKey: doc:mcp-umg:screenshots
 
 生成预览、多状态截图并比较图像。
 
-**支持版本**：`MZSH_CaptureWidget`、`CaptureRuntimeWidgetScreenshot` 和 `MZSH_CompareImages` 支持 UE 5.2–5.8（`MZSH_` 工具由 MCP 公共框架提供，同一编辑器里只出现一份，参数见下表）；`CaptureWidgetPreview` 与 `CaptureWidgetPreviewMatrix` 需要 UE 5.6–5.8。
+**支持版本**：`MZSH_CaptureWidget`、`CaptureRuntimeWidgetScreenshot` 和 `MZSH_CompareImages` 支持 UE 5.2–5.9（`MZSH_` 工具由 MCP 公共框架提供，同一编辑器里只出现一份，参数见下表）；`CaptureWidgetPreview` 与 `CaptureWidgetPreviewMatrix` 需要 UE 5.6–5.9。
 
 UE 5.2–5.5 的蓝图截图受[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)约束，不会因截图而绕过继承或依赖检查。
 

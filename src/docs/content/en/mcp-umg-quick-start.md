@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:quick-start
-sourceHash: d2fd3754311d934019993129c3b3fe639c61e8ad266c919e8b65b5cad6daa03d
+sourceHash: 1defe2957aa17eeb172a37626a28ad04f615b38f2d556a3413a0dd1daa036343
 translationStatus: translated
-generatedBodyHash: 372439da4aed5a3447bee849644126797371fa967d4108fe37d84c4c683fa012
+generatedBodyHash: 33f39d3daadfaf03a98276a0cbfda7416909bc204a8eeef36da435da11a2daea
 docPage:
   work: mcp-umg
   group: getting-started
@@ -21,7 +21,7 @@ docPage:
   order: 2
 ---
 
-List the existing UI assets first, then read the target widget tree. The basic operations below support UE 5.2–5.8. On UE 5.2–5.5, use a standalone Blueprint with a native parent class that passes the safety checks. See [Versions and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/) for the exact conditions. If there is no existing UI, you can use the creation example below directly.
+List the existing UI assets first, then read the target widget tree. The basic operations below support UE 5.2–5.9. On UE 5.2–5.5, use a standalone Blueprint with a native parent class that passes the safety checks. See [Versions and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/) for the exact conditions. If there is no existing UI, you can use the creation example below directly.
 
 1. Open the target UE project, confirm the plugin is enabled, and connect the AI client.
 2. Send the following message to the AI:
@@ -48,7 +48,7 @@ Query parameter examples, for `ListWidgetBlueprints` and `GetWidgetTree` respect
 
 ## Create a Button UI with a Click Message
 
-This example supports UE 5.2–5.8 and needs no optional framework, custom class, or asset. On UE 5.2–5.5, it uses the plugin's default native UserWidget parent class and keeps the asset standalone. First confirm that `/Game/UI/WBP_MCPMenu` does not exist. If an asset with the same name exists, use a new path and replace every AssetPath/BlueprintPath below.
+This example supports UE 5.2–5.9 and needs no optional framework, custom class, or asset. On UE 5.2–5.5, it uses the plugin's default native UserWidget parent class and keeps the asset standalone. First confirm that `/Game/UI/WBP_MCPMenu` does not exist. If an asset with the same name exists, use a new path and replace every AssetPath/BlueprintPath below.
 
 You can send this request to the AI:
 

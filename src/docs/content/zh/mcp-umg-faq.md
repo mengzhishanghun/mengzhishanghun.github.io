@@ -34,8 +34,8 @@ translationKey: doc:mcp-umg:faq
 | Patch 成功但保存失败 | 保留当前编辑器并核对内存状态，处理具体编译、只读或文件占用问题，再保存。不要用 Save All 或重复 Patch 绕过错误。 |
 | Patch 恢复无法确认并阻止保存 | 停止该包的后续修改和保存，保留错误；核对内存与磁盘版本后再选择重载或重启恢复，不换保存方式绕过保护。 |
 | 请求超时 | 提示执行前已取消时，可待编辑器恢复空闲后重试；提示已经开始、可能仍完成时，先核对目标状态，避免重复写入。 |
-| CommonUI/MVVM 不可用 | 按能力查询区分未安装、未启用、未加载和增强模块缺失。增强模块随插件发布；它只在 UE 5.6–5.8 注册工具，并要求原生 ModelViewViewModel 插件可用。 |
+| CommonUI/MVVM 不可用 | 按能力查询区分未安装、未启用、未加载和增强模块缺失。增强模块随插件发布；它只在 UE 5.6–5.9 注册工具，并要求原生 ModelViewViewModel 插件可用。 |
 | Trace 尚在清理或被丢弃 | 查询操作的 TraceStatus、文件字节数与清理状态。超限或取消的输出不保留，未确认关闭的文件不作为可用结果。 |
-| UE 5.2–5.5 的基础操作被拒绝 | 先确认目标为独立、原生父类且满足依赖检查的蓝图，并按具体错误处理。继承、嵌套组件或高级树 Patch 需要 UE 5.6–5.8；不要通过手动加载或换工具绕过拒绝。见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。 |
+| UE 5.2–5.5 的基础操作被拒绝 | 先确认目标为独立、原生父类且满足依赖检查的蓝图，并按具体错误处理。继承、嵌套组件或高级树 Patch 需要 UE 5.6–5.9；不要通过手动加载或换工具绕过拒绝。见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。 |
 | 旧版样式或属性提示资源不可用 | 先导入或在编辑器中加载类型匹配的资源；复合属性文本改用结构化样式。见[属性格式](/zh/works/mcp-umg/docs/editing-saving/)。 |
-| UE 5.2–5.5 找不到 Trace 或 MVVM 工具 | 这些工具需要 UE 5.6–5.8。使用前分别查看[Trace 说明](/zh/works/mcp-umg/docs/widget-performance/#性能采样和-trace)和[MVVM 说明](/zh/works/mcp-umg/docs/mvvm/#mvvm)中的使用条件。 |
+| UE 5.2–5.5 找不到 Trace 或 MVVM 工具 | 这些工具需要 UE 5.6–5.9。使用前分别查看[Trace 说明](/zh/works/mcp-umg/docs/widget-performance/#性能采样和-trace)和[MVVM 说明](/zh/works/mcp-umg/docs/mvvm/#mvvm)中的使用条件。 |

@@ -2377,183 +2377,183 @@
     {
       "path": "en/works/mcp-umg/docs/animation/index.html",
       "size": 76501,
-      "gitBlob": "bddf1cd407b6a2dc06ec165d2071d14216a99ec5",
-      "sha256": "c07882ee11a2f89a84e0aa37c3811090fbdf91b2578ea5ce493b0daae1540b76",
+      "gitBlob": "2c247a105ae6f2a441a8afa5ea309dcd8bfb6861",
+      "sha256": "38c730b08e170068ca712992481423a556ca987543b7eed4e12d05c99c99a994",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/batch-migration/index.html",
       "size": 41340,
-      "gitBlob": "e301a2437b7670466d0a53f710f32f52c44e74ca",
-      "sha256": "a517cefa6c823abf74dea00b49b545bc942f4c26c788c75e3f2a1cf818ce086f",
+      "gitBlob": "54c474e156d1db34b2a5547d0bfe335a9184f4b8",
+      "sha256": "382e69e1d7f61bc714e1e9fd76ae2b9a684ef7134a18922dbe531c3e12202bb1",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/commonui/index.html",
       "size": 41924,
-      "gitBlob": "db9bc6eb4f789a3bea4dc9740557c941408b4869",
-      "sha256": "cc0555836b3f03469b48af1531402e5ab31453e6b989283b53e8ad31e1024e0b",
+      "gitBlob": "be383a95b516ffe567241f354e6bcd40104d16ec",
+      "sha256": "6f4c6d6c3e87b9c94a0bdb329c4f6bb533a9d1c80e981d4ee5870b2694530908",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/component-extraction/index.html",
       "size": 38120,
-      "gitBlob": "6220f8384ff3ecb6c1a3867fe9b21e7e9199052a",
-      "sha256": "aa90999a2aecd45eee7ccfea17f7425fae3240be89992572d9d72c9dd121ba12",
+      "gitBlob": "7b29e692b3ff70646e064fb692404d10dba44af0",
+      "sha256": "774f34e8fb61ac96c8da6dd707fb95d8e4307913bcb6d1cde4f5298aeac5b730",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/components-styles/index.html",
       "size": 48103,
-      "gitBlob": "cd3e4742c6620b0a7d78735639b799e8a264bb94",
-      "sha256": "43fbbef1737ccc02f46461225b286fc2070c87abf0c1dabe0fc836b3d61f781f",
+      "gitBlob": "b99ebec78400c9e420d72bd13d87335eb33f2a08",
+      "sha256": "497851b8586dac62e9703e29f96eb515820180ba4caa1e1032de84ab622c7c6e",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/connect/index.html",
       "size": 24569,
-      "gitBlob": "0cae8f49793474fed52e0d1db06ae10885917e02",
-      "sha256": "f9be4a10859d0f4c698c07ddfd30b72b63b663a80023cc1024b2b3b0a374bf8d",
+      "gitBlob": "31ad560e4303d48978ffc731111cb51f1ce00f1c",
+      "sha256": "f4dfa30c05b80e81e0ce240989d87d44cee2e0247f1b510e0beb2af2957a72e6",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/editing-saving/index.html",
       "size": 20221,
-      "gitBlob": "31319b72529fbe974e4ec620641b60f7ca28d54b",
-      "sha256": "05c0832d6e1aa520a8233e3921845f4a66c12889cb6d9a57dd150ef1be46da28",
+      "gitBlob": "2ce2329c88a9f290b6b2ffdafe8cc09406bf0ab7",
+      "sha256": "dcbd004ddc11c46780a96b4985986687ee10d4a5de15e69d20971c31c48d4c2d",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/events-navigation-animation/index.html",
       "size": 40243,
-      "gitBlob": "ba2544349a909aa121358e4bf429d17d9e966ec3",
-      "sha256": "8b166c6617f0bffc9ad353d343f93906c5dc8b03681a0cd2fdd703b34530f0c7",
+      "gitBlob": "f07303311bc6e8dcc623f1800654a5d4492b72de",
+      "sha256": "b0921823c420d74a1a4e8350ca306bb056488328628bb0973e251a614267a9d2",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/faq/index.html",
       "size": 18195,
-      "gitBlob": "0631f92950630ace783c1e923ed6a7fb264600db",
-      "sha256": "e2098f4708f0e29402f6c19196e0f9b255f76b6c875cf6f2706ed86cf89923a3",
+      "gitBlob": "28d81f5d0cea96da9f38b045ec74d217eec1c832",
+      "sha256": "aa13f82b69f2c85faef7095436ff273fd98da890bb1b6a77facc4037a0339ca0",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/image-to-umg/index.html",
       "size": 65494,
-      "gitBlob": "eb11badd6aa56e6cd8c64e39c60ba59afdac7f74",
-      "sha256": "2a0ddea79e176db66007237ba4643cd21432b7a41cecf14ed603f41189dc05b3",
+      "gitBlob": "421cd832d32da19b782246c83eab0a713a38c243",
+      "sha256": "d1f333dac88d02d1c19b411910c289cbdda430360caa8d847086f2aea70fada0",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/import-ui-fonts/index.html",
       "size": 40179,
-      "gitBlob": "29f788fcbaafc8d4be70a7351ba611a30d782523",
-      "sha256": "8dd487c2860dae925bee25b5ea378568f7a75f19caa319e1c7988045a9ad61cd",
+      "gitBlob": "eff3f8647361a4f70cf9ef7aa77050a7ffe39a83",
+      "sha256": "a867f0a97db037ee8a219545c21e534e02788518621946884f59fa99b7586ae6",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/layout-inspection/index.html",
       "size": 18604,
-      "gitBlob": "0487df560e10367b5ff40d3302badee2b2e644d2",
-      "sha256": "b0c5baae4da0e8f84b0180cf57657fef133bafbc1389edcf8c2acb4a072b8cc9",
+      "gitBlob": "4fed18b4f505a56af13325eb710857aab593927c",
+      "sha256": "e39aaff84f2c689b6a3c9ada0c548c62d4834a3fd0fdf84d7afce61d68c76c2f",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/layout/index.html",
       "size": 24244,
-      "gitBlob": "e19eafdf195428adf5509a1445988b467aaf91aa",
-      "sha256": "a18d12d1773e365387c0b0dda0b4cb6fb8994f2a66522ead2245e4260678da8e",
+      "gitBlob": "489d1f5f024fa5205ff3e7397065bc7bb54c07d5",
+      "sha256": "f949597cef0a08629576e0babee55fbe9b90bb84f427323e5c190b261685e968",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/mvvm/index.html",
       "size": 47674,
-      "gitBlob": "5dabbf45adea3a95cef01278e96935d4609af346",
-      "sha256": "d530d46ffc0c473849d7c8f20d8c30410241452bbaab46ec2efe58318d5d8ae7",
+      "gitBlob": "01dc60a338292ad86c55081ad0e70931ab6efc34",
+      "sha256": "e696bdcc15287eecd93da5b73ac9c99f257f15f7025457bbeb7b162c57023fa8",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/navigation/index.html",
       "size": 44316,
-      "gitBlob": "0f1538398cd69a51ab0cc91d54f3a94ecee47a7c",
-      "sha256": "c767b4392e5934b32b1936f4b508566218e81000467b18d8cb28baafc8080c17",
+      "gitBlob": "aeabbb3845dbfdba0932ca381aaccd62dd5148dc",
+      "sha256": "cc6ee3cfa778229fc8514f4b483fa0e2ac4d5c05e2dc68580b9dffc821574687",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/preview-runtime/index.html",
       "size": 43736,
-      "gitBlob": "57379ed1eca293ab2f42bf979edaf2698509ee32",
-      "sha256": "a27e28db646ecb01a4ee3a93e978b0b906581ef582a0da3380f511c77204a70d",
+      "gitBlob": "02b3213b2ec58f7596d57a83321fc04466938be5",
+      "sha256": "85b1afe7acde331264bca61e85603c84ae7527196117a7468ba4d54340201d40",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/properties-layout/index.html",
       "size": 43485,
-      "gitBlob": "9c1a84c1ea4581cafbaa1ba3d6d94d0afc2203b8",
-      "sha256": "05e272ea3d737a0baa4f522983cde678ea2c1a5507d6c8b8de9c3dafaee0c423",
+      "gitBlob": "ca6724678e22a8d6e469eec855dc8a41dc0c581d",
+      "sha256": "d2088a621af789295bf4ed5d9c8733eddf902bef1aa8318b41ab81fd44948885",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/quick-start/index.html",
       "size": 55884,
-      "gitBlob": "083c980e52ccd7647497a9bb2574dc0bd2e5424c",
-      "sha256": "849f630db109b9ac6954d5b3762286eb3860c26fd30331b17159ffe3984c7dc6",
+      "gitBlob": "31e45cef099c540d5af21dbb9d6b2c6550381300",
+      "sha256": "a1e0390ab4e66035179aa4839b64b74f269e1c276ed4e87d4b6d12a58aadcdd5",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/runtime-diagnostics/index.html",
       "size": 56881,
-      "gitBlob": "3f46b200f4dae14ec68957dc9ee4dd179ec49f52",
-      "sha256": "57877699ceb78692e5801a7c5953a91fcf793047737613fe4b0d08d90df3b53d",
+      "gitBlob": "0a770158c273cfd44fce580c17d524a155621b0d",
+      "sha256": "612ff301e287952eb96230c4ac8b786d1c248268c59e4fb93ed4a0972bf619fb",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/screenshots/index.html",
       "size": 19212,
-      "gitBlob": "24a5dfb26885d2f7c0960ab0f8514d110d629039",
-      "sha256": "885df81f5ad0cd350d528c5c6ce1cce7bacccdaf19394d64d95739b8bc69eb46",
+      "gitBlob": "3b9cc98ad75606f758f773b2827a02f9591fb9f7",
+      "sha256": "6947d19044da542cb029404e32c995ecad62c44399bb3904f32d461f3a8c888c",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/state-preview/index.html",
       "size": 44306,
-      "gitBlob": "f73c44829c51d091275f92543c5924d490a03319",
-      "sha256": "4f1aa6c12079c71390e04d0f84b96afc1d09cb5a768aebed1eaffe2f695d9e61",
+      "gitBlob": "418f86c7155611f8679df51610e8171b8ebfd1ba",
+      "sha256": "703688be7548fbbf9f63f9256659dabbfc3aa07d9253ff6c9f3e1d1dd22bfcb8",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/version-safety/index.html",
       "size": 24299,
-      "gitBlob": "d9ffdd06d50e20c52ce45cc971582b780b26affc",
-      "sha256": "4ea184187fe99138759045f3ba466a7b4948ffd3bd5a943b7c94f5621cad2ef6",
+      "gitBlob": "1d261f79beb347e5c125bbd600d830d729c71bd4",
+      "sha256": "1591e299e1afd3eaf94822920311fc22098575ab46616c9890d9c87a0eb0bc45",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/widget-performance/index.html",
       "size": 43178,
-      "gitBlob": "f02474d3ae06e5bd88cda33375069ca9867a98ce",
-      "sha256": "a362f7ca7b428affc16b74a200213c8a3603a3340ec439aabe303b14c558ab4d",
+      "gitBlob": "c36a38a694c3a88d2987e38a1a50e0c02fb83376",
+      "sha256": "36939f974806bd919cb9c5239199387e090d5721c9bc4d0fb040e9fe6bcc6fe0",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/widget-styles/index.html",
       "size": 54760,
-      "gitBlob": "c708fdbf654972b2a3dc0cccbc2e005c2abf8aa6",
-      "sha256": "6742a2d9998dbb8b5f2c1e65e7e6c1ee01b33ab92f85378f2d0a9399b3af9b88",
+      "gitBlob": "fb22d57c0f94819226c0619bd6913c7382035933",
+      "sha256": "f67cd05d978ce672e8de2245ab25d88ec8d8957345d95a80d19546856cf2cc89",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/docs/widget-themes/index.html",
       "size": 49247,
-      "gitBlob": "bd0532ea27c822faee52b6d49f1565a84b51d128",
-      "sha256": "0b3654121b9ee24cedaef554e9c29667d8a846c421d06406f4d482736465e931",
+      "gitBlob": "e1456082fd45a6043270d5bb20b344e8151ed520",
+      "sha256": "bf0d5d7c9e0aca85a29f23ae7bb5501b49a0a928e6e643f36194c976cf60b8ce",
       "target": "both"
     },
     {
       "path": "en/works/mcp-umg/index.html",
-      "size": 35997,
-      "gitBlob": "c1c81cbbfaf9d1f48028e909fba459d1a03709ca",
-      "sha256": "6b6036de0520363bc0613122410c0c7748bea5b94c65c594fef4000487e4728c",
+      "size": 36588,
+      "gitBlob": "fb111129fe7a4abc627bcb241423bd294a4400e4",
+      "sha256": "7cf85008a6cb76e409f57be3ce1340db3137fea1b6e55aac8467643943249128",
       "target": "both"
     },
     {
@@ -7165,183 +7165,183 @@
     {
       "path": "zh/works/mcp-umg/docs/animation/index.html",
       "size": 73929,
-      "gitBlob": "83420e1af8f876689ca6d7a342aa8acd2028b4ab",
-      "sha256": "4fd87ad5ca2e1ffa1838772b45e98e9909607b494ce1a7320c3dd4cdb44a4e21",
+      "gitBlob": "36fe83c7ea214b1d27dea7e569d8a97421700384",
+      "sha256": "8087c1f4b0b063c2797d4f0358073f5b80f2e06fbc5885186c13c3e5a38fcc72",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/batch-migration/index.html",
       "size": 40336,
-      "gitBlob": "3f510c9a6da7ecac15d25e33172f9c1bfc87d14e",
-      "sha256": "b9bd71ccd8074a312412d138fdf367d61cf4d6f49f177b6c234237a4ba22e05e",
+      "gitBlob": "d2aeb8701af7e02860193504aac6631001020d7a",
+      "sha256": "ddbc2b38e34539d2ce9e09ee12a6f55abd13ddf781e7d1808d91a53db0b56cb5",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/commonui/index.html",
       "size": 41069,
-      "gitBlob": "fd93a8b21082031783f8e0c38031fdba11c3fbf8",
-      "sha256": "98294719fa373922765c17a94c723f13b54d989cc6b693d06eccf28d5852b230",
+      "gitBlob": "5bc44759e9254a9c48ee46e90c8cabdde3143b92",
+      "sha256": "de60e00868a040cef5fa93eab24c44897c0668c8e99581f92f506e5b4a1b8f38",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/component-extraction/index.html",
       "size": 37273,
-      "gitBlob": "4ea5b4c2d91d376842c03f4538e317d348313b04",
-      "sha256": "b5ca538a6e3700714f1f6b575539a317b62eca5cc14f0c5c0bbf80586d73f517",
+      "gitBlob": "8f89c8144b80a085e49482801d5dbef7ead2dd0f",
+      "sha256": "f494cb30c0bd4cfbabd993ec3e157cf769f7ee6d62c3335228cfe7ab7a9b2291",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/components-styles/index.html",
       "size": 47202,
-      "gitBlob": "93825eb3029a2a4f35b7c89e7901d4fff0447508",
-      "sha256": "e1bcf8a7ddda6a9675970b54f4f404553f3a90da6072395295ba59eab0458fcc",
+      "gitBlob": "242becf5bd8ca92d05476bb642519dbd13a9c694",
+      "sha256": "27ce0d858c2f0e3aac1c0681abd5fa7b83197a7727e558c881b1dfb8c9108e82",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/connect/index.html",
       "size": 23448,
-      "gitBlob": "4969f83f862b903a210281be2493856f26885355",
-      "sha256": "41fdf39a4be9e16dad04a54b88d717782f3877321f49699c47bb0830c48323fd",
+      "gitBlob": "e74e32a17a9bbd7f7c22194e7a39200705c36265",
+      "sha256": "bc4a54b04dfbba1f3ccbe4575025059b46870306181d487edd9632a90dedd26c",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/editing-saving/index.html",
       "size": 18718,
-      "gitBlob": "95c08a619f3bc9af282130ecaf7838eae9543014",
-      "sha256": "b13ffc9262dc1914baa068722619af81e0a296b8cf0abb23dc826739506e5849",
+      "gitBlob": "2be6e60c703af274837370ffc28e4cbaa3186d4e",
+      "sha256": "789ca793692d683d17faf40a970c4e0dacd0872d53ed45fcc296db2728e0e4d6",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/events-navigation-animation/index.html",
       "size": 39210,
-      "gitBlob": "17031103f124c6e947e0c08eee33ba97c6fbbb23",
-      "sha256": "d270054777847af035d2f79876a87ed2064e664659b8d9ae99afddf1cc931b1f",
+      "gitBlob": "13709d2a3361451345f8f5c165fe5c8c01bb15e9",
+      "sha256": "cfaa35f4d52c837a56a85926822d226e310e6b4080afb0e578834f481fee0b5a",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/faq/index.html",
       "size": 16645,
-      "gitBlob": "0fc6c4d8d747d1b518144c0dcd81f9521e2caffd",
-      "sha256": "a7e00d9a7237386ca2e93cfdb2db318181f116b903bbf9ea83d4925ace9368e4",
+      "gitBlob": "73731a3f6e3195f9c96413c84a686da880c70412",
+      "sha256": "8995633dfff974bacacef44337108a4cfef129bb9ed39dee9d87e13d11d695e7",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/image-to-umg/index.html",
       "size": 62464,
-      "gitBlob": "4202d21c2472b96e1b8c4e5c0e68dbc0ca93f6b2",
-      "sha256": "7cd183d4824f54aebc200e1103410547c02160149fcaa0ed8f360ea8968fd166",
+      "gitBlob": "748f95f5706a24ec856649d9f6fc6fb78f8e840d",
+      "sha256": "c1a7b723e07a5af75896ae9a7354968475ecac5971ba4e018ae561d68dc0ff76",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/import-ui-fonts/index.html",
       "size": 39394,
-      "gitBlob": "8f1dfc76f703890f57c1e5c3ae95febe22d8d794",
-      "sha256": "47785071f0f45d0975834cf06c1e2834882e658916ea7319d58d640d854deebf",
+      "gitBlob": "b2103535d265e09f12f345365df06893df5d01ee",
+      "sha256": "93957029e2d5b878f310ec24364606e30f1e9f45f014f2b467e07213fe272f29",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/layout-inspection/index.html",
       "size": 17592,
-      "gitBlob": "e53fec587bc7e923b1f2ab105df7af74b875cc3e",
-      "sha256": "290e24db4c1989118195d8a10ec5fd26f3341b308ed804c24d8a1ce83ec42942",
+      "gitBlob": "df8f6e7e625128a466a80e0d53e65df9233d832f",
+      "sha256": "ad3f3accfc8ac9f0e5f5024f78cb050bb97a2c06ebb7537ab5c735113bb4c528",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/layout/index.html",
       "size": 22865,
-      "gitBlob": "44404e2bddaa1e6f8ad8f6bab90c6d2d496da443",
-      "sha256": "41401e7f18186f996d44be59dcbb3b50dc4c411be706e093deee15942d9e142d",
+      "gitBlob": "59031377a16b99e2adab78e04939f28f4adc4698",
+      "sha256": "6c9e92d737eb7923feb0e00754de7074842954ef666d19e8c2e74351890833a3",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/mvvm/index.html",
       "size": 46623,
-      "gitBlob": "0a1c7385b9cf55ef9093156b0b0d58dd8f997633",
-      "sha256": "3732a307b3847edc0d4356a58f61c19b00b82cf94fd1ccd84b85b10169b68bba",
+      "gitBlob": "31d43f93c0878dd4421c77b89d0122187f53e2b1",
+      "sha256": "0613c47499ba2afcc2f206a57b863787542c82974bf412b33d32459091c86e96",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/navigation/index.html",
       "size": 43281,
-      "gitBlob": "822ddd5c8bc9f9bb530a78f9a060445a70af9aab",
-      "sha256": "9a1d062b482e8252ac64d143f0561d969f4deb82b719eba85c9831e4a0796b5d",
+      "gitBlob": "b8a23aed272ceacdbcfb66a0ac2a6896b4e7d256",
+      "sha256": "829d3e756cfb2a616e584b43baf7f29d2ee03d5da85aa4e3c8edca8caff6b481",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/preview-runtime/index.html",
       "size": 42762,
-      "gitBlob": "24e3d79fe1d54d5b3db5c751bf7e1dd2e2f13a82",
-      "sha256": "316d87f6b3e74333174c9f8b2663ca9ad77ee30d28e93aa984749c22ccf1688e",
+      "gitBlob": "d1233d49511cd36400e2ec8bd90cf4ae60ba072b",
+      "sha256": "b32a50e03b32e994ab708f6b8d8e68b29c6e729e4167a9f416619aa06c90056a",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/properties-layout/index.html",
       "size": 42373,
-      "gitBlob": "6058ccb0b681d7df5f7dcd6a44237a7ecad0137e",
-      "sha256": "4acaeb445bfd7099cb1a05a66180d8bc6da556337534419b1e30aa90fe72e431",
+      "gitBlob": "afd26257a0e36ec01f5acd77b75755719023b0ce",
+      "sha256": "206f92005fd5e86ce627865b29f3b44f11e0c46b88e266750bf3e9847a10291c",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/quick-start/index.html",
       "size": 55277,
-      "gitBlob": "d247b92f120bb83276ae2b7bc545855ccee01be6",
-      "sha256": "6e28dbe237f61712e1a4004d0cde6be4d399e2de67a8758c97561ea837cb0d9a",
+      "gitBlob": "64a6eb8f0509999f10dfc7ba55ca38f4d1ae7485",
+      "sha256": "3f3bc50f863254292ea878165516047e4a2d565b1b46ac9952994e6d1003bb6f",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/runtime-diagnostics/index.html",
       "size": 54059,
-      "gitBlob": "0f7f8a08a5f4573eefcd3b4ada6c25e317bc9336",
-      "sha256": "a5d55600fc0c36992830b4ad1c5377766124b8f089a86f7b8362649f06631860",
+      "gitBlob": "c4d36fb9e9d8338eba1a55e9c6637e07ee75bc06",
+      "sha256": "45d33bd008b53b10b4b2da4ff4c836d556ff3341816e7cb840851344a8472ea8",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/screenshots/index.html",
       "size": 17921,
-      "gitBlob": "9f4c4cced48b0c5630d7fac7c6549f2589d1afa3",
-      "sha256": "70826fa5954d292d62fbda1ad690fd34cfa097f6cd53c901dcbab702d26b9727",
+      "gitBlob": "24cf01ba781f468206a53cc1bc61bab8e03ee85f",
+      "sha256": "1906eec04fa8aa343d7fb04ef234e9e79caacdf2c1cd96bfdf38c6c3c776209c",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/state-preview/index.html",
       "size": 43432,
-      "gitBlob": "cf5b201a77d9db6ec6e64653aa0be982459fe6e7",
-      "sha256": "700ea17b504cdf5bdcfcb5e9e6ae59f3aba546c2a64f7812780c307e1beda770",
+      "gitBlob": "70b5b01d965ad02834a8805f76ba34e56099f034",
+      "sha256": "3dfee78bdd1b0fb556d08beab397ec5ab886785992bbf188099b4d7e6b877cd7",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/version-safety/index.html",
       "size": 22487,
-      "gitBlob": "e1dcc3ba147d011fc6517a77a9b7b3f1fd822085",
-      "sha256": "5dd05c22d9f6e0ee608566341a154e3d751f83771fa7f89358ff732130d93cb6",
+      "gitBlob": "33e9fb244022756a1557506c5198fd05720b37a2",
+      "sha256": "194795ee8a7c8a16c5a4dd9729defb44ac9d2d16c7aa56cd200a8f426d550e81",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/widget-performance/index.html",
       "size": 41723,
-      "gitBlob": "0d70d979b21cd610a16f7164fcdab4bf60ee92c0",
-      "sha256": "a727d92dc38661cf0ffb4d001470dd0a82c0cf50fd4e57f56582b267593a477b",
+      "gitBlob": "c33782b0c37c5bcd00e5f5b11f0df9f1327b33e5",
+      "sha256": "28b2935c084cf70f0ef7fc826b487537206748ebd5b84c31f18ba7e96d3a286d",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/widget-styles/index.html",
       "size": 53730,
-      "gitBlob": "dcb1b9ff733c6d14a502106c2dace51bc679979c",
-      "sha256": "fd39631244a1b74c02e256f118125734668f8ba61ed142c5120f19877d962a2f",
+      "gitBlob": "9b57ea0df78409bc05d34d76c3e3b814d549e412",
+      "sha256": "9691421ce2a17c48c5c927ce3c4379e823f2cedce4da9347e2603c680b07e6c9",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/docs/widget-themes/index.html",
       "size": 48429,
-      "gitBlob": "0ec2c398d6c00b7fd024ea168765716681e16ab0",
-      "sha256": "6aac1edbc566e0d3139b65dd18aae4d3a1cf7d667e239a37f21978c146dafef4",
+      "gitBlob": "b53290400280571c307c20c575b15a85bddeac06",
+      "sha256": "b274d67f4c12f4609f0334a614a3c9cf4b995003f307c8bbc2e7fb93dc6d7d7e",
       "target": "both"
     },
     {
       "path": "zh/works/mcp-umg/index.html",
-      "size": 34591,
-      "gitBlob": "a9271d50cb5e0b0d2449aa17888c7e063f8296a8",
-      "sha256": "21549d5478ddb6c856161d8d68eeef2d0424ab24c83341cf7330bc54d7501b21",
+      "size": 35182,
+      "gitBlob": "53f2a4323e4bcc76f2f310b71685aad414fd1efc",
+      "sha256": "115c05a6ab8eacccac357eb1af6c47bedeb5b3d916c790a196a4ce2ad1e16e89",
       "target": "both"
     },
     {

@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:component-extraction
-sourceHash: 9c3624d2f4114873abbb4e5d685e4e72f85e1a24dd510e5ee05b02cbe3ca4b38
+sourceHash: 434887ad5985df74d5baa1d85869996c78325f1c97d86dfd080ef815623501ad
 translationStatus: translated
-generatedBodyHash: 9b9bc8af80f5f3d0402057639cdff03b6e6f5909f1c3ed1ebf543b4e210b481f
+generatedBodyHash: 457b779e9be2234ff6b56da57384e186987b6a07c9b9f47df9bab51e3c4ae441
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 7
 ---
 
-Supports UE 5.6–5.8. Give the AI the source WBP, the root widget of the subtree, and the new asset path, and state whether to replace the source location. Run a preflight check on dependencies first, then execute, and finally save the new WBP and the source WBP separately.
+Supports UE 5.6–5.9. Give the AI the source WBP, the root widget of the subtree, and the new asset path, and state whether to replace the source location. Run a preflight check on dependencies first, then execute, and finally save the new WBP and the source WBP separately.
 
 > Run a preflight check for extracting CardPanel from /Game/UI/WBP_Menu to /Game/UI/Components/WBP_Card. Copy only and keep the source page. Show the dependencies and limits first, and do not create or save anything.
 

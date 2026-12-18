@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:state-preview
 ---
 
-支持 UE 5.6–5.8。先准备已成功编译且 UpToDate 的 WBP，告诉 AI 要比较的状态与尺寸，再按返回的状态、尺寸名称查看 PNG。
+支持 UE 5.6–5.9。先准备已成功编译且 UpToDate 的 WBP，告诉 AI 要比较的状态与尺寸，再按返回的状态、尺寸名称查看 PNG。
 
 > 请对 /Game/UI/WBP_Inventory 比较空列表、现有样本填充两种状态，分别使用 390×844 和 1280×720。样本路径由我提供，不修改源资产或已有运行实例。
 

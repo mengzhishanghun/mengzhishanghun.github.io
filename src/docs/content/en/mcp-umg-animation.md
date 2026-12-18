@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:animation
-sourceHash: 42ea0cbdb2cae82aabd936c4eebf37662819257e903ecb82f80510a4b90d725f
+sourceHash: 68e553060b52a611f346391b14a5b02a9ac400494b841890176bf895d8fc227a
 translationStatus: translated
-generatedBodyHash: 1d9efb3383c31c70b5c9196fd2e515ff66bf80f927c65e706ef2a83633248351
+generatedBodyHash: c84b096f3c3c144e88a2df3477c93b956601f6a5ed816ca5bd9a4aa30c1198b3
 docPage:
   work: mcp-umg
   group: features
@@ -21,13 +21,13 @@ docPage:
   order: 13
 ---
 
-Animation editing supports UE 5.2–5.8. Tell the AI the WBP, animation, widget, and the timing and values you want. Read an existing animation first, to avoid overwriting unrelated tracks or keyframes.
+Animation editing supports UE 5.2–5.9. Tell the AI the WBP, animation, widget, and the timing and values you want. Read an existing animation first, to avoid overwriting unrelated tracks or keyframes.
 
 > Please create an Intro animation in /Game/UI/WBP_Menu that changes the opacity of StartButton from 0 to 1 between 0 and 0.3 seconds, using Linear interpolation. If Intro already exists, list its tracks and keyframes first and do not overwrite it. When done, show me the result first and do not save automatically.
 
 UE 5.2–5.5 only supports standalone Widget Blueprints with a native parent class that pass the safety check. Inheritance, nested Blueprint widgets, user-defined structs, and mutual references are rejected. One-way type references no longer block animation editing (the Blueprint is not compiled automatically after editing, the status is `Skipped`, and you need to compile it with `CompileBlueprint` from MCPBlueprint). See [Version and Safety Boundaries](/en/works/mcp-umg/docs/version-safety/).
 
-UE 5.2–5.5 does not automatically load brush resources for material animations; prepare resources that are already loaded, ready, and of the matching type. Capturing screenshots of animation samples still requires UE 5.6–5.8; see [Temporary Preview](/en/works/mcp-umg/docs/preview-runtime/).
+UE 5.2–5.5 does not automatically load brush resources for material animations; prepare resources that are already loaded, ready, and of the matching type. Capturing screenshots of animation samples still requires UE 5.6–5.9; see [Temporary Preview](/en/works/mcp-umg/docs/preview-runtime/).
 
 ## Create, read, and delete animations
 
@@ -82,7 +82,7 @@ First create the track with `AddAnimationTrack`; then call `SetAnimationKeys` wi
 
 Full property paths within the same binding must be unique. Duplicate tracks, mismatched types or enums, multiple sections, and incompatible channels are rejected before any modification.
 
-UE 5.4 and UE 5.5 have one more restriction: an Enum track and a raw `uint8` track cannot exist in the same animation. When the engine plays this combination in these two versions, it triggers a MovieScene assertion and crashes, so `AddAnimationTrack` rejects creating whichever one is added later before modifying anything, and tells you to delete the other kind of track first. UE 5.2, 5.3, and 5.6–5.8 are not subject to this restriction. Add, Set, and Remove support Undo/Redo, and none of them save the asset; save the Blueprint explicitly after you finish editing.
+UE 5.4 and UE 5.5 have one more restriction: an Enum track and a raw `uint8` track cannot exist in the same animation. When the engine plays this combination in these two versions, it triggers a MovieScene assertion and crashes, so `AddAnimationTrack` rejects creating whichever one is added later before modifying anything, and tells you to delete the other kind of track first. UE 5.2, 5.3, and 5.6–5.9 are not subject to this restriction. Add, Set, and Remove support Undo/Redo, and none of them save the asset; save the Blueprint explicitly after you finish editing.
 
 `DuplicateAnimation` deep-copies the MovieScene, tracks, and Widget bindings of the source animation, and the source animation is unchanged; the new name must be unique. `SetAnimationPlaybackRange` sets `[StartSeconds, EndSeconds)` in seconds, and all parameters are validated first and then written in one transaction. Both only mark the asset dirty and do not save.
 

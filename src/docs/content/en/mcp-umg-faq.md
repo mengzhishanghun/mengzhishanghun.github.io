@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:faq
-sourceHash: 0df196fab50fb8c7d6fcc4960e3e4749c648065c386fef14deaa64a4ffa14144
+sourceHash: 41dff145f881217e9a6c65c033e3c1bf577851acac3990452c36b3baf0364b7f
 translationStatus: translated
-generatedBodyHash: f2e156481da9091df19e9953885ed8cd2f38ac5db42e771c0812c7b7fd168050
+generatedBodyHash: 948a0252cf1468ac478be79b64b39d864ba4ebe94bf7755dc2e8e00d5db3a602
 docPage:
   work: mcp-umg
   group: reference
@@ -37,8 +37,8 @@ docPage:
 | Patch succeeds but save fails | Keep the current editor and check the in-memory state, fix the specific compile, read-only, or file lock problem, then save. Do not use Save All or repeat the Patch to bypass the error. |
 | Patch recovery cannot be confirmed and blocks saving | Stop further changes and saves for that package and keep the error; check the in-memory and on-disk versions, then choose reload or restart recovery, and do not switch to a different save method to bypass the protection. |
 | Request times out | If the message says it was canceled before execution, you can retry after the editor becomes idle; if it says execution has started and may still complete, check the target state first to avoid duplicate writes. |
-| CommonUI/MVVM unavailable | Use the capability query to tell apart not installed, not enabled, not loaded, and missing enhanced module. The enhanced module ships with the plugin; it registers tools only on UE 5.6–5.8 and requires the native ModelViewViewModel plugin to be available. |
+| CommonUI/MVVM unavailable | Use the capability query to tell apart not installed, not enabled, not loaded, and missing enhanced module. The enhanced module ships with the plugin; it registers tools only on UE 5.6–5.9 and requires the native ModelViewViewModel plugin to be available. |
 | Trace is still cleaning up or was discarded | Query the operation's TraceStatus, file byte count, and cleanup state. Output that exceeded the limit or was canceled is not kept, and a file whose closure is unconfirmed is not treated as a usable result. |
-| Basic operation on UE 5.2–5.5 is rejected | First confirm the target is a standalone Blueprint with a native parent class that passes the dependency checks, and handle the specific error. Inheritance, nested components, and advanced tree Patch require UE 5.6–5.8; do not bypass the rejection by loading manually or switching tools. See [Version and safety boundaries](/en/works/mcp-umg/docs/version-safety/). |
+| Basic operation on UE 5.2–5.5 is rejected | First confirm the target is a standalone Blueprint with a native parent class that passes the dependency checks, and handle the specific error. Inheritance, nested components, and advanced tree Patch require UE 5.6–5.9; do not bypass the rejection by loading manually or switching tools. See [Version and safety boundaries](/en/works/mcp-umg/docs/version-safety/). |
 | Legacy style or property reports the resource is unavailable | First import the resource, or load a type-matching resource in the editor; use structured styles instead of composite property text. See [Property format](/en/works/mcp-umg/docs/editing-saving/). |
-| Trace or MVVM tools not found on UE 5.2–5.5 | These tools require UE 5.6–5.8. Before using them, see the usage conditions in the [Trace guide](/en/works/mcp-umg/docs/widget-performance/#performance-sampling-and-trace) and the [MVVM guide](/en/works/mcp-umg/docs/mvvm/#mvvm). |
+| Trace or MVVM tools not found on UE 5.2–5.5 | These tools require UE 5.6–5.9. Before using them, see the usage conditions in the [Trace guide](/en/works/mcp-umg/docs/widget-performance/#performance-sampling-and-trace) and the [MVVM guide](/en/works/mcp-umg/docs/mvvm/#mvvm). |

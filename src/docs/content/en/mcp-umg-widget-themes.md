@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:widget-themes
-sourceHash: e4872a6677661937432c022fe57fbfeb8bb8dcee14727a21fdc9c3fb9345dd00
+sourceHash: 885ba35684daa3f41886ce472f8db0e392044a0aed497ecec7eb800531325c2d
 translationStatus: translated
-generatedBodyHash: 2dc63952bc5823b43b1da3e644230c665266ea08497b7cd9c6540aa2911f3456
+generatedBodyHash: bcea74092d02dedcca24f862d912fc2256396352fdea0592b3667923e4821582
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 9
 ---
 
-Supports UE 5.2–5.8. First specify the source WBP and the list of widgets to export, then give the target WBP. Have the AI confirm the target names and class matches, run a preflight check on the result of applying, and only then execute and save.
+Supports UE 5.2–5.9. First specify the source WBP and the list of widgets to export, then give the target WBP. Have the AI confirm the target names and class matches, run a preflight check on the result of applying, and only then execute and save.
 
 > Export the theme of PlayButton and TitleText from /Game/UI/WBP_MainMenu, and run a preflight check for applying it to the widgets with the same name and class in /Game/UI/WBP_Options, keeping the layout. Show me the result first and do not modify the latter.
 

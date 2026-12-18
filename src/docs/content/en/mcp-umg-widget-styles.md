@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:widget-styles
-sourceHash: 35f9c98cd42382ff7861e92918648fe0dd260b4e9749d51c0adac1709aa01302
+sourceHash: a25f7b918f1fedc1ca746354faaf8ea9e2d7851efc74748ca076ad87f438071b
 translationStatus: translated
-generatedBodyHash: 995267a6a58e427a253f48f7f1fbeffba34a9e100a850f2fca69043e342ced18
+generatedBodyHash: 26a871837e85bb107ea31506fbbed13d4c3f0aaa276b0215237095e43885ec92
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 8
 ---
 
-SetWidgetStyle configures widget appearance with structured JSON and supports UE 5.2–5.8. BlueprintPath, WidgetName, and Style are required. Omitted style fields keep their original values, and the tool does not save automatically.
+SetWidgetStyle configures widget appearance with structured JSON and supports UE 5.2–5.9. BlueprintPath, WidgetName, and Style are required. Omitted style fields keep their original values, and the tool does not save automatically.
 
 UE 5.2–5.5 only supports standalone Widget Blueprints with a native parent class that pass the safety checks. For limits such as inheritance and Blueprint dependencies, see [Versions and safety boundaries](/en/works/mcp-umg/docs/version-safety/).
 
@@ -75,7 +75,7 @@ The background of a Border widget uses `Style.Border`: `{"Border":{"brush":{"dra
 
 The `Text` of a TextBlock supports `color`, `fontSize`, `font` (an existing `/Game` or `/Engine` **UFont**), `typefaceFontName`, `letterSpacing`, `lineHeight`, `wrapTextAt`, `autoWrap`, and `ellipsis`. `ellipsis:false` explicitly sets the native Clip policy. A bare `FontFace` cannot be used as Text.font, and the tool rejects it. A native engine UFont (for example the default Roboto) can be used in styles and theme replay.
 
-RichTextBlock uses `Style.RichText`: `textStyleSet` must be an existing `/Game` DataTable whose row struct is **strictly equal** to the engine's `FRichTextStyleRow`. `decoratorClasses` is an array of paths to existing, non-abstract subclasses of `URichTextBlockDecorator`. The tool only references them and calls the native `SetTextStyleSet`/`SetDecorators`, and does not create business Decorators. On UE 5.2–5.5, Decorator classes are limited to already loaded native classes and do not accept the Blueprint Decorator in the example. Such Blueprint references require UE 5.6–5.8. For example:
+RichTextBlock uses `Style.RichText`: `textStyleSet` must be an existing `/Game` DataTable whose row struct is **strictly equal** to the engine's `FRichTextStyleRow`. `decoratorClasses` is an array of paths to existing, non-abstract subclasses of `URichTextBlockDecorator`. The tool only references them and calls the native `SetTextStyleSet`/`SetDecorators`, and does not create business Decorators. On UE 5.2–5.5, Decorator classes are limited to already loaded native classes and do not accept the Blueprint Decorator in the example. Such Blueprint references require UE 5.6–5.9. For example:
 
 ```json
 {"RichText":{"textStyleSet":"/Game/UI/Styles/DT_RichText","decoratorClasses":["/Game/UI/Decorators/BP_LinkDecorator.BP_LinkDecorator_C"]}}

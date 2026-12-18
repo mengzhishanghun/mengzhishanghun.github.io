@@ -11,9 +11,9 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:state-preview
-sourceHash: a73c48cfba411b124fac4cd0a7e3ad58968065e44ba8bfd65c335a1a531f65e6
+sourceHash: a62027be2c53ed54d968f0e22869f33a448be0e5475420cae452eeb0c058641d
 translationStatus: translated
-generatedBodyHash: b726914cc8ccbe38261da0c819687e7b4dd025e21b1d011d50554747499b348a
+generatedBodyHash: 0e6cbdd55381f0e339f0ba85bf1c60ad3027ab066826a27d1c51783a3375c92d
 docPage:
   work: mcp-umg
   group: features
@@ -21,7 +21,7 @@ docPage:
   order: 17
 ---
 
-Supports UE 5.6–5.8. Prepare a WBP that has compiled successfully and is UpToDate, tell the AI which states and sizes to compare, then view the PNGs by the returned state and size names.
+Supports UE 5.6–5.9. Prepare a WBP that has compiled successfully and is UpToDate, tell the AI which states and sizes to compare, then view the PNGs by the returned state and size names.
 
 > For /Game/UI/WBP_Inventory, compare two states, an empty list and one filled with an existing sample, each at 390×844 and 1280×720. I will provide the sample path. Do not modify the source asset or any existing runtime instance.
 
