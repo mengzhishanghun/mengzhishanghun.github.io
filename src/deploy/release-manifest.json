@@ -2552,8 +2552,8 @@
     {
       "path": "en/works/mcp-umg/index.html",
       "size": 35997,
-      "gitBlob": "8bb777b53dcff2b72a1daf891a7a551b82f1d953",
-      "sha256": "11eea3a0a3a4de1ea45fb0aa9583ab0e2d35b73fdafc7bd4f5baa92857228974",
+      "gitBlob": "c1c81cbbfaf9d1f48028e909fba459d1a03709ca",
+      "sha256": "6b6036de0520363bc0613122410c0c7748bea5b94c65c594fef4000487e4728c",
       "target": "both"
     },
     {
@@ -7340,8 +7340,8 @@
     {
       "path": "zh/works/mcp-umg/index.html",
       "size": 34591,
-      "gitBlob": "8942c75ace9e8e22777d1c914dac43cb69581648",
-      "sha256": "6b554a1d0f50ccc11f52b7363f5bf7dd45a9c3da04d445547610c96ef3894058",
+      "gitBlob": "a9271d50cb5e0b0d2449aa17888c7e063f8296a8",
+      "sha256": "21549d5478ddb6c856161d8d68eeef2d0424ab24c83341cf7330bc54d7501b21",
       "target": "both"
     },
     {

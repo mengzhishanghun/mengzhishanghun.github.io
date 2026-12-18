@@ -10,7 +10,7 @@ order: 23
 workInfo:
   channels:
     - kind: sale
-      href: https://www.fab.com/listings/a097dd8d-9cad-47e2-815d-c40bc2d3110b
+      href: https://www.fab.com/listings/e26d49f9-ae57-41ff-bc57-0a3cd7e63f4e
     - kind: docs
       href: /en/works/mcp-umg/docs/connect/
 featured: false
@@ -21,7 +21,7 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-umg
-sourceHash: c1bbf7c58cef3ded446dfd556cda42adff1bd918feee0b7f35108c2181e10ccd
+sourceHash: 82ed5c415c7e9f025e75d29a24fafc73cd0cfff3a8ae8250ef4ae219d17becc0
 generatedBodyHash: 9a6b8072e423ca7b9006067c8a8c963f365e400dc4f9de0380b8d29f5250231c
 translationStatus: translated
 coverAlt: MCPUMG cover

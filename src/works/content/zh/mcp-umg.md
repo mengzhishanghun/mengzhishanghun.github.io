@@ -10,7 +10,7 @@ order: 23
 workInfo:
   channels:
     - kind: sale
-      href: https://www.fab.com/listings/a097dd8d-9cad-47e2-815d-c40bc2d3110b
+      href: https://www.fab.com/listings/e26d49f9-ae57-41ff-bc57-0a3cd7e63f4e
     - kind: docs
       href: /zh/works/mcp-umg/docs/connect/
 featured: false
