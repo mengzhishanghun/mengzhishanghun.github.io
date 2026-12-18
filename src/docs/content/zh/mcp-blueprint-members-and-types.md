@@ -22,7 +22,7 @@ translationKey: doc:mcp-blueprint:members-and-types
 
 ## `ManageFunction`（Action=Signature）：函数参数不是普通节点 Pin
 
-> UE5.2–5.8 均支持修改函数签名和函数详情（`ManageFunction` 的 Signature、Details，含预览）。UE5.3–5.6 上，只有父类的内部句柄尚未解析（UE5.6 启用 remote object handle 时同样）时，才会在写入和事务之前安全拒绝并返回 `AssociationGap`，蓝图保持原状。创建、改名和删除函数不受影响。
+> UE5.2–5.9 均支持修改函数签名和函数详情（`ManageFunction` 的 Signature、Details，含预览）。UE5.3–5.6 上，只有父类的内部句柄尚未解析（UE5.6 启用 remote object handle 时同样）时，才会在写入和事务之前安全拒绝并返回 `AssociationGap`，蓝图保持原状。创建、改名和删除函数不受影响。
 
 函数参数显示在函数图左侧的入口节点和右侧的 Return Node 上。下图的 `BuildResult` 有一个布尔输入 `Won` 和一个结构体输出 `Result`。增删或修改这些参数要用 Signature，不能用 `SetPinDefaults`。
 

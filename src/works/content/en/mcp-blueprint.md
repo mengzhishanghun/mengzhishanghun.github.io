@@ -22,8 +22,8 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-blueprint
-sourceHash: a74b1a0921203661f850770df5e060d542e648f4619161e59caf579c6e4d3ac2
-generatedBodyHash: e7e9859e5b68acf40dc854ef45a0ee8915c8e7a4ac579621166b79593920d6eb
+sourceHash: 8e433efb752941692a38d011a98fda75d2978cc55c08f7717c270a503c5f996a
+generatedBodyHash: 0bde301aacf0f740072d78ab1b41e939811df5b3208b082c4c77fad91f363514
 translationStatus: translated
 coverAlt: MCPBlueprint cover
 websiteCoverUrl: /media/covers/works/mcp-blueprint-20261101.webp
@@ -95,30 +95,30 @@ A Timeline raises a door panel: the `Open` event plays `Rise`, and each frame mu
 
 ## Features and UE versions
 
-| Feature | Description | UE 5.2 | UE 5.3 | UE 5.4 | UE 5.5 | UE 5.6 | UE 5.7 | UE 5.8 |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Blueprint discovery and reading | Find Blueprints and read members, graphs, nodes, pins, and declaration details. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Ordinary Blueprints and inheritance | Create ordinary Blueprints and adjust the parent class and class settings. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Variables and defaults | Edit member variables, local variables, metadata, and class defaults. | ✅ | Local Modify limited | Local Modify limited | Local Modify limited | Local Modify limited | Local Modify limited | ✅ |
-| Function creation, rename, and delete | Create, rename, and delete functions. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Function signature and detail editing | Edit signatures, parameters, and details. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Events and dispatchers | Maintain custom events, component events, and dispatchers, and create call, bind, and unbind nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Blueprint interfaces | Create interface assets, implement interfaces for a Blueprint, and add interface events and call nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Function libraries and macro libraries | Create library assets, edit functions and macros, and generate the matching call nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Graph editing | Search available nodes, add and remove nodes in batches, connect and disconnect wires, and edit pins. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Timeline | Create, read, and delete Timelines, and maintain playback settings, Float/Vector/Color/Event tracks, keyframes, and event outputs. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Node layout and comments | Add comment boxes, move nodes, and arrange graphs automatically. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| References inside a Blueprint | Locate the node usage sites of variables, functions, macros, events, and dispatchers based on this Blueprint's declarations. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Actor Blueprint components | Add, duplicate, and rename components, and maintain the hierarchy, root component, and template defaults. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Compile diagnostics | Compile Blueprints and read structured errors, warnings, and related nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| User-defined structs | Create and query structs, and edit struct fields, types, and defaults. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| User-defined enum query and preview | Create and read enums, and preview enum entry changes and their impact on references. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| User-defined enum editing | Modify enum entries under reference and data-semantics gates. | ✅ | ✅ | ✅ | ✅ | ✅ | Limited by native undo | Limited by native undo |
-| Blueprint asset operations | Explicitly save, reload, duplicate, rename, and delete Blueprint assets. Duplicate and delete also support user-defined structs and enums. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Blueprint editor window | Open and close the asset editor of a specified Blueprint. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Graph screenshots | Capture the full graph, a node, a fixed viewport, or a specified graph region. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Feature | Description | UE 5.2 | UE 5.3 | UE 5.4 | UE 5.5 | UE 5.6 | UE 5.7 | UE 5.8 | UE 5.9 |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Blueprint discovery and reading | Find Blueprints and read members, graphs, nodes, pins, and declaration details. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Ordinary Blueprints and inheritance | Create ordinary Blueprints and adjust the parent class and class settings. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Variables and defaults | Edit member variables, local variables, metadata, and class defaults. | ✅ | Local Modify limited | Local Modify limited | Local Modify limited | Local Modify limited | Local Modify limited | ✅ | ✅ |
+| Function creation, rename, and delete | Create, rename, and delete functions. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Function signature and detail editing | Edit signatures, parameters, and details. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Events and dispatchers | Maintain custom events, component events, and dispatchers, and create call, bind, and unbind nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Blueprint interfaces | Create interface assets, implement interfaces for a Blueprint, and add interface events and call nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Function libraries and macro libraries | Create library assets, edit functions and macros, and generate the matching call nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Graph editing | Search available nodes, add and remove nodes in batches, connect and disconnect wires, and edit pins. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Timeline | Create, read, and delete Timelines, and maintain playback settings, Float/Vector/Color/Event tracks, keyframes, and event outputs. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Node layout and comments | Add comment boxes, move nodes, and arrange graphs automatically. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| References inside a Blueprint | Locate the node usage sites of variables, functions, macros, events, and dispatchers based on this Blueprint's declarations. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Actor Blueprint components | Add, duplicate, and rename components, and maintain the hierarchy, root component, and template defaults. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Compile diagnostics | Compile Blueprints and read structured errors, warnings, and related nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| User-defined structs | Create and query structs, and edit struct fields, types, and defaults. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| User-defined enum query and preview | Create and read enums, and preview enum entry changes and their impact on references. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| User-defined enum editing | Modify enum entries under reference and data-semantics gates. | ✅ | ✅ | ✅ | ✅ | ✅ | Limited by native undo | Limited by native undo | Limited by native undo |
+| Blueprint asset operations | Explicitly save, reload, duplicate, rename, and delete Blueprint assets. Duplicate and delete also support user-defined structs and enums. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Blueprint editor window | Open and close the asset editor of a specified Blueprint. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Graph screenshots | Capture the full graph, a node, a fixed viewport, or a specified graph region. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-UE5.2–5.8 all support modifying function signatures and function details (Signature and Details of `ManageFunction`, including preview). On UE5.3–5.6, only when the parent class's internal handle is not yet resolved (the same applies to UE5.6 with remote object handle enabled) does the tool safely reject the request and return `AssociationGap`. Creating, renaming, and deleting functions are not affected.
+UE5.2–5.9 all support modifying function signatures and function details (Signature and Details of `ManageFunction`, including preview). On UE5.3–5.6, only when the parent class's internal handle is not yet resolved (the same applies to UE5.6 with remote object handle enabled) does the tool safely reject the request and return `AssociationGap`. Creating, renaming, and deleting functions are not affected.
 
 When UE5.3–5.5 enable late object handle resolution, or UE5.6 enables late/remote object handle, Modify of `ManageLocalVariable` (including preview) returns `EngineVersionLimitation`, because these versions have no non-resolving `SuperStruct` read interface that can be reused directly. Local variables can still be added, read, and deleted. A modify request is rejected before edit planning and the transaction, and the details return `Editable=false` with the reason.
 

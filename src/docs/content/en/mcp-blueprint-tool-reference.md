@@ -11,9 +11,9 @@ workIds:
   - mcp-blueprint
 lang: en
 translationKey: doc:mcp-blueprint:tool-reference
-sourceHash: bc793b403b06dea6986780ace2a344f110f194672b3611bbfa82dac02d71a16c
+sourceHash: 1bc6f1f3c47d373a50fb3d9d688d43e907713e75f0b70b1a17e507b7e9a4e814
 translationStatus: translated
-generatedBodyHash: 94667b979998d10c35e1ca2950ed1ab8360644463fdfb802d3e15b5e1eb66415
+generatedBodyHash: b1f4d443e0b94a5e5d9363eef2625006d727ef7af0578688bc4efae1113c2b21
 docPage:
   work: mcp-blueprint
   group: reference
@@ -141,7 +141,7 @@ The table below lists the outer fields of all 39 plugin tools. For merged tools,
 
 ## Common Tools (MZSH_)
 
-Tools whose names start with `MZSH_` are shared by the MZSH MCP plugin family. They do not belong to any single plugin. Both the unified entry and the direct Blueprint entry provide them, and their names carry no `BP_` prefix. `MZSH_ListInstances` is provided only by the unified entry. They are available on UE5.2–5.8.
+Tools whose names start with `MZSH_` are shared by the MZSH MCP plugin family. They do not belong to any single plugin. Both the unified entry and the direct Blueprint entry provide them, and their names carry no `BP_` prefix. `MZSH_ListInstances` is provided only by the unified entry. They are available on UE5.2–5.9.
 
 | Tool | Purpose | Parameters |
 |---|---|---|

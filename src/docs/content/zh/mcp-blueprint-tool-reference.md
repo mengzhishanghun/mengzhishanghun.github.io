@@ -138,7 +138,7 @@ translationKey: doc:mcp-blueprint:tool-reference
 
 ## 通用工具（MZSH_）
 
-名称以 `MZSH_` 开头的工具由同系列 MZSH MCP 插件共用，不属于某一个插件。统一入口和蓝图直连入口都提供它们，名称不加 `BP_`；`MZSH_ListInstances` 只在统一入口提供。它们在 UE5.2–5.8 上可用。
+名称以 `MZSH_` 开头的工具由同系列 MZSH MCP 插件共用，不属于某一个插件。统一入口和蓝图直连入口都提供它们，名称不加 `BP_`；`MZSH_ListInstances` 只在统一入口提供。它们在 UE5.2–5.9 上可用。
 
 | 工具 | 用途 | 参数 |
 |---|---|---|
