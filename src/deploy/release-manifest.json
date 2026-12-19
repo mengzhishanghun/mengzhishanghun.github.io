@@ -38,9 +38,9 @@
     },
     {
       "path": "assets/analytics.js",
-      "size": 3877,
-      "gitBlob": "410b25d7e26af6cd6c36a7d5e97c4b9409a0dc03",
-      "sha256": "300319dcbb76cd70fcfc75accdff9bbb542a815ad458b711476de825c9ac6671",
+      "size": 6016,
+      "gitBlob": "18bf19b6d52f706cba78a9a12870e35ca8c26143",
+      "sha256": "930864f6ea3e00920026a8a4d740b3f263bbd4a8e7c58762781eaabe123e34b8",
       "target": "both"
     },
     {

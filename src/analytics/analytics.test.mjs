@@ -217,6 +217,49 @@ test('script scrolling and synthetic events do not count as human', async () => 
   assert.equal(page.calls.length, 1);
 });
 
+test('pages opened before human input are replayed with their original time once a later page confirms', async () => {
+  const session = new Map();
+  const storage = new Map();
+  const first = browser('https://mzsh.me/a/', { session, storage, human: false });
+  first.setTracker(); first.load(); await new Promise(setImmediate);
+  assert.equal(first.calls.length, 0);
+  const saved = JSON.parse(session.get('mzsh-analytics-pending'));
+  saved[0].event.timestamp -= 60;
+  session.set('mzsh-analytics-pending', JSON.stringify(saved));
+  const second = browser('https://mzsh.me/b/', { session, storage, human: false, referrer: 'https://mzsh.me/a/' });
+  second.setTracker(); second.load(); await new Promise(setImmediate);
+  assert.equal(second.calls.length, 0);
+  second.interact('touchstart'); await new Promise(setImmediate);
+  assert.deepEqual(sent(second.calls).map(value => value.url), ['https://mzsh.me/a/', 'https://mzsh.me/b/']);
+  assert.equal(second.calls[0].timestamp, saved[0].event.timestamp);
+  assert.ok(second.calls[1].timestamp - second.calls[0].timestamp >= 60);
+  assert.equal(second.calls[0].key, undefined);
+  assert.equal(session.has('mzsh-analytics-pending'), false);
+  const third = browser('https://mzsh.me/c/', { session, storage, human: false });
+  third.setTracker(); third.load(); await new Promise(setImmediate);
+  assert.deepEqual(third.calls.map(value => value.url), ['https://mzsh.me/c/']);
+  assert.equal(third.windowListeners.size, 0);
+});
+
+test('a tab opened from an unconfirmed page does not report the copied queue twice', async () => {
+  const storage = new Map();
+  const origin = new Map();
+  browser('https://mzsh.me/a/', { session: origin, storage, human: false });
+  const left = browser('https://mzsh.me/b/', { session: new Map(origin), storage, human: false });
+  const right = browser('https://mzsh.me/c/', { session: new Map(origin), storage, human: false });
+  for (const page of [left, right]) { page.setTracker(); page.load(); page.interact(); }
+  await new Promise(setImmediate);
+  const urls = [...left.calls, ...right.calls].map(value => value.url).sort();
+  assert.deepEqual(urls, ['https://mzsh.me/a/', 'https://mzsh.me/b/', 'https://mzsh.me/c/']);
+});
+
+test('unconfirmed pages older than thirty minutes are dropped', async () => {
+  const session = new Map([['mzsh-analytics-pending', JSON.stringify([{ key: 'old', event: { website: id, url: 'https://mzsh.me/old/', title: 'Old', referrer: '', timestamp: Math.floor(Date.now() / 1000) - 31 * 60 } }])]]);
+  const page = browser('https://mzsh.me/a/', { session });
+  page.setTracker(); page.load(); await new Promise(setImmediate);
+  assert.deepEqual(page.calls.map(value => value.url), ['https://mzsh.me/a/']);
+});
+
 test('short link source becomes the first referrer only once', async () => {
   const session = new Map([['mzsh-source', 'https://bilibili.com/']]);
   const page = browser('https://mzsh.me/zh/', { session });
