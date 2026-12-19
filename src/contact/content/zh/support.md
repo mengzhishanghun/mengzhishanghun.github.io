@@ -48,6 +48,12 @@ translationKey: support
 
 [![梦之殇魂的支付宝收款二维码](/media-occurrence/page%3Asupport%3Amedia%3A3)](/assets/support/alipay-qr.webp)
 
+#### 爱发电
+
+[![小毛的爱发电主页二维码](/media-occurrence/page%3Asupport%3Amedia%3A4)](/assets/support/afdian-qr.webp)
+
+[爱发电](https://ifdian.net/a/mengzhishanghun)
+
 [GitHub Sponsors](https://github.com/sponsors/mengzhishanghun)
 
 感谢你支持我继续分享、维护工具和尝试新的创作。

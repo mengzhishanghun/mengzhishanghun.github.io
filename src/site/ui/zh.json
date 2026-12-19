@@ -106,7 +106,8 @@
     "xhs": "https://www.xiaohongshu.com/user/profile/5fdc77320000000001005771",
     "github": "https://github.com/mengzhishanghun",
     "x": "https://x.com/mengzhishanghun",
-    "sponsors": "https://github.com/sponsors/mengzhishanghun"
+    "sponsors": "https://github.com/sponsors/mengzhishanghun",
+    "afdian": "https://ifdian.net/a/mengzhishanghun"
   },
   "home": {
     "title": "UE 开发、插件工具与项目案例",
@@ -190,7 +191,8 @@
     "lead": "如果这里的文章、工具或作品对你有帮助，欢迎自愿赞赏。支持后续内容更新、作品开发，以及网站的日常维护。",
     "qr": [
       {"id": "wechat", "label": "微信", "src": "/assets/support/wechat-pay-qr.webp", "alt": "小毛的微信支付收款二维码"},
-      {"id": "alipay", "label": "支付宝", "src": "/assets/support/alipay-qr.webp", "alt": "梦之殇魂的支付宝收款二维码"}
+      {"id": "alipay", "label": "支付宝", "src": "/assets/support/alipay-qr.webp", "alt": "梦之殇魂的支付宝收款二维码"},
+      {"id": "afdian", "label": "爱发电", "src": "/assets/support/afdian-qr.webp", "alt": "小毛的爱发电主页二维码"}
     ],
     "qrHint": "扫码赞赏，金额随意",
     "usesH": "赞赏会用在这些地方",
@@ -202,6 +204,7 @@
       ["ai", "AI 与开发工具", "AI 模型订阅与开发软件的日常开销。"],
       ["globe", "网站与维护", "域名、服务器与日常维护。"]
     ],
+    "afdian": ["想按月支持？也可以在 ", "爱发电", " 赞助，有会员档位和开发动态。"],
     "sponsors": ["在海外？也可以通过 ", "GitHub Sponsors", " 支持。"],
     "freeH": "不花钱也能支持",
     "free": [

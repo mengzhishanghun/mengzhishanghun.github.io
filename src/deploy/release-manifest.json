@@ -968,6 +968,13 @@
       "target": "both"
     },
     {
+      "path": "assets/support/afdian-qr.webp",
+      "size": 13526,
+      "gitBlob": "4b85798ad8f3f14893a109e9186f365e9c61ead4",
+      "sha256": "ce17bf3d776cb8bf3b0c2481601051e3ae35fb876e402959b26755c75607ce4d",
+      "target": "both"
+    },
+    {
       "path": "assets/support/alipay-qr.webp",
       "size": 74310,
       "gitBlob": "f49d8afb8c73b82ae8434ebecc53eae06ad343f5",
@@ -1921,9 +1928,9 @@
     },
     {
       "path": "en/support/index.html",
-      "size": 9360,
-      "gitBlob": "d01e4c672db2daa322225999752e6a5ed588f9e5",
-      "sha256": "7761961dad298f41dc5ada7876482559186fd3e042b31a0617cf62ea7175d84b",
+      "size": 9761,
+      "gitBlob": "4432b450322b99cac8a884f5a667a4d62600c58c",
+      "sha256": "8bf4edf24c7c5db527cb0f1de7b95e981ad8cf3c0dab7476e727f192b8015663",
       "target": "both"
     },
     {
@@ -6709,9 +6716,9 @@
     },
     {
       "path": "zh/support/index.html",
-      "size": 9082,
-      "gitBlob": "828c0bc092a09be34f2069d7ed5147bbf45cf6b9",
-      "sha256": "8ed4d87c13e4e6cc12143d874790b556657269b5b23843ec1ea2218756c3b196",
+      "size": 9498,
+      "gitBlob": "b9c2efd48bdfff0cd548ae64837bcad9a4c70746",
+      "sha256": "f18ff44934b2bfd5d3af996ce7a9aa4cc0707828bc91e5553fe3f058800e8bd3",
       "target": "both"
     },
     {

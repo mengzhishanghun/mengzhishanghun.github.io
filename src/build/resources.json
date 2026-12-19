@@ -890,6 +890,14 @@
       "mode": "frozen"
     },
     {
+      "source": "attachments/images/assets/support/afdian-qr.webp",
+      "outputs": [
+        "assets/support/afdian-qr.webp"
+      ],
+      "sha256": "ce17bf3d776cb8bf3b0c2481601051e3ae35fb876e402959b26755c75607ce4d",
+      "mode": "frozen"
+    },
+    {
       "source": "attachments/images/assets/support/alipay.jpg",
       "outputs": [
         "assets/support/alipay.jpg"

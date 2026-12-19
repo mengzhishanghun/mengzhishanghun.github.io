@@ -100,7 +100,8 @@
     "xhs": "https://www.xiaohongshu.com/user/profile/5fdc77320000000001005771",
     "github": "https://github.com/mengzhishanghun",
     "x": "https://x.com/mengzhishanghun",
-    "sponsors": "https://github.com/sponsors/mengzhishanghun"
+    "sponsors": "https://github.com/sponsors/mengzhishanghun",
+    "afdian": "https://ifdian.net/a/mengzhishanghun"
   },
   "home": {
     "title": "Unreal Engine Development, Plugins & Project Cases",
@@ -184,7 +185,8 @@
     "lead": "If the articles, tools or works here helped you, voluntary tips are welcome. They support new content, ongoing development and the day-to-day running of this site.",
     "qr": [
       {"id": "wechat", "label": "WeChat Pay", "src": "/assets/support/wechat-pay-qr.webp", "alt": "Xiao Mao's WeChat Pay QR code"},
-      {"id": "alipay", "label": "Alipay", "src": "/assets/support/alipay-qr.webp", "alt": "Xiao Mao's Alipay QR code"}
+      {"id": "alipay", "label": "Alipay", "src": "/assets/support/alipay-qr.webp", "alt": "Xiao Mao's Alipay QR code"},
+      {"id": "afdian", "label": "Afdian", "src": "/assets/support/afdian-qr.webp", "alt": "Xiao Mao's Afdian page QR code"}
     ],
     "qrHint": "Scan to tip any amount",
     "usesH": "Where tips go",
@@ -196,6 +198,7 @@
       ["ai", "AI and dev tools", "AI model subscriptions and development software costs."],
       ["globe", "Website and upkeep", "Domain, server and routine maintenance."]
     ],
+    "afdian": ["Want to support monthly? Sponsor on ", "Afdian", " for member tiers and dev updates."],
     "sponsors": ["Outside China? You can also support via ", "GitHub Sponsors", "."],
     "freeH": "Ways to support for free",
     "free": [

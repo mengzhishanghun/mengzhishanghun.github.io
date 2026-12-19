@@ -6,9 +6,9 @@ draft: false
 sitePublish: true
 lang: en
 translationKey: support
-sourceHash: 4229566ee05b7171a9b9ef65b86d73bcf924b257bb52516bc38b5039f7aa164f
+sourceHash: 9bdd4b456cd693806b1af4c0b2ff13e7237b7191856c20c4bdfd64e2c69654a9
 translationStatus: translated
-generatedBodyHash: 8fe36ab383aeb6c270cbc75d2500044339d83da83dafdcd9973647c6811f084a
+generatedBodyHash: 251acfa8f28d8dc319d35da892d9f7374bd91cf48683ffee34a301fa9bbd8f3d
 ---
 
 ![](/media-occurrence/page%3Asupport%3Amedia%3A1)
@@ -50,6 +50,12 @@ Domain, hosting and routine maintenance to keep the content accessible.
 #### Alipay
 
 [![Mengzhishanghun's Alipay payment QR code](/media-occurrence/page%3Asupport%3Amedia%3A3)](/assets/support/alipay-qr.webp)
+
+#### Afdian
+
+[![Xiao Mao's Afdian page QR code](/media-occurrence/page%3Asupport%3Amedia%3A4)](/assets/support/afdian-qr.webp)
+
+[Afdian](https://ifdian.net/a/mengzhishanghun)
 
 [GitHub Sponsors](https://github.com/sponsors/mengzhishanghun)
 

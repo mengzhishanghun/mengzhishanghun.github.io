@@ -11512,6 +11512,13 @@
           "state": "public",
           "websiteUrl": "/assets/support/alipay-qr.webp",
           "publicSha256": "9b4b50787290e0a2091043cee81f868c33016513a03216d6f9f8688334875789"
+        },
+        {
+          "id": "page:support:media:4",
+          "ordinal": 4,
+          "state": "public",
+          "websiteUrl": "/assets/support/afdian-qr.webp",
+          "publicSha256": "ce17bf3d776cb8bf3b0c2481601051e3ae35fb876e402959b26755c75607ce4d"
         }
       ]
     },

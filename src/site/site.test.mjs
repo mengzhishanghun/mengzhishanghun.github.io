@@ -62,14 +62,14 @@ test('home shows the featured cases, works and posts',()=>{
   assert.ok(new Set(cards).size>=9,'3 cases + 3 works + 3 posts');
 });
 
-test('contact copies the WeChat ID and email, support switches between both QR codes',()=>{
+test('contact copies the WeChat ID and email, support switches between all QR codes',()=>{
   const contact=read('zh/contact/index.html');
   const copies=attr(contact,'data-copy');
   assert.ok(copies.includes('mengzhishanghun'),'wechat');
   assert.ok(copies.some(value=>/^[^@\s]+@[^@\s]+$/.test(value)),'email');
   const support=read('zh/support/index.html');
   const sources=attr(support,'data-qr-src');
-  assert.equal(sources.length,2);
+  assert.equal(sources.length,3);
   assert.ok(attr(support,'src').includes(sources[0]),'first QR shown by default');
   for(const source of sources)assert.ok(exists(source),source);
 });
