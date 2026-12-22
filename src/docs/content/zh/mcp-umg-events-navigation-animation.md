@@ -20,7 +20,7 @@ translationKey: doc:mcp-umg:events-navigation-animation
 
 配置事件动作和控件属性绑定。
 
-**支持版本**：UE 5.2–5.8。
+**支持版本**：UE 5.2–5.9。
 
 UE 5.2–5.5 仅支持通过安全检查的独立、原生父类 Widget Blueprint；继承、蓝图依赖等限制见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。
 

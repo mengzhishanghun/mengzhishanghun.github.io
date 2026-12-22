@@ -20,7 +20,7 @@ translationKey: doc:mcp-umg:runtime-diagnostics
 
 检查已有界面，操作输入、列表与下拉框。
 
-**支持版本**：输入、列表、下拉框、操作查询与取消需要 UE 5.6–5.8。`ListRuntimeWidgets` 与 `InspectWidgetRuntime` 的基础读取支持 UE 5.2–5.8，并遵守[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。
+**支持版本**：输入、列表、下拉框、操作查询与取消需要 UE 5.6–5.9。`ListRuntimeWidgets` 与 `InspectWidgetRuntime` 的基础读取支持 UE 5.2–5.9，并遵守[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。
 
 **特殊说明**：需要已有运行实例及有效会话令牌。列表层级是观察结果；ComboBox 仅支持 ComboBoxString，选择前须关闭弹窗并遵守回调限制。
 

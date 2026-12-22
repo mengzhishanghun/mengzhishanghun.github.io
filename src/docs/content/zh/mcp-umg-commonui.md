@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:commonui
 ---
 
-CommonUI 与 MVVM 的配置、绑定与运行控制需要 UE 5.6–5.8。`GetUIFrameworkCapabilities` 在 UE 5.2–5.8 可查询能力；查询入口可见不表示低版本开放这些配置或控制操作。各项功能的使用条件见对应章节。
+CommonUI 与 MVVM 的配置、绑定与运行控制需要 UE 5.6–5.9。`GetUIFrameworkCapabilities` 在 UE 5.2–5.9 可查询能力；查询入口可见不表示低版本开放这些配置或控制操作。各项功能的使用条件见对应章节。
 
 ## 使用步骤
 
@@ -32,7 +32,7 @@ MCPUMG 可在项目已经启用 CommonUI 或 ModelViewViewModel（MVVM）时使�
 
 若要使用可选框架，请由项目负责人按项目需要手动启用插件并重启编辑器；MCPUMG 不会代为启用插件或加载已禁用模块。
 
-`GetUIFrameworkCapabilities.ModelViewViewModel.State` 只描述原生 MVVM；`EnhancedModule.OptInModuleDeclared`、`ModuleLoaded`、`CanWriteBindingsNow` 与 `AvailabilityReason` 才描述 `MCPUMGMVVM` 增强模块。基础版即使原生 MVVM 状态为 `Available`，也不提供完整 Binding 写入。`MCPUMGMVVM` Editor 模块随插件发布，MCPUMG 的插件描述文件声明了它和引擎自带的 `ModelViewViewModel` 插件依赖，启用 MCPUMG 时一并启用；6 个增强工具只在 UE 5.6–5.8 注册。以运行中编辑器的 `tools/list` 为准。
+`GetUIFrameworkCapabilities.ModelViewViewModel.State` 只描述原生 MVVM；`EnhancedModule.OptInModuleDeclared`、`ModuleLoaded`、`CanWriteBindingsNow` 与 `AvailabilityReason` 才描述 `MCPUMGMVVM` 增强模块。基础版即使原生 MVVM 状态为 `Available`，也不提供完整 Binding 写入。`MCPUMGMVVM` Editor 模块随插件发布，MCPUMG 的插件描述文件声明了它和引擎自带的 `ModelViewViewModel` 插件依赖，启用 MCPUMG 时一并启用；6 个增强工具只在 UE 5.6–5.9 注册。以运行中编辑器的 `tools/list` 为准。
 
 ## CommonUI
 

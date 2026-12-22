@@ -20,7 +20,7 @@ translationKey: doc:mcp-umg:connect
 
 ## 要求
 
-- Unreal Engine 5.2–5.8，仅限编辑器。
+- Unreal Engine 5.2–5.9，仅限编辑器。
 - 目前只在 Windows 上完成构建和运行验证；macOS 与 Linux 已声明，尚未实测。
 - 可选：[MCPBlueprint](/zh/works/mcp-blueprint/docs/connect/)，用于编译、保存和高级蓝图图表编辑；事件动作模板不依赖 MCPBlueprint。
 

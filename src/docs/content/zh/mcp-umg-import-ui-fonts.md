@@ -20,7 +20,7 @@ translationKey: doc:mcp-umg:import-ui-fonts
 
 导入图片、字体并保存 UI 资产。
 
-**支持版本**：UE 5.2–5.8。
+**支持版本**：UE 5.2–5.9。
 
 **特殊说明**：图片接受本地 PNG/JPEG，字体接受本地 TTF/OTF。导入包含预算与覆盖校验；保存只处理指定的 Texture2D、FontFace 或 UFont 资产包。纹理的大小与保存参数见下文；字体样式见[通用控件样式](/zh/works/mcp-umg/docs/widget-styles/#文本与富文本限制)。
 

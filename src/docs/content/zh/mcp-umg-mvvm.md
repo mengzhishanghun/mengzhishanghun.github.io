@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:mvvm
 ---
 
-MVVM 配置需要 UE 5.6–5.8，并且项目已启用对应插件。可用性查询、启用方式和使用步骤见[配置 CommonUI 控件与输入](/zh/works/mcp-umg/docs/commonui/#使用步骤)。
+MVVM 配置需要 UE 5.6–5.9，并且项目已启用对应插件。可用性查询、启用方式和使用步骤见[配置 CommonUI 控件与输入](/zh/works/mcp-umg/docs/commonui/#使用步骤)。
 
 ## MVVM
 
@@ -54,7 +54,7 @@ ViewModel 类必须实现 `NotifyFieldValueChanged`，是当前有效的具体�
 
 ### MVVM 增强工具
 
-UE 5.6–5.8 另提供 `GetMVVMViewDetails`、`ValidateMVVMBindingAdvanced`、`SetMVVMBinding`、`RemoveMVVMBinding`、`UpdateMVVMViewModelContext`、`RemoveMVVMViewModelContext`。先读取现有 Context、Binding 的 GUID 与 fingerprint，再用只读验证器检查完整路径。`SetMVVMBinding` 新建时省略 `BindingId`；更新时同时给出 `BindingId` 和当前 `ExpectedFingerprint`。`SourcePath`、`DestinationPath` 是按顺序列出字段名的非空数组，不能写成点分字符串。
+UE 5.6–5.9 另提供 `GetMVVMViewDetails`、`ValidateMVVMBindingAdvanced`、`SetMVVMBinding`、`RemoveMVVMBinding`、`UpdateMVVMViewModelContext`、`RemoveMVVMViewModelContext`。先读取现有 Context、Binding 的 GUID 与 fingerprint，再用只读验证器检查完整路径。`SetMVVMBinding` 新建时省略 `BindingId`；更新时同时给出 `BindingId` 和当前 `ExpectedFingerprint`。`SourcePath`、`DestinationPath` 是按顺序列出字段名的非空数组，不能写成点分字符串。
 
 ```json
 {"BlueprintPath":"/Game/UI/WBP_Inventory","SourceType":"ViewModel","SourceName":"InventoryViewModel","SourcePath":["Title"],"DestinationWidgetName":"TitleText","DestinationPath":["Text"],"BindingMode":"OneTime"}

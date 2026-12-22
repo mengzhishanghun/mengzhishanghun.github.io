@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:image-to-umg
 ---
 
-本工作流需要 UE 5.6–5.8。MCPUMG 不在插件内部连接图片模型，也不保存模型密钥。AI 客户端负责理解参考图、核对文字、拆分可复用组件并生成结构化规格；MCPUMG 负责按明确规则校验、构建、测量和保存 Unreal Engine 资产。
+本工作流需要 UE 5.6–5.9。MCPUMG 不在插件内部连接图片模型，也不保存模型密钥。AI 客户端负责理解参考图、核对文字、拆分可复用组件并生成结构化规格；MCPUMG 负责按明确规则校验、构建、测量和保存 Unreal Engine 资产。
 
 UE 5.2–5.5 可让 AI 按参考图逐步使用基础控件、布局、样式与导入工具搭建独立界面，但不能执行下文的高级树 Patch 流程。
 
@@ -66,7 +66,7 @@ ApplyWidgetTreePatch 的完整工具参数包含：
 
 ## 导入并保存纹理
 
-纹理导入与精确保存也支持 UE 5.2–5.5；完整 Patch 工作流仍需 UE 5.6–5.8。旧版资源条件见[UI 资源导入](/zh/works/mcp-umg/docs/import-ui-fonts/#ue-5255-的导入与保存限制)。
+纹理导入与精确保存也支持 UE 5.2–5.5；完整 Patch 工作流仍需 UE 5.6–5.9。旧版资源条件见[UI 资源导入](/zh/works/mcp-umg/docs/import-ui-fonts/#ue-5255-的导入与保存限制)。
 
 `ImportUITexture` 的 SourceFile 是运行 UE 的电脑上的绝对 PNG/JPEG 路径，AssetPath 是 /Game 下包含资产名的新路径。源文件须大于 0、最多 32 MiB；每边最多 8192 像素、总像素最多 33,554,432，解码后最多 128 MiB。bSRGB 默认 true，bOverwrite 默认 false。
 

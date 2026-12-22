@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:widget-performance
 ---
 
-支持 UE 5.6–5.8。告诉 AI WBP 路径和希望观察的结构，让它先读取统计与截断提示，再决定是否需要运行采样。
+支持 UE 5.6–5.9。告诉 AI WBP 路径和希望观察的结构，让它先读取统计与截断提示，再决定是否需要运行采样。
 
 > 请检查 /Game/UI/WBP_Inventory 的层级、容器子项数、绑定和易失控件，最多读取 500 个控件。只报告结构线索，不把它解释为实测耗时，也不修改资产。
 
@@ -50,7 +50,7 @@ translationKey: doc:mcp-umg:widget-performance
 
 采样控件 CPU 事件并捕获原生 Trace。
 
-**支持版本**：UE 5.6–5.8。
+**支持版本**：UE 5.6–5.9。
 
 **特殊说明**：CPU 采样需要 WITH_SLATE_DEBUGGING；Prepass 采样从 UE 5.7 起可用。原生 Trace 需要 UE_SLATE_TRACE_ENABLED，采集范围是整个进程，需按目标 Widget ID 过滤，不是 GPU 或目标控件独占计时。详见[性能采样和 Trace](/zh/works/mcp-umg/docs/widget-performance/#性能采样和-trace)。
 

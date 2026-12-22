@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:preview-runtime
 ---
 
-支持 UE 5.6–5.8。先准备已成功编译且 UpToDate 的 WBP，告诉 AI 预览尺寸、临时实例参数和控件覆盖；这些覆盖仅用于新建的临时实例。
+支持 UE 5.6–5.9。先准备已成功编译且 UpToDate 的 WBP，告诉 AI 预览尺寸、临时实例参数和控件覆盖；这些覆盖仅用于新建的临时实例。
 
 > 请为 /Game/UI/WBP_Inventory 生成 1280×720 临时预览，将 TitleText 的 RenderOpacity 临时设为 0.8，不修改或保存原资产，不操作已有运行实例。
 

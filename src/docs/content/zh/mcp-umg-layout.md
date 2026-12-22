@@ -20,11 +20,11 @@ translationKey: doc:mcp-umg:layout
 
 创建、查询和重组控件树。
 
-**支持版本**：基础蓝图与控件树支持 UE 5.2–5.8；继承蓝图与 `ApplyWidgetTreePatch` 需要 UE 5.6–5.8。
+**支持版本**：基础蓝图与控件树支持 UE 5.2–5.9；继承蓝图与 `ApplyWidgetTreePatch` 需要 UE 5.6–5.9。
 
 UE 5.2–5.5 仅支持通过安全检查的独立、原生父类 Widget Blueprint；继承、蓝图依赖等限制见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。
 
-**特殊说明**：`ExportWidgetSpec` 可在 UE 5.2–5.8 导出符合版本条件的蓝图；Widget Spec 的 dry-run、整树或增量 Patch 需要 UE 5.6–5.8。保存时只处理目标 Widget Blueprint，不执行 Save All。详见[参考图到 UMG](/zh/works/mcp-umg/docs/image-to-umg/)。
+**特殊说明**：`ExportWidgetSpec` 可在 UE 5.2–5.9 导出符合版本条件的蓝图；Widget Spec 的 dry-run、整树或增量 Patch 需要 UE 5.6–5.9。保存时只处理目标 Widget Blueprint，不执行 Save All。详见[参考图到 UMG](/zh/works/mcp-umg/docs/image-to-umg/)。
 
 **使用步骤**
 

@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:navigation
 ---
 
-支持 UE 5.2–5.8。告诉 AI WBP、起点控件、导航方向和目标，先读取现有六方向配置，再预检修改；未提交的方向保持不变。
+支持 UE 5.2–5.9。告诉 AI WBP、起点控件、导航方向和目标，先读取现有六方向配置，再预检修改；未提交的方向保持不变。
 
 > 请读取 /Game/UI/WBP_Menu 的 PlayButton 导航，预检将 Down 指向同树的 OptionsButton，其他方向保持原值。确认后再执行并保存。
 

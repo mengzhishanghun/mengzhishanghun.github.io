@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:component-extraction
 ---
 
-支持 UE 5.6–5.8。先向 AI 提供源 WBP、子树根控件和新资产路径，并明确是否替换源位置。先预检依赖，再执行，最后分别保存新、源 WBP。
+支持 UE 5.6–5.9。先向 AI 提供源 WBP、子树根控件和新资产路径，并明确是否替换源位置。先预检依赖，再执行，最后分别保存新、源 WBP。
 
 > 请预检从 /Game/UI/WBP_Menu 提取 CardPanel 到 /Game/UI/Components/WBP_Card，只复制，保留源页面。先展示依赖与限制，不创建或保存。
 

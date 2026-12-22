@@ -18,13 +18,13 @@ lang: zh
 translationKey: doc:mcp-umg:animation
 ---
 
-动画编辑支持 UE 5.2–5.8。先告诉 AI 要操作的 WBP、动画、控件及期望的时间和值；已有动画先读取，避免覆盖无关轨道或关键帧。
+动画编辑支持 UE 5.2–5.9。先告诉 AI 要操作的 WBP、动画、控件及期望的时间和值；已有动画先读取，避免覆盖无关轨道或关键帧。
 
 > 请在 /Game/UI/WBP_Menu 创建 Intro 动画，让 StartButton 的透明度在 0 到 0.3 秒由 0 变为 1，使用 Linear 插值。如果 Intro 已存在，先列出轨道与关键帧，不覆盖。完成后先展示结果，不自动保存。
 
 UE 5.2–5.5 仅支持通过安全检查的独立、原生父类 Widget Blueprint；继承、嵌套蓝图控件、用户定义结构体和互相引用会被拒绝，单向的类型引用不再拦截动画编辑（编辑后不自动编译，状态为 `Skipped`，需要用 MCPBlueprint 的 `CompileBlueprint` 编译），详见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。
 
-UE 5.2–5.5 不会为材质动画自动加载画刷资源；先准备已加载、就绪且类型匹配的资源。动画采样截图仍需要 UE 5.6–5.8，见[临时预览](/zh/works/mcp-umg/docs/preview-runtime/)。
+UE 5.2–5.5 不会为材质动画自动加载画刷资源；先准备已加载、就绪且类型匹配的资源。动画采样截图仍需要 UE 5.6–5.9，见[临时预览](/zh/works/mcp-umg/docs/preview-runtime/)。
 
 ## 创建、读取与删除动画
 
@@ -79,7 +79,7 @@ DeleteAnimation 使用 BlueprintPath 与 AnimationName。删除仍被图表引�
 
 同一绑定中的完整属性路径必须唯一。重复轨道、类型或枚举不一致、多区段及不兼容通道会在修改前被拒绝。
 
-UE 5.4 和 UE 5.5 另有一条限制：同一个动画里不能同时存在 Enum 轨道和原始 `uint8` 轨道。引擎在这两个版本播放这种组合时会触发 MovieScene 断言并崩溃，所以 `AddAnimationTrack` 会在修改前拒绝创建后加入的那一种，并提示先删除另一种轨道。UE 5.2、5.3、5.6–5.8 不受此限制。Add、Set、Remove 支持 Undo/Redo，均不保存资产；完成编辑后请显式保存蓝图。
+UE 5.4 和 UE 5.5 另有一条限制：同一个动画里不能同时存在 Enum 轨道和原始 `uint8` 轨道。引擎在这两个版本播放这种组合时会触发 MovieScene 断言并崩溃，所以 `AddAnimationTrack` 会在修改前拒绝创建后加入的那一种，并提示先删除另一种轨道。UE 5.2、5.3、5.6–5.9 不受此限制。Add、Set、Remove 支持 Undo/Redo，均不保存资产；完成编辑后请显式保存蓝图。
 
 `DuplicateAnimation` 深拷贝源动画的 MovieScene、轨道和 Widget 绑定，源动画不变；新名称必须唯一。`SetAnimationPlaybackRange` 以秒设置 `[StartSeconds, EndSeconds)`，所有参数先验证后在一个事务中写入。两者均只标脏，不保存。
 

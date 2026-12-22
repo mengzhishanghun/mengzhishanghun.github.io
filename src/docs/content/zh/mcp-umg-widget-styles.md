@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:widget-styles
 ---
 
-SetWidgetStyle 使用结构化 JSON 配置控件外观，支持 UE 5.2–5.8。必填 BlueprintPath、WidgetName 和 Style；省略的样式字段保持原值，工具不自动保存。
+SetWidgetStyle 使用结构化 JSON 配置控件外观，支持 UE 5.2–5.9。必填 BlueprintPath、WidgetName 和 Style；省略的样式字段保持原值，工具不自动保存。
 
 UE 5.2–5.5 仅支持通过安全检查的独立、原生父类 Widget Blueprint；继承、蓝图依赖等限制见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。
 
@@ -72,7 +72,7 @@ Border 控件的背景用 `Style.Border`：`{"Border":{"brush":{"drawType":"Roun
 
 TextBlock 的 `Text` 支持 `color`、`fontSize`、已有 `/Game` 或 `/Engine` **UFont** 的 `font`、`typefaceFontName`、`letterSpacing`、`lineHeight`、`wrapTextAt`、`autoWrap` 和 `ellipsis`。`ellipsis:false` 明确设置原生 Clip 策略。裸 `FontFace` 不能作为 Text.font，工具会拒绝。引擎原生 UFont（例如默认 Roboto）可用于样式和主题回放。
 
-RichTextBlock 使用 `Style.RichText`：`textStyleSet` 必须是已有 `/Game` DataTable，且行结构**严格等于**引擎 `FRichTextStyleRow`；`decoratorClasses` 是已有、非 abstract `URichTextBlockDecorator` 子类的路径数组。工具仅引用并调用原生 `SetTextStyleSet`/`SetDecorators`，不会创建业务 Decorator。UE 5.2–5.5 的 Decorator 类仅限已加载的原生类，不接受示例中的蓝图 Decorator；此类蓝图引用需要 UE 5.6–5.8。例如：
+RichTextBlock 使用 `Style.RichText`：`textStyleSet` 必须是已有 `/Game` DataTable，且行结构**严格等于**引擎 `FRichTextStyleRow`；`decoratorClasses` 是已有、非 abstract `URichTextBlockDecorator` 子类的路径数组。工具仅引用并调用原生 `SetTextStyleSet`/`SetDecorators`，不会创建业务 Decorator。UE 5.2–5.5 的 Decorator 类仅限已加载的原生类，不接受示例中的蓝图 Decorator；此类蓝图引用需要 UE 5.6–5.9。例如：
 
 ```json
 {"RichText":{"textStyleSet":"/Game/UI/Styles/DT_RichText","decoratorClasses":["/Game/UI/Decorators/BP_LinkDecorator.BP_LinkDecorator_C"]}}

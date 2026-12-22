@@ -21,8 +21,8 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-umg
-sourceHash: 82ed5c415c7e9f025e75d29a24fafc73cd0cfff3a8ae8250ef4ae219d17becc0
-generatedBodyHash: 9a6b8072e423ca7b9006067c8a8c963f365e400dc4f9de0380b8d29f5250231c
+sourceHash: 7c7a07f5f1e28e7b10de18f1dd483dd21e46157d5bd7344b1a353aab99b1a40d
+generatedBodyHash: 2fd4dbe2082dfee3b234ef5c6e4fe34fa9aecaca1503a48e07318122fe07ff9c
 translationStatus: translated
 coverAlt: MCPUMG cover
 websiteCoverUrl: /media/covers/works/mcp-umg-20261101.webp
@@ -40,11 +40,11 @@ The UI shown in the demo video and screenshots was built by AI through MCPUMG, t
 
 ## Key features
 
-There are 46 UMG tools on UE 5.2–5.5 and 74 on UE 5.6–5.8, plus 11 `MZSH_` shared tools used in common with sibling plugins. The tools and parameters actually available are those in the `tools/list` of the editor session.
+There are 46 UMG tools on UE 5.2–5.5 and 74 on UE 5.6–5.9, plus 11 `MZSH_` shared tools used in common with sibling plugins. The tools and parameters actually available are those in the `tools/list` of the editor session.
 
 ### Build the widget tree
 
-Create Widget Blueprints; add, move, wrap, duplicate, rename, and delete widgets; and read the full widget tree. UE 5.6–5.8 can also edit inherited Blueprints, submit a batch patch to the widget tree in one go, or build a UI skeleton from a reference image.
+Create Widget Blueprints; add, move, wrap, duplicate, rename, and delete widgets; and read the full widget tree. UE 5.6–5.9 can also edit inherited Blueprints, submit a batch patch to the widget tree in one go, or build a UI skeleton from a reference image.
 
 [View the widget tree docs](/en/works/mcp-umg/docs/layout/) · [View the reference image docs](/en/works/mcp-umg/docs/image-to-umg/)
 
@@ -62,19 +62,19 @@ Create animations, add tracks and keyframes, and adjust the playback range; wire
 
 ### Component reuse
 
-UE 5.6–5.8 can configure Named Slots and nested widgets, and extract a section of the widget tree into a reusable component.
+UE 5.6–5.9 can configure Named Slots and nested widgets, and extract a section of the widget tree into a reusable component.
 
 [View the components docs](/en/works/mcp-umg/docs/components-styles/) · [View the component extraction docs](/en/works/mcp-umg/docs/component-extraction/)
 
 ### Screenshots, previews, and runtime inspection
 
-Capture the design-time UI or a running UI, and compare two screenshots; check layout overflow and click hit paths, and read the live state of running widgets. UE 5.6–5.8 can also generate multi-state preview matrices, send input to a running UI, sample Slate CPU, and capture Trace.
+Capture the design-time UI or a running UI, and compare two screenshots; check layout overflow and click hit paths, and read the live state of running widgets. UE 5.6–5.9 can also generate multi-state preview matrices, send input to a running UI, sample Slate CPU, and capture Trace.
 
 [View the temporary preview docs](/en/works/mcp-umg/docs/preview-runtime/) · [View the multi-state preview docs](/en/works/mcp-umg/docs/state-preview/) · [View the screenshots docs](/en/works/mcp-umg/docs/screenshots/) · [View the structure diagnostics docs](/en/works/mcp-umg/docs/layout-inspection/) · [View the runtime interaction docs](/en/works/mcp-umg/docs/runtime-diagnostics/) · [View the performance diagnostics docs](/en/works/mcp-umg/docs/widget-performance/)
 
 ### CommonUI and MVVM
 
-UE 5.6–5.8 can configure CommonUI widgets and control running instances, read the MVVM Context, add a ViewModel, and edit and preflight-check a Binding.
+UE 5.6–5.9 can configure CommonUI widgets and control running instances, read the MVVM Context, add a ViewModel, and edit and preflight-check a Binding.
 
 [View the CommonUI docs](/en/works/mcp-umg/docs/commonui/) · [View the MVVM docs](/en/works/mcp-umg/docs/mvvm/)
 
@@ -90,28 +90,28 @@ Disabled-state preview of the same `StartButton`, with the button and its text g
 
 ## Features and UE versions
 
-| Feature | Description | UE 5.2 | UE 5.3 | UE 5.4 | UE 5.5 | UE 5.6 | UE 5.7 | UE 5.8 |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Unified connection and instance discovery | Aggregates the tools of the same editor, and discovers and selects among multiple editor instances. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Blueprint asset query | Lists Widget Blueprint assets by directory without loading the Blueprints. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Basic Blueprint and widget tree | Creates and edits standalone Widget Blueprints with a native parent class. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Inherited Blueprints and advanced tree patch | Edits inherited Blueprints and applies widget tree patches in batch. | — | — | — | — | ✅ | ✅ | ✅ |
-| Properties, layout, and navigation | Edits basic widget properties, slot layout, and navigation. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Styles, themes, and batch changes | Configures basic styles, reuses loaded assets, and batch-modifies properties. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Component reuse | Configures Named Slots, nested widgets, and component extraction. | — | — | — | — | ✅ | ✅ | ✅ |
-| Animation and keyframes | Edits animations, tracks, keyframes, and playback ranges of standalone Blueprints. On UE5.4 and UE5.5, a single animation cannot contain both an Enum track and a raw uint8 track (the engine crashes when playing this combination, so it is rejected at creation). | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Events and property bindings | Configures event actions and widget property bindings of standalone Blueprints. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| UI asset import | Imports images and fonts, and saves UI assets with `MZSH_SaveAssets`. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Basic screenshots and image comparison | Captures standalone Blueprints or existing running UIs, and compares images. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Multi-state preview | Samples animations and different states to generate a matrix of preview screenshots. | — | — | — | — | ✅ | ✅ | ✅ |
-| Runtime instance reads | Lists existing runtime instances and reads the live state of widgets. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Runtime UI interaction | Sends input to an existing UI and controls lists and dropdowns. | — | — | — | — | ✅ | ✅ | ✅ |
-| Layout and cache hit reads | Reads design metadata and checks the layout and cache hit paths of an existing UI. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Widget tree complexity diagnostics | Counts widget types, quantities, and depth levels. | — | — | — | — | ✅ | ✅ | ✅ |
-| Slate CPU and Trace | Samples widget CPU events and captures native Trace. | — | — | — | — | ✅ | ✅ | ✅ |
-| CommonUI support | Configures existing widgets and controls running instances. | — | — | — | — | ✅ | ✅ | ✅ |
-| Basic MVVM support | Reads the Context, adds a ViewModel, and preflight-checks bindings. | — | — | — | — | ✅ | ✅ | ✅ |
-| Enhanced MVVM | Edits the Context and supported Binding paths; the MCPUMGMVVM module ships with the plugin. | — | — | — | — | ✅ | ✅ | ✅ |
+| Feature | Description | UE 5.2 | UE 5.3 | UE 5.4 | UE 5.5 | UE 5.6 | UE 5.7 | UE 5.8 | UE 5.9 |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Unified connection and instance discovery | Aggregates the tools of the same editor, and discovers and selects among multiple editor instances. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Blueprint asset query | Lists Widget Blueprint assets by directory without loading the Blueprints. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Basic Blueprint and widget tree | Creates and edits standalone Widget Blueprints with a native parent class. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Inherited Blueprints and advanced tree patch | Edits inherited Blueprints and applies widget tree patches in batch. | — | — | — | — | ✅ | ✅ | ✅ | ✅ |
+| Properties, layout, and navigation | Edits basic widget properties, slot layout, and navigation. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Styles, themes, and batch changes | Configures basic styles, reuses loaded assets, and batch-modifies properties. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Component reuse | Configures Named Slots, nested widgets, and component extraction. | — | — | — | — | ✅ | ✅ | ✅ | ✅ |
+| Animation and keyframes | Edits animations, tracks, keyframes, and playback ranges of standalone Blueprints. On UE5.4 and UE5.5, a single animation cannot contain both an Enum track and a raw uint8 track (the engine crashes when playing this combination, so it is rejected at creation). | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Events and property bindings | Configures event actions and widget property bindings of standalone Blueprints. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| UI asset import | Imports images and fonts, and saves UI assets with `MZSH_SaveAssets`. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Basic screenshots and image comparison | Captures standalone Blueprints or existing running UIs, and compares images. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Multi-state preview | Samples animations and different states to generate a matrix of preview screenshots. | — | — | — | — | ✅ | ✅ | ✅ | ✅ |
+| Runtime instance reads | Lists existing runtime instances and reads the live state of widgets. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Runtime UI interaction | Sends input to an existing UI and controls lists and dropdowns. | — | — | — | — | ✅ | ✅ | ✅ | ✅ |
+| Layout and cache hit reads | Reads design metadata and checks the layout and cache hit paths of an existing UI. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Widget tree complexity diagnostics | Counts widget types, quantities, and depth levels. | — | — | — | — | ✅ | ✅ | ✅ | ✅ |
+| Slate CPU and Trace | Samples widget CPU events and captures native Trace. | — | — | — | — | ✅ | ✅ | ✅ | ✅ |
+| CommonUI support | Configures existing widgets and controls running instances. | — | — | — | — | ✅ | ✅ | ✅ | ✅ |
+| Basic MVVM support | Reads the Context, adds a ViewModel, and preflight-checks bindings. | — | — | — | — | ✅ | ✅ | ✅ | ✅ |
+| Enhanced MVVM | Edits the Context and supported Binding paths; the MCPUMGMVVM module ships with the plugin. | — | — | — | — | ✅ | ✅ | ✅ | ✅ |
 
 UE 5.2–5.5 edits only standalone Widget Blueprints with a native parent class that pass the safety checks; inheritance, nested Blueprint widgets, user-defined structs, and mutual references are rejected. For details, see [Version and safety boundaries](/en/works/mcp-umg/docs/version-safety/).
 

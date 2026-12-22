@@ -20,7 +20,7 @@ translationKey: doc:mcp-umg:layout-inspection
 
 检查布局、命中路径与控件树复杂度。
 
-**支持版本**：`InspectWidgetLayout`、`InspectWidgetHitTest` 的基础读取支持 UE 5.2–5.8；`InspectWidgetPerformance` 需要 UE 5.6–5.8。
+**支持版本**：`InspectWidgetLayout`、`InspectWidgetHitTest` 的基础读取支持 UE 5.2–5.9；`InspectWidgetPerformance` 需要 UE 5.6–5.9。
 
 UE 5.2–5.5 的蓝图读取受[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)约束。运行布局和命中检查始终要求已有运行实例。
 

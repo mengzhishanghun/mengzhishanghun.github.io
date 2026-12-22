@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:batch-migration
 ---
 
-此功能用于把相同的普通属性修改应用到多个界面，支持 UE 5.2–5.8。
+此功能用于把相同的普通属性修改应用到多个界面，支持 UE 5.2–5.9。
 
 UE 5.2–5.5 仅支持通过安全检查的独立、原生父类 Widget Blueprint；继承、蓝图依赖等限制见[版本与安全边界](/zh/works/mcp-umg/docs/version-safety/)。
 

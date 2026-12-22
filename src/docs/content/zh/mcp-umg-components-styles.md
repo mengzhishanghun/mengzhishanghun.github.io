@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:components-styles
 ---
 
-支持 UE 5.6–5.8。向 AI 提供宿主 WBP、组件实例名、目标槽名或已有条目 WBP 路径；区分修改宿主中的实例和修改组件类默认值。
+支持 UE 5.6–5.9。向 AI 提供宿主 WBP、组件实例名、目标槽名或已有条目 WBP 路径；区分修改宿主中的实例和修改组件类默认值。
 
 > 请先读取 /Game/UI/WBP_Page 的 DetailsArea，预检在它公开且为空的 Header 命名槽中创建 Txt_DetailsHeader 文本。保留组件类默认值及其他槽，先不执行或保存。
 

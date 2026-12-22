@@ -18,7 +18,7 @@ lang: zh
 translationKey: doc:mcp-umg:widget-themes
 ---
 
-支持 UE 5.2–5.8。先指定源 WBP 和需要导出的控件名单，再给出目标 WBP；让 AI 确认目标名称、类匹配，预检应用结果后再执行并保存。
+支持 UE 5.2–5.9。先指定源 WBP 和需要导出的控件名单，再给出目标 WBP；让 AI 确认目标名称、类匹配，预检应用结果后再执行并保存。
 
 > 请从 /Game/UI/WBP_MainMenu 导出 PlayButton、TitleText 的主题，预检应用到 /Game/UI/WBP_Options 的同名同类控件，保留布局。先展示结果，不修改后者。
 
