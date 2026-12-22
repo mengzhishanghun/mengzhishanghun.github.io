@@ -102,6 +102,18 @@ languages:
       blog:markdown-publishing: blog/content/zh/markdown-publishing.md
       blog:perforce-workspace-pool: blog/content/zh/perforce-workspace-pool.md
       blog:driving-session-replay: blog/content/zh/driving-session-replay.md
+      blog:ue-quick-fixes: blog/content/zh/ue-quick-fixes.md
+      blog:ue-batch-replace-level-materials: blog/content/zh/ue-batch-replace-level-materials.md
+      blog:ue-cpp-simple-udp: blog/content/zh/ue-cpp-simple-udp.md
+      blog:ue-cpp-editor-friendly-properties: blog/content/zh/ue-cpp-editor-friendly-properties.md
+      blog:ue-splitscreen-layout: blog/content/zh/ue-splitscreen-layout.md
+      blog:ue-media-player-fixes: blog/content/zh/ue-media-player-fixes.md
+      blog:ue-customthunk-struct-conversion: blog/content/zh/ue-customthunk-struct-conversion.md
+      blog:ue-cpp-dynamic-enum: blog/content/zh/ue-cpp-dynamic-enum.md
+      blog:ue-packaging-errors: blog/content/zh/ue-packaging-errors.md
+      blog:perforce-ue-binaries: blog/content/zh/perforce-ue-binaries.md
+      blog:git-push-clash-proxy: blog/content/zh/git-push-clash-proxy.md
+      blog:mac-mini-truenas-utm: blog/content/zh/mac-mini-truenas-utm.md
       blog:ue-multiwindow-interface: blog/content/zh/ue-multiwindow-interface.md
       blog:robot-realtime-ik-prototype: blog/content/zh/robot-realtime-ik-prototype.md
       case:herbal-exhibition: cases/content/zh/herbal-exhibition.md
@@ -418,6 +430,18 @@ languages:
       blog:markdown-publishing: blog/content/en/markdown-publishing.md
       blog:perforce-workspace-pool: blog/content/en/perforce-workspace-pool.md
       blog:driving-session-replay: blog/content/en/driving-session-replay.md
+      blog:ue-quick-fixes: blog/content/en/ue-quick-fixes.md
+      blog:ue-batch-replace-level-materials: blog/content/en/ue-batch-replace-level-materials.md
+      blog:ue-cpp-simple-udp: blog/content/en/ue-cpp-simple-udp.md
+      blog:ue-cpp-editor-friendly-properties: blog/content/en/ue-cpp-editor-friendly-properties.md
+      blog:ue-splitscreen-layout: blog/content/en/ue-splitscreen-layout.md
+      blog:ue-media-player-fixes: blog/content/en/ue-media-player-fixes.md
+      blog:ue-customthunk-struct-conversion: blog/content/en/ue-customthunk-struct-conversion.md
+      blog:ue-cpp-dynamic-enum: blog/content/en/ue-cpp-dynamic-enum.md
+      blog:ue-packaging-errors: blog/content/en/ue-packaging-errors.md
+      blog:perforce-ue-binaries: blog/content/en/perforce-ue-binaries.md
+      blog:git-push-clash-proxy: blog/content/en/git-push-clash-proxy.md
+      blog:mac-mini-truenas-utm: blog/content/en/mac-mini-truenas-utm.md
       blog:ue-multiwindow-interface: blog/content/en/ue-multiwindow-interface.md
       blog:robot-realtime-ik-prototype: blog/content/en/robot-realtime-ik-prototype.md
       case:herbal-exhibition: cases/content/en/herbal-exhibition.md

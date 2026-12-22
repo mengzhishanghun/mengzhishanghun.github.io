@@ -1432,6 +1432,54 @@
     {
       "id": "doc:p4-stream-switcher:updates-2026-03-23",
       "translationKey": "doc:p4-stream-switcher:updates-2026-03-23"
+    },
+    {
+      "id": "blog:ue-quick-fixes",
+      "translationKey": "ue-quick-fixes"
+    },
+    {
+      "id": "blog:ue-batch-replace-level-materials",
+      "translationKey": "ue-batch-replace-level-materials"
+    },
+    {
+      "id": "blog:ue-cpp-simple-udp",
+      "translationKey": "ue-cpp-simple-udp"
+    },
+    {
+      "id": "blog:ue-cpp-editor-friendly-properties",
+      "translationKey": "ue-cpp-editor-friendly-properties"
+    },
+    {
+      "id": "blog:ue-splitscreen-layout",
+      "translationKey": "ue-splitscreen-layout"
+    },
+    {
+      "id": "blog:ue-media-player-fixes",
+      "translationKey": "ue-media-player-fixes"
+    },
+    {
+      "id": "blog:ue-customthunk-struct-conversion",
+      "translationKey": "ue-customthunk-struct-conversion"
+    },
+    {
+      "id": "blog:ue-cpp-dynamic-enum",
+      "translationKey": "ue-cpp-dynamic-enum"
+    },
+    {
+      "id": "blog:ue-packaging-errors",
+      "translationKey": "ue-packaging-errors"
+    },
+    {
+      "id": "blog:perforce-ue-binaries",
+      "translationKey": "perforce-ue-binaries"
+    },
+    {
+      "id": "blog:git-push-clash-proxy",
+      "translationKey": "git-push-clash-proxy"
+    },
+    {
+      "id": "blog:mac-mini-truenas-utm",
+      "translationKey": "mac-mini-truenas-utm"
     }
   ]
 }

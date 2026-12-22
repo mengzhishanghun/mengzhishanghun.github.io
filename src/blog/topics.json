@@ -728,6 +728,121 @@
           "Prototype"
         ]
       }
+    },
+    "blog:ue-quick-fixes": {
+      "topics": [
+        "development-environment",
+        "blueprints-reflection"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:ue-batch-replace-level-materials": {
+      "topics": [
+        "editor-tools",
+        "rendering-materials"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:ue-cpp-simple-udp": {
+      "topics": [
+        "network-communication",
+        "programming-scripting"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:ue-cpp-editor-friendly-properties": {
+      "topics": [
+        "programming-scripting",
+        "blueprints-reflection"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:ue-splitscreen-layout": {
+      "topics": [
+        "ui-development"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:ue-media-player-fixes": {
+      "topics": [
+        "rendering-materials"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:ue-customthunk-struct-conversion": {
+      "topics": [
+        "blueprints-reflection",
+        "data-configuration"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:ue-cpp-dynamic-enum": {
+      "topics": [
+        "blueprints-reflection",
+        "data-configuration"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:ue-packaging-errors": {
+      "topics": [
+        "build-release"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:perforce-ue-binaries": {
+      "topics": [
+        "version-control-collaboration"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:git-push-clash-proxy": {
+      "topics": [
+        "version-control-collaboration",
+        "development-environment"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
+    },
+    "blog:mac-mini-truenas-utm": {
+      "topics": [
+        "development-environment"
+      ],
+      "legacyTags": {
+        "zh": [],
+        "en": []
+      }
     }
   }
 }
