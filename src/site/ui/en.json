@@ -106,7 +106,6 @@
   "home": {
     "title": "Unreal Engine Development, Plugins & Project Cases",
     "description": "Xiao Mao's Unreal Engine work and technical notes: plugins and tools, multi-screen simulation, digital humans and automation. Browse project cases and get in touch for development work.",
-    "eyebrow": "Freelance UE Developer · Since 2018",
     "h1": ["Any complexity can be encapsulated;", "any repetition can be automated."],
     "lead": "Hi, I'm Xiao Mao, a freelance developer. I've worked with Unreal Engine since 2018 on games, driving and flight simulation, digital humans, AI interaction, digital twins and VR, and I build tools, plugins and automation pipelines.",
     "primary": "Work with me",
@@ -141,8 +140,12 @@
     "lead": "If you need help with a project, a technical problem or a custom tool, get in touch. Outsourcing, full-time and part-time work are all possible; scope and arrangement can be discussed.",
     "wechat": {"label": "WeChat (preferred)", "hint": "Scan the code or search the WeChat ID", "copy": "Copy WeChat ID", "alt": "Xiao Mao's WeChat QR code"},
     "mail": {"label": "Email", "hint": "Best for requirement documents and attachments", "copy": "Copy email"},
-    "other": "Other channels",
-    "channels": [["Bilibili", "bilibili"], ["Xiaohongshu", "xhs"], ["GitHub", "github"]],
+    "other": "Other platforms",
+    "channels": [
+      ["Bilibili", "bilibili", "Videos", "UE tutorials dubbed in Chinese, plus original videos"],
+      ["RedNote", "xhs", "Updates", "Latest updates, mostly image posts (in Chinese)"],
+      ["GitHub", "github", "Open source", "Profile and source code; open-source tools coming over time"]
+    ],
     "ask": "What can I do for you?",
     "entries": [
       {

@@ -178,27 +178,47 @@
     });
   }
 
-  // 正文图片：点击放大，大图可再点看原尺寸，Esc 或点背景关闭。
+  // 放大层：图片和首页视频共用，只用关闭按钮或 Esc 关闭，关闭后焦点回到触发元素。
+  function openBox(media, label, trigger, onClose) {
+    const box = document.createElement('div');
+    box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', label);
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button'; closeButton.className = 'lb-x'; closeButton.textContent = '×'; closeButton.setAttribute('aria-label', (document.documentElement.lang || '').startsWith('zh') ? '关闭' : 'Close');
+    box.append(media, closeButton); document.body.append(box); document.body.style.overflow = 'hidden'; closeButton.focus();
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const close = () => { box.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); trigger.focus(); onClose?.(); };
+    document.addEventListener('keydown', onKey);
+    closeButton.addEventListener('click', close);
+    return box;
+  }
+
+  // 放大层里的图片：滚轮以光标为中心缩放（1–8 倍），放大后可用鼠标拖动；触屏用系统双指缩放。
+  function enableZoom(box, image) {
+    let scale = 1, x = 0, y = 0;
+    const apply = () => { image.style.transform = scale === 1 ? '' : `translate(${x}px,${y}px) scale(${scale})`; box.classList.toggle('zoom', scale > 1); };
+    box.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const next = Math.min(8, Math.max(1, scale * Math.exp(-Math.sign(e.deltaY) * .18)));
+      const rect = image.getBoundingClientRect();
+      const px = e.clientX - (rect.left + rect.width / 2 - x), py = e.clientY - (rect.top + rect.height / 2 - y);
+      x = next === 1 ? 0 : px - (px - x) * next / scale; y = next === 1 ? 0 : py - (py - y) * next / scale;
+      scale = next; apply();
+    }, { passive: false });
+    image.draggable = false;
+    image.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0 && scale > 1) image.setPointerCapture(e.pointerId); });
+    image.addEventListener('pointermove', (e) => { if (image.hasPointerCapture(e.pointerId)) { x += e.movementX; y += e.movementY; apply(); } });
+  }
+
+  // 正文和图库图片：点击打开放大层。
   function initViewer() {
     document.addEventListener('click', (event) => {
       const trigger = event.target.closest('a[data-media-image]');
       if (!trigger || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      const box = document.createElement('div');
-      box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-      box.setAttribute('aria-label', trigger.dataset.mediaAlt || '');
       const image = document.createElement('img');
       image.src = trigger.dataset.mediaSrc || trigger.href; image.alt = trigger.dataset.mediaAlt || '';
-      const closeButton = document.createElement('button');
-      closeButton.type = 'button'; closeButton.className = 'lb-x'; closeButton.textContent = '×'; closeButton.setAttribute('aria-label', 'Close');
-      box.append(image, closeButton); document.body.append(box); document.body.style.overflow = 'hidden'; closeButton.focus();
-      const onKey = (e) => { if (e.key === 'Escape') close(); };
-      const close = () => { box.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); trigger.focus(); };
-      document.addEventListener('keydown', onKey);
-      box.addEventListener('click', (e) => {
-        if (e.target === image && (box.classList.contains('zoom') || image.naturalWidth > image.clientWidth)) { box.classList.toggle('zoom'); return; }
-        close();
-      });
+      enableZoom(openBox(image, image.alt, trigger), image);
     });
   }
 
@@ -247,10 +267,20 @@
     }
   }
 
-  // 首页循环视频：系统要求减少动态效果时停在封面帧。
+  // 首页循环视频：系统要求减少动态效果时停在封面帧；点击后在放大层静音循环播放。
   function initReel() {
     const video = $('[data-reel]');
     if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
+    const zoom = $('[data-reel-zoom]');
+    if (!video || !zoom) return;
+    zoom.addEventListener('click', () => {
+      const wasPlaying = !video.paused, large = document.createElement('video');
+      Object.assign(large, { loop: true, muted: true, playsInline: true, poster: video.poster, src: video.currentSrc || $('source:last-of-type', video).src });
+      large.addEventListener('loadedmetadata', () => { large.currentTime = video.currentTime; }, { once: true });
+      video.pause();
+      openBox(large, zoom.textContent, zoom, () => { large.pause(); if (wasPlaying) video.play().catch(() => {}); });
+      large.play().catch(() => {});
+    });
   }
 
   const start = () => { initLanguage(); initSideCenter(); initToc(); initList(); initBack(); initCopy(); initViewer(); initDocSearch(); initProxy(); initQr(); initReel(); };

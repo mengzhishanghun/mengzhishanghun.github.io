@@ -57,9 +57,16 @@ test('outline links on detail pages point at headings on the same page',()=>{
 
 test('home shows the featured cases, works and posts',()=>{
   const html=read('zh/index.html');
-  for(const selector of ['class="cases"','class="works"','class="posts3"','data-reel'])assert.ok(html.includes(selector),selector);
+  for(const selector of ['class="cases"','class="works"','class="posts3"','data-reel','data-reel-zoom'])assert.ok(html.includes(selector),selector);
   const cards=attr(html,'href').filter(url=>/^\/zh\/(cases|works|blog)\/[^/]+\/$/.test(url));
   assert.ok(new Set(cards).size>=9,'3 cases + 3 works + 3 posts');
+});
+
+test('home and contact link the three platforms',()=>{
+  for(const page of ['zh/index.html','zh/contact/index.html']){
+    const platforms=read(page).match(/<nav class="hp"[\s\S]*?<\/nav>/)?.[0]||'';
+    assert.deepEqual(attr(platforms,'href').map(url=>new URL(url).hostname),['space.bilibili.com','www.xiaohongshu.com','github.com'],page);
+  }
 });
 
 test('contact copies the WeChat ID and email, support switches between all QR codes',()=>{
