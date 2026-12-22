@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>蓝图泛型结构体序列化：区分内存表示与持久化格式 · 小毛</title><meta name="description" content="结构体反射取参、JSON 解析与安全持久化边界。"><meta name="theme-color" content="#0d0e12"><link rel="canonical" href="https://mzsh.me/zh/blog/ue-blueprint-struct-serialization/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="小毛博客 RSS" href="/zh/blog/rss.xml"><link rel="alternate" hreflang="zh" href="https://mzsh.me/zh/blog/ue-blueprint-struct-serialization/"><link rel="alternate" hreflang="en" href="https://mzsh.me/en/blog/ue-blueprint-struct-serialization/"><meta property="og:title" content="蓝图泛型结构体序列化：区分内存表示与持久化格式 · 小毛"><meta property="og:description" content="结构体反射取参、JSON 解析与安全持久化边界。"><meta property="og:url" content="https://mzsh.me/zh/blog/ue-blueprint-struct-serialization/"><link rel="stylesheet" href="/assets/site/site.css?v=242d2e898167"><script defer src="/assets/site/site.js?v=d2def07db1c1"></script><script defer src="/assets/analytics.js" data-mzsh-analytics data-website-id="9cca2387-fae9-4a77-8e5e-40dfd9897fce"></script><link rel="stylesheet" href="/assets/site-ui/engagement.css?v=f1d738c1bd3c"><script defer src="/assets/site-ui/engagement.js?v=a8c330ecf6fd"></script></head><body class="p-post"><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="wrap"><a class="logo" href="/zh/">MZSH<i>·</i></a><nav id="main-navigation" class="main-nav"><a href="/zh/">首页</a><a href="/zh/cases/">案例</a><a href="/zh/works/">作品</a><a href="/zh/blog/" class="on" aria-current="page">博客</a></nav><div class="hd-r"><div class="lng" data-lang-menu><button type="button" class="lng-b" aria-haspopup="true" aria-expanded="false" aria-label="切换语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>中文</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lng-m" role="menu"><a href="/zh/blog/ue-blueprint-struct-serialization/" data-site-locale="zh" hreflang="zh" lang="zh-CN" class="on" aria-current="true"><b>中文</b><small>简体中文</small><i>✓</i></a><a href="/en/blog/ue-blueprint-struct-serialization/" data-site-locale="en" hreflang="en" lang="en"><b>English</b><small>English</small><i>✓</i></a></div></div><a class="btn btn-b" href="/zh/contact/">联系合作</a><a class="btn btn-o" href="/zh/support/">支持创作</a></div></div></header><main id="main" class="pg"><section class="d-hero"><div class="wrap narrow"><div class="crumb"><a href="/zh/blog/?category=blog-3a6a8264f68c">博客</a><i>/</i>UE开发</div><h1>蓝图泛型结构体序列化：区分内存表示与持久化格式</h1><p class="lead">结构体反射取参、JSON 解析与安全持久化边界。</p><div class="d-meta">2026-03-25<i></i>阅读约 6 分钟</div><div class="d-act"><button type="button" class="d-ic m-only" data-proxy="[data-engagement-share]" aria-label="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" class="d-ic like m-only" data-proxy="[data-engagement-like]" aria-label="点赞"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><em data-proxy-count>0</em></button></div></div></section><div class="wrap d-body"><article class="prose"><h2 id="ue如何在蓝图中实现数据序列化与字节转换">UE：如何在蓝图中实现数据序列化与字节转换</h2>
+<h3 id="前言">前言</h3>
+<p>在UE项目中，网络通信、数据持久化、与外部程序交互是非常常见的需求。无论是通过UDP/TCP发送结构化数据，还是将游戏状态序列化为二进制存储，你都绑不开一个核心操作：<strong>将数据转换为字节数组</strong>。</p>
+<p>然而在蓝图中，这件事并不简单：</p>
+<ul>
+<li>蓝图没有原生的字节转换节点，int32、float、double 都无法直接转 <code>TArray&lt;uint8&gt;</code></li>
+<li>结构体序列化更是难题，CustomThunk 对纯蓝图用户来说门槛太高</li>
+<li>UE自带的 <code>FJsonObjectConverter</code> 序列化浮点数精度丢失严重</li>
+<li>与 Python、C#、C++ 外部程序交换数据时，编码格式对不上</li>
+</ul>
+<p><strong>SimpleByteConversion 插件就是为了解决这些问题而生。</strong></p>
+<p>它提供了一套完整的蓝图节点，支持基础类型和任意结构体与字节数组/JSON字符串的双向转换，开箱即用。</p>
+<hr>
+<h3 id="一核心功能">一、核心功能</h3>
+<h4 id="11-基础类型转换">1.1 基础类型转换</h4>
+<p>插件覆盖了所有常用的基础类型，每种类型都提供 <strong>ToBytes</strong> 和 <strong>FromBytes</strong> 双向转换：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>类型</th><th>转字节</th><th>从字节还原</th></tr></thead><tbody><tr><td>int32</td><td><code>IntToBytes</code></td><td><code>BytesToInt</code></td></tr><tr><td>int64</td><td><code>Int64ToBytes</code></td><td><code>BytesToInt64</code></td></tr><tr><td>float</td><td><code>FloatToBytes</code></td><td><code>BytesToFloat</code></td></tr><tr><td>double</td><td><code>DoubleToBytes</code></td><td><code>BytesToDouble</code></td></tr><tr><td>bool</td><td><code>BoolToBytes</code></td><td><code>BytesToBool</code></td></tr><tr><td>FString</td><td><code>StringToBytes</code></td><td><code>BytesToString</code></td></tr></tbody></table>
+<p>所有节点均为 <code>BlueprintPure</code>，可以直接在蓝图中作为纯函数使用，无需执行引脚。</p>
+<p><strong>实现原理：</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">// 以 int32 为例，直接内存拷贝，零开销</span></span>
+<span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> ByteConverter</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">IntToBytes</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">int32</span><span style="color:#FFAB70"> Value</span><span style="color:#E1E4E8">, </span><span style="color:#B392F0">TArray</span><span style="color:#E1E4E8">&lt;</span><span style="color:#B392F0">uint8</span><span style="color:#E1E4E8">&gt;</span><span style="color:#F97583">&amp;</span><span style="color:#FFAB70"> OutBytes</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#E1E4E8">    OutBytes.</span><span style="color:#B392F0">SetNumUninitialized</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">sizeof</span><span style="color:#E1E4E8">(int32));</span></span>
+<span class="line"><span style="color:#B392F0">    FMemory</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Memcpy</span><span style="color:#E1E4E8">(OutBytes.</span><span style="color:#B392F0">GetData</span><span style="color:#E1E4E8">(), </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">Value, </span><span style="color:#F97583">sizeof</span><span style="color:#E1E4E8">(int32));</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>所有基础类型都采用 <code>FMemory::Memcpy</code> 直接内存拷贝，性能最优。字符串转换使用 UTF-8 编码，自动处理 Null Terminator，确保跨平台兼容。</p>
+<h4 id="12-结构体序列化">1.2 结构体序列化</h4>
+<p>这是插件最强大的功能——支持<strong>任意蓝图结构体</strong>与字节数组的双向转换：</p>
+<ul>
+<li><code>StructToBytes</code> / <code>BytesToStruct</code> — 二进制序列化</li>
+<li><code>StructToJsonString</code> / <code>JsonStringToStruct</code> — JSON 字符串序列化</li>
+</ul>
+<p><strong>关键技术：CustomThunk</strong></p>
+<p>蓝图中无法直接传递泛型结构体，插件通过 <code>CustomThunk</code> + <code>CustomStructureParam</code> 实现了通用的结构体参数：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#B392F0">UFUNCTION</span><span style="color:#E1E4E8">(BlueprintPure, CustomThunk,</span></span>
+<span class="line"><span style="color:#E1E4E8">    meta </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (CustomStructureParam </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> "Struct"</span><span style="color:#E1E4E8">, DisplayName </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> "Struct To Bytes"</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#E1E4E8">    Category </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> "SimpleByteConversion|Struct"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">static</span><span style="color:#F97583"> void</span><span style="color:#B392F0"> StructToBytes</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">const</span><span style="color:#B392F0"> int32</span><span style="color:#F97583">&#x26;</span><span style="color:#FFAB70"> Struct</span><span style="color:#E1E4E8">, </span><span style="color:#B392F0">TArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">uint8</span><span style="color:#E1E4E8">></span><span style="color:#F97583">&#x26;</span><span style="color:#FFAB70"> Bytes</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">DECLARE_FUNCTION</span><span style="color:#E1E4E8">(execStructToBytes);</span></span>
+</code></pre>
+<p>这意味着你可以在蓝图中直接拖入<strong>任何自定义结构体</strong>，插件会自动识别其类型并完成序列化。</p>
+<h4 id="13-高精度-json-转换">1.3 高精度 JSON 转换</h4>
+<p>UE 默认的 JSON 序列化存在两个问题：</p>
+<ol>
+<li><strong>字段名带有引擎内部后缀</strong>（如 <code>MyField_5_A3B2C1D4</code>）</li>
+<li><strong>浮点数精度丢失</strong>（float 只保留6位有效数字）</li>
+</ol>
+<p>插件通过自定义 <code>FExactPrintPolicy</code> 和字段名清洗解决了这两个问题：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">// 高精度输出：float 保留9位，double 保留17位</span></span>
+<span class="line"><span style="color:#F97583">template</span><span style="color:#E1E4E8"> &#x3C;</span><span style="color:#F97583">typename</span><span style="color:#B392F0"> CharT</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#F97583">struct</span><span style="color:#B392F0"> FExactPrintPolicy</span><span style="color:#E1E4E8"> : TCondensedJsonPrintPolicy&#x3C;</span><span style="color:#B392F0">CharT</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#F97583">    static</span><span style="color:#F97583"> void</span><span style="color:#B392F0"> WriteFloat</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FArchive</span><span style="color:#F97583">*</span><span style="color:#FFAB70"> Stream</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">float</span><span style="color:#FFAB70"> V</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#B392F0">        FString</span><span style="color:#E1E4E8"> S </span><span style="color:#F97583">=</span><span style="color:#B392F0"> FString</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Printf</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">%.9f</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">), V);</span></span>
+<span class="line"><span style="color:#B392F0">        TCondensedJsonPrintPolicy</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">CharT</span><span style="color:#E1E4E8">>::</span><span style="color:#B392F0">WriteString</span><span style="color:#E1E4E8">(Stream, S);</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#F97583">    static</span><span style="color:#F97583"> void</span><span style="color:#B392F0"> WriteDouble</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FArchive</span><span style="color:#F97583">*</span><span style="color:#FFAB70"> Stream</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">double</span><span style="color:#FFAB70"> V</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#B392F0">        FString</span><span style="color:#E1E4E8"> S </span><span style="color:#F97583">=</span><span style="color:#B392F0"> FString</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Printf</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">%.17g</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">), V);</span></span>
+<span class="line"><span style="color:#B392F0">        TCondensedJsonPrintPolicy</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">CharT</span><span style="color:#E1E4E8">>::</span><span style="color:#B392F0">WriteString</span><span style="color:#E1E4E8">(Stream, S);</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">};</span></span>
+</code></pre>
+<p>输出的 JSON 字段名干净、数值精度完整，可以直接被 Python、C# 等外部程序解析。</p>
+<hr>
+<h3 id="二使用场景">二、使用场景</h3>
+<h4 id="场景1udptcp-网络通信">场景1：UDP/TCP 网络通信</h4>
+<p>当你使用 SimpleUDP 或 SimpleTCPClient 发送数据时，需要将结构化数据编码为字节数组：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>1. 定义一个结构体（如 FPlayerState：位置、血量、状态）</span></span>
+<span class="line"><span>2. 使用 StructToBytes 将结构体转为 TArray&lt;uint8&gt;</span></span>
+<span class="line"><span>3. 通过 UDP/TCP 发送字节数组</span></span>
+<span class="line"><span>4. 接收端使用 BytesToStruct 还原为结构体</span></span>
+<span class="line"><span></span></span></code></pre>
+<h4 id="场景2与-python-程序交换数据">场景2：与 Python 程序交换数据</h4>
+<p>使用 JSON 格式进行跨语言数据交换：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>1. UE 端：StructToJsonString 将游戏数据转为 JSON 字符串</span></span>
+<span class="line"><span>2. 通过 TCP/WebSocket 发送给 Python 程序</span></span>
+<span class="line"><span>3. Python 端：json.loads() 直接解析</span></span>
+<span class="line"><span>4. 反向同理：Python json.dumps() → UE JsonStringToStruct</span></span>
+<span class="line"><span></span></span></code></pre>
+<h4 id="场景3数据持久化">场景3：数据持久化</h4>
+<p>将游戏存档序列化为二进制文件：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>1. 将存档结构体通过 StructToBytes 转为字节数组</span></span>
+<span class="line"><span>2. 使用 FFileHelper::SaveArrayToFile 写入磁盘</span></span>
+<span class="line"><span>3. 读取时 FFileHelper::LoadFileToArray 加载字节数组</span></span>
+<span class="line"><span>4. BytesToStruct 还原为存档结构体</span></span>
+<span class="line"><span></span></span></code></pre>
+<hr>
+<h3 id="三快速上手">三、快速上手</h3>
+<h4 id="步骤1安装插件">步骤1：安装插件</h4>
+<p>将插件文件夹复制到项目的 <code>Plugins</code> 目录，重启编辑器。</p>
+<h4 id="步骤2在蓝图中使用">步骤2：在蓝图中使用</h4>
+<p>所有节点都在 <code>SimpleByteConversion</code> 分类下：</p>
+<ul>
+<li><strong>基础类型</strong>：搜索 <code>IntToBytes</code>、<code>FloatToBytes</code> 等</li>
+<li><strong>结构体</strong>：搜索 <code>StructToBytes</code>、<code>StructToJsonString</code> 等</li>
+</ul>
+<h4 id="步骤3c-中使用">步骤3：C++ 中使用</h4>
+<p>如果你在 C++ 中需要使用，可以直接调用 <code>ByteConverter</code> 工具类：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> "ByteConverter.h"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// 基础类型</span></span>
+<span class="line"><span style="color:#E1E4E8">TArray</span><span style="color:#F97583">&lt;</span><span style="color:#E1E4E8">uint8</span><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> Bytes;</span></span>
+<span class="line"><span style="color:#B392F0">ByteConverter</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">IntToBytes</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">42</span><span style="color:#E1E4E8">, Bytes);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// 结构体</span></span>
+<span class="line"><span style="color:#E1E4E8">FMyStruct Data;</span></span>
+<span class="line"><span style="color:#B392F0">ByteConverter</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">StructToBytes</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">Data, </span><span style="color:#B392F0">FMyStruct</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">StaticStruct</span><span style="color:#E1E4E8">(), Bytes);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// JSON</span></span>
+<span class="line"><span style="color:#E1E4E8">FString JsonStr;</span></span>
+<span class="line"><span style="color:#B392F0">ByteConverter</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">StructToJsonString</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">Data, </span><span style="color:#B392F0">FMyStruct</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">StaticStruct</span><span style="color:#E1E4E8">(), JsonStr);</span></span>
+<span class="line"></span></code></pre>
+<hr>
+<h3 id="四插件获取">四、插件获取</h3>
+<p><strong>适用版本：</strong> Unreal Engine 5.2+</p>
+<p><strong>获取方式：</strong> 在 Fab 商店搜索 <code>SimpleByteConversion</code> 即可找到</p>
+<p>有任何问题欢迎在评论区交流。</p>
+<hr>
+<h3 id="总结">总结</h3>
+<p>SimpleByteConversion 解决了 UE 蓝图中数据序列化的核心痛点：</p>
+<ul>
+<li><strong>基础类型</strong>：int32/int64/float/double/bool/FString 与字节数组双向转换</li>
+<li><strong>结构体</strong>：任意蓝图结构体的二进制和 JSON 序列化</li>
+<li><strong>高精度</strong>：自定义输出策略，浮点数精度不丢失</li>
+<li><strong>跨语言</strong>：干净的 JSON 输出，方便与外部程序交互</li>
+</ul>
+<p>无论你是做网络通信、数据持久化还是跨语言数据交换，这个插件都能帮你省去大量的底层编码工作。</p><div class="rel"><h2 class="rel-h">同类文章</h2><div class="posts3"><a class="post2 content-card" href="/zh/blog/ue-umg-size-render-fix/"><h3>如何解决渲染时UMG大小不变的问题</h3><p>UMG 渲染尺寸不随输出分辨率变化时，可让 PIE 窗口按输出分辨率调整。给出项目设置位置和 DefaultEditor.ini 中的对应配置。</p><div class="row"><b>阅读全文 →</b></div></a><a class="post2 content-card" href="/zh/blog/ue-material-if-node/"><h3>材质基础知识之if判断节点</h3><p>从 dissolve 为 0 时材质不可见的问题出发，解释纹理 RGB、RGBA 输出和 If 节点的比较输入。结合不透明蒙版说明节点连线与结果的关系。</p><div class="row"><b>阅读全文 →</b></div></a><a class="post2 content-card" href="/zh/blog/ue-material-rounded-rectangle/"><h3>如何用材质制作圆角矩形</h3><p>用 GeneratedRoundRect 和大小矩形相减制作圆角矩形边框。示例按三屏 48:9 比例设置参数，并说明用于其他屏幕比例时需要调整数值。</p><div class="row"><b>阅读全文 →</b></div></a></div></div></article><aside class="side"><div class="side-in"><div class="t-act"><a class="d-ic back article-back" href="/zh/blog/?category=blog-3a6a8264f68c" data-return-policy="{&quot;path&quot;:&quot;/zh/blog/&quot;,&quot;firstCategory&quot;:&quot;blog-3a6a8264f68c&quot;,&quot;compatibleCategories&quot;:[&quot;blog-3a6a8264f68c&quot;,&quot;ue&quot;,&quot;blog-5b81b3e117a9&quot;,&quot;blog-3f2fa0ee4aa4&quot;,&quot;blog-9e45faba97d6&quot;],&quot;skipCache&quot;:false}" title="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>返回</span></a><section class="eng" data-article-engagement aria-label="文章互动"><div class="eng-a"><button type="button" class="d-ic" data-engagement-share aria-label="分享" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" class="d-ic like" data-engagement-like aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="sr" data-engagement-like-label>点赞</span><em data-engagement-count aria-label="总点赞数">0</em></button></div><p class="eng-s" data-engagement-status aria-live="polite" role="status"></p><label class="eng-m" data-engagement-manual hidden>分享链接（选择后复制）<input type="url" data-engagement-url readonly value="https://mzsh.me/s/blog/ue-blueprint-struct-serialization/"></label><script type="application/json" data-engagement-config>{"id":"blog:cnblogs-19770934","origin":"https://mzsh.me","url":"https://mzsh.me/s/blog/ue-blueprint-struct-serialization/","title":"Blueprint generic struct serialization: memory layout versus persistence","labels":{"group":"文章互动","like":"点赞","liked":"本机已点赞","count":"总点赞数","share":"分享","ready":"","pending":"点赞结果暂时无法确认，请勿重复提交。","storage":"浏览器无法保存点赞状态，暂时不能点赞。","rejected":"暂时不能点赞，请稍后再试。","shared":"已分享","copied":"链接已复制","manual":"请选择并复制下方链接。","manualLabel":"分享链接（选择后复制）"}}</script></section></div><div class="toc" role="navigation" aria-label="本页大纲" data-toc><div class="toc-t">本页大纲</div><div class="toc-l"><a href="#ue%E5%A6%82%E4%BD%95%E5%9C%A8%E8%93%9D%E5%9B%BE%E4%B8%AD%E5%AE%9E%E7%8E%B0%E6%95%B0%E6%8D%AE%E5%BA%8F%E5%88%97%E5%8C%96%E4%B8%8E%E5%AD%97%E8%8A%82%E8%BD%AC%E6%8D%A2" class="l2">UE：如何在蓝图中实现数据序列化与字节转换</a><a href="#%E5%89%8D%E8%A8%80" class="l3">前言</a><a href="#%E4%B8%80%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD" class="l3">一、核心功能</a><a href="#%E4%BA%8C%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF" class="l3">二、使用场景</a><a href="#%E4%B8%89%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B" class="l3">三、快速上手</a><a href="#%E5%9B%9B%E6%8F%92%E4%BB%B6%E8%8E%B7%E5%8F%96" class="l3">四、插件获取</a><a href="#%E6%80%BB%E7%BB%93" class="l3">总结</a></div></div></div></aside></div></main><footer class="ft site-footer"><div class="wrap"><div class="ft-cta"><div><h2>对你有帮助？</h2><p>文章和工具会持续更新，觉得有用可以支持一下。</p></div><div class="cta"><a class="btn btn-b" href="/zh/support/">支持创作</a></div></div><div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026011728号-2</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">晋公网安备14082502000144号</a></div></div></footer><script type="application/json" data-site-language>{"version":1,"primary":"zh","fallback":"en","languages":[{"code":"zh","label":"中文","htmlLang":"zh-CN","searchLanguage":"zh-cn","browserTags":["zh","zh-*"]},{"code":"en","label":"English","htmlLang":"en","searchLanguage":"en","browserTags":["en","en-*"]}],"locale":"zh","urls":{"zh":"/zh/blog/ue-blueprint-struct-serialization/","en":"/en/blog/ue-blueprint-struct-serialization/"},"anchors":{"zh":{"ue如何在蓝图中实现数据序列化与字节转换":"ue如何在蓝图中实现数据序列化与字节转换","前言":"前言","一核心功能":"一核心功能","11-基础类型转换":"11-基础类型转换","12-结构体序列化":"12-结构体序列化","13-高精度-json-转换":"13-高精度-json-转换","二使用场景":"二使用场景","场景1udptcp-网络通信":"场景1udptcp-网络通信","场景2与-python-程序交换数据":"场景2与-python-程序交换数据","场景3数据持久化":"场景3数据持久化","三快速上手":"三快速上手","步骤1安装插件":"步骤1安装插件","步骤2在蓝图中使用":"步骤2在蓝图中使用","步骤3c-中使用":"步骤3c-中使用","四插件获取":"四插件获取","总结":"总结"},"en":{"ue如何在蓝图中实现数据序列化与字节转换":"ue-data-serialization-and-byte-conversion-in-blueprints","前言":"introduction","一核心功能":"1-core-features","11-基础类型转换":"11-basic-type-conversion","12-结构体序列化":"12-struct-serialization","13-高精度-json-转换":"13-high-precision-json-conversion","二使用场景":"2-use-cases","场景1udptcp-网络通信":"scenario-1-udptcp-network-communication","场景2与-python-程序交换数据":"scenario-2-exchanging-data-with-python-programs","场景3数据持久化":"scenario-3-data-persistence","三快速上手":"3-quick-start","步骤1安装插件":"step-1-install-the-plugin","步骤2在蓝图中使用":"step-2-use-it-in-blueprints","步骤3c-中使用":"step-3-use-it-in-c","四插件获取":"4-getting-the-plugin","总结":"summary"}},"labels":{"group":"切换语言","switchAria":"切换为{language}"}}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>

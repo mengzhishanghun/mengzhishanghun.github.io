@@ -1,0 +1,510 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Keys to Runtime Animation Recording: Correct Bone Data and Saving · Xiao Mao</title><meta name="description" content="Read SkeletalMesh bone and transform data in UE 5.4 and write it to AnimSequence with IAnimationDataController. Includes frame rate, bone tracks, saving code and troubleshooting checks."><meta name="theme-color" content="#0d0e12"><link rel="canonical" href="https://mzsh.me/en/blog/ue-runtime-animation-recording/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Xiao Mao&#39;s Blog RSS" href="/en/blog/rss.xml"><link rel="alternate" hreflang="zh" href="https://mzsh.me/zh/blog/ue-runtime-animation-recording/"><link rel="alternate" hreflang="en" href="https://mzsh.me/en/blog/ue-runtime-animation-recording/"><meta property="og:title" content="The Keys to Runtime Animation Recording: Correct Bone Data and Saving · Xiao Mao"><meta property="og:description" content="Read SkeletalMesh bone and transform data in UE 5.4 and write it to AnimSequence with IAnimationDataController. Includes frame rate, bone tracks, saving code and troubleshooting checks."><meta property="og:url" content="https://mzsh.me/en/blog/ue-runtime-animation-recording/"><link rel="stylesheet" href="/assets/site/site.css?v=242d2e898167"><script defer src="/assets/site/site.js?v=d2def07db1c1"></script><script defer src="/assets/analytics.js" data-mzsh-analytics data-website-id="9cca2387-fae9-4a77-8e5e-40dfd9897fce"></script><link rel="stylesheet" href="/assets/site-ui/engagement.css?v=f1d738c1bd3c"><script defer src="/assets/site-ui/engagement.js?v=a8c330ecf6fd"></script></head><body class="p-post"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap"><a class="logo" href="/en/">MZSH<i>·</i></a><nav id="main-navigation" class="main-nav"><a href="/en/">Home</a><a href="/en/cases/">Cases</a><a href="/en/works/">Works</a><a href="/en/blog/" class="on" aria-current="page">Blog</a></nav><div class="hd-r"><div class="lng" data-lang-menu><button type="button" class="lng-b" aria-haspopup="true" aria-expanded="false" aria-label="Change language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lng-m" role="menu"><a href="/zh/blog/ue-runtime-animation-recording/" data-site-locale="zh" hreflang="zh" lang="zh-CN"><b>中文</b><small>Simplified Chinese</small><i>✓</i></a><a href="/en/blog/ue-runtime-animation-recording/" data-site-locale="en" hreflang="en" lang="en" class="on" aria-current="true"><b>English</b><small>English</small><i>✓</i></a></div></div><a class="btn btn-b" href="/en/contact/">Work with me</a><a class="btn btn-o" href="/en/support/">Support</a></div></div></header><main id="main" class="pg"><section class="d-hero"><div class="wrap narrow"><div class="crumb"><a href="/en/blog/?category=blog-3a6a8264f68c">Blog</a><i>/</i>UE Development</div><h1>The Keys to Runtime Animation Recording: Correct Bone Data and Saving</h1><p class="lead">Read SkeletalMesh bone and transform data in UE 5.4 and write it to AnimSequence with IAnimationDataController. Includes frame rate, bone tracks, saving code and troubleshooting checks.</p><div class="d-meta">2025-11-06<i></i>About 15 min read</div><div class="d-act"><button type="button" class="d-ic m-only" data-proxy="[data-engagement-share]" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" class="d-ic like m-only" data-proxy="[data-engagement-like]" aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><em data-proxy-count>0</em></button></div></div></section><div class="wrap d-body"><article class="prose"><h2 id="ue-the-key-to-runtime-animation-recordingobtaining-correct-bone-data-and-saving-it">UE: The Key to Runtime Animation Recording—Obtaining Correct Bone Data and Saving It</h2>
+<h3 id="the-core-problems">The Core Problems</h3>
+<p>When implementing runtime animation recording in UE5.4, the two most critical questions are:</p>
+<ol>
+<li><strong>How to obtain correct bone data</strong> - Avoid crashes and data mismatches</li>
+<li><strong>How to save an AnimSequence correctly</strong> - Use the engine’s standard APIs</li>
+</ol>
+<p>This article goes straight to the essentials and provides the most concise, effective solution.</p>
+<hr>
+<h3 id="1-obtaining-correct-bone-data">1. Obtaining Correct Bone Data</h3>
+<h4 id="core-principle-use-three-key-apis-correctly">Core Principle: Use Three Key APIs Correctly</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">// ✅ 正确：使用 SkeletalMesh 的 RefSkeleton</span></span>
+<span class="line"><span style="color:#E1E4E8">USkeletalMesh</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> SkeletalMesh </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> SkeletalMeshComponent-></span><span style="color:#B392F0">GetSkeletalMeshAsset</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#E1E4E8"> FReferenceSkeleton</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8"> RefSkeleton </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> SkeletalMesh-></span><span style="color:#B392F0">GetRefSkeleton</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ✅ 正确：使用 GetRawBoneNum() 获取实际骨骼数</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#E1E4E8"> int32 NumBones </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> RefSkeleton.</span><span style="color:#B392F0">GetRawBoneNum</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ✅ 正确：运行时变换数据</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#E1E4E8"> TArray</span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8">FTransform</span><span style="color:#F97583">>&#x26;</span><span style="color:#E1E4E8"> BoneSpaceTransforms </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> SkeletalMeshComponent-></span><span style="color:#B392F0">GetBoneSpaceTransforms</span><span style="color:#E1E4E8">();</span></span>
+</code></pre>
+<h4 id="incorrect-examples-and-their-consequences">Incorrect Examples and Their Consequences</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Incorrect code</th><th>Problem</th><th>Consequence</th></tr></thead><tbody><tr><td><code>Skeleton-&gt;GetReferenceSkeleton()</code></td><td>Includes ControlRig virtual bones</td><td>Crash: FKControlRig.cpp:126</td></tr><tr><td><code>RefSkeleton.GetNum()</code></td><td>Returns all bones (including virtual bones)</td><td>Array out of bounds</td></tr><tr><td><code>GetBoneNames()</code> followed by iterating RefSkeleton</td><td>Bone names added twice</td><td>Inconsistent data</td></tr></tbody></table>
+<h4 id="comparison-of-key-apis">Comparison of Key APIs</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Data source</th><th>Method</th><th>Example return value</th><th>Correct?</th></tr></thead><tbody><tr><td><code>Skeleton-&gt;GetReferenceSkeleton().GetNum()</code></td><td>All bones</td><td>161 (89 actual + 72 virtual)</td><td>❌</td></tr><tr><td><code>SkeletalMesh-&gt;GetRefSkeleton().GetNum()</code></td><td>All bones</td><td>161</td><td>❌</td></tr><tr><td><code>SkeletalMesh-&gt;GetRefSkeleton().GetRawBoneNum()</code></td><td>Actual bones</td><td>89</td><td>✅</td></tr><tr><td><code>SkeletalMeshComponent-&gt;GetBoneSpaceTransforms().Num()</code></td><td>Runtime transforms</td><td>89</td><td>✅ For comparison and validation</td></tr></tbody></table>
+<h4 id="evidence-from-the-engine-source">Evidence from the Engine Source</h4>
+<p><strong>AnimSequence.cpp, lines 2674–2678 (official implementation)</strong>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">const</span><span style="color:#E1E4E8"> int32 NumBones </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> RefSkeleton.</span><span style="color:#B392F0">GetRawBoneNum</span><span style="color:#E1E4E8">();</span><span style="color:#6A737D">  // ← 引擎使用 GetRawBoneNum()</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#E1E4E8"> TArray</span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8">FTransform</span><span style="color:#F97583">></span><span style="color:#E1E4E8"> BoneSpaceTransforms </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> MeshComponent-></span><span style="color:#B392F0">GetBoneSpaceTransforms</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">check</span><span style="color:#E1E4E8">(BoneSpaceTransforms.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">>=</span><span style="color:#E1E4E8"> NumBones);</span><span style="color:#6A737D">  // ← 引擎期望这个条件成立</span></span>
+</code></pre>
+<h4 id="complete-initialization-code">Complete Initialization Code</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> ATestActor</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">StartRecording</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">int</span><span style="color:#FFAB70"> _FrameSize</span><span style="color:#E1E4E8">, </span><span style="color:#B392F0">ACharacter</span><span style="color:#F97583">*</span><span style="color:#FFAB70"> _TargetActor</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#E1E4E8">    TargetActor </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> _TargetActor;</span></span>
+<span class="line"><span style="color:#E1E4E8">    SkeletalMeshComponent </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> TargetActor-></span><span style="color:#B392F0">GetMesh</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // 1. 获取正确的 RefSkeleton（SkeletalMesh 的，不是 Skeleton 的）</span></span>
+<span class="line"><span style="color:#B392F0">    USkeletalMesh</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> SkeletalMesh </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> SkeletalMeshComponent-></span><span style="color:#B392F0">GetSkeletalMeshAsset</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">    const</span><span style="color:#B392F0"> FReferenceSkeleton</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8"> RefSkeleton </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> SkeletalMesh-></span><span style="color:#B392F0">GetRefSkeleton</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // 2. 使用 GetRawBoneNum() 获取实际骨骼数</span></span>
+<span class="line"><span style="color:#F97583">    const</span><span style="color:#B392F0"> int32</span><span style="color:#E1E4E8"> NumBones </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> RefSkeleton.</span><span style="color:#B392F0">GetRawBoneNum</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // 3. 获取运行时变换数据（用于验证）</span></span>
+<span class="line"><span style="color:#F97583">    const</span><span style="color:#B392F0"> TArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">FTransform</span><span style="color:#E1E4E8">></span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8"> BoneSpaceTransforms </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> SkeletalMeshComponent-></span><span style="color:#B392F0">GetBoneSpaceTransforms</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // 4. 安全性检查（引擎期望这个条件）</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (BoneSpaceTransforms.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> NumBones)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#B392F0">        UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Error, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"骨骼数据不匹配：BoneSpaceTransforms(</span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">) &#x3C; RawBoneNum(</span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">)"</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#E1E4E8">            BoneSpaceTransforms.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">(), NumBones);</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // 5. 填充骨骼名称（单次遍历）</span></span>
+<span class="line"><span style="color:#E1E4E8">    BoneNames.</span><span style="color:#B392F0">Empty</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> (int32 BoneIndex </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; BoneIndex </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> NumBones; </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">BoneIndex)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#E1E4E8">        BoneNames.</span><span style="color:#B392F0">Add</span><span style="color:#E1E4E8">(RefSkeleton.</span><span style="color:#B392F0">GetBoneName</span><span style="color:#E1E4E8">(BoneIndex));</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // 6. 初始化数据数组</span></span>
+<span class="line"><span style="color:#E1E4E8">    TrackDataArray.</span><span style="color:#B392F0">SetNum</span><span style="color:#E1E4E8">(NumBones);</span></span>
+<span class="line"><span style="color:#E1E4E8">    IsRecording </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> true</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+</code></pre>
+<h4 id="explanation-of-the-key-points">Explanation of the Key Points</h4>
+<h5 id="why-must-we-use-the-skeletalmeshs-refskeleton">Why Must We Use the SkeletalMesh’s RefSkeleton?</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">// ❌ 错误：Skeleton 的 RefSkeleton 包含 ControlRig 虚拟骨骼</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#E1E4E8"> FReferenceSkeleton</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8"> RefSkeleton </span><span style="color:#F97583">=</span></span>
+<span class="line"><span style="color:#E1E4E8">    SkeletalMesh-></span><span style="color:#B392F0">GetSkeleton</span><span style="color:#E1E4E8">()-></span><span style="color:#B392F0">GetReferenceSkeleton</span><span style="color:#E1E4E8">();</span><span style="color:#6A737D">  // 161个骨骼</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ✅ 正确：SkeletalMesh 的 RefSkeleton 是实际骨骼层级</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#E1E4E8"> FReferenceSkeleton</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8"> RefSkeleton </span><span style="color:#F97583">=</span></span>
+<span class="line"><span style="color:#E1E4E8">    SkeletalMesh-></span><span style="color:#B392F0">GetRefSkeleton</span><span style="color:#E1E4E8">();</span><span style="color:#6A737D">  // 配合 GetRawBoneNum() 使用</span></span>
+</code></pre>
+<p><strong>Examples of virtual bones in a Skeleton</strong>:</p>
+<ul>
+<li><code>root_CONTROL</code> - ControlRig root controller</li>
+<li><code>ik_hand_l_CONTROL</code> - IK hand controller</li>
+<li>These bones <strong>do not exist</strong> in <code>BoneSpaceTransforms</code>!</li>
+</ul>
+<h5 id="why-must-we-use-getrawbonenum">Why Must We Use GetRawBoneNum()?</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">// GetNum() vs GetRawBoneNum() 的区别</span></span>
+<span class="line"><span style="color:#E1E4E8">RefSkeleton.</span><span style="color:#B392F0">GetNum</span><span style="color:#E1E4E8">();</span><span style="color:#6A737D">         // 返回全部：RawBones + VirtualBones = 161</span></span>
+<span class="line"><span style="color:#E1E4E8">RefSkeleton.</span><span style="color:#B392F0">GetRawBoneNum</span><span style="color:#E1E4E8">();</span><span style="color:#6A737D">  // 返回实际：RawBones = 89</span></span>
+</code></pre>
+<p><strong>Validation method</strong>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#B392F0">UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Warning, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"RefSkeleton.GetNum() = </span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">), RefSkeleton.</span><span style="color:#B392F0">GetNum</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#B392F0">UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Warning, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"RefSkeleton.GetRawBoneNum() = </span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">), RefSkeleton.</span><span style="color:#B392F0">GetRawBoneNum</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#B392F0">UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Warning, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"BoneSpaceTransforms.Num() = </span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">), BoneSpaceTransforms.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// 正确结果应该是：</span></span>
+<span class="line"><span style="color:#6A737D">// GetNum() = 161</span></span>
+<span class="line"><span style="color:#6A737D">// GetRawBoneNum() = 89</span></span>
+<span class="line"><span style="color:#6A737D">// BoneSpaceTransforms.Num() = 89</span></span>
+</code></pre>
+<hr>
+<h3 id="2-saving-an-animsequence-correctly">2. Saving an AnimSequence Correctly</h3>
+<h4 id="core-principle-use-ianimationdatacontroller">Core Principle: Use IAnimationDataController</h4>
+<p>UE5 deprecated modifying AnimSequence directly. You must use the <code>IAnimationDataController</code> interface.</p>
+<h4 id="standard-saving-procedure-5-key-steps">Standard Saving Procedure (5 Key Steps)</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> ATestActor</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">SpawnAnimAsset</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#6A737D">    // === 1. 创建资产对象 ===</span></span>
+<span class="line"><span style="color:#B392F0">    UPackage</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> Package </span><span style="color:#F97583">=</span><span style="color:#B392F0"> CreatePackage</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">*</span><span style="color:#E1E4E8">AssetPath);</span></span>
+<span class="line"><span style="color:#B392F0">    UAnimSequence</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> AnimSeq </span><span style="color:#F97583">=</span><span style="color:#B392F0"> NewObject</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">UAnimSequence</span><span style="color:#E1E4E8">>(Package, </span><span style="color:#B392F0">UAnimSequence</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">StaticClass</span><span style="color:#E1E4E8">(),</span></span>
+<span class="line"><span style="color:#F97583">        *</span><span style="color:#E1E4E8">AssetName, RF_Public </span><span style="color:#F97583">|</span><span style="color:#E1E4E8"> RF_Standalone </span><span style="color:#F97583">|</span><span style="color:#E1E4E8"> RF_MarkAsRootSet);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // 绑定 Skeleton</span></span>
+<span class="line"><span style="color:#B392F0">    USkeletalMesh</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> SkeletalMesh </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> SkeletalMeshComponent-></span><span style="color:#B392F0">GetSkeletalMeshAsset</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">    AnimSeq-></span><span style="color:#B392F0">SetSkeleton</span><span style="color:#E1E4E8">(SkeletalMesh-></span><span style="color:#B392F0">GetSkeleton</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // === 2. 获取 Controller（唯一修改接口）===</span></span>
+<span class="line"><span style="color:#B392F0">    IAnimationDataModel</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> Model </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> AnimSeq-></span><span style="color:#B392F0">GetDataModel</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">    TScriptInterface</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">IAnimationDataController</span><span style="color:#E1E4E8">> Controller </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> Model-></span><span style="color:#B392F0">GetController</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // === 3. 初始化模型（使用 FScopedBracket）===</span></span>
+<span class="line"><span style="color:#E1E4E8">    Controller-></span><span style="color:#B392F0">InitializeModel</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">    IAnimationDataController</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">FScopedBracket</span><span style="color:#B392F0"> ScopedBracket</span><span style="color:#E1E4E8">(Controller,</span></span>
+<span class="line"><span style="color:#B392F0">        LOCTEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"RecordAnimation"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"Recording Animation"</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // === 4. 设置帧率和帧数 ===</span></span>
+<span class="line"><span style="color:#6A737D">    // 计算实际帧率（关键：不能用固定值）</span></span>
+<span class="line"><span style="color:#F97583">    float</span><span style="color:#E1E4E8"> RecordingDuration </span><span style="color:#F97583">=</span><span style="color:#B392F0"> GetWorld</span><span style="color:#E1E4E8">()-></span><span style="color:#B392F0">GetTimeSeconds</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> RecordingStartTime;</span></span>
+<span class="line"><span style="color:#B392F0">    int32</span><span style="color:#E1E4E8"> NumFrames </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> TrackDataArray[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">].PosKeys.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">    float</span><span style="color:#E1E4E8"> ActualFrameRate </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">)NumFrames </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> RecordingDuration;</span></span>
+<span class="line"><span style="color:#E1E4E8">    ActualFrameRate </span><span style="color:#F97583">=</span><span style="color:#B392F0"> FMath</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Clamp</span><span style="color:#E1E4E8">(ActualFrameRate, </span><span style="color:#79B8FF">24.0</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">120.0</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">    Controller-></span><span style="color:#B392F0">SetFrameRate</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FFrameRate</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FMath</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">RoundToInt</span><span style="color:#E1E4E8">(ActualFrameRate), </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#E1E4E8">    Controller-></span><span style="color:#B392F0">SetNumberOfFrames</span><span style="color:#E1E4E8">(NumFrames);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // === 5. 添加骨骼轨道和关键帧 ===</span></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> (int32 BoneIndex </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; BoneIndex </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> BoneNames.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">(); </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">BoneIndex)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#F97583">        const</span><span style="color:#B392F0"> FName</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8"> BoneName </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> BoneNames[BoneIndex];</span></span>
+<span class="line"><span style="color:#F97583">        const</span><span style="color:#B392F0"> FRawAnimSequenceTrack</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8"> Track </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> TrackDataArray[BoneIndex];</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        // 5.1 添加骨骼曲线</span></span>
+<span class="line"><span style="color:#E1E4E8">        Controller-></span><span style="color:#B392F0">AddBoneCurve</span><span style="color:#E1E4E8">(BoneName);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        // 5.2 准备 Scale 数据（引擎要求 Pos/Rot/Scale 数量一致）</span></span>
+<span class="line"><span style="color:#B392F0">        TArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">FVector3f</span><span style="color:#E1E4E8">> ScaleKeys;</span></span>
+<span class="line"><span style="color:#E1E4E8">        ScaleKeys.</span><span style="color:#B392F0">Init</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FVector3f</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">1.0</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">1.0</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">1.0</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">), Track.PosKeys.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        // 5.3 设置关键帧</span></span>
+<span class="line"><span style="color:#E1E4E8">        Controller-></span><span style="color:#B392F0">SetBoneTrackKeys</span><span style="color:#E1E4E8">(BoneName, Track.PosKeys, Track.RotKeys, ScaleKeys);</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // 5.4 通知数据填充完成（必须调用）</span></span>
+<span class="line"><span style="color:#E1E4E8">    Controller-></span><span style="color:#B392F0">NotifyPopulated</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // === 6. 启用根骨骼运动（可选）===</span></span>
+<span class="line"><span style="color:#E1E4E8">    AnimSeq->bEnableRootMotion </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> true</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">    AnimSeq->RootMotionRootLock </span><span style="color:#F97583">=</span><span style="color:#B392F0"> ERootMotionRootLock</span><span style="color:#E1E4E8">::RefPose;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // === 7. 保存资产 ===</span></span>
+<span class="line"><span style="color:#B392F0">    FAssetRegistryModule</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">AssetCreated</span><span style="color:#E1E4E8">(AnimSeq);</span></span>
+<span class="line"><span style="color:#E1E4E8">    Package-></span><span style="color:#B392F0">MarkPackageDirty</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">    FString</span><span style="color:#E1E4E8"> PackageFileName </span><span style="color:#F97583">=</span><span style="color:#B392F0"> FPackageName</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">LongPackageNameToFilename</span><span style="color:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#E1E4E8">        AssetPath, </span><span style="color:#B392F0">FPackageName</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">GetAssetPackageExtension</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#B392F0">    FSavePackageArgs</span><span style="color:#E1E4E8"> SaveArgs;</span></span>
+<span class="line"><span style="color:#F97583">    bool</span><span style="color:#E1E4E8"> bSaved </span><span style="color:#F97583">=</span><span style="color:#B392F0"> UPackage</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">SavePackage</span><span style="color:#E1E4E8">(Package, AnimSeq, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">PackageFileName, SaveArgs);</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+</code></pre>
+<h4 id="api-comparison-ue4-vs-ue5">API Comparison: UE4 vs. UE5</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Function</th><th>UE4 (deprecated)</th><th>UE5 (standard)</th></tr></thead><tbody><tr><td>Add tracks</td><td><code>AddNewRawTrack()</code></td><td><code>Controller-&gt;AddBoneCurve()</code></td></tr><tr><td>Set keyframes</td><td>Modify RawAnimationData directly</td><td><code>Controller-&gt;SetBoneTrackKeys()</code></td></tr><tr><td>Scope management</td><td><code>OpenBracket()</code> / <code>CloseBracket()</code></td><td><code>FScopedBracket</code> (RAII)</td></tr><tr><td>Completion notification</td><td>None</td><td><code>Controller-&gt;NotifyPopulated()</code></td></tr></tbody></table>
+<h4 id="key-steps-explained">Key Steps Explained</h4>
+<h5 id="step-3-why-use-fscopedbracket">Step 3: Why Use FScopedBracket?</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">// ❌ UE4 旧方式（容易忘记 CloseBracket）</span></span>
+<span class="line"><span style="color:#E1E4E8">Controller-></span><span style="color:#B392F0">OpenBracket</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">LOCTEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"AddTracks"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"Adding Tracks"</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#6A737D">// ... 添加数据</span></span>
+<span class="line"><span style="color:#E1E4E8">Controller-></span><span style="color:#B392F0">CloseBracket</span><span style="color:#E1E4E8">();</span><span style="color:#6A737D">  // 如果中途 return 会泄漏</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ✅ UE5 标准方式（RAII 自动管理）</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#B392F0">    IAnimationDataController</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">FScopedBracket</span><span style="color:#B392F0"> ScopedBracket</span><span style="color:#E1E4E8">(Controller, </span><span style="color:#B392F0">LOCTEXT</span><span style="color:#E1E4E8">(...));</span></span>
+<span class="line"><span style="color:#6A737D">    // ... 添加数据</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span><span style="color:#6A737D">  // 离开作用域自动调用 CloseBracket</span></span>
+</code></pre>
+<h5 id="step-4-why-cant-we-use-a-fixed-frame-rate">Step 4: Why Can’t We Use a Fixed Frame Rate?</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">// ❌ 错误：固定 30fps</span></span>
+<span class="line"><span style="color:#E1E4E8">Controller-></span><span style="color:#B392F0">SetFrameRate</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FFrameRate</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">30</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#6A737D">// 如果游戏运行在 60fps，录制的动画会以 2 倍速播放！</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ✅ 正确：动态计算</span></span>
+<span class="line"><span style="color:#F97583">float</span><span style="color:#E1E4E8"> ActualFrameRate </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">)NumFrames </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> RecordingDuration;</span></span>
+<span class="line"><span style="color:#E1E4E8">Controller-></span><span style="color:#B392F0">SetFrameRate</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FFrameRate</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FMath</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">RoundToInt</span><span style="color:#E1E4E8">(ActualFrameRate), </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">));</span></span>
+</code></pre>
+<h5 id="step-54-what-notifypopulated-does">Step 5.4: What NotifyPopulated() Does</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#E1E4E8">Controller-></span><span style="color:#B392F0">NotifyPopulated</span><span style="color:#E1E4E8">();</span><span style="color:#6A737D">  // ← 必须调用！</span></span>
+</code></pre>
+<p><strong>Purpose</strong>:</p>
+<ul>
+<li>Notify the engine that data population is complete</li>
+<li>Trigger internal cache updates</li>
+<li>Validate data integrity</li>
+<li><strong>The animation will not play if this is not called</strong></li>
+</ul>
+<hr>
+<h3 id="3-complete-code-example">3. Complete Code Example</h3>
+<h4 id="header-file-testactorh">Header File (TestActor.h)</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">#pragma</span><span style="color:#B392F0"> once</span></span>
+<span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> "CoreMinimal.h"</span></span>
+<span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> "GameFramework/Actor.h"</span></span>
+<span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> "TestActor.generated.h"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">UCLASS</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> TEST03_API</span><span style="color:#B392F0"> ATestActor</span><span style="color:#E1E4E8"> : </span><span style="color:#F97583">public</span><span style="color:#B392F0"> AActor</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#B392F0">    GENERATED_BODY</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">public:</span></span>
+<span class="line"><span style="color:#B392F0">    UFUNCTION</span><span style="color:#E1E4E8">(BlueprintCallable)</span></span>
+<span class="line"><span style="color:#F97583">    void</span><span style="color:#B392F0"> StartRecording</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">int</span><span style="color:#FFAB70"> _FrameSize</span><span style="color:#E1E4E8">, </span><span style="color:#B392F0">ACharacter</span><span style="color:#F97583">*</span><span style="color:#FFAB70"> _TargetActor</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> nullptr</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">    UFUNCTION</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">BlueprintCallable</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">    void</span><span style="color:#B392F0"> EndRecording</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">private:</span></span>
+<span class="line"><span style="color:#F97583">    virtual</span><span style="color:#F97583"> void</span><span style="color:#B392F0"> Tick</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">float</span><span style="color:#FFAB70"> DeltaTime</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">override</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    void</span><span style="color:#B392F0"> SpawnAnimAsset</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">    UPROPERTY</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">    ACharacter</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> TargetActor;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">    UPROPERTY</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">    USkeletalMeshComponent</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> SkeletalMeshComponent;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">    TArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">FName</span><span style="color:#E1E4E8">> BoneNames;</span></span>
+<span class="line"><span style="color:#B392F0">    TArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">FRawAnimSequenceTrack</span><span style="color:#E1E4E8">> TrackDataArray;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    bool</span><span style="color:#E1E4E8"> IsRecording </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    float</span><span style="color:#E1E4E8"> RecordingStartTime;</span></span>
+<span class="line"><span style="color:#B392F0">    FTransform</span><span style="color:#E1E4E8"> InitialActorTransform;</span></span>
+<span class="line"><span style="color:#E1E4E8">};</span></span>
+</code></pre>
+<h4 id="recording-logic-in-tick">Recording Logic in Tick</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> ATestActor</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Tick</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">float</span><span style="color:#FFAB70"> DeltaTime</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#B392F0">    Super</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Tick</span><span style="color:#E1E4E8">(DeltaTime);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (IsRecording)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#F97583">        const</span><span style="color:#B392F0"> TArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">FTransform</span><span style="color:#E1E4E8">></span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8"> BoneSpaceTransforms </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> SkeletalMeshComponent-></span><span style="color:#B392F0">GetBoneSpaceTransforms</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        // 计算相对位移（用于根骨骼运动）</span></span>
+<span class="line"><span style="color:#B392F0">        FTransform</span><span style="color:#E1E4E8"> CurrentActorTransform </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> TargetActor-></span><span style="color:#B392F0">GetActorTransform</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">        FTransform</span><span style="color:#E1E4E8"> RelativeActorTransform </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> CurrentActorTransform.</span><span style="color:#B392F0">GetRelativeTransform</span><span style="color:#E1E4E8">(InitialActorTransform);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">int</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; i </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> BoneNames.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">(); </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">i)</span></span>
+<span class="line"><span style="color:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#B392F0">            FTransform</span><span style="color:#E1E4E8"> FinalBoneTransform;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">            if</span><span style="color:#E1E4E8"> (i </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">)</span><span style="color:#6A737D">  // 根骨骼</span></span>
+<span class="line"><span style="color:#E1E4E8">            {</span></span>
+<span class="line"><span style="color:#6A737D">                // 烘焙世界位移到根骨骼</span></span>
+<span class="line"><span style="color:#E1E4E8">                FinalBoneTransform </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> BoneSpaceTransforms[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> RelativeActorTransform;</span></span>
+<span class="line"><span style="color:#E1E4E8">            }</span></span>
+<span class="line"><span style="color:#F97583">            else</span></span>
+<span class="line"><span style="color:#E1E4E8">            {</span></span>
+<span class="line"><span style="color:#E1E4E8">                FinalBoneTransform </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> BoneSpaceTransforms[i];</span></span>
+<span class="line"><span style="color:#E1E4E8">            }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">            TrackDataArray[i].PosKeys.</span><span style="color:#B392F0">Add</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FVector3f</span><span style="color:#E1E4E8">(FinalBoneTransform.</span><span style="color:#B392F0">GetLocation</span><span style="color:#E1E4E8">()));</span></span>
+<span class="line"><span style="color:#E1E4E8">            TrackDataArray[i].RotKeys.</span><span style="color:#B392F0">Add</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FQuat4f</span><span style="color:#E1E4E8">(FinalBoneTransform.</span><span style="color:#B392F0">GetRotation</span><span style="color:#E1E4E8">()));</span></span>
+<span class="line"><span style="color:#E1E4E8">            TrackDataArray[i].ScaleKeys.</span><span style="color:#B392F0">Add</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">FVector3f</span><span style="color:#E1E4E8">(FinalBoneTransform.</span><span style="color:#B392F0">GetScale3D</span><span style="color:#E1E4E8">()));</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+</code></pre>
+<hr>
+<h3 id="4-summary-of-core-technical-points">4. Summary of Core Technical Points</h3>
+<h4 id="obtaining-bone-data-3-requirements">Obtaining Bone Data (3 Requirements)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Step</th><th>API</th><th>Consequence of getting it wrong</th></tr></thead><tbody><tr><td>1. Data source</td><td><code>SkeletalMesh-&gt;GetRefSkeleton()</code></td><td>Using Skeleton includes virtual bones</td></tr><tr><td>2. Bone count</td><td><code>RefSkeleton.GetRawBoneNum()</code></td><td>Using GetNum() causes an out-of-bounds access</td></tr><tr><td>3. Validation</td><td><code>BoneSpaceTransforms.Num() &gt;= NumBones</code></td><td>Failing to check causes crashes</td></tr></tbody></table>
+<h4 id="saving-an-animsequence-5-key-points">Saving an AnimSequence (5 Key Points)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Step</th><th>API</th><th>Purpose</th></tr></thead><tbody><tr><td>1. Get the Controller</td><td><code>Model-&gt;GetController()</code></td><td>The only modification interface</td></tr><tr><td>2. Scope management</td><td><code>FScopedBracket</code></td><td>Automatic RAII cleanup</td></tr><tr><td>3. Add tracks</td><td><code>AddBoneCurve()</code></td><td>Standard UE5 API</td></tr><tr><td>4. Set data</td><td><code>SetBoneTrackKeys()</code></td><td>Pos/Rot/Scale counts must match</td></tr><tr><td>5. Completion notification</td><td><code>NotifyPopulated()</code></td><td>Must be called</td></tr></tbody></table>
+<hr>
+<h3 id="5-debugging-checklist">5. Debugging Checklist</h3>
+<h4 id="checks-before-recording">Checks Before Recording</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#B392F0">UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Warning, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"=== 骨骼数据诊断 ==="</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#B392F0">UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Warning, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"RefSkeleton.GetRawBoneNum() = </span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">), RefSkeleton.</span><span style="color:#B392F0">GetRawBoneNum</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#B392F0">UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Warning, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"RefSkeleton.GetNum() = </span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">), RefSkeleton.</span><span style="color:#B392F0">GetNum</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#B392F0">UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Warning, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"BoneSpaceTransforms.Num() = </span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">), BoneSpaceTransforms.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// 正确结果：RawBoneNum == BoneSpaceTransforms.Num()</span></span>
+</code></pre>
+<h4 id="checks-before-saving">Checks Before Saving</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#B392F0">UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Warning, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"生成动画: 骨骼=</span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">, 帧数=</span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">, 帧率=</span><span style="color:#79B8FF">%.2f</span><span style="color:#9ECBFF"> fps"</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#E1E4E8">    BoneNames.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">(), NumFrames, ActualFrameRate);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// 检查数据完整性</span></span>
+<span class="line"><span style="color:#F97583">for</span><span style="color:#E1E4E8"> (int32 i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; i </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> BoneNames.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">(); </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">i)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (TrackDataArray[i].PosKeys.</span><span style="color:#B392F0">Num</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">!=</span><span style="color:#E1E4E8"> NumFrames)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#B392F0">        UE_LOG</span><span style="color:#E1E4E8">(LogTemp, Error, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"骨骼 </span><span style="color:#79B8FF">%s</span><span style="color:#9ECBFF"> 数据不完整"</span><span style="color:#E1E4E8">), </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">BoneNames[i].</span><span style="color:#B392F0">ToString</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+</code></pre>
+<hr>
+<h3 id="6-engine-source-reference-locations">6. Engine Source Reference Locations</h3>
+<h4 id="key-functions-in-animsequencecpp">Key Functions in AnimSequence.cpp</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Function</th><th>Lines</th><th>Purpose</th></tr></thead><tbody><tr><td><code>CreateAnimation(SkeletalMeshComponent*)</code></td><td>2659-2692</td><td>Standard bone data retrieval</td></tr><tr><td><code>CreateAnimation(SkeletalMesh*)</code></td><td>2630-2657</td><td>Uses the reference pose</td></tr><tr><td><code>GetBonePose()</code></td><td>1598-1715</td><td>Data extraction during playback</td></tr></tbody></table>
+<p><strong>How to view it</strong>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>文件路径：Engine/Source/Runtime/Engine/Private/Animation/AnimSequence.cpp</span></span>
+<span class="line"><span>关键行：const int32 NumBones = RefSkeleton.GetRawBoneNum();  // 第 2674 行</span></span>
+<span class="line"><span></span></span></code></pre>
+<hr>
+<h3 id="conclusion">Conclusion</h3>
+<p>Runtime animation recording in UE5.4 comes down to:</p>
+<ol>
+<li><strong>Obtaining correct bone data</strong>:
+<ul>
+<li>Use <code>SkeletalMesh-&gt;GetRefSkeleton()</code> rather than the Skeleton’s</li>
+<li>Use <code>GetRawBoneNum()</code> rather than <code>GetNum()</code></li>
+<li>You must validate <code>BoneSpaceTransforms.Num() &gt;= NumBones</code></li>
+</ul>
+</li>
+<li><strong>Saving the AnimSequence correctly</strong>:
+<ul>
+<li>Operate through the <code>IAnimationDataController</code> interface</li>
+<li>Use <code>FScopedBracket</code> to manage the scope</li>
+<li>Call <code>AddBoneCurve()</code> rather than <code>AddBoneTrack()</code></li>
+<li>You must call <code>NotifyPopulated()</code></li>
+</ul>
+</li>
+</ol>
+<p>Following these principles lets you implement a stable, reliable animation recording system.</p>
+<hr>
+<p><strong>Engine version</strong>: Unreal Engine 5.4<br>
+<strong>Source reference</strong>: AnimSequence.cpp (lines 2630–2692)</p><div class="rel"><h2 class="rel-h">Related articles</h2><div class="posts3"><a class="post2 content-card" href="/en/blog/ue-umg-size-render-fix/"><h3>Fixing UMG Size That Does Not Change During Rendering</h3><p>When rendered UMG does not follow the output resolution, resize the PIE window to match it. Includes the project setting and its DefaultEditor.ini configuration.</p><div class="row"><b>Read more →</b></div></a><a class="post2 content-card" href="/en/blog/ue-blueprint-struct-serialization/"><h3>Blueprint generic struct serialization: memory layout versus persistence</h3><p>Reflected struct arguments, JSON parsing and safe persistence boundaries.</p><div class="row"><b>Read more →</b></div></a><a class="post2 content-card" href="/en/blog/ue-material-if-node/"><h3>Material Basics: The If Node</h3><p>Explain texture RGB and RGBA outputs and the If node&#39;s comparison inputs through a material that disappears when dissolve is zero. Relates node connections to the opacity mask result.</p><div class="row"><b>Read more →</b></div></a></div></div></article><aside class="side"><div class="side-in"><div class="t-act"><a class="d-ic back article-back" href="/en/blog/?category=blog-3a6a8264f68c" data-return-policy="{&quot;path&quot;:&quot;/en/blog/&quot;,&quot;firstCategory&quot;:&quot;blog-3a6a8264f68c&quot;,&quot;compatibleCategories&quot;:[&quot;blog-3a6a8264f68c&quot;,&quot;ue&quot;,&quot;blog-5b81b3e117a9&quot;,&quot;blog-3f2fa0ee4aa4&quot;,&quot;blog-d0445d6e5653&quot;],&quot;skipCache&quot;:false}" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></a><section class="eng" data-article-engagement aria-label="Article actions"><div class="eng-a"><button type="button" class="d-ic" data-engagement-share aria-label="Share" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" class="d-ic like" data-engagement-like aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="sr" data-engagement-like-label>Like</span><em data-engagement-count aria-label="Total likes">0</em></button></div><p class="eng-s" data-engagement-status aria-live="polite" role="status"></p><label class="eng-m" data-engagement-manual hidden>Share link (select and copy)<input type="url" data-engagement-url readonly value="https://mzsh.me/s/blog/ue-runtime-animation-recording/"></label><script type="application/json" data-engagement-config>{"id":"blog:cnblogs-19197541","origin":"https://mzsh.me","url":"https://mzsh.me/s/blog/ue-runtime-animation-recording/","title":"The Keys to Runtime Animation Recording: Correct Bone Data and Saving","labels":{"group":"Article actions","like":"Like","liked":"Liked on this device","count":"Total likes","share":"Share","ready":"","pending":"The like result is unknown. Please do not submit again.","storage":"This browser cannot save the like state. Likes are unavailable.","rejected":"Likes are temporarily unavailable. Please try later.","shared":"Shared","copied":"Link copied","manual":"Select and copy the link below.","manualLabel":"Share link (select and copy)"}}</script></section></div><div class="toc" role="navigation" aria-label="On this page" data-toc><div class="toc-t">On this page</div><div class="toc-l"><a href="#ue-the-key-to-runtime-animation-recordingobtaining-correct-bone-data-and-saving-it" class="l2">UE: The Key to Runtime Animation Recording—Obtaining Correct Bone Data and Saving It</a><a href="#the-core-problems" class="l3">The Core Problems</a><a href="#1-obtaining-correct-bone-data" class="l3">1. Obtaining Correct Bone Data</a><a href="#2-saving-an-animsequence-correctly" class="l3">2. Saving an AnimSequence Correctly</a><a href="#3-complete-code-example" class="l3">3. Complete Code Example</a><a href="#4-summary-of-core-technical-points" class="l3">4. Summary of Core Technical Points</a><a href="#5-debugging-checklist" class="l3">5. Debugging Checklist</a><a href="#6-engine-source-reference-locations" class="l3">6. Engine Source Reference Locations</a><a href="#conclusion" class="l3">Conclusion</a></div></div></div></aside></div></main><footer class="ft site-footer"><div class="wrap"><div class="ft-cta"><div><h2>Found this useful?</h2><p>Articles and tools keep getting updated. If they help you, consider supporting.</p></div><div class="cta"><a class="btn btn-b" href="/en/support/">Support</a></div></div><div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026011728号-2</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">晋公网安备14082502000144号</a></div></div></footer><script type="application/json" data-site-language>{"version":1,"primary":"zh","fallback":"en","languages":[{"code":"zh","label":"中文","htmlLang":"zh-CN","searchLanguage":"zh-cn","browserTags":["zh","zh-*"]},{"code":"en","label":"English","htmlLang":"en","searchLanguage":"en","browserTags":["en","en-*"]}],"locale":"en","urls":{"zh":"/zh/blog/ue-runtime-animation-recording/","en":"/en/blog/ue-runtime-animation-recording/"},"anchors":{"zh":{"ue-the-key-to-runtime-animation-recordingobtaining-correct-bone-data-and-saving-it":"ue论运行时动画录制的关键-正确获取骨骼数据与保存","the-core-problems":"核心问题","1-obtaining-correct-bone-data":"一获取正确的骨骼数据","core-principle-use-three-key-apis-correctly":"核心原则三个关键-api-的正确使用","incorrect-examples-and-their-consequences":"错误示范与后果","comparison-of-key-apis":"关键-api-对比表","evidence-from-the-engine-source":"引擎源码依据","complete-initialization-code":"完整初始化代码","explanation-of-the-key-points":"关键点说明","why-must-we-use-the-skeletalmeshs-refskeleton":"为什么必须用-skeletalmesh-的-refskeleton","why-must-we-use-getrawbonenum":"为什么必须用-getrawbonenum","2-saving-an-animsequence-correctly":"二正确保存-animsequence","core-principle-use-ianimationdatacontroller":"核心原则使用-ianimationdatacontroller","standard-saving-procedure-5-key-steps":"标准保存流程5-个关键步骤","api-comparison-ue4-vs-ue5":"api-对比ue4-vs-ue5","key-steps-explained":"关键步骤详解","step-3-why-use-fscopedbracket":"步骤-3为什么使用-fscopedbracket","step-4-why-cant-we-use-a-fixed-frame-rate":"步骤-4为什么不能用固定帧率","step-54-what-notifypopulated-does":"步骤-54notifypopulated-的作用","3-complete-code-example":"三完整代码示例","header-file-testactorh":"头文件-testactorh","recording-logic-in-tick":"tick-录制逻辑","4-summary-of-core-technical-points":"四核心技术点总结","obtaining-bone-data-3-requirements":"骨骼数据获取3-个必须","saving-an-animsequence-5-key-points":"animsequence-保存5-个关键","5-debugging-checklist":"五调试检查清单","checks-before-recording":"录制前检查","checks-before-saving":"保存前检查","6-engine-source-reference-locations":"六引擎源码参考位置","key-functions-in-animsequencecpp":"animsequencecpp-关键函数","conclusion":"结论"},"en":{"ue-the-key-to-runtime-animation-recordingobtaining-correct-bone-data-and-saving-it":"ue-the-key-to-runtime-animation-recordingobtaining-correct-bone-data-and-saving-it","the-core-problems":"the-core-problems","1-obtaining-correct-bone-data":"1-obtaining-correct-bone-data","core-principle-use-three-key-apis-correctly":"core-principle-use-three-key-apis-correctly","incorrect-examples-and-their-consequences":"incorrect-examples-and-their-consequences","comparison-of-key-apis":"comparison-of-key-apis","evidence-from-the-engine-source":"evidence-from-the-engine-source","complete-initialization-code":"complete-initialization-code","explanation-of-the-key-points":"explanation-of-the-key-points","why-must-we-use-the-skeletalmeshs-refskeleton":"why-must-we-use-the-skeletalmeshs-refskeleton","why-must-we-use-getrawbonenum":"why-must-we-use-getrawbonenum","2-saving-an-animsequence-correctly":"2-saving-an-animsequence-correctly","core-principle-use-ianimationdatacontroller":"core-principle-use-ianimationdatacontroller","standard-saving-procedure-5-key-steps":"standard-saving-procedure-5-key-steps","api-comparison-ue4-vs-ue5":"api-comparison-ue4-vs-ue5","key-steps-explained":"key-steps-explained","step-3-why-use-fscopedbracket":"step-3-why-use-fscopedbracket","step-4-why-cant-we-use-a-fixed-frame-rate":"step-4-why-cant-we-use-a-fixed-frame-rate","step-54-what-notifypopulated-does":"step-54-what-notifypopulated-does","3-complete-code-example":"3-complete-code-example","header-file-testactorh":"header-file-testactorh","recording-logic-in-tick":"recording-logic-in-tick","4-summary-of-core-technical-points":"4-summary-of-core-technical-points","obtaining-bone-data-3-requirements":"obtaining-bone-data-3-requirements","saving-an-animsequence-5-key-points":"saving-an-animsequence-5-key-points","5-debugging-checklist":"5-debugging-checklist","checks-before-recording":"checks-before-recording","checks-before-saving":"checks-before-saving","6-engine-source-reference-locations":"6-engine-source-reference-locations","key-functions-in-animsequencecpp":"key-functions-in-animsequencecpp","conclusion":"conclusion"}},"labels":{"group":"Switch language","switchAria":"Switch to {language}"}}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>

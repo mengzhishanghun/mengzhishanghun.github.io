@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Managing Configuration File Exclusion During Packaging · Xiao Mao</title><meta name="description" content="Staging inclusion and exclusion rules in DefaultGame.ini, along with configuration scanning, file writes, and cache reloads."><meta name="theme-color" content="#0d0e12"><link rel="canonical" href="https://mzsh.me/en/blog/ue-packaging-config-exclusion/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Xiao Mao&#39;s Blog RSS" href="/en/blog/rss.xml"><link rel="alternate" hreflang="zh" href="https://mzsh.me/zh/blog/ue-packaging-config-exclusion/"><link rel="alternate" hreflang="en" href="https://mzsh.me/en/blog/ue-packaging-config-exclusion/"><meta property="og:title" content="Managing Configuration File Exclusion During Packaging · Xiao Mao"><meta property="og:description" content="Staging inclusion and exclusion rules in DefaultGame.ini, along with configuration scanning, file writes, and cache reloads."><meta property="og:url" content="https://mzsh.me/en/blog/ue-packaging-config-exclusion/"><link rel="stylesheet" href="/assets/site/site.css?v=242d2e898167"><script defer src="/assets/site/site.js?v=d2def07db1c1"></script><script defer src="/assets/analytics.js" data-mzsh-analytics data-website-id="9cca2387-fae9-4a77-8e5e-40dfd9897fce"></script><link rel="stylesheet" href="/assets/site-ui/engagement.css?v=f1d738c1bd3c"><script defer src="/assets/site-ui/engagement.js?v=a8c330ecf6fd"></script></head><body class="p-post"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap"><a class="logo" href="/en/">MZSH<i>·</i></a><nav id="main-navigation" class="main-nav"><a href="/en/">Home</a><a href="/en/cases/">Cases</a><a href="/en/works/">Works</a><a href="/en/blog/" class="on" aria-current="page">Blog</a></nav><div class="hd-r"><div class="lng" data-lang-menu><button type="button" class="lng-b" aria-haspopup="true" aria-expanded="false" aria-label="Change language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lng-m" role="menu"><a href="/zh/blog/ue-packaging-config-exclusion/" data-site-locale="zh" hreflang="zh" lang="zh-CN"><b>中文</b><small>Simplified Chinese</small><i>✓</i></a><a href="/en/blog/ue-packaging-config-exclusion/" data-site-locale="en" hreflang="en" lang="en" class="on" aria-current="true"><b>English</b><small>English</small><i>✓</i></a></div></div><a class="btn btn-b" href="/en/contact/">Work with me</a><a class="btn btn-o" href="/en/support/">Support</a></div></div></header><main id="main" class="pg"><section class="d-hero"><div class="wrap narrow"><div class="crumb"><a href="/en/blog/?category=blog-838a0dbcf2cf">Blog</a><i>/</i>Project Experience</div><h1>Managing Configuration File Exclusion During Packaging</h1><p class="lead">Staging inclusion and exclusion rules in DefaultGame.ini, along with configuration scanning, file writes, and cache reloads.</p><div class="d-meta">2026-03-25<i></i>About 7 min read</div><div class="d-act"><button type="button" class="d-ic m-only" data-proxy="[data-engagement-share]" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" class="d-ic like m-only" data-proxy="[data-engagement-like]" aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><em data-proxy-count>0</em></button></div></div></section><div class="wrap d-body"><article class="prose"><h2 id="ue-managing-configuration-file-exclusions-during-packaging">UE: Managing Configuration File Exclusions During Packaging</h2>
+<h3 id="introduction">Introduction</h3>
+<p>When packaging a UE project, the <code>Config</code> directory’s <code>.ini</code> configuration files are all included by default. In practice, however, there are some configuration files you do not want in the release build:</p>
+<ul>
+<li><strong>Debug configuration</strong>: Debug switches and profiling parameters used during development</li>
+<li><strong>Development environment configuration</strong>: Test server addresses and development keys</li>
+<li><strong>Private plugin configuration</strong>: Internal settings for certain plugins that do not need to ship with the package</li>
+<li><strong>Deployment to multiple environments</strong>: Test and production environments require different configuration sets</li>
+</ul>
+<p>UE provides, in <code>DefaultGame.ini</code>, the <code>[Staging]</code> section to control how configuration files are packaged, but editing this file manually is tedious and error-prone—you need to remember the correct format (<code>+AllowedConfigFiles</code> / <code>+DisallowedConfigFiles</code>) and include the project name prefix.</p>
+<p><strong>The SimpleConfigExclude plugin makes this process visual, letting you work directly in the editor’s settings panel.</strong></p>
+<hr>
+<h3 id="1-core-features">1. Core Features</h3>
+<h4 id="11-three-state-configuration-selector">1.1 Three-State Configuration Selector</h4>
+<p>The plugin provides three states for each configuration file:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>State</th><th>Meaning</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Default</strong></td><td>Default</td><td>Follows UE’s default behavior</td></tr><tr><td><strong>Allowed</strong></td><td>Force inclusion</td><td>Ensures that this configuration file is packaged</td></tr><tr><td><strong>Disallowed</strong></td><td>Force exclusion</td><td>Ensures that this configuration file is not packaged</td></tr></tbody></table>
+<p>In the Project Settings panel, each <code>.ini</code> file has a three-state toggle (<code>SSegmentedControl</code>) beside it. Click to switch states.</p>
+<h4 id="12-automatic-scanning-and-application">1.2 Automatic Scanning and Application</h4>
+<p>The plugin’s workflow is fully automated:</p>
+<ol>
+<li><strong>On editor startup</strong>, automatically scan the <code>Config</code> directory for all <code>.ini</code> files</li>
+<li><strong>Read existing rules</strong> from <code>DefaultGame.ini</code>, in its <code>[Staging]</code> section</li>
+<li><strong>Generate a configuration list</strong> for display in the settings panel</li>
+<li><strong>Apply changes immediately</strong> by writing to <code>DefaultGame.ini</code> as soon as a state changes</li>
+</ol>
+<p>You do not need to edit any <code>.ini</code> files manually. The plugin handles all the details, including formatting, project name prefixes, and source control checkout.</p>
+<h4 id="13-copy-excluded-files">1.3 Copy Excluded Files</h4>
+<p>After packaging, excluded configuration files will not appear in the package directory. In some scenarios, though, you may need to add certain configuration files manually afterward (for example, when deploying to different environments).</p>
+<p>The plugin provides a <strong>one-click copy</strong> feature:</p>
+<ul>
+<li>Configure the target directory (default: <code>/Windows</code>)</li>
+<li>Click the <code>Copy</code> button</li>
+<li>All configuration files marked <code>Disallowed</code> will be copied to the target directory</li>
+<li>Optionally clean the target Config folder before copying</li>
+</ul>
+<p>This is useful for <strong>deployment to multiple environments</strong>—package a clean base build, then add each environment’s configuration files as needed.</p>
+<h4 id="14-safety-design">1.4 Safety Design</h4>
+<ul>
+<li><strong>Hide the plugin’s own configuration</strong>: Hide <code>DefaultSimpleConfigExclude.ini</code> by default to prevent accidental loss of the plugin’s settings</li>
+<li><strong>Source control integration</strong>: Automatically check out <code>DefaultGame.ini</code> before modification (supports Perforce/Git)</li>
+<li><strong>Read-only protection</strong>: Automatically remove the read-only attribute when source control is not in use</li>
+</ul>
+<hr>
+<h3 id="2-how-it-works">2. How It Works</h3>
+<h4 id="21-ues-staging-mechanism">2.1 UE’s Staging Mechanism</h4>
+<p>When packaging, UE uses <code>DefaultGame.ini</code> and its <code>[Staging]</code> section to control the inclusion and exclusion of configuration files:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ini"><code><span class="line"><span style="color:#B392F0">[Staging]</span></span>
+<span class="line"><span style="color:#E1E4E8">+</span><span style="color:#F97583">AllowedConfigFiles</span><span style="color:#E1E4E8">=MyProject/Config/DefaultInput.ini</span></span>
+<span class="line"><span style="color:#E1E4E8">+</span><span style="color:#F97583">DisallowedConfigFiles</span><span style="color:#E1E4E8">=MyProject/Config/DefaultDebug.ini</span></span>
+</code></pre>
+<p>The plugin <strong>manages this section automatically</strong>, translating your visual operations into the correct ini format.</p>
+<h4 id="22-scanning-and-rule-synchronization">2.2 Scanning and Rule Synchronization</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> USimpleConfigExcludeSettings</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">ScanAndUpdateConfigFiles</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#6A737D">    // 递归扫描 Config 目录下所有 .ini 文件</span></span>
+<span class="line"><span style="color:#B392F0">    IFileManager</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Get</span><span style="color:#E1E4E8">().</span><span style="color:#B392F0">FindFilesRecursive</span><span style="color:#E1E4E8">(FoundIniFiles, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">ConfigDir, </span><span style="color:#B392F0">TEXT</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"*.ini"</span><span style="color:#E1E4E8">), </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // 直接从文件读取 [Staging] section（不依赖 GConfig 缓存）</span></span>
+<span class="line"><span style="color:#6A737D">    // 解析 AllowedConfigFiles 和 DisallowedConfigFiles</span></span>
+<span class="line"><span style="color:#6A737D">    // 重建规则列表，匹配现有配置状态</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+</code></pre>
+<p>Key point: The plugin <strong>reads file contents directly</strong> rather than relying on the <code>GConfig</code> cache, ensuring it always reads the latest state.</p>
+<h4 id="23-applying-rules">2.3 Applying Rules</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> USimpleConfigExcludeSettings</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">ApplyExcludeRules</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#6A737D">    // 移除旧的 [Staging] 区段</span></span>
+<span class="line"><span style="color:#6A737D">    // 根据当前规则列表重新生成</span></span>
+<span class="line"><span style="color:#6A737D">    // 写回 DefaultGame.ini</span></span>
+<span class="line"><span style="color:#6A737D">    // 重新加载配置以保持状态一致</span></span>
+<span class="line"><span style="color:#E1E4E8">    GConfig-></span><span style="color:#B392F0">UnloadFile</span><span style="color:#E1E4E8">(IniFilePath);</span></span>
+<span class="line"><span style="color:#E1E4E8">    GConfig-></span><span style="color:#B392F0">LoadFile</span><span style="color:#E1E4E8">(IniFilePath);</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+</code></pre>
+<p>After each state change, the plugin rewrites the entire <code>[Staging]</code> section and reloads the configuration, ensuring that the editor state and file contents match exactly.</p>
+<hr>
+<h3 id="3-quick-start">3. Quick Start</h3>
+<h4 id="step-1-install-the-plugin">Step 1: Install the Plugin</h4>
+<p>Copy the plugin folder into your project’s <code>Plugins</code> directory and restart the editor.</p>
+<h4 id="step-2-open-the-settings-panel">Step 2: Open the Settings Panel</h4>
+<p>Path: <code>Edit &gt; Project Settings &gt; Plugins &gt; Simple Config Exclude</code></p>
+<p>The panel has three areas:</p>
+<ol>
+<li><strong>Settings</strong>: General settings (whether to hide plugin configuration and clean the target directory before copying)</li>
+<li><strong>Copy</strong>: Copy excluded files to a target directory</li>
+<li><strong>Config Exclude Rules</strong>: Configuration file list and three-state selectors</li>
+</ol>
+<h4 id="step-3-configure-rules">Step 3: Configure Rules</h4>
+<ol>
+<li>Find the configuration file you want to exclude</li>
+<li>Click <code>Disallowed</code> to exclude it</li>
+<li>Click <code>Allowed</code> for files you want to force into the package</li>
+<li>Changes take effect immediately; no additional save is required</li>
+</ol>
+<h4 id="step-4-package-and-verify">Step 4: Package and Verify</h4>
+<p>Package the project as usual, then check the <code>Config</code> folder in the package directory to confirm that the excluded files are absent.</p>
+<hr>
+<h3 id="4-use-cases">4. Use Cases</h3>
+<h4 id="scenario-1-exclude-debug-configuration">Scenario 1: Exclude Debug Configuration</h4>
+<p>The project has a <code>DefaultDebug.ini</code> file storing debug parameters that are not needed in production:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>DefaultDebug.ini → Disallowed</span></span>
+<span class="line"><span></span></span></code></pre>
+<h4 id="scenario-2-deploy-to-multiple-environments">Scenario 2: Deploy to Multiple Environments</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>1. 将测试环境配置标记为 Disallowed</span></span>
+<span class="line"><span>2. 打包得到干净的基础版本</span></span>
+<span class="line"><span>3. 用 Copy 功能将排除的配置复制到测试环境部署目录</span></span>
+<span class="line"><span>4. 生产环境使用打包后的默认配置</span></span>
+<span class="line"><span></span></span></code></pre>
+<h4 id="scenario-3-protect-sensitive-configuration">Scenario 3: Protect Sensitive Configuration</h4>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>DefaultEncryption.ini → Disallowed  // 密钥配置不随包发布</span></span>
+<span class="line"><span>DefaultServer.ini → Disallowed      // 服务器配置通过运维单独部署</span></span>
+<span class="line"><span></span></span></code></pre>
+<hr>
+<h3 id="5-getting-the-plugin">5. Getting the Plugin</h3>
+<p><strong>Supported versions:</strong> Unreal Engine 5.2+</p>
+<p><strong>How to get it:</strong> Search for <code>SimpleConfigExclude</code> on the Fab store</p>
+<p>Feel free to discuss any questions in the comments.</p>
+<hr>
+<h3 id="summary">Summary</h3>
+<p>SimpleConfigExclude turns configuration file management during UE packaging from manual ini editing into visual operations:</p>
+<ul>
+<li><strong>Three-state selector</strong>: Default / Allowed / Disallowed; click to switch</li>
+<li><strong>Automatic scanning</strong>: Automatically discover all configuration files on editor startup</li>
+<li><strong>Immediate application</strong>: Write changes to DefaultGame.ini immediately</li>
+<li><strong>One-click copy</strong>: Copy excluded files to a specified directory for deployment to multiple environments</li>
+<li><strong>Safety design</strong>: Hide the plugin’s own configuration and automatically check out source-controlled files</li>
+</ul>
+<p>There is no need to edit the <code>[Staging]</code> section manually anymore.</p><div class="rel"><h2 class="rel-h">Related articles</h2><div class="posts3"><a class="post2 content-card" href="/en/blog/ue-derived-data-cache-path/"><h3>Changing the Cache Path</h3><p>Change the Derived Data Cache location in BaseEngine.ini and use GAMEDIR to place it in the project directory. Includes configuration locations and notes on removing old cache files.</p><div class="row"><b>Read more →</b></div></a><a class="post2 content-card" href="/en/blog/ue-inspect-packaged-files/"><h3>Seeing Exactly Which Files Were Packaged</h3><p>Disable Pak and IoStore packaging in UE 5.2 to inspect configuration, assets and plugin files directly in the output directory. Includes settings and directory screenshots.</p><div class="row"><b>Read more →</b></div></a><a class="post2 content-card" href="/en/blog/ue-editor-bilingual-settings/"><h3>Tips for Chinese and English Editor Settings</h3><p>Keep English function and Details panel names in a Chinese UE editor while using Chinese tooltips. Includes global settings for finding Blueprint functions and comparing them with source code.</p><div class="row"><b>Read more →</b></div></a></div></div></article><aside class="side"><div class="side-in"><div class="t-act"><a class="d-ic back article-back" href="/en/blog/?category=blog-838a0dbcf2cf" data-return-policy="{&quot;path&quot;:&quot;/en/blog/&quot;,&quot;firstCategory&quot;:&quot;blog-3a6a8264f68c&quot;,&quot;compatibleCategories&quot;:[&quot;blog-838a0dbcf2cf&quot;,&quot;ue&quot;,&quot;blog-5b81b3e117a9&quot;,&quot;blog-3f2fa0ee4aa4&quot;,&quot;blog-d2900d329025&quot;],&quot;skipCache&quot;:false}" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></a><section class="eng" data-article-engagement aria-label="Article actions"><div class="eng-a"><button type="button" class="d-ic" data-engagement-share aria-label="Share" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" class="d-ic like" data-engagement-like aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="sr" data-engagement-like-label>Like</span><em data-engagement-count aria-label="Total likes">0</em></button></div><p class="eng-s" data-engagement-status aria-live="polite" role="status"></p><label class="eng-m" data-engagement-manual hidden>Share link (select and copy)<input type="url" data-engagement-url readonly value="https://mzsh.me/s/blog/ue-packaging-config-exclusion/"></label><script type="application/json" data-engagement-config>{"id":"blog:cnblogs-19770930","origin":"https://mzsh.me","url":"https://mzsh.me/s/blog/ue-packaging-config-exclusion/","title":"Managing Configuration File Exclusion During Packaging","labels":{"group":"Article actions","like":"Like","liked":"Liked on this device","count":"Total likes","share":"Share","ready":"","pending":"The like result is unknown. Please do not submit again.","storage":"This browser cannot save the like state. Likes are unavailable.","rejected":"Likes are temporarily unavailable. Please try later.","shared":"Shared","copied":"Link copied","manual":"Select and copy the link below.","manualLabel":"Share link (select and copy)"}}</script></section></div><div class="toc" role="navigation" aria-label="On this page" data-toc><div class="toc-t">On this page</div><div class="toc-l"><a href="#ue-managing-configuration-file-exclusions-during-packaging" class="l2">UE: Managing Configuration File Exclusions During Packaging</a><a href="#introduction" class="l3">Introduction</a><a href="#1-core-features" class="l3">1. Core Features</a><a href="#2-how-it-works" class="l3">2. How It Works</a><a href="#3-quick-start" class="l3">3. Quick Start</a><a href="#4-use-cases" class="l3">4. Use Cases</a><a href="#5-getting-the-plugin" class="l3">5. Getting the Plugin</a><a href="#summary" class="l3">Summary</a></div></div></div></aside></div></main><footer class="ft site-footer"><div class="wrap"><div class="ft-cta"><div><h2>Found this useful?</h2><p>Articles and tools keep getting updated. If they help you, consider supporting.</p></div><div class="cta"><a class="btn btn-b" href="/en/support/">Support</a></div></div><div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026011728号-2</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">晋公网安备14082502000144号</a></div></div></footer><script type="application/json" data-site-language>{"version":1,"primary":"zh","fallback":"en","languages":[{"code":"zh","label":"中文","htmlLang":"zh-CN","searchLanguage":"zh-cn","browserTags":["zh","zh-*"]},{"code":"en","label":"English","htmlLang":"en","searchLanguage":"en","browserTags":["en","en-*"]}],"locale":"en","urls":{"zh":"/zh/blog/ue-packaging-config-exclusion/","en":"/en/blog/ue-packaging-config-exclusion/"},"anchors":{"zh":{"ue-managing-configuration-file-exclusions-during-packaging":"ue如何管理打包时的配置文件排除","introduction":"前言","1-core-features":"一核心功能","11-three-state-configuration-selector":"11-三态配置选择器","12-automatic-scanning-and-application":"12-自动扫描与应用","13-copy-excluded-files":"13-复制排除文件","14-safety-design":"14-安全设计","2-how-it-works":"二实现原理","21-ues-staging-mechanism":"21-ue-的-staging-机制","22-scanning-and-rule-synchronization":"22-扫描与规则同步","23-applying-rules":"23-规则应用","3-quick-start":"三快速上手","step-1-install-the-plugin":"步骤1安装插件","step-2-open-the-settings-panel":"步骤2打开设置面板","step-3-configure-rules":"步骤3配置规则","step-4-package-and-verify":"步骤4打包验证","4-use-cases":"四使用场景","scenario-1-exclude-debug-configuration":"场景1排除调试配置","scenario-2-deploy-to-multiple-environments":"场景2多环境部署","scenario-3-protect-sensitive-configuration":"场景3保护敏感配置","5-getting-the-plugin":"五插件获取","summary":"总结"},"en":{"ue-managing-configuration-file-exclusions-during-packaging":"ue-managing-configuration-file-exclusions-during-packaging","introduction":"introduction","1-core-features":"1-core-features","11-three-state-configuration-selector":"11-three-state-configuration-selector","12-automatic-scanning-and-application":"12-automatic-scanning-and-application","13-copy-excluded-files":"13-copy-excluded-files","14-safety-design":"14-safety-design","2-how-it-works":"2-how-it-works","21-ues-staging-mechanism":"21-ues-staging-mechanism","22-scanning-and-rule-synchronization":"22-scanning-and-rule-synchronization","23-applying-rules":"23-applying-rules","3-quick-start":"3-quick-start","step-1-install-the-plugin":"step-1-install-the-plugin","step-2-open-the-settings-panel":"step-2-open-the-settings-panel","step-3-configure-rules":"step-3-configure-rules","step-4-package-and-verify":"step-4-package-and-verify","4-use-cases":"4-use-cases","scenario-1-exclude-debug-configuration":"scenario-1-exclude-debug-configuration","scenario-2-deploy-to-multiple-environments":"scenario-2-deploy-to-multiple-environments","scenario-3-protect-sensitive-configuration":"scenario-3-protect-sensitive-configuration","5-getting-the-plugin":"5-getting-the-plugin","summary":"summary"}},"labels":{"group":"Switch language","switchAria":"Switch to {language}"}}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>
