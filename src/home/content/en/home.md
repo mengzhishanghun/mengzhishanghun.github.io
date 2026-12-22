@@ -6,9 +6,9 @@ draft: false
 sitePublish: true
 lang: en
 translationKey: home
-sourceHash: c184fd1444a0a690fffe0a694a6f4f567865ac63bd4bb7eb5068ddf6b5d6a8e7
+sourceHash: bf0a64b9c32b33a1a25ff941e2935f1f145a76331d342fe12efd28af2f763ab7
 translationStatus: translated
-generatedBodyHash: 2e14b59b06e4369cc58aaae844b4ffbf7ac29c6263f97e1c5672ba6351eae829
+generatedBodyHash: 652eaa624d8d60a3e7fa6766146176232aa3175aae4a7322c05651bd3c0d95db
 ---
 
 # Complexity can be encapsulated;
@@ -110,10 +110,10 @@ Stewart platform kinematics, an analytical Jacobian and Newton iteration, follow
 
 ![](/media-occurrence/page%3Ahome%3Amedia%3A9)
 
-### [Synchronizing Exposure Across Multiple Screens](/blog/cnblogs-19165561/)
+### [Synchronizing Exposure Across Multiple Screens](/blog/ue-multi-screen-exposure-sync/)
 
 Customize LocalPlayer in UE 5.3.2 and adjust StereoPass for secondary players so multiple screens share exposure calculation data.
 
-[View Details](/blog/cnblogs-19165561/)
+[View Details](/blog/ue-multi-screen-exposure-sync/)
 
 ![](/media-occurrence/page%3Ahome%3Amedia%3A10)

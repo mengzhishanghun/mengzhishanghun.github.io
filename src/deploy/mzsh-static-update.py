@@ -41,7 +41,7 @@ HISTORIC_RELEASES = (
 )
 HASHED_ASTRO = re.compile(r'(?:docs/)?_astro/[^/]+\.[A-Za-z0-9_-]{8}\.(?:css|js)\Z')
 REQUIRED = {'index.html', 'works/index.html', 'cases/index.html', 'blog/index.html',
-            'contact/index.html', 'support/index.html', 'blog/cnblogs-19143258/index.html'}
+            'contact/index.html', 'support/index.html'}
 ALLOWED_SUFFIX = {'.html', '.css', '.js', '.json', '.xml', '.svg', '.png', '.jpg',
                   '.jpeg', '.webp', '.ico', '.txt', '.pagefind', '.pf_fragment',
                   '.pf_index', '.pf_meta', '.mp4', '.webm'}

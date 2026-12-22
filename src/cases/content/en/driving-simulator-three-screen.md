@@ -20,9 +20,9 @@ coverAlt: Six-axis triple-screen driving simulator cover
 websiteCoverUrl: /assets/cases/driving-simulation-cover.png
 translationKey: driving-simulator-three-screen
 lang: en
-sourceHash: "062eb4b6ea9a33959fef964f7df3c9e0604058e66497edc2862f1a3a3462c9de"
+sourceHash: "332abbe2bc68ed51847af70c04463bfb6d6811205c05409a93d69311185c5ae5"
 translationStatus: translated
-generatedBodyHash: "488fe7b5095c64ed666c591379df3da83e7093976a29b3a63bbc7fda880ba4a4"
+generatedBodyHash: "eb792c58d90de70d0b542cf70a3bc9a8b4351a64d6a74a13c16aac9720f47211"
 ---
 
 **About this demo:** The video and screenshots show early test scenes that differ substantially from the final release. They do not represent the final version.
@@ -71,7 +71,7 @@ I handled resolution and fullscreen application by adding the `ForceRes` paramet
 
 #### Related blog
 
-- [When Only One Monitor Displays in Multi-Monitor Fullscreen](/blog/cnblogs-19174288/): the cause, parameter handling and resolution enumeration.
+- [When Only One Monitor Displays in Multi-Monitor Fullscreen](/blog/ue-multi-monitor-fullscreen/): the cause, parameter handling and resolution enumeration.
 
 ### Driving-school training and scoring
 
@@ -94,7 +94,7 @@ I investigated and addressed the multiview GI limits and adjusted StereoPass set
 #### Related blogs
 
 - [Fixing Missing GI Across Multiple Views in UE 5.3](/blog/ue53-multiview-gi/): source adaptation for missing GI in a three-screen setup.
-- [Synchronizing Exposure Across Multiple Screens](/blog/cnblogs-19165561/): secondary-view StereoPass settings and shared exposure data.
+- [Synchronizing Exposure Across Multiple Screens](/blog/ue-multi-screen-exposure-sync/): secondary-view StereoPass settings and shared exposure data.
 
 ### Six-axis motion feedback
 
@@ -136,7 +136,7 @@ I recursively traverse the relevant struct properties and set `CPF_Interp`, buil
 
 #### Related blog
 
-- [Traversing Actor Properties for Sequence Recording](/blog/cnblogs-19165520/): recursively marking struct properties for Sequence recording.
+- [Traversing Actor Properties for Sequence Recording](/blog/ue-sequencer-record-actor-properties/): recursively marking struct properties for Sequence recording.
 
 ### Driving-session and result records
 

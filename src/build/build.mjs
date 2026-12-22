@@ -154,7 +154,7 @@ function mapURL(url,locale,entries,documentRedirects) {
     return resolved.path+reference.search+(resolved.anchor?'#'+encodeURIComponent(resolved.anchor):'');
   }
   for (const entry of entries) {
-    if ([...entry.legacyRoutes,...(entry.languageCodes || []).flatMap(l => [localeRoute(entry,l),...entry.legacyRoutes.slice(1).map(old => '/'+l+old)])].includes(pathname)) return localeRoute(entry,locale)+suffix;
+    if ([...entry.legacyRoutes,...(entry.languageCodes || []).map(l => localeRoute(entry,l))].includes(pathname)) return localeRoute(entry,locale)+suffix;
     if (pathname.startsWith('/docs/en/') && entry.legacyRoutes.includes(pathname.replace('/docs/en/','/docs/zh/'))) return localeRoute(entry,locale)+suffix;
   }
   if (legacyDocsIndex.test(pathname)) {

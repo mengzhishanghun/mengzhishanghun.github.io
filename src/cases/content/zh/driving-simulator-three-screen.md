@@ -68,7 +68,7 @@ translationKey: driving-simulator-three-screen
 
 #### 相关博客
 
-- [多屏幕全屏后只有一个屏幕显示怎么办](</zh/blog/cnblogs-19174288/>)：全屏只显示一块屏幕的原因、参数处理及分辨率枚举。
+- [多屏幕全屏后只有一个屏幕显示怎么办](</zh/blog/ue-multi-monitor-fullscreen/>)：全屏只显示一块屏幕的原因、参数处理及分辨率枚举。
 
 ### 模拟驾校训练与评分
 
@@ -91,7 +91,7 @@ translationKey: driving-simulator-three-screen
 #### 相关博客
 
 - [多视角GI丢失问题的解决办法](</zh/blog/ue53-multiview-gi/>)：三屏全局光照丢失问题的源码适配记录。
-- [多屏幕如何设置曝光同步](</zh/blog/cnblogs-19165561/>)：非主视角的 StereoPass 设置与曝光数据共享。
+- [多屏幕如何设置曝光同步](</zh/blog/ue-multi-screen-exposure-sync/>)：非主视角的 StereoPass 设置与曝光数据共享。
 
 ### 六轴运动反馈
 
@@ -133,7 +133,7 @@ translationKey: driving-simulator-three-screen
 
 #### 相关博客
 
-- [遍历Actor所有属性进入Sequence记录](</zh/blog/cnblogs-19165520/>)：递归处理结构体属性，使相关数据参与 Sequence 记录。
+- [遍历Actor所有属性进入Sequence记录](</zh/blog/ue-sequencer-record-actor-properties/>)：递归处理结构体属性，使相关数据参与 Sequence 记录。
 
 ### 驾驶过程与成绩记录
 

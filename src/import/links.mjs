@@ -10,7 +10,7 @@ export function createLinkResolver({site,vault,records,manifest}){
   const key=file=>process.platform==='win32'?file.toLowerCase():file;
   const inside=file=>{const full=path.resolve(file);if(!full.startsWith(root+path.sep))throw new Error('本地链接越界');const actual=fs.existsSync(full)?fs.realpathSync(full):full;if(!actual.startsWith(root+path.sep))throw new Error('本地链接越界');return actual;};
   const codes=fs.existsSync(path.join(site,'src/shared/languages.md'))?readLanguages(path.join(site,'src'),manifest.entries.map(e=>e.id)).languages.map(l=>l.code):['zh','en'];
-  for(const entry of manifest.entries){for(const code of codes){publicPaths.add(localeRoute(entry,code));for(const old of entry.legacyRoutes.slice(1))publicPaths.add('/'+code+old);}for(const route of entry.legacyRoutes)publicPaths.add(route);for(const image of entry.mediaOccurrences||[])if(image.state==='public')publicMedia.add(image.websiteUrl);if(entry.cover)publicMedia.add(entry.cover.websiteUrl);}
+  for(const entry of manifest.entries){for(const code of codes)publicPaths.add(localeRoute(entry,code));for(const route of entry.legacyRoutes)publicPaths.add(route);for(const image of entry.mediaOccurrences||[])if(image.state==='public')publicMedia.add(image.websiteUrl);if(entry.cover)publicMedia.add(entry.cover.websiteUrl);}
   for(const redirect of manifest.redirects||[])publicPaths.add(redirect.route);
   for(const record of records){
     const file=inside(path.join(root,record.source)),entry=manifest.entries.find(e=>e.id===record.id);

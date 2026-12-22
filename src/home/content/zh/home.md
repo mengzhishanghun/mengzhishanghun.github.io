@@ -107,10 +107,10 @@ Plugin Development and Release Workflow
 
 ![](/media-occurrence/page%3Ahome%3Amedia%3A9)
 
-### [多屏幕如何设置曝光同步](/blog/cnblogs-19165561/)
+### [多屏幕如何设置曝光同步](/blog/ue-multi-screen-exposure-sync/)
 
 在 UE 5.3.2 中自定义 LocalPlayer，调整非主玩家的 StereoPass，让多屏画面共享曝光计算数据。
 
-[查看内容](/blog/cnblogs-19165561/)
+[查看内容](/blog/ue-multi-screen-exposure-sync/)
 
 ![](/media-occurrence/page%3Ahome%3Amedia%3A10)
