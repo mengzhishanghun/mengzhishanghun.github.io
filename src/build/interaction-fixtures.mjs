@@ -3,7 +3,7 @@ import {createRequire} from 'node:module';
 import {walk,attrs} from './extract-dom.mjs';
 const require=createRequire(new URL('../../package.json',import.meta.url));
 const {parse}=require('parse5');
-export function generatedPage(relative='zh/blog/cnblogs-19136316/index.html',transform=html=>html) {
+export function generatedPage(relative='zh/blog/metahuman-head-clipping-fix/index.html',transform=html=>html) {
   const tree=parse(transform(fs.readFileSync(new URL('../../'+(process.env.SITE_OUTPUT||'dist/site')+'/'+relative,import.meta.url),'utf8')));
   const nodes=[];walk(tree,node=>nodes.push(node));
   const matches=(node,selector)=>{

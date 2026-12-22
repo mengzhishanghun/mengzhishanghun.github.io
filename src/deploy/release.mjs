@@ -8,9 +8,6 @@ const manifestPath='src/deploy/release-manifest.json',provenancePath='release-pr
 const previews=new Set(['design-preview/index.html','design-preview/docs/index.html']);
 const roots=new Set(['_astro','assets','blog-search','blog','cases','contact','docs','en','licenses','media','support','works','zh']);
 const rootFiles=new Set(['.nojekyll','favicon.svg','index.html','404.html','site-router.js','sitemap.xml','robots.txt','site-languages.json','about/index.html']);
-// 平台短链接只放行各自的 index.html
-const shortLinksFile=new URL('../build/short-links.json',import.meta.url);
-if(fs.existsSync(shortLinksFile))for(const code of Object.keys(JSON.parse(fs.readFileSync(shortLinksFile,'utf8'))))if(/^[a-z]$/.test(code))rootFiles.add(code+'/index.html');
 const suffixes=new Set(['.html','.css','.js','.json','.xml','.svg','.png','.jpg','.jpeg','.webp','.ico','.txt','.pagefind','.pf_fragment','.pf_index','.pf_meta','.mp4','.webm']);
 function validateVideo(relative,bytes){
   const ext=path.extname(relative).toLowerCase();

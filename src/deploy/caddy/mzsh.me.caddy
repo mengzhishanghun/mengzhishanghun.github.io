@@ -13,6 +13,58 @@ mzsh.me {
 			response_header_timeout 10s
 		}
 	}
+	# 博客旧网址（博客园编号）永久跳到有主题的新网址，参数保留。
+	map {query} {blog_query} {
+		"" ""
+		default "?{query}"
+	}
+	map {path} {blog_slug} {
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19136316/?$ metahuman-head-clipping-fix
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19143251/?$ ue-perforce-source-control
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19143254/?$ perforce-chinese-encoding-fix
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19143255/?$ perforce-client-setup
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19143256/?$ perforce-client-operations
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19143258/?$ perforce-typemap-setup
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19143260/?$ perforce-delete-stream-depot
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19143267/?$ perforce-streams-guide
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19143286/?$ conda-in-cmd-without-default-python
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19165488/?$ ue-uobject-blueprint-world-context
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19165494/?$ ue-pixel-streaming
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19165500/?$ ue-developer-settings
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19165504/?$ ue-seamless-travel
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19165520/?$ ue-sequencer-record-actor-properties
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19165553/?$ ue-listen-server-setup
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19165561/?$ ue-multi-screen-exposure-sync
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19174288/?$ ue-multi-monitor-fullscreen
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19174295/?$ ue-call-dll
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19183986/?$ ue-editor-bilingual-settings
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19184043/?$ ue-create-basic-map
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19192707/?$ ue-cpp-mvvm
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19197541/?$ ue-runtime-animation-recording
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19379306/?$ ue-inspect-packaged-files
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19379337/?$ ue-material-if-node
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19379355/?$ ue-material-rounded-rectangle
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19379365/?$ ue-derived-data-cache-path
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19770930/?$ ue-packaging-config-exclusion
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19770934/?$ ue-blueprint-struct-serialization
+		~^/(?:(?:zh|en)/)?blog/cnblogs-19813721/?$ ue-umg-size-render-fix
+		default ""
+	}
+	@oldBlogZh {
+		path /zh/blog/cnblogs-*
+		not vars {blog_slug} ""
+	}
+	redir @oldBlogZh /zh/blog/{blog_slug}/{blog_query} 301
+	@oldBlogEn {
+		path /en/blog/cnblogs-*
+		not vars {blog_slug} ""
+	}
+	redir @oldBlogEn /en/blog/{blog_slug}/{blog_query} 301
+	@oldBlogNeutral {
+		path /blog/cnblogs-*
+		not vars {blog_slug} ""
+	}
+	redir @oldBlogNeutral /blog/{blog_slug}/{blog_query} 301
 	root * /srv/www/mzsh-current
 	encode zstd gzip
 	file_server

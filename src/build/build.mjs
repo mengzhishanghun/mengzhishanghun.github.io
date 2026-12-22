@@ -154,7 +154,7 @@ function mapURL(url,locale,entries,documentRedirects) {
     return resolved.path+reference.search+(resolved.anchor?'#'+encodeURIComponent(resolved.anchor):'');
   }
   for (const entry of entries) {
-    if ([...entry.legacyRoutes,...(entry.languageCodes || []).map(l => localeRoute(entry,l))].includes(pathname)) return localeRoute(entry,locale)+suffix;
+    if ([...entry.legacyRoutes,...(entry.languageCodes || []).flatMap(l => [localeRoute(entry,l),...entry.legacyRoutes.slice(1).map(old => '/'+l+old)])].includes(pathname)) return localeRoute(entry,locale)+suffix;
     if (pathname.startsWith('/docs/en/') && entry.legacyRoutes.includes(pathname.replace('/docs/en/','/docs/zh/'))) return localeRoute(entry,locale)+suffix;
   }
   if (legacyDocsIndex.test(pathname)) {
@@ -427,13 +427,12 @@ export async function buildSite(options) {
     files.set(routeFile(pathname),Buffer.from(redirect({pathname,entry,explicitLocale,anchors,config,labels:copy[explicitLocale || primary].languageLabels})));
   }
   files.set('index.html',Buffer.from(redirect({pathname:'/',config,labels:copy[primary].languageLabels})));
-  // 平台短链接：/b/ 等按浏览器语言跳到首页，并把平台记为统计来源；/s/ 是站内分享按钮复制出去的链接。
+  // 平台短链接：/b/、/b/原路径 都不生成页面，统一由全站 404 页按语言跳转并把平台记为统计来源；/s/ 是站内分享按钮复制出去的链接。
   const shortLinksFile=path.join(site,'src/build/short-links.json'),shortLinks={};
   for(const [code,domain] of Object.entries(fs.existsSync(shortLinksFile)?JSON.parse(fs.readFileSync(shortLinksFile,'utf8')):{})){
     if(!/^[a-z]$/.test(code)||!/^[a-z0-9-]+(\.[a-z0-9-]+)*$/.test(domain))throw new Error('短链接配置无效: '+code);
     shortLinks[code]='https://'+domain+'/';
     if(files.has(code+'/index.html'))throw new Error('短链接与已有路径冲突: '+code);
-    files.set(code+'/index.html',Buffer.from(redirect({pathname:'/'+code+'/',config,labels:copy[primary].languageLabels,source:shortLinks[code]})));
   }
   // 全站 404：/字母/原路径 的短链接按语言跳到原路径并记来源，其余地址转到对应语言的“页面不存在”。
   {

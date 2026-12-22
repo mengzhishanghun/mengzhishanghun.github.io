@@ -6,6 +6,7 @@
       "type": "blog",
       "slug": "cnblogs-19143267",
       "legacyRoutes": [
+        "/blog/perforce-streams-guide/",
         "/blog/cnblogs-19143267/"
       ],
       "title": "Stream实战指南",
@@ -167,6 +168,7 @@
       "type": "blog",
       "slug": "cnblogs-19143251",
       "legacyRoutes": [
+        "/blog/ue-perforce-source-control/",
         "/blog/cnblogs-19143251/"
       ],
       "title": "UE源码控制操作指南",
@@ -216,6 +218,7 @@
       "type": "blog",
       "slug": "cnblogs-19143254",
       "legacyRoutes": [
+        "/blog/perforce-chinese-encoding-fix/",
         "/blog/cnblogs-19143254/"
       ],
       "title": "中文乱码问题修复",
@@ -229,6 +232,7 @@
       "type": "blog",
       "slug": "cnblogs-19143258",
       "legacyRoutes": [
+        "/blog/perforce-typemap-setup/",
         "/blog/cnblogs-19143258/"
       ],
       "title": "如何设置TypeMap",
@@ -242,6 +246,7 @@
       "type": "blog",
       "slug": "cnblogs-19143255",
       "legacyRoutes": [
+        "/blog/perforce-client-setup/",
         "/blog/cnblogs-19143255/"
       ],
       "title": "客户端安装配置指南",
@@ -284,6 +289,7 @@
       "type": "blog",
       "slug": "cnblogs-19143256",
       "legacyRoutes": [
+        "/blog/perforce-client-operations/",
         "/blog/cnblogs-19143256/"
       ],
       "title": "客户端常用操作",
@@ -403,6 +409,7 @@
       "type": "blog",
       "slug": "cnblogs-19143260",
       "legacyRoutes": [
+        "/blog/perforce-delete-stream-depot/",
         "/blog/cnblogs-19143260/"
       ],
       "title": "无法删除Stream Depot怎么处理",
@@ -431,6 +438,7 @@
       "type": "blog",
       "slug": "cnblogs-19143286",
       "legacyRoutes": [
+        "/blog/conda-in-cmd-without-default-python/",
         "/blog/cnblogs-19143286/"
       ],
       "title": "如何实现cmd可以访问conda但不能通过默认环境访问python",
@@ -444,6 +452,7 @@
       "type": "blog",
       "slug": "cnblogs-19813721",
       "legacyRoutes": [
+        "/blog/ue-umg-size-render-fix/",
         "/blog/cnblogs-19813721/"
       ],
       "title": "如何解决渲染时UMG大小不变的问题",
@@ -465,6 +474,7 @@
       "type": "blog",
       "slug": "cnblogs-19770934",
       "legacyRoutes": [
+        "/blog/ue-blueprint-struct-serialization/",
         "/blog/cnblogs-19770934/"
       ],
       "title": "如何在蓝图中实现数据序列化与字节转换",
@@ -478,6 +488,7 @@
       "type": "blog",
       "slug": "cnblogs-19770930",
       "legacyRoutes": [
+        "/blog/ue-packaging-config-exclusion/",
         "/blog/cnblogs-19770930/"
       ],
       "title": "如何管理打包时的配置文件排除",
@@ -491,6 +502,7 @@
       "type": "blog",
       "slug": "cnblogs-19379355",
       "legacyRoutes": [
+        "/blog/ue-material-rounded-rectangle/",
         "/blog/cnblogs-19379355/"
       ],
       "title": "如何用材质制作圆角矩形",
@@ -540,6 +552,7 @@
       "type": "blog",
       "slug": "cnblogs-19379306",
       "legacyRoutes": [
+        "/blog/ue-inspect-packaged-files/",
         "/blog/cnblogs-19379306/"
       ],
       "title": "怎么查看打包到底打包了哪些文件",
@@ -575,6 +588,7 @@
       "type": "blog",
       "slug": "cnblogs-19379337",
       "legacyRoutes": [
+        "/blog/ue-material-if-node/",
         "/blog/cnblogs-19379337/"
       ],
       "title": "材质基础知识之if判断节点",
@@ -596,6 +610,7 @@
       "type": "blog",
       "slug": "cnblogs-19379365",
       "legacyRoutes": [
+        "/blog/ue-derived-data-cache-path/",
         "/blog/cnblogs-19379365/"
       ],
       "title": "缓存路径修改",
@@ -631,6 +646,7 @@
       "type": "blog",
       "slug": "cnblogs-19197541",
       "legacyRoutes": [
+        "/blog/ue-runtime-animation-recording/",
         "/blog/cnblogs-19197541/"
       ],
       "title": "论运行时动画录制的关键-正确获取骨骼数据与保存",
@@ -644,6 +660,7 @@
       "type": "blog",
       "slug": "cnblogs-19192707",
       "legacyRoutes": [
+        "/blog/ue-cpp-mvvm/",
         "/blog/cnblogs-19192707/"
       ],
       "title": "C++MVVM简单应用",
@@ -686,6 +703,7 @@
       "type": "blog",
       "slug": "cnblogs-19183986",
       "legacyRoutes": [
+        "/blog/ue-editor-bilingual-settings/",
         "/blog/cnblogs-19183986/"
       ],
       "title": "中英双语设置小技巧",
@@ -728,6 +746,7 @@
       "type": "blog",
       "slug": "cnblogs-19184043",
       "legacyRoutes": [
+        "/blog/ue-create-basic-map/",
         "/blog/cnblogs-19184043/"
       ],
       "title": "快速创建一个地图",
@@ -784,6 +803,7 @@
       "type": "blog",
       "slug": "cnblogs-19174288",
       "legacyRoutes": [
+        "/blog/ue-multi-monitor-fullscreen/",
         "/blog/cnblogs-19174288/"
       ],
       "title": "多屏幕全屏后只有一个屏幕显示怎么办",
@@ -812,6 +832,7 @@
       "type": "blog",
       "slug": "cnblogs-19174295",
       "legacyRoutes": [
+        "/blog/ue-call-dll/",
         "/blog/cnblogs-19174295/"
       ],
       "title": "如何调用DLL",
@@ -875,6 +896,7 @@
       "type": "blog",
       "slug": "cnblogs-19165494",
       "legacyRoutes": [
+        "/blog/ue-pixel-streaming/",
         "/blog/cnblogs-19165494/"
       ],
       "title": "PixelStreaming 像素流送",
@@ -924,6 +946,7 @@
       "type": "blog",
       "slug": "cnblogs-19165561",
       "legacyRoutes": [
+        "/blog/ue-multi-screen-exposure-sync/",
         "/blog/cnblogs-19165561/"
       ],
       "title": "多屏幕如何设置曝光同步",
@@ -959,6 +982,7 @@
       "type": "blog",
       "slug": "cnblogs-19165553",
       "legacyRoutes": [
+        "/blog/ue-listen-server-setup/",
         "/blog/cnblogs-19165553/"
       ],
       "title": "如何设置监听服务器",
@@ -972,6 +996,7 @@
       "type": "blog",
       "slug": "cnblogs-19165504",
       "legacyRoutes": [
+        "/blog/ue-seamless-travel/",
         "/blog/cnblogs-19165504/"
       ],
       "title": "无缝地图切换",
@@ -1007,6 +1032,7 @@
       "type": "blog",
       "slug": "cnblogs-19165500",
       "legacyRoutes": [
+        "/blog/ue-developer-settings/",
         "/blog/cnblogs-19165500/"
       ],
       "title": "自定义配置DeveloperSettings",
@@ -1077,6 +1103,7 @@
       "type": "blog",
       "slug": "cnblogs-19165488",
       "legacyRoutes": [
+        "/blog/ue-uobject-blueprint-world-context/",
         "/blog/cnblogs-19165488/"
       ],
       "title": "解决UObject蓝图缺少上下文的问题",
@@ -1105,6 +1132,7 @@
       "type": "blog",
       "slug": "cnblogs-19165520",
       "legacyRoutes": [
+        "/blog/ue-sequencer-record-actor-properties/",
         "/blog/cnblogs-19165520/"
       ],
       "title": "遍历Actor所有属性进入Sequence记录",
@@ -1126,6 +1154,7 @@
       "type": "blog",
       "slug": "cnblogs-19136316",
       "legacyRoutes": [
+        "/blog/metahuman-head-clipping-fix/",
         "/blog/cnblogs-19136316/"
       ],
       "title": "一键解决MetaHuman播放动画时头部穿模问题",
