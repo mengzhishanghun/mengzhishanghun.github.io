@@ -111,8 +111,10 @@ export function validateRuntime({manifest,output,site,languageConfig,validateAli
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const here=path.dirname(fileURLToPath(import.meta.url)),args=process.argv.slice(2),value=n=>args[args.indexOf(n)+1];
   const manifest=JSON.parse(fs.readFileSync(path.join(here,'manifest.json'),'utf8')),site=path.resolve(here,'../..');
-  const publication=projectPublication({...preflight({manifest,site}),site,redirects:manifest.redirects});
-  const result=validateRuntime({manifest,publication,output:value('--output'),site});
+  // 预览产物只有主语言，按同样的范围核对。
+  const validated=preflight({manifest,site,primaryOnly:fs.existsSync(path.join(value('--output'),'.preview'))});
+  const publication=projectPublication({...validated,site,redirects:validated.manifest.redirects});
+  const result=validateRuntime({manifest:validated.manifest,publication,output:value('--output'),site});
   if(args.includes('--report'))fs.writeFileSync(value('--report'),JSON.stringify(result,null,2)+'\n');
   console.log(JSON.stringify(result.counts)+`，运行契约错误 ${result.errors.length}`);
   if(result.errors.length)process.exitCode=1;

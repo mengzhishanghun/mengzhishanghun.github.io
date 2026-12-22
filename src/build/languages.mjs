@@ -27,7 +27,7 @@ export function validateLanguages(config,ids) {
   if(!languages.some(l=>l.code===config.primary) || !languages.some(l=>l.code===config.fallback))throw new Error('primary/fallback未启用');
   return {...config,languages};
 }
-export function readLanguages(sourceRoot,ids) {
+export function readLanguages(sourceRoot,ids,{primaryOnly=false}={}) {
   const current=fs.existsSync(path.join(sourceRoot,'shared/languages.md'));
   const raw=fs.readFileSync(regularPath(sourceRoot,current?'shared/languages.md':'000-languages.md'),'utf8'),fm=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if(!fm)throw new Error('语言配置frontmatter缺失');
@@ -46,7 +46,17 @@ export function readLanguages(sourceRoot,ids) {
     if(config.version===2&&item.commonSource!==`shared/i18n/${meta.code}/000-texts.md`)throw new Error('公共来源语言身份不符');
     return {...item,...meta};
   });
+  // 本地预览只保留主语言，其他语言的译文缺失或过期都不影响预览。
+  if(primaryOnly){config.languages=config.languages.filter(item=>item.code===config.primary);config.fallback=config.primary;}
   return validateLanguages(config,ids);
+}
+// 清单里按语言登记的分组标题和锚点别名，预览时只留主语言。
+export function primaryOnlyManifest(manifest,primary) {
+  const keep=map=>map&&Object.hasOwn(map,primary)?{[primary]:map[primary]}:{};
+  const docGroups=manifest.docGroups&&Object.fromEntries(Object.entries(manifest.docGroups).map(([work,groups])=>[work,groups.map(group=>({...group,titles:keep(group.titles)}))]));
+  return {...manifest,...(docGroups?{docGroups}:{}),
+    entries:manifest.entries.map(entry=>entry.anchorAliases===undefined?entry:{...entry,anchorAliases:keep(entry.anchorAliases)}),
+    ...(manifest.redirects?{redirects:manifest.redirects.map(alias=>alias.anchorOverrides===undefined?alias:{...alias,anchorOverrides:keep(alias.anchorOverrides)})}:{})};
 }
 export const languageSource=(language,relative)=>{safeRelative(relative);return language.root?language.root+'/'+relative:relative;};
 export function publicLanguages(config) {

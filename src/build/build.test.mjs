@@ -9,6 +9,7 @@ import {generatedPage} from './interaction-fixtures.mjs';
 import {buildSite,localeRoute,preflight,sourceTags} from './build.mjs';
 import * as builder from './build.mjs';
 import {validateRuntime} from './validate-runtime.mjs';
+import {createReleaseManifest} from '../deploy/release.mjs';
 const hash = value => createHash('sha256').update(value).digest('hex');
 // 改版模板目前只接管中文页，英文页仍用旧的共享看图组件；英文改版后改查 site.js。
 test('restyled pages load the built-in image viewer and every enlargeable image is published',()=>{
@@ -115,6 +116,17 @@ for(const [name,mutate,expected] of [
   const state=threeLanguages(t);mutate(state);fs.writeFileSync(state.configFile,'---\n'+JSON.stringify(state.config)+'\n---\n');
   await assert.rejects(()=>buildSite(state.x),expected);
   assert.deepEqual(fs.readdirSync(state.x.output),['sentinel']);
+});
+test('primary-only preview ignores missing or stale translations and is refused by release',t=>{
+  const x=fixture(t),options={sourceRoot:path.join(x.vault,'网站'),site:x.site,manifest:x.manifest};
+  fs.appendFileSync(path.join(x.vault,'网站/001-zh/zh.md'),'\n新增一段。\n');
+  assert.throws(()=>preflight(options),/译文过期/);
+  fs.unlinkSync(path.join(x.vault,'网站/002-en/en.md'));
+  assert.throws(()=>preflight(options),/译文缺失/);
+  const {config,entries}=preflight({...options,primaryOnly:true});
+  assert.deepEqual([config.languages.map(l=>l.code),config.fallback,Object.keys(entries[0].sources)],[['zh'],'zh',['zh']]);
+  const output=path.join(x.site,'preview');fs.mkdirSync(output);fs.writeFileSync(path.join(output,'.preview'),'');
+  assert.throws(()=>createReleaseManifest({siteOutput:output}),/非公开路径: \.preview/);
 });
 test('documentation routes use leading locale and retain chapter hierarchy', () => {
   assert.equal(localeRoute({legacyRoutes:['/docs/zh/guides/ue-tools/simple-websocket-guide/']},'en'),'/en/docs/guides/ue-tools/simple-websocket-guide/');

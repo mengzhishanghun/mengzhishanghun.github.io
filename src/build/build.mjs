@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {pathToFileURL} from 'node:url';
 import {attrs,walk,applyEdits} from './extract-dom.mjs';
-import {readLanguages,languageSource,publicLanguages} from './languages.mjs';
+import {readLanguages,languageSource,publicLanguages,primaryOnlyManifest} from './languages.mjs';
 import {mapMedia,projectImageViewers,mediaDimensions} from './media.mjs';
 import {assertPublicFields} from './source-schema.mjs';
 import {articleTypes,validateArticleIdentities,shareRoute} from '../engagement/article-identities.mjs';
@@ -58,10 +58,11 @@ export function sourceTags(source) {
 export function contentTags(entry,locale) {
   return entry.projectedTags?.[locale] || sourceTags(entry.sources[locale]);
 }
-export function preflight({sourceRoot,site,manifest}) {
+export function preflight({sourceRoot,site,manifest,primaryOnly=false}) {
   validateArticleIdentities(manifest.entries,JSON.parse(fs.readFileSync(path.join(here,'../engagement/article-identities.json'),'utf8')));
   sourceRoot ||= path.join(site,'src');
-  const config=readLanguages(sourceRoot,manifest.entries.map(e=>e.id)),{primary,languages}=config;
+  const config=readLanguages(sourceRoot,manifest.entries.map(e=>e.id),{primaryOnly}),{primary,languages}=config;
+  if(primaryOnly)manifest=primaryOnlyManifest(manifest,primary);
   const codes=languages.map(l=>l.code),routes=new Map(),entries=[],ids=new Set();
   documentCatalog(manifest.entries,manifest.docGroups,codes);
   const verifyTranslation=(source,original,key,label)=>{
@@ -134,7 +135,7 @@ export function preflight({sourceRoot,site,manifest}) {
   projectTaxonomy({site,entries,config,copy});
   const galleries=loadProjectGalleries({site,entries,codes});
   const reprints=loadReprints({site,routes});
-  return {routes,entries,config,copy,galleries,reprints};
+  return {routes,entries,config,copy,galleries,reprints,manifest};
 }
 function routeFile(route) { return route.slice(1) + (route.endsWith('.html') ? '' : 'index.html'); }
 const legacyDocsIndex=/^\/(?:(?:[a-z][a-z0-9-]*\/)?docs|docs\/[a-z][a-z0-9-]*)\/$/;
@@ -340,8 +341,8 @@ function redirect({pathname,entry,explicitLocale=null,anchors={},config,labels,s
   return '<!DOCTYPE html><html lang="'+locale.htmlLang+'"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://mzsh.me'+target+'"><title>'+escapeHTML(labels.group)+'</title></head><body><a href="'+target+'">'+escapeHTML(locale.label)+'</a><script type="application/json" data-site-language>'+safeJSON(runtime)+'</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>';
 }
 export async function buildSite(options) {
-  const {site,manifest,output,check=false}=options;
-  const validated=preflight(options),{config,copy,galleries}=validated,{primary,languages}=config,codes=languages.map(l=>l.code);
+  const {site,output,check=false,primaryOnly=false}=options;
+  const validated=preflight(options),{config,copy,galleries,manifest}=validated,{primary,languages}=config,codes=languages.map(l=>l.code);
   for(const code of codes)siteRenderer.requireUI(code);
   const publication=projectPublication({...validated,site,redirects:manifest.redirects}),{entries,redirects}=publication;
   const documents=documentCatalog(validated.entries,manifest.docGroups,codes);
@@ -441,6 +442,8 @@ export async function buildSite(options) {
     files.set('404.html',Buffer.from('<!DOCTYPE html><html lang="'+locale.htmlLang+'"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>404</title></head><body><a href="'+urls[primary]+'">404</a><script type="application/json" data-site-language>'+safeJSON(runtime)+'</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>'));
   }
   files.set('.nojekyll',Buffer.alloc(0));
+  // 发布工具不接受这个文件，误拿预览产物去发布会直接报错。
+  if(primaryOnly)files.set('.preview',Buffer.alloc(0));
   files.set('site-languages.json',Buffer.from(safeJSON(publicLanguages(config))+'\n'));
   files.set('robots.txt',Buffer.from('User-agent: *\nAllow: /\nSitemap: https://mzsh.me/sitemap.xml\n'));
   files.set('sitemap.xml',Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+entries.filter(e=>e.slug!=='not-found').flatMap(e=>codes.map(l=>'<url><loc>https://mzsh.me'+localeRoute(e,l)+'</loc>'+codes.map(a=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="https://mzsh.me'+localeRoute(e,a)+'"/>').join('')+'</url>')).join('')+'</urlset>\n'));
@@ -461,7 +464,8 @@ export async function buildSite(options) {
     if(fs.lstatSync(output).isSymbolicLink())throw new Error('输出目录不得为符号链接');
     const existing=directory=>fs.readdirSync(directory,{withFileTypes:true}).flatMap(item=>{const file=path.join(directory,item.name);if(item.isSymbolicLink()||!item.isDirectory()&&!item.isFile())throw new Error('输出不得含非普通文件');return item.isDirectory()?existing(file):[path.relative(output,file).replaceAll('\\','/')];});
     const extra=existing(output).filter(relative=>!files.has(relative));
-    if(extra.length&&!check)throw new Error('未登记输出，保留原文件并停止: '+extra.join(', '));
+    if(primaryOnly&&!check)for(const relative of extra)fs.unlinkSync(boundedPath(output,relative));
+    else if(extra.length&&!check)throw new Error('未登记输出，保留原文件并停止: '+extra.join(', '));
     differences.push(...extra.map(relative=>'extra:'+relative));
   }
   for (const [relative,bytes] of files) {
@@ -478,7 +482,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const args = process.argv.slice(2), value = name => args[args.indexOf(name)+1];
   if (args.includes('--vault')) throw new Error('--vault仅用于显式手动导入；构建仅读取仓库src/');
   const manifest = JSON.parse(fs.readFileSync(path.join(here,'manifest.json'),'utf8'));
+  if(args.includes('--preview')){
+    // 只出中文的本地预览：固定写到 dist/preview，与正式产物分开，不能用来发布。
+    if(args.includes('--check')||args.includes('--output'))throw new Error('--preview 不能和 --check、--output 一起使用');
+    const output=path.resolve(here,'../../dist/preview');
+    const result=await buildSite({sourceRoot:path.resolve(here,'..'),site:path.resolve(here,'../..'),manifest,output,registryOutput:path.resolve(here,'../../dist/services/preview/articles.json'),primaryOnly:true});
+    console.log(`中文预览 ${result.pages} 页，更新 ${result.differences.length} 个文件，输出 ${output}`);
+  } else {
   const result=await buildSite({sourceRoot:path.resolve(here,'..'),site:path.resolve(here,'../..'),manifest,output:args.includes('--output') ? path.resolve(value('--output')) : path.resolve(here,'../../dist/site'),check:args.includes('--check')});
   console.log(`语言页面 ${result.pages}，受管产物 ${result.files.length}，${args.includes('--check')?'差异':'写出'} ${result.differences.length}`);
   if(args.includes('--check') && result.differences.length)process.exitCode=1;
+  }
 }

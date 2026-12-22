@@ -16,6 +16,8 @@ node --test src/build/*.test.mjs src/import/projection.test.mjs
 node src/import/test-cases.mjs
 ```
 
+改内容或样式时先用 `npm run preview`：只读取中文来源，输出到 `dist/preview/`，英文等译文缺失或过期都不影响。确认效果后再同步译文，用普通构建和 `--check` 检查全部语言。预览产物带 `.preview` 标记，发布工具会拒绝。
+
 不指定 `--output` 时生成忽略的 `dist/site/` 完整静态树；服务注册表单独写入 `dist/services/engagement/articles.json`；`--check` 只检查，差异非零时退出码为 1。构建不接受 `--vault`，该选项仅属于手动导入。构建本身不提交、推送或部署；VPS 部署入口见 `src/deploy/`。
 
 已有输出含未登记文件时，普通构建在写入前拒绝，`--check` 将其计为差异；不会自行删除。撤回页面或准备新发布时，使用新的干净输出目录，或先按上一份发布清单精确清理已登记文件。`release-provenance.json` 只在最终绑定源码提交时产生，不能作为普通构建的输入或留下继续复用。

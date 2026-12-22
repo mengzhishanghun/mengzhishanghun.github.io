@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node src/build/build.mjs",
+    "preview": "node src/build/build.mjs --preview",
     "check": "node src/build/build.mjs --check",
     "import": "node src/import/import.mjs",
     "test:rejection": "node src/import/test-rejection.mjs",
