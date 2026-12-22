@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>通过 Perforce 管理 UE Binaries 须知 · 小毛</title><meta name="description" content="把 UE 项目的 Binaries 放进 Perforce 时，需要修改的文件类型和 .p4ignore 参考内容。"><meta name="theme-color" content="#0d0e12"><link rel="canonical" href="https://mzsh.me/zh/blog/perforce-ue-binaries/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="小毛博客 RSS" href="/zh/blog/rss.xml"><link rel="alternate" hreflang="zh" href="https://mzsh.me/zh/blog/perforce-ue-binaries/"><link rel="alternate" hreflang="en" href="https://mzsh.me/en/blog/perforce-ue-binaries/"><meta property="og:title" content="通过 Perforce 管理 UE Binaries 须知 · 小毛"><meta property="og:description" content="把 UE 项目的 Binaries 放进 Perforce 时，需要修改的文件类型和 .p4ignore 参考内容。"><meta property="og:url" content="https://mzsh.me/zh/blog/perforce-ue-binaries/"><link rel="stylesheet" href="/assets/site/site.css?v=242d2e898167"><script defer src="/assets/site/site.js?v=d2def07db1c1"></script><script defer src="/assets/analytics.js" data-mzsh-analytics data-website-id="9cca2387-fae9-4a77-8e5e-40dfd9897fce"></script><link rel="stylesheet" href="/assets/site-ui/engagement.css?v=f1d738c1bd3c"><script defer src="/assets/site-ui/engagement.js?v=a8c330ecf6fd"></script></head><body class="p-post"><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="wrap"><a class="logo" href="/zh/">MZSH<i>·</i></a><nav id="main-navigation" class="main-nav"><a href="/zh/">首页</a><a href="/zh/cases/">案例</a><a href="/zh/works/">作品</a><a href="/zh/blog/" class="on" aria-current="page">博客</a></nav><div class="hd-r"><div class="lng" data-lang-menu><button type="button" class="lng-b" aria-haspopup="true" aria-expanded="false" aria-label="切换语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>中文</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lng-m" role="menu"><a href="/zh/blog/perforce-ue-binaries/" data-site-locale="zh" hreflang="zh" lang="zh-CN" class="on" aria-current="true"><b>中文</b><small>简体中文</small><i>✓</i></a><a href="/en/blog/perforce-ue-binaries/" data-site-locale="en" hreflang="en" lang="en"><b>English</b><small>English</small><i>✓</i></a></div></div><a class="btn btn-b" href="/zh/contact/">联系合作</a><a class="btn btn-o" href="/zh/support/">支持创作</a></div></div></header><main id="main" class="pg"><section class="d-hero"><div class="wrap narrow"><div class="crumb"><a href="/zh/blog/?category=blog-077d729f7255">博客</a><i>/</i>版本控制</div><h1>通过 Perforce 管理 UE Binaries 须知</h1><p class="lead">把 UE 项目的 Binaries 放进 Perforce 时，需要修改的文件类型和 .p4ignore 参考内容。</p><div class="d-meta">2026-12-22<i></i>阅读约 5 分钟</div><div class="d-act"><button type="button" class="d-ic m-only" data-proxy="[data-engagement-share]" aria-label="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" class="d-ic like m-only" data-proxy="[data-engagement-like]" aria-label="点赞"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><em data-proxy-count>0</em></button></div></div></section><div class="wrap d-body"><article class="prose"><p>把 UE 项目的 Binaries 交给 Perforce 管理，团队里不编译代码的人拉下来就能直接打开项目。但有两件事要先处理好：文件类型和忽略规则。原笔记写于 2024 年 11 月。</p>
+<h2 id="文件类型">文件类型</h2>
+<h3 id="需要修改的文件">需要修改的文件</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>文件名</th><th>默认类型</th><th>修改类型</th></tr></thead><tbody><tr><td><code>UnrealEditor.modules</code></td><td><code>text</code></td><td><code>text+w</code></td></tr><tr><td><code>UnrealEditor-*.dll</code></td><td><code>binary</code></td><td><code>binary+w</code></td></tr><tr><td><code>UnrealEditor-*.exp</code></td><td><code>binary</code></td><td><code>binary+w</code></td></tr></tbody></table>
+<p>这些文件不改的话，在不签出的情况下编译会失败，因为 Perforce 同步下来的文件默认是只读的，编译时无法写入。<code>+w</code> 表示文件在工作区里始终可写。</p>
+<h3 id="修改办法">修改办法</h3>
+<p>在 P4V 里选中这些文件，右键选择 Change Filetype。</p>
+<p><a class="media-image-trigger" data-astro-reload data-media-image data-media-src="/media/imported/blog/d626670ab577c96aaf00.png" data-media-alt="修改后的文件类型显示为 binary+w 和 text+w" aria-label="放大查看图片：修改后的文件类型显示为 binary+w 和 text+w" href="/media/imported/blog/d626670ab577c96aaf00.png" data-media-width="800" data-media-height="270"><img src="/media/imported/blog/d626670ab577c96aaf00.png" alt="修改后的文件类型显示为 binary+w 和 text+w"></a></p>
+<p>选择 Add additional file attributes，勾选 <code>+w</code>，再提交这次修改。</p>
+<p><a class="media-image-trigger" data-astro-reload data-media-image data-media-src="/media/imported/blog/27cbb6026868fa032bf0.png" data-media-alt="在 Change Filetype 中勾选 +w" aria-label="放大查看图片：在 Change Filetype 中勾选 +w" href="/media/imported/blog/27cbb6026868fa032bf0.png" data-media-width="695" data-media-height="935"><img src="/media/imported/blog/27cbb6026868fa032bf0.png" alt="在 Change Filetype 中勾选 +w"></a></p>
+<p>这种办法只改已经在库里的文件。想让以后新增的文件自动带上 <code>+w</code>，可以在服务器上配置，见<a href="/zh/blog/perforce-typemap-setup/">如何设置 TypeMap</a>。</p>
+<h2 id="忽略文件">忽略文件</h2>
+<p>因为有一些 Binaries 是在本地生成的，所以并不是 Binaries 内的所有文件都需要上传服务器。比如下面的规则会保留 <code>.dll</code>，忽略 <code>.pdb</code>。</p>
+<p>在项目根目录下创建一个 <code>.p4ignore</code>，把对应的内容拷贝进去。如果没有生效，检查一下本机的 <code>P4IGNORE</code> 有没有指向这个文件名：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>p4 set P4IGNORE=.p4ignore</span></span></code></pre>
+<p>以下内容仅供参考，按自己项目的情况增减。</p>
+<h3 id="使用安装版引擎的项目">使用安装版引擎的项目</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># Visual Studio 2015 user specific files</span></span>
+<span class="line"><span>.vs/</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Compiled Object files</span></span>
+<span class="line"><span>*.slo</span></span>
+<span class="line"><span>*.lo</span></span>
+<span class="line"><span>*.o</span></span>
+<span class="line"><span>*.obj</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Precompiled Headers</span></span>
+<span class="line"><span>*.gch</span></span>
+<span class="line"><span>*.pch</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Compiled Dynamic libraries</span></span>
+<span class="line"><span>*.so</span></span>
+<span class="line"><span>*.dylib</span></span>
+<span class="line"><span>*.dll</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Fortran module files</span></span>
+<span class="line"><span>*.mod</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Compiled Static libraries</span></span>
+<span class="line"><span>*.lai</span></span>
+<span class="line"><span>*.la</span></span>
+<span class="line"><span>*.a</span></span>
+<span class="line"><span>*.lib</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Executables</span></span>
+<span class="line"><span>*.exe</span></span>
+<span class="line"><span>*.out</span></span>
+<span class="line"><span>*.app</span></span>
+<span class="line"><span>*.ipa</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># These project files can be generated by the engine</span></span>
+<span class="line"><span>*.xcodeproj</span></span>
+<span class="line"><span>*.xcworkspace</span></span>
+<span class="line"><span>*.sln</span></span>
+<span class="line"><span>*.suo</span></span>
+<span class="line"><span>*.opensdf</span></span>
+<span class="line"><span>*.sdf</span></span>
+<span class="line"><span>*.VC.db</span></span>
+<span class="line"><span>*.VC.opendb</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Precompiled Assets</span></span>
+<span class="line"><span>SourceArt/**/*.png</span></span>
+<span class="line"><span>SourceArt/**/*.tga</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Binary Files</span></span>
+<span class="line"><span>!Binaries/*</span></span>
+<span class="line"><span>!Plugins/*/Binaries/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Source Files</span></span>
+<span class="line"><span>!Source/*</span></span>
+<span class="line"><span>!Plugins/*/Source/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Builds</span></span>
+<span class="line"><span>Build/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Whitelist PakBlacklist-&lt;BuildConfiguration&gt;.txt files</span></span>
+<span class="line"><span>!Build/*/</span></span>
+<span class="line"><span>Build/*/**</span></span>
+<span class="line"><span>!Build/*/PakBlacklist*.txt</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Don't ignore icon files in Build</span></span>
+<span class="line"><span>!Build/**/*.ico</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Built data for maps</span></span>
+<span class="line"><span>*_BuiltData.uasset</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Configuration files generated by the Editor</span></span>
+<span class="line"><span>Saved/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Compiled source files for the engine to use</span></span>
+<span class="line"><span>Intermediate/*</span></span>
+<span class="line"><span>Plugins/*/Intermediate/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Cache files for the editor to use</span></span>
+<span class="line"><span>DerivedDataCache/*</span></span>
+<span class="line"><span>*.pdb</span></span>
+<span class="line"><span>obj/</span></span>
+<span class="line"><span>*.vcxproj</span></span>
+<span class="line"><span>*-Debug.*</span></span>
+<span class="line"><span>FileOpenOrder/</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Custom</span></span>
+<span class="line"><span>.vsconfig</span></span>
+<span class="line"><span>.idea/*</span></span>
+<span class="line"><span>!ThirdParty/*</span></span>
+<span class="line"><span>*-DebugGame.*</span></span>
+<span class="line"><span>*.log</span></span>
+<span class="line"><span>*.git*</span></span>
+<span class="line"><span>*.sln*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># FMOD</span></span>
+<span class="line"><span>ThirdParty/FMOD/*/.cache/*</span></span>
+<span class="line"><span>ThirdParty/FMOD/*/.unsaved/*</span></span>
+<span class="line"><span>ThirdParty/FMOD/*/.user/*</span></span></code></pre>
+<p><code>Build/*</code> 里的规则会忽略大部分打包配置。如果项目在 <code>Build</code> 下放了需要共享的文件，要自己加例外。</p>
+<h3 id="源码版引擎">源码版引擎</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Saved/</span></span>
+<span class="line"><span>LocalBuilds/</span></span>
+<span class="line"><span>*.csproj.*</span></span>
+<span class="line"><span>.vs/*</span></span>
+<span class="line"><span>.idea/*</span></span>
+<span class="line"><span>*.pdb</span></span>
+<span class="line"><span>*.suo</span></span>
+<span class="line"><span>*.opensdf</span></span>
+<span class="line"><span>*.sdf</span></span>
+<span class="line"><span>*.tmp</span></span>
+<span class="line"><span>*.mdb</span></span>
+<span class="line"><span>obj/</span></span>
+<span class="line"><span>*.vcxproj</span></span>
+<span class="line"><span>*.sln</span></span>
+<span class="line"><span>*-Debug.*</span></span>
+<span class="line"><span>FileOpenOrder/</span></span>
+<span class="line"><span>*.xcworkspace</span></span>
+<span class="line"><span>*.xcodeproj</span></span>
+<span class="line"><span>./Makefile</span></span>
+<span class="line"><span>./CMakeLists.txt</span></span>
+<span class="line"><span>.ue4dependencies</span></span>
+<span class="line"><span>Samples/*</span></span>
+<span class="line"><span>FeaturePacks/*</span></span>
+<span class="line"><span>Templates/*</span></span>
+<span class="line"><span>Engine/Documentation/*</span></span>
+<span class="line"><span>Builds/*</span></span>
+<span class="line"><span>#Binaries/</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Engine intermediates</span></span>
+<span class="line"><span>Engine/Intermediate/*</span></span>
+<span class="line"><span>Intermediate/</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>#Personal Dotp4Config</span></span>
+<span class="line"><span>.p4config</span></span>
+<span class="line"><span>p4config.txt</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Intermediate folders for programs should not be checked in</span></span>
+<span class="line"><span>Engine\Programs\*\Intermediate\*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Intermediate folders created for various C# programs</span></span>
+<span class="line"><span>Engine\Source\Programs\*\obj\*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Saved folders for programs should not be checked in</span></span>
+<span class="line"><span>Engine\Programs\*\Saved\*</span></span>
+<span class="line"><span>Engine\Programs\UnrealBuildTool\*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Derived data cache should never be checked in</span></span>
+<span class="line"><span>Engine/DerivedDataCache/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore any build receipts</span></span>
+<span class="line"><span>Engine/Build/Receipts/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore personal workspace vars</span></span>
+<span class="line"><span>p4config.txt</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore Unix backup files</span></span>
+<span class="line"><span>*~</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore Mac desktop services store files</span></span>
+<span class="line"><span>.DS_Store</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore crash reports</span></span>
+<span class="line"><span>crashinfo--*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore linux project files</span></span>
+<span class="line"><span>*.user</span></span>
+<span class="line"><span>*.pro</span></span>
+<span class="line"><span>*.pri</span></span>
+<span class="line"><span>*.kdev4</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Obj-C/Swift specific</span></span>
+<span class="line"><span>*.hmap</span></span>
+<span class="line"><span>*.ipa</span></span>
+<span class="line"><span>*.dSYM.zip</span></span>
+<span class="line"><span>*.dSYM</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore documentation generated for C# tools</span></span>
+<span class="line"><span>Engine/Binaries/DotNET/UnrealBuildTool.xml</span></span>
+<span class="line"><span>Engine/Binaries/DotNET/AutomationScripts/BuildGraph.Automation.xml</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore version files in the Engine/Binaries directory created by UBT</span></span>
+<span class="line"><span>/Engine/Binaries/**/*.version</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore exp files in the the Engine/Binaries directory as they aren't C/C++ source files</span></span>
+<span class="line"><span>/Engine/Binaries/**/*.exp</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore Swarm local save files</span></span>
+<span class="line"><span>Engine/Binaries/DotNET/SwarmAgent.DeveloperOptions.xml</span></span>
+<span class="line"><span>Engine/Binaries/DotNET/SwarmAgent.Options.xml</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Intermediary Files</span></span>
+<span class="line"><span>*.target.xml</span></span>
+<span class="line"><span>*.exe.config</span></span>
+<span class="line"><span>*.exe.manifest</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore project-specific files</span></span>
+<span class="line"><span>Build/Receipts/*</span></span>
+<span class="line"><span>DerivedDataCache/*</span></span>
+<span class="line"><span>Binaries/*-Shipping.*</span></span>
+<span class="line"><span>Intermediate/*</span></span></code></pre><div class="rel"><h2 class="rel-h">同类文章</h2><div class="posts3"><a class="post2 content-card" href="/zh/blog/perforce-client-setup/"><h3>客户端安装配置指南</h3><p>在 Windows 中安装 P4V，配置连接所需的环境变量并连接 Perforce 服务器。附客户端下载、安装选项和连接界面的操作截图。</p><div class="row"><b>阅读全文 →</b></div></a><a class="post2 content-card" href="/zh/blog/perforce-client-operations/"><h3>客户端常用操作</h3><p>从工作区创建开始，介绍 P4V 的更新、提交、历史查询和增删文件操作。说明未修改签出文件的还原、文件对比与清理，并补充 Undo 和普通工作区映射。</p><div class="row"><b>阅读全文 →</b></div></a><a class="post2 content-card" href="/zh/blog/perforce-typemap-setup/"><h3>如何设置TypeMap</h3><p>通过管理员账号编辑 TypeMap，为 UE 项目配置文件类型、可写和独占锁定规则。附类型表，并说明已有文件类型、Binaries 分发与忽略规则的适用边界。</p><div class="row"><b>阅读全文 →</b></div></a></div></div></article><aside class="side"><div class="side-in"><div class="t-act"><a class="d-ic back article-back" href="/zh/blog/?category=blog-077d729f7255" data-return-policy="{&quot;path&quot;:&quot;/zh/blog/&quot;,&quot;firstCategory&quot;:&quot;blog-ecf13949ca87&quot;,&quot;compatibleCategories&quot;:[&quot;blog-077d729f7255&quot;],&quot;skipCache&quot;:false}" title="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>返回</span></a><section class="eng" data-article-engagement aria-label="文章互动"><div class="eng-a"><button type="button" class="d-ic" data-engagement-share aria-label="分享" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" class="d-ic like" data-engagement-like aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="sr" data-engagement-like-label>点赞</span><em data-engagement-count aria-label="总点赞数">0</em></button></div><p class="eng-s" data-engagement-status aria-live="polite" role="status"></p><label class="eng-m" data-engagement-manual hidden>分享链接（选择后复制）<input type="url" data-engagement-url readonly value="https://mzsh.me/s/blog/perforce-ue-binaries/"></label><script type="application/json" data-engagement-config>{"id":"blog:perforce-ue-binaries","origin":"https://mzsh.me","url":"https://mzsh.me/s/blog/perforce-ue-binaries/","title":"What to Know Before Managing UE Binaries with Perforce","labels":{"group":"文章互动","like":"点赞","liked":"本机已点赞","count":"总点赞数","share":"分享","ready":"","pending":"点赞结果暂时无法确认，请勿重复提交。","storage":"浏览器无法保存点赞状态，暂时不能点赞。","rejected":"暂时不能点赞，请稍后再试。","shared":"已分享","copied":"链接已复制","manual":"请选择并复制下方链接。","manualLabel":"分享链接（选择后复制）"}}</script></section></div><div class="toc" role="navigation" aria-label="本页大纲" data-toc><div class="toc-t">本页大纲</div><div class="toc-l"><a href="#%E6%96%87%E4%BB%B6%E7%B1%BB%E5%9E%8B" class="l2">文件类型</a><a href="#%E9%9C%80%E8%A6%81%E4%BF%AE%E6%94%B9%E7%9A%84%E6%96%87%E4%BB%B6" class="l3">需要修改的文件</a><a href="#%E4%BF%AE%E6%94%B9%E5%8A%9E%E6%B3%95" class="l3">修改办法</a><a href="#%E5%BF%BD%E7%95%A5%E6%96%87%E4%BB%B6" class="l2">忽略文件</a><a href="#%E4%BD%BF%E7%94%A8%E5%AE%89%E8%A3%85%E7%89%88%E5%BC%95%E6%93%8E%E7%9A%84%E9%A1%B9%E7%9B%AE" class="l3">使用安装版引擎的项目</a><a href="#%E6%BA%90%E7%A0%81%E7%89%88%E5%BC%95%E6%93%8E" class="l3">源码版引擎</a></div></div></div></aside></div></main><footer class="ft site-footer"><div class="wrap"><div class="ft-cta"><div><h2>对你有帮助？</h2><p>文章和工具会持续更新，觉得有用可以支持一下。</p></div><div class="cta"><a class="btn btn-b" href="/zh/support/">支持创作</a></div></div><div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026011728号-2</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">晋公网安备14082502000144号</a></div></div></footer><script type="application/json" data-site-language>{"version":1,"primary":"zh","fallback":"en","languages":[{"code":"zh","label":"中文","htmlLang":"zh-CN","searchLanguage":"zh-cn","browserTags":["zh","zh-*"]},{"code":"en","label":"English","htmlLang":"en","searchLanguage":"en","browserTags":["en","en-*"]}],"locale":"zh","urls":{"zh":"/zh/blog/perforce-ue-binaries/","en":"/en/blog/perforce-ue-binaries/"},"anchors":{"zh":{"文件类型":"文件类型","需要修改的文件":"需要修改的文件","修改办法":"修改办法","忽略文件":"忽略文件","使用安装版引擎的项目":"使用安装版引擎的项目","源码版引擎":"源码版引擎"},"en":{"文件类型":"file-types","需要修改的文件":"files-to-change","修改办法":"how-to-change-them","忽略文件":"ignored-files","使用安装版引擎的项目":"projects-using-an-installed-engine","源码版引擎":"source-build-of-the-engine"}},"labels":{"group":"切换语言","switchAria":"切换为{language}"}}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>

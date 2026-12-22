@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What to Know Before Managing UE Binaries with Perforce · Xiao Mao</title><meta name="description" content="File types to change and .p4ignore rules to use as a reference when storing a UE project&#39;s Binaries in Perforce."><meta name="theme-color" content="#0d0e12"><link rel="canonical" href="https://mzsh.me/en/blog/perforce-ue-binaries/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Xiao Mao&#39;s Blog RSS" href="/en/blog/rss.xml"><link rel="alternate" hreflang="zh" href="https://mzsh.me/zh/blog/perforce-ue-binaries/"><link rel="alternate" hreflang="en" href="https://mzsh.me/en/blog/perforce-ue-binaries/"><meta property="og:title" content="What to Know Before Managing UE Binaries with Perforce · Xiao Mao"><meta property="og:description" content="File types to change and .p4ignore rules to use as a reference when storing a UE project&#39;s Binaries in Perforce."><meta property="og:url" content="https://mzsh.me/en/blog/perforce-ue-binaries/"><link rel="stylesheet" href="/assets/site/site.css?v=242d2e898167"><script defer src="/assets/site/site.js?v=d2def07db1c1"></script><script defer src="/assets/analytics.js" data-mzsh-analytics data-website-id="9cca2387-fae9-4a77-8e5e-40dfd9897fce"></script><link rel="stylesheet" href="/assets/site-ui/engagement.css?v=f1d738c1bd3c"><script defer src="/assets/site-ui/engagement.js?v=a8c330ecf6fd"></script></head><body class="p-post"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap"><a class="logo" href="/en/">MZSH<i>·</i></a><nav id="main-navigation" class="main-nav"><a href="/en/">Home</a><a href="/en/cases/">Cases</a><a href="/en/works/">Works</a><a href="/en/blog/" class="on" aria-current="page">Blog</a></nav><div class="hd-r"><div class="lng" data-lang-menu><button type="button" class="lng-b" aria-haspopup="true" aria-expanded="false" aria-label="Change language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lng-m" role="menu"><a href="/zh/blog/perforce-ue-binaries/" data-site-locale="zh" hreflang="zh" lang="zh-CN"><b>中文</b><small>Simplified Chinese</small><i>✓</i></a><a href="/en/blog/perforce-ue-binaries/" data-site-locale="en" hreflang="en" lang="en" class="on" aria-current="true"><b>English</b><small>English</small><i>✓</i></a></div></div><a class="btn btn-b" href="/en/contact/">Work with me</a><a class="btn btn-o" href="/en/support/">Support</a></div></div></header><main id="main" class="pg"><section class="d-hero"><div class="wrap narrow"><div class="crumb"><a href="/en/blog/?category=blog-077d729f7255">Blog</a><i>/</i>Version Control</div><h1>What to Know Before Managing UE Binaries with Perforce</h1><p class="lead">File types to change and .p4ignore rules to use as a reference when storing a UE project&#39;s Binaries in Perforce.</p><div class="d-meta">2026-12-22<i></i>About 5 min read</div><div class="d-act"><button type="button" class="d-ic m-only" data-proxy="[data-engagement-share]" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" class="d-ic like m-only" data-proxy="[data-engagement-like]" aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><em data-proxy-count>0</em></button></div></div></section><div class="wrap d-body"><article class="prose"><p>If a UE project’s Binaries are stored in Perforce, team members who do not compile code can sync the project and open it straight away. Two things need to be sorted out first: file types and ignore rules. The original note was written in November 2024.</p>
+<h2 id="file-types">File types</h2>
+<h3 id="files-to-change">Files to change</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>File name</th><th>Default type</th><th>New type</th></tr></thead><tbody><tr><td><code>UnrealEditor.modules</code></td><td><code>text</code></td><td><code>text+w</code></td></tr><tr><td><code>UnrealEditor-*.dll</code></td><td><code>binary</code></td><td><code>binary+w</code></td></tr><tr><td><code>UnrealEditor-*.exp</code></td><td><code>binary</code></td><td><code>binary+w</code></td></tr></tbody></table>
+<p>If these types are not changed, compiling without checking the files out will fail: files synced from Perforce are read-only by default, so the build cannot write to them. <code>+w</code> means the file is always writable in the workspace.</p>
+<h3 id="how-to-change-them">How to change them</h3>
+<p>Select the files in P4V, right-click and choose Change Filetype.</p>
+<p><a class="media-image-trigger" data-astro-reload data-media-image data-media-src="/media/imported/blog/d626670ab577c96aaf00.png" data-media-alt="File types shown as binary+w and text+w after the change" aria-label="View image: File types shown as binary+w and text+w after the change" href="/media/imported/blog/d626670ab577c96aaf00.png" data-media-width="800" data-media-height="270"><img src="/media/imported/blog/d626670ab577c96aaf00.png" alt="File types shown as binary+w and text+w after the change"></a></p>
+<p>Choose Add additional file attributes, tick <code>+w</code>, then submit the change.</p>
+<p><a class="media-image-trigger" data-astro-reload data-media-image data-media-src="/media/imported/blog/27cbb6026868fa032bf0.png" data-media-alt="Ticking +w in Change Filetype" aria-label="View image: Ticking +w in Change Filetype" href="/media/imported/blog/27cbb6026868fa032bf0.png" data-media-width="695" data-media-height="935"><img src="/media/imported/blog/27cbb6026868fa032bf0.png" alt="Ticking +w in Change Filetype"></a></p>
+<p>This only changes files that are already in the depot. To give new files <code>+w</code> automatically, configure it on the server as described in <a href="/en/blog/perforce-typemap-setup/">How to Configure TypeMap</a>.</p>
+<h2 id="ignored-files">Ignored files</h2>
+<p>Some Binaries are generated locally, so not everything in the Binaries folder needs to go to the server. The rules below, for example, keep <code>.dll</code> files and ignore <code>.pdb</code> files.</p>
+<p>Create a <code>.p4ignore</code> in the project root and copy the relevant content into it. If it has no effect, check whether <code>P4IGNORE</code> on your machine points to this file name:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>p4 set P4IGNORE=.p4ignore</span></span></code></pre>
+<p>The following is for reference only. Adjust it to your own project.</p>
+<h3 id="projects-using-an-installed-engine">Projects using an installed engine</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># Visual Studio 2015 user specific files</span></span>
+<span class="line"><span>.vs/</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Compiled Object files</span></span>
+<span class="line"><span>*.slo</span></span>
+<span class="line"><span>*.lo</span></span>
+<span class="line"><span>*.o</span></span>
+<span class="line"><span>*.obj</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Precompiled Headers</span></span>
+<span class="line"><span>*.gch</span></span>
+<span class="line"><span>*.pch</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Compiled Dynamic libraries</span></span>
+<span class="line"><span>*.so</span></span>
+<span class="line"><span>*.dylib</span></span>
+<span class="line"><span>*.dll</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Fortran module files</span></span>
+<span class="line"><span>*.mod</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Compiled Static libraries</span></span>
+<span class="line"><span>*.lai</span></span>
+<span class="line"><span>*.la</span></span>
+<span class="line"><span>*.a</span></span>
+<span class="line"><span>*.lib</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Executables</span></span>
+<span class="line"><span>*.exe</span></span>
+<span class="line"><span>*.out</span></span>
+<span class="line"><span>*.app</span></span>
+<span class="line"><span>*.ipa</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># These project files can be generated by the engine</span></span>
+<span class="line"><span>*.xcodeproj</span></span>
+<span class="line"><span>*.xcworkspace</span></span>
+<span class="line"><span>*.sln</span></span>
+<span class="line"><span>*.suo</span></span>
+<span class="line"><span>*.opensdf</span></span>
+<span class="line"><span>*.sdf</span></span>
+<span class="line"><span>*.VC.db</span></span>
+<span class="line"><span>*.VC.opendb</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Precompiled Assets</span></span>
+<span class="line"><span>SourceArt/**/*.png</span></span>
+<span class="line"><span>SourceArt/**/*.tga</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Binary Files</span></span>
+<span class="line"><span>!Binaries/*</span></span>
+<span class="line"><span>!Plugins/*/Binaries/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Source Files</span></span>
+<span class="line"><span>!Source/*</span></span>
+<span class="line"><span>!Plugins/*/Source/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Builds</span></span>
+<span class="line"><span>Build/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Whitelist PakBlacklist-&lt;BuildConfiguration&gt;.txt files</span></span>
+<span class="line"><span>!Build/*/</span></span>
+<span class="line"><span>Build/*/**</span></span>
+<span class="line"><span>!Build/*/PakBlacklist*.txt</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Don't ignore icon files in Build</span></span>
+<span class="line"><span>!Build/**/*.ico</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Built data for maps</span></span>
+<span class="line"><span>*_BuiltData.uasset</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Configuration files generated by the Editor</span></span>
+<span class="line"><span>Saved/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Compiled source files for the engine to use</span></span>
+<span class="line"><span>Intermediate/*</span></span>
+<span class="line"><span>Plugins/*/Intermediate/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Cache files for the editor to use</span></span>
+<span class="line"><span>DerivedDataCache/*</span></span>
+<span class="line"><span>*.pdb</span></span>
+<span class="line"><span>obj/</span></span>
+<span class="line"><span>*.vcxproj</span></span>
+<span class="line"><span>*-Debug.*</span></span>
+<span class="line"><span>FileOpenOrder/</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Custom</span></span>
+<span class="line"><span>.vsconfig</span></span>
+<span class="line"><span>.idea/*</span></span>
+<span class="line"><span>!ThirdParty/*</span></span>
+<span class="line"><span>*-DebugGame.*</span></span>
+<span class="line"><span>*.log</span></span>
+<span class="line"><span>*.git*</span></span>
+<span class="line"><span>*.sln*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># FMOD</span></span>
+<span class="line"><span>ThirdParty/FMOD/*/.cache/*</span></span>
+<span class="line"><span>ThirdParty/FMOD/*/.unsaved/*</span></span>
+<span class="line"><span>ThirdParty/FMOD/*/.user/*</span></span></code></pre>
+<p>The <code>Build/*</code> rules ignore most packaging configuration. If your project keeps files under <code>Build</code> that need to be shared, add your own exceptions.</p>
+<h3 id="source-build-of-the-engine">Source build of the engine</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Saved/</span></span>
+<span class="line"><span>LocalBuilds/</span></span>
+<span class="line"><span>*.csproj.*</span></span>
+<span class="line"><span>.vs/*</span></span>
+<span class="line"><span>.idea/*</span></span>
+<span class="line"><span>*.pdb</span></span>
+<span class="line"><span>*.suo</span></span>
+<span class="line"><span>*.opensdf</span></span>
+<span class="line"><span>*.sdf</span></span>
+<span class="line"><span>*.tmp</span></span>
+<span class="line"><span>*.mdb</span></span>
+<span class="line"><span>obj/</span></span>
+<span class="line"><span>*.vcxproj</span></span>
+<span class="line"><span>*.sln</span></span>
+<span class="line"><span>*-Debug.*</span></span>
+<span class="line"><span>FileOpenOrder/</span></span>
+<span class="line"><span>*.xcworkspace</span></span>
+<span class="line"><span>*.xcodeproj</span></span>
+<span class="line"><span>./Makefile</span></span>
+<span class="line"><span>./CMakeLists.txt</span></span>
+<span class="line"><span>.ue4dependencies</span></span>
+<span class="line"><span>Samples/*</span></span>
+<span class="line"><span>FeaturePacks/*</span></span>
+<span class="line"><span>Templates/*</span></span>
+<span class="line"><span>Engine/Documentation/*</span></span>
+<span class="line"><span>Builds/*</span></span>
+<span class="line"><span>#Binaries/</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Engine intermediates</span></span>
+<span class="line"><span>Engine/Intermediate/*</span></span>
+<span class="line"><span>Intermediate/</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>#Personal Dotp4Config</span></span>
+<span class="line"><span>.p4config</span></span>
+<span class="line"><span>p4config.txt</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Intermediate folders for programs should not be checked in</span></span>
+<span class="line"><span>Engine\Programs\*\Intermediate\*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Intermediate folders created for various C# programs</span></span>
+<span class="line"><span>Engine\Source\Programs\*\obj\*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Saved folders for programs should not be checked in</span></span>
+<span class="line"><span>Engine\Programs\*\Saved\*</span></span>
+<span class="line"><span>Engine\Programs\UnrealBuildTool\*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Derived data cache should never be checked in</span></span>
+<span class="line"><span>Engine/DerivedDataCache/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore any build receipts</span></span>
+<span class="line"><span>Engine/Build/Receipts/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore personal workspace vars</span></span>
+<span class="line"><span>p4config.txt</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore Unix backup files</span></span>
+<span class="line"><span>*~</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore Mac desktop services store files</span></span>
+<span class="line"><span>.DS_Store</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore crash reports</span></span>
+<span class="line"><span>crashinfo--*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore linux project files</span></span>
+<span class="line"><span>*.user</span></span>
+<span class="line"><span>*.pro</span></span>
+<span class="line"><span>*.pri</span></span>
+<span class="line"><span>*.kdev4</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Obj-C/Swift specific</span></span>
+<span class="line"><span>*.hmap</span></span>
+<span class="line"><span>*.ipa</span></span>
+<span class="line"><span>*.dSYM.zip</span></span>
+<span class="line"><span>*.dSYM</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore documentation generated for C# tools</span></span>
+<span class="line"><span>Engine/Binaries/DotNET/UnrealBuildTool.xml</span></span>
+<span class="line"><span>Engine/Binaries/DotNET/AutomationScripts/BuildGraph.Automation.xml</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore version files in the Engine/Binaries directory created by UBT</span></span>
+<span class="line"><span>/Engine/Binaries/**/*.version</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore exp files in the the Engine/Binaries directory as they aren't C/C++ source files</span></span>
+<span class="line"><span>/Engine/Binaries/**/*.exp</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore Swarm local save files</span></span>
+<span class="line"><span>Engine/Binaries/DotNET/SwarmAgent.DeveloperOptions.xml</span></span>
+<span class="line"><span>Engine/Binaries/DotNET/SwarmAgent.Options.xml</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Intermediary Files</span></span>
+<span class="line"><span>*.target.xml</span></span>
+<span class="line"><span>*.exe.config</span></span>
+<span class="line"><span>*.exe.manifest</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Ignore project-specific files</span></span>
+<span class="line"><span>Build/Receipts/*</span></span>
+<span class="line"><span>DerivedDataCache/*</span></span>
+<span class="line"><span>Binaries/*-Shipping.*</span></span>
+<span class="line"><span>Intermediate/*</span></span></code></pre><div class="rel"><h2 class="rel-h">Related articles</h2><div class="posts3"><a class="post2 content-card" href="/en/blog/perforce-client-setup/"><h3>Client Installation and Configuration Guide</h3><p>Install P4V on Windows, configure connection environment variables and connect to Perforce. Includes client download, installation options and connection screenshots.</p><div class="row"><b>Read more →</b></div></a><a class="post2 content-card" href="/en/blog/perforce-client-operations/"><h3>Common Client Operations</h3><p>Create a P4V workspace, update and submit files, inspect history, and add or delete files. Covers reverting unchanged checkouts, comparison, cleanup, Undo and regular workspace mappings.</p><div class="row"><b>Read more →</b></div></a><a class="post2 content-card" href="/en/blog/perforce-typemap-setup/"><h3>How to Configure TypeMap</h3><p>Edit TypeMap with an administrator account to configure UE file types, writable files and exclusive locking. Includes a type table and scope notes for existing files, Binaries distribution and ignore rules.</p><div class="row"><b>Read more →</b></div></a></div></div></article><aside class="side"><div class="side-in"><div class="t-act"><a class="d-ic back article-back" href="/en/blog/?category=blog-077d729f7255" data-return-policy="{&quot;path&quot;:&quot;/en/blog/&quot;,&quot;firstCategory&quot;:&quot;blog-ecf13949ca87&quot;,&quot;compatibleCategories&quot;:[&quot;blog-077d729f7255&quot;],&quot;skipCache&quot;:false}" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></a><section class="eng" data-article-engagement aria-label="Article actions"><div class="eng-a"><button type="button" class="d-ic" data-engagement-share aria-label="Share" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" class="d-ic like" data-engagement-like aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="sr" data-engagement-like-label>Like</span><em data-engagement-count aria-label="Total likes">0</em></button></div><p class="eng-s" data-engagement-status aria-live="polite" role="status"></p><label class="eng-m" data-engagement-manual hidden>Share link (select and copy)<input type="url" data-engagement-url readonly value="https://mzsh.me/s/blog/perforce-ue-binaries/"></label><script type="application/json" data-engagement-config>{"id":"blog:perforce-ue-binaries","origin":"https://mzsh.me","url":"https://mzsh.me/s/blog/perforce-ue-binaries/","title":"What to Know Before Managing UE Binaries with Perforce","labels":{"group":"Article actions","like":"Like","liked":"Liked on this device","count":"Total likes","share":"Share","ready":"","pending":"The like result is unknown. Please do not submit again.","storage":"This browser cannot save the like state. Likes are unavailable.","rejected":"Likes are temporarily unavailable. Please try later.","shared":"Shared","copied":"Link copied","manual":"Select and copy the link below.","manualLabel":"Share link (select and copy)"}}</script></section></div><div class="toc" role="navigation" aria-label="On this page" data-toc><div class="toc-t">On this page</div><div class="toc-l"><a href="#file-types" class="l2">File types</a><a href="#files-to-change" class="l3">Files to change</a><a href="#how-to-change-them" class="l3">How to change them</a><a href="#ignored-files" class="l2">Ignored files</a><a href="#projects-using-an-installed-engine" class="l3">Projects using an installed engine</a><a href="#source-build-of-the-engine" class="l3">Source build of the engine</a></div></div></div></aside></div></main><footer class="ft site-footer"><div class="wrap"><div class="ft-cta"><div><h2>Found this useful?</h2><p>Articles and tools keep getting updated. If they help you, consider supporting.</p></div><div class="cta"><a class="btn btn-b" href="/en/support/">Support</a></div></div><div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026011728号-2</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">晋公网安备14082502000144号</a></div></div></footer><script type="application/json" data-site-language>{"version":1,"primary":"zh","fallback":"en","languages":[{"code":"zh","label":"中文","htmlLang":"zh-CN","searchLanguage":"zh-cn","browserTags":["zh","zh-*"]},{"code":"en","label":"English","htmlLang":"en","searchLanguage":"en","browserTags":["en","en-*"]}],"locale":"en","urls":{"zh":"/zh/blog/perforce-ue-binaries/","en":"/en/blog/perforce-ue-binaries/"},"anchors":{"zh":{"file-types":"文件类型","files-to-change":"需要修改的文件","how-to-change-them":"修改办法","ignored-files":"忽略文件","projects-using-an-installed-engine":"使用安装版引擎的项目","source-build-of-the-engine":"源码版引擎"},"en":{"file-types":"file-types","files-to-change":"files-to-change","how-to-change-them":"how-to-change-them","ignored-files":"ignored-files","projects-using-an-installed-engine":"projects-using-an-installed-engine","source-build-of-the-engine":"source-build-of-the-engine"}},"labels":{"group":"Switch language","switchAria":"Switch to {language}"}}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>
