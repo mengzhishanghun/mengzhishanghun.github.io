@@ -57,9 +57,47 @@ test('尺寸与 PDF 页面布局',()=>{
   const pdf=Buffer.from(lib.buildPdf([{jpeg:bytes('J1'),width:1,height:1,page,box}])).toString('latin1'),xref=Number(/startxref\n(\d+)/.exec(pdf)[1]);
   assert.ok(pdf.startsWith('xref',xref));[...pdf.matchAll(/^(\d{10}) 00000 n/gm)].forEach((m,i)=>assert.ok(pdf.startsWith(`${i+1} 0 obj`,Number(m[1]))));
 });
+test('转向、翻转与裁剪框同步',()=>{
+  // 用一张 4×2 的编号图实际转动像素，核对裁剪框始终框住同一块内容。
+  const w=4,h=2,at=(edit,x,y)=>{if(edit.flip)x=lib.orientedSize(w,h,edit)[0]-1-x;for(let r=edit.rot;r--;){[x,y]=[y,(r%2?w:h)-1-x];}return y*w+x;};
+  const pick=edit=>{const {crop:c}=lib.planImage(w,h,edit,{mode:'none'}),out=[];for(let y=0;y<c.h;y++)for(let x=0;x<c.w;x++)out.push(at(edit,c.x+x,c.y+y));return out;};
+  const start={...lib.noEdit(),crop:{x:.25,y:0,w:.5,h:.5}};assert.deepEqual(pick(start),[1,2]);
+  assert.deepEqual(pick(lib.turn(start,'right')),[1,2]);assert.deepEqual(pick(lib.turn(start,'left')),[2,1]);assert.deepEqual(pick(lib.turn(start,'fliph')),[2,1]);assert.deepEqual(pick(lib.turn(start,'flipv')),[1,2]);
+  for(const steps of [['right','right','right','right'],['left','right'],['fliph','fliph'],['flipv','flipv'],['fliph','flipv','left','left'],['fliph','right','fliph','right'],['right','flipv','left','fliph']]){
+    const end=steps.reduce(lib.turn,start);assert.deepEqual([end.rot,end.flip,...['x','y','w','h'].map(k=>+end.crop[k].toFixed(9))],[0,false,.25,0,.5,.5],steps.join());
+  }
+});
+test('裁剪框拖动不越界并保持比例',()=>{
+  const box={x:.2,y:.2,w:.4,h:.4};
+  assert.deepEqual(lib.dragCrop(box,'move',9,-9),{x:.6,y:0,w:.4,h:.4});
+  for(const ratio of [0,.5,2])for(const handle of ['nw','ne','sw','se',...(ratio?[]:['n','s','e','w'])])for(const dx of [-2,-.1,.1,2])for(const dy of [-2,-.1,.1,2]){
+    const c=lib.dragCrop(box,handle,dx,dy,ratio),e=1e-9;assert.ok(c.x>=-e&&c.y>=-e&&c.x+c.w<=1+e&&c.y+c.h<=1+e&&c.w>0&&c.h>0,handle);if(ratio)assert.ok(Math.abs(c.w/c.h-ratio)<1e-9);
+    if(handle.includes('w'))assert.ok(Math.abs(c.x+c.w-.6)<e);if(handle.includes('e'))assert.ok(Math.abs(c.x-.2)<e);
+  }
+  assert.equal(lib.cropRatio('16:9',1600,900),1);assert.equal(lib.cropRatio('1:1',200,100),.5);assert.deepEqual(lib.centerCrop(.5),{x:.25,y:0,w:.5,h:1});
+});
+test('输出尺寸：百分比、指定宽高和填满裁切',()=>{
+  const size=o=>lib.planImage(400,200,lib.noEdit(),{limit:0,percent:0,width:0,height:0,fit:'contain',small:true,...o});
+  assert.deepEqual(size({mode:'none'}).size,[400,200]);assert.deepEqual(size({mode:'percent',percent:50}).size,[200,100]);assert.deepEqual(size({mode:'longest',limit:100}).size,[100,50]);
+  assert.deepEqual(size({mode:'exact',width:100}).size,[100,50]);assert.deepEqual(size({mode:'exact',width:100,height:100}).size,[100,50]);assert.deepEqual(size({mode:'exact',width:100,height:100,fit:'stretch'}).size,[100,100]);
+  assert.deepEqual(size({mode:'exact',width:100,height:100,fit:'cover'}),{crop:{x:100,y:0,w:200,h:200},size:[100,100]});
+  assert.deepEqual(size({mode:'exact',width:800,height:800,fit:'cover'}).size,[200,200]);assert.deepEqual(size({mode:'exact',width:800,height:800,fit:'cover',small:false}).size,[800,800]);
+  assert.deepEqual(size({mode:'percent',percent:400}).size,[1600,800]);assert.ok(Math.max(...lib.planImage(10000,100,lib.noEdit(),{mode:'percent',percent:400}).size)<=16384);
+});
+test('调色：默认不变，灰度、明暗和透明度正确',()=>{
+  const src=[200,100,50,128,0,0,0,255],run=o=>{const d=Uint8ClampedArray.from(src);lib.adjustPixels(d,2,1,o);return [...d];};
+  assert.deepEqual(run({}),src);const gray=run({sat:-100});assert.ok(gray[0]===gray[1]&&gray[1]===gray[2]);assert.equal(gray[3],128);
+  assert.ok(run({bright:20})[1]>100);assert.ok(run({warm:50})[0]>200&&run({warm:50})[2]<50);const flat=run({contrast:-100});assert.ok(Math.abs(flat[0]-flat[4])<80);
+});
+test('拼长图：对齐、间距和上限',()=>{
+  const free={gap:10,side:65000,area:64e6};
+  assert.deepEqual(lib.stripLayout([[100,50],[50,50]],free),{width:100,height:160,boxes:[[0,0,100,50],[0,60,100,100]],scaled:false});
+  assert.deepEqual(lib.stripLayout([[100,50],[50,100]],{...free,across:true}),{width:260,height:100,boxes:[[0,0,200,100],[210,0,50,100]],scaled:false});
+  const big=lib.stripLayout(Array(30).fill([1000,1000]),{gap:0,side:16383,area:64e6});assert.ok(big.scaled&&big.height<=16383);big.boxes.forEach((b,i)=>i&&assert.equal(b[1],big.boxes[i-1][1]+big.boxes[i-1][3]));
+});
 test('页面文件存在，错误码和文案都有对应文字',()=>{
   for(const f of Object.values(files))assert.ok(fs.existsSync(f),f);
-  const code=['lib','page','texture-channels','image-compress','image-to-pdf','model-viewer'].map(n=>fs.readFileSync(files[`assets/tools/${n}.js`],'utf8')).join('\n');
+  const code=['lib','page','texture-channels','image','model-viewer'].map(n=>fs.readFileSync(files[`assets/tools/${n}.js`],'utf8')).join('\n');
   for(const [locale,t] of Object.entries(text))for(const [,id] of code.matchAll(/new Error\((?:[^()']*\? )?'([\w-]+)'/g))assert.ok(t.errors[id]||t.tools['model-viewer'].js.errors[id],`${locale} 缺少错误文案 ${id}`);
-  for(const slug of Object.keys(text.zh.tools)){const js=text.zh.tools[slug].js,source=fs.readFileSync(files[`assets/tools/${slug}.js`],'utf8');for(const [,key] of source.matchAll(/(?<![\w.$])t\.(\w+)/g))if(key!=='errors')assert.ok(key in js,`${slug} 缺少文案 ${key}`);}
+  for(const [slug,{js}] of Object.entries(text.zh.tools))if(js){const source=fs.readFileSync(files[`assets/tools/${slug}.js`],'utf8');for(const [,key] of source.matchAll(/(?<![\w.$])t\.(\w+)/g))if(key!=='errors')assert.ok(key in js,`${slug} 缺少文案 ${key}`);}
 });

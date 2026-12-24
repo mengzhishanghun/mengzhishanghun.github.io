@@ -11500,15 +11500,15 @@
       }
     },
     {
-      "id": "page:tool-image-compress",
+      "id": "page:tool-image",
       "type": "page",
-      "slug": "tool-image-compress",
+      "slug": "tool-image",
       "legacyRoutes": [
-        "/tools/image-compress/"
+        "/tools/image/"
       ],
-      "title": "图片压缩与格式转换",
-      "translationKey": "tool-image-compress",
-      "baselineTemplate": "tools/image-compress/index.html",
+      "title": "图片处理",
+      "translationKey": "tool-image",
+      "baselineTemplate": "tools/image/index.html",
       "supplementTranslationKeys": [],
       "mediaOccurrences": [],
       "cover": {

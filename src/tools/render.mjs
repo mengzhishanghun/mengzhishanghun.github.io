@@ -7,9 +7,11 @@ const here=path.dirname(fileURLToPath(import.meta.url)),local=file=>path.join(he
 export const text=Object.fromEntries(fs.readdirSync(local('text')).filter(f=>f.endsWith('.json')).map(f=>[f.slice(0,-5),JSON.parse(fs.readFileSync(local('text/'+f),'utf8'))]));
 export const indexId='page:tools-index';
 // 汇总页按这里的顺序显示。
-const tools=['model-viewer','texture-channels','image-compress','image-to-pdf'];
-const categories={'model-viewer':'3d','texture-channels':'3d','image-compress':'image','image-to-pdf':'pdf'};
-export const slugOf=entry=>tools.find(slug=>entry.id==='page:tool-'+slug);
+const tools=['model-viewer','texture-channels','image'];
+const categories={'model-viewer':'3d','texture-channels':'3d',image:'image'};
+// 有独立网址、但打开同一个工具的页面：tab 是默认标签，汇总页不单独列出。
+const aliases={'image-to-pdf':{tool:'image',tab:'pdf'}};
+export const slugOf=entry=>[...tools,...Object.keys(aliases)].find(slug=>entry.id==='page:tool-'+slug);
 export const files={'assets/tools/tools.css':local('client/tools.css'),
   ...Object.fromEntries(['lib','page',...tools].map(name=>[`assets/tools/${name}.js`,local(`client/${name}.js`)])),
   'assets/tools/three-viewer.js':local('vendor/three-viewer.js'),'assets/tools/png-worker.js':local('vendor/png-worker.js'),'assets/tools/draco/draco_decoder.js':local('vendor/draco/draco_decoder.js')};
@@ -44,6 +46,11 @@ export function createPages({layout,esc,json,asset,route,enhanceProse,siteText})
   const file=(accept,attr='data-input',many=true)=>`<input type="file" ${attr} accept="${accept}"${many?' multiple':''} hidden>`;
   const drop=(label,attr='')=>`<button type="button" class="drop" ${attr}>${svg('up')}<span>${esc(label)}</span></button>`;
   const images='image/png,image/jpeg,image/webp';
+  const range=(label,name,min,max,value)=>`<div class="fld"><label>${esc(label)}<b data-v="${name}">${value}</b><input type="range" min="${min}" max="${max}" value="${value}" data-f="${name}"></label></div>`;
+  const number=(label,name,{min=1,max=16384,value='',hint='',when=''}={})=>`<div class="fld"${when&&` data-when="${when}"`}><label>${esc(label)}<input type="number" min="${min}" max="${max}" value="${value}" placeholder="${esc(hint)}" data-f="${name}"></label></div>`;
+  const pick=(label,name,options)=>select(label,`data-f="${name}"`,options);
+  const color=(label,name,value)=>`<div class="fld"><label>${esc(label)}<input type="color" value="${value}" data-f="${name}"></label></div>`;
+  const small=(label,attr)=>`<button type="button" class="btn btn-g" ${attr}>${esc(label)}</button>`;
   const app=(stage,panel,{attrs='',cls=''}={})=>`<div class="app ${cls}" ${attrs}><div class="stage">${stage}</div><div class="panel">${panel}<div class="act">`;
 
   const bodies={
@@ -57,23 +64,30 @@ export function createPages({layout,esc,json,asset,route,enhanceProse,siteText})
       `<div data-for="merge"><h2>${esc(u.output)}</h2>${select(u.preset,'data-preset',u.presetOptions)}${select(u.size,'data-size',u.sizes)}${check(u.alpha,'data-alpha')}<p class="tip" data-merge-info></p></div><div data-for="split normal" hidden><h2>${esc(u.current)}</h2><p class="tip" data-single-name></p></div><div class="note" data-for="merge"><b>${esc(u.ueMerge[0])}</b><br>${esc(u.ueMerge[1])}</div><div class="note" data-for="split" hidden><b>${esc(u.ueSplit[0])}</b><br>${esc(u.ueSplit[1])}</div><div class="note" data-for="normal" hidden><b>${esc(u.ueNormal[0])}</b><br>${esc(u.ueNormal[1])}</div>`)
       +`<button type="button" class="btn btn-b wide" data-merge data-for="merge" disabled>${esc(u.doMerge)}</button><button type="button" class="btn btn-b wide" data-split-all data-for="split" hidden disabled>${esc(u.doSplit)}</button><button type="button" class="btn btn-b wide" data-normal data-for="normal" hidden disabled>${esc(u.doNormal)}</button></div></div></div>`,
 
-    'image-compress':(ctx,u,js)=>app(
-      `<div class="tb busy-hide"><span class="fn"><span data-name>${esc(js.noFile)}</span><small data-dim></small></span><button type="button" class="btn btn-g" data-clear-all>${esc(u.clear)}</button></div><div class="cmp busy-hide"><img data-new alt="${esc(js.after)}"><img data-old alt="${esc(js.before)}"><div class="ln"></div><em class="l" data-old-label></em><em class="r" data-new-label></em><input type="range" min="0" max="100" value="50" data-pos aria-label="${esc(u.position)}"></div><div data-rows></div>${drop(u.drop)}${file(images)}`,
-      `<div><h2>${esc(u.settings)}</h2>${select(u.format,'data-format',u.formats)}<div class="fld"><label>${esc(u.quality)}<b data-quality-value>80</b><input type="range" min="10" max="100" value="80" data-quality></label></div><div class="fld"><label>${esc(u.limit)}<input type="number" min="1" max="16384" placeholder="${esc(u.limitHint)}" data-limit></label></div>${check(u.small,'data-small',true)}<p class="tip">${esc(u.metadata)}</p></div><div><h2>${esc(u.result)}</h2>${kv([[u.count,'data-count'],[u.fromSize,'data-from-size'],[u.toSize,'data-to-size'],[u.saved,'data-saved class="good"']])}</div>`,
-      {cls:'blank',attrs:`data-worker="${asset(ctx,'/assets/tools/png-worker.js')}"`})+`<button type="button" class="btn btn-b wide" data-all disabled>${esc(u.all)}</button></div></div></div>`,
-
-    'image-to-pdf':(ctx,u)=>app(
-      `<div class="tb busy-hide"><span class="fn">${esc(u.pages)}<small>${esc(u.order)}</small></span><button type="button" class="btn btn-g" data-clear-all>${esc(u.clear)}</button></div><div class="pages busy-hide" data-pages></div>${drop(u.drop)}${file(images)}`,
-      `<div><h2>${esc(u.settings)}</h2>${select(u.paper,'data-paper',u.papers)}${select(u.orientation,'data-orientation',u.orientations)}${select(u.margin,'data-margin',u.margins)}${check(u.compact,'data-compact')}<p class="tip">${esc(u.compactHint)}</p></div><div><h2>${esc(u.result)}</h2>${kv([[u.count,'data-count'],[u.total,'data-total']])}</div>`,
-      {cls:'blank'})+`<button type="button" class="btn btn-b wide" data-make disabled>${esc(u.make)}</button></div></div></div>`
+    image:(ctx,u,js,tab='format')=>{
+      const edit='format size crop adjust water',merge='strip pdf',names=Object.keys(u.tabs);
+      const pane=(name,body,reset=true)=>`<div class="pane" data-pane="${name}" data-on="${name}" role="tabpanel" id="pane-${name}" aria-labelledby="tab-${name}"${name===tab?'':' hidden'}>${body}${reset?`<button type="button" class="lk" data-reset>${esc(u.reset)}</button>`:''}</div>`;
+      return app(
+      `<div class="tb busy-hide"><span class="fn" data-on="${edit}"><span data-name>${esc(js.noFile)}</span><small data-dim></small></span><span class="fn" data-on="${merge}">${esc(u.pages)}<small>${esc(u.order)}</small></span>${small(u.clear,'data-clear-all')}</div><div class="cmp busy-hide" data-on="format size adjust water"><img data-new alt="${esc(js.after)}"><canvas width="1" height="1" data-old aria-label="${esc(js.before)}"></canvas><div class="ln"></div><em class="l" data-old-label></em><em class="r" data-new-label></em><input type="range" min="0" max="100" value="50" data-pos aria-label="${esc(u.position)}"></div><div class="crop busy-hide" data-on="crop"><div class="crop-a" data-crop-area><canvas width="1" height="1" aria-label="${esc(u.cropCanvas)}"></canvas><div class="crop-b" data-crop-box tabindex="0" role="group" aria-label="${esc(u.cropBox)}">${['nw','n','ne','e','se','s','sw','w'].map(h=>`<i data-h="${h}"></i>`).join('')}</div></div></div><div data-rows data-on="${edit}"></div><div class="pages busy-hide" data-pages data-on="${merge}"></div>${drop(u.drop)}${file(images+',image/avif,image/bmp')}`,
+      `<div class="tabs" role="tablist" aria-label="${esc(u.tabsLabel)}">${names.map(name=>`<button type="button" role="tab" id="tab-${name}" aria-controls="pane-${name}" data-tab="${name}" aria-selected="${name===tab}">${esc(u.tabs[name])}</button>`).join('')}</div>`
+      +pane('format',pick(u.format,'format',u.formats)+range(u.quality,'quality',10,100,80)+number(u.target,'target',{max:102400,hint:u.targetHint})+`<p class="tip">${esc(u.formatTip)}</p>`)
+      +pane('size',pick(u.mode,'mode',u.modes)+number(u.limit,'limit',{value:1920,when:'mode=longest'})+number(u.percent,'percent',{max:400,value:50,when:'mode=percent'})+`<div class="two" data-when="mode=exact">${number(u.width,'width')}${number(u.height,'height')}</div><div data-when="mode=exact">${pick(u.fit,'fit',u.fits)}</div><div data-when="mode=longest,exact">${check(u.small,'data-f="small"',true)}</div><p class="tip">${esc(u.sizeTip)}</p>`)
+      +pane('crop',`<fieldset><div class="btns">${u.turns.map(([id,name])=>small(name,`data-turn="${id}"`)).join('')}</div>${select(u.ratio,'data-ratio',u.ratios)}<div class="two">${[['w',u.width],['h',u.height]].map(([id,name])=>`<div class="fld"><label>${esc(name)}<input type="number" min="1" data-crop-${id}></label></div>`).join('')}</div><div class="btns one">${small(u.cropAll,'data-crop-all')}</div><button type="button" class="lk" data-crop-reset>${esc(u.cropReset)}</button></fieldset><p class="tip">${esc(u.cropTip)}</p>`,false)
+      +pane('adjust',u.adjusts.map(([name,label,min])=>range(label,name,min,100,0)).join(''))
+      +pane('water',pick(u.wtype,'wtype',u.wtypes)+`<div data-when="wtype=text"><div class="fld"><label>${esc(u.wtext)}<input type="text" maxlength="80" placeholder="${esc(u.wtextHint)}" data-f="wtext"></label></div>${color(u.wcolor,'wcolor','#ffffff')}</div><div class="fld" data-when="wtype=image">${small(u.logo,'data-logo')}<input type="file" data-logo-input accept="${images}" hidden><p class="tip" data-logo-name></p></div>`+pick(u.wpos,'wpos',u.positions)+range(u.wsize,'wsize',2,30,5)+range(u.walpha,'walpha',5,100,60))
+      +pane('strip',pick(u.sdir,'sdir',u.dirs)+number(u.sgap,'sgap',{min:0,max:1000,value:0})+color(u.sback,'sback','#ffffff')+`<p class="tip">${esc(u.stripTip)}</p><p class="tip" data-strip-note hidden>${esc(u.stripNote)}</p>`,false)
+      +pane('pdf',pick(u.paper,'paper',u.papers)+pick(u.orientation,'orientation',u.orientations)+pick(u.margin,'margin',u.margins)+check(u.compact,'data-f="compact"')+`<p class="tip">${esc(u.compactHint)}</p>`,false)
+      +`<div class="sum"><h2>${esc(u.result)}</h2><div class="kv"><div><span>${esc(u.count)}</span><b data-count>—</b></div><div><span>${esc(u.fromSize)}</span><b data-from-size>—</b></div><div data-on="${edit}"><span>${esc(u.toSize)}</span><b data-to-size>—</b></div><div data-on="${edit}"><span>${esc(u.saved)}</span><b class="good" data-saved>—</b></div><div data-on="strip"><span>${esc(u.stripSize)}</span><b data-strip-size>—</b></div></div></div>`,
+      {cls:'blank',attrs:`data-tab="${tab}" data-worker="${asset(ctx,'/assets/tools/png-worker.js')}"`})+`<button type="button" class="btn btn-b wide" data-go data-all data-on="${edit}" disabled>${esc(u.all)}</button><button type="button" class="btn btn-b wide" data-go data-strip data-on="strip" disabled>${esc(u.doStrip)}</button><button type="button" class="btn btn-b wide" data-go data-make data-on="pdf" disabled>${esc(u.make)}</button></div></div></div>`;
+    }
   };
 
   function tool(ctx){
-    const slug=slugOf(ctx.entry),t=text[ctx.locale],site=siteText(ctx.locale),data=ctx.entry.sources[ctx.locale].data,{ui,js,lead}=t.tools[slug];
+    const page=slugOf(ctx.entry),{tool:slug=page,tab}=aliases[page]||{},t=text[ctx.locale],site=siteText(ctx.locale),data=ctx.entry.sources[ctx.locale].data,{ui,js}=t.tools[slug],{lead}=t.tools[page];
     // 模块之间用固定名字引用，由这里映射到带版本号的地址，更新后浏览器不会混用新旧文件。
     const imports=Object.fromEntries([['tools/lib','lib'],['tools/page','page'],...(slug==='model-viewer'?[['tools/three','three-viewer']]:[])].map(([name,f])=>[name,asset(ctx,`/assets/tools/${f}.js`)]));
     const script=`<script type="importmap">${json({imports})}</script><script type="module" src="${asset(ctx,`/assets/tools/${slug}.js`)}"></script>`;
-    const main=`<section class="t-hero"><div class="wrap"><div class="crumb"><a href="${route(ctx,indexId)}">${esc(t.nav)}</a><i>/</i>${esc(t.categories[categories[slug]])}</div><h1>${esc(data.title)}</h1><p class="lead">${esc(lead)}</p>${safe(t)}</div></section><div class="wrap">${bodies[slug](ctx,ui,js)}<p class="note t-msg" data-message role="status" hidden></p><script type="application/json" data-tool-text>${json({...js,errors:{...t.errors,...js.errors}})}</script><noscript><p class="note w t-msg">${esc(t.noscript)}</p></noscript><article class="prose t-help">${enhanceProse(ctx.body.code)}</article></div><section class="t-more"><div class="wrap"><h2 class="sub">${esc(t.more)}</h2><div class="works">${tools.filter(s=>s!==slug).map(s=>card(ctx,s)).join('')}</div></div></section>`;
+    const main=`<section class="t-hero"><div class="wrap"><div class="crumb"><a href="${route(ctx,indexId)}">${esc(t.nav)}</a><i>/</i>${esc(t.categories[categories[slug]])}</div><h1>${esc(data.title)}</h1><p class="lead">${esc(lead)}</p>${safe(t)}</div></section><div class="wrap">${bodies[slug](ctx,ui,js,tab)}<p class="note t-msg" data-message role="status" hidden></p><script type="application/json" data-tool-text>${json({...js,errors:{...t.errors,...js.errors}})}</script><noscript><p class="note w t-msg">${esc(t.noscript)}</p></noscript><article class="prose t-help">${enhanceProse(ctx.body.code)}</article></div><section class="t-more"><div class="wrap"><h2 class="sub">${esc(t.more)}</h2><div class="works">${tools.filter(s=>s!==slug).map(s=>card(ctx,s)).join('')}</div></div></section>`;
     return layout(ctx,{title:data.title+' · '+site.siteName,description:data.description,main,cta:t.cta,bodyClass:'p-tool',head:head(ctx,script)});
   }
   return {index,tool};

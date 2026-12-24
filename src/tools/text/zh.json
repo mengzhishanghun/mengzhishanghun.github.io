@@ -2,13 +2,12 @@
   "nav": "工具", "eyebrow": "Tools", "title": "在线工具", "search": "搜索工具", "empty": "没有找到匹配的工具，换个关键词试试。",
   "safe": "文件只在你的浏览器里处理，不会上传", "open": "打开工具 →", "free": "免费使用", "more": "其他工具",
   "noscript": "这个工具需要启用浏览器的 JavaScript 才能使用。",
-  "categories": { "3d": "3D 与贴图", "image": "图片", "pdf": "PDF" },
+  "categories": { "3d": "3D 与贴图", "image": "图片" },
   "cta": { "h": "缺少你需要的小工具？", "p": "告诉我使用场景，合适的会加进来；也可以单独定制。", "a": ["联系合作", "contact"], "b": ["支持创作", "support"] },
   "cards": {
     "model-viewer": { "sub": "GLB · glTF · OBJ · STL", "search": "3d 模型 预览 查看 面数 ue 虚幻" },
     "texture-channels": { "sub": "ORM · 法线贴图", "search": "rgba 通道 合并 拆分 orm tga normal directx opengl ue 虚幻" },
-    "image-compress": { "sub": "JPG · PNG · WebP", "search": "压缩 转换 缩放 jpeg" },
-    "image-to-pdf": { "sub": "多图合并", "search": "jpg png webp pdf a4" }
+    "image": { "sub": "压缩 · 裁剪 · 水印 · PDF", "search": "jpg jpeg png webp avif bmp 转换 转格式 缩放 分辨率 旋转 翻转 调色 拼长图 拼接 长图 a4" }
   },
   "errors": {
     "other": "处理失败，请重试；仍然不行时，换一张较小的图片。",
@@ -70,23 +69,32 @@
         "mergeHint": "至少选择一张图片。没有图片的通道使用固定值。", "sizeSame": "输出 {w} × {h}。", "sizeResized": "输出 {w} × {h}，尺寸不同的图片会缩放。", "notPower": "宽高不是 2 的幂，在 UE 里不能正常生成 Mipmap。"
       }
     },
-    "image-compress": {
-      "lead": "批量压缩 JPG、PNG 和 WebP，也可以修改尺寸和格式。下载前先对比画质。",
+    "image": {
+      "lead": "压缩、转格式、改分辨率、裁剪、调色、加水印、拼长图、转 PDF，拖入一次就能全部完成。",
       "ui": {
-        "clear": "清空列表", "position": "对比位置", "drop": "拖入图片，或点击选择文件", "settings": "输出设置", "format": "格式",
-        "formats": [["image/webp", "WebP"], ["image/jpeg", "JPG"], ["image/png", "PNG"], ["keep", "保持原格式"]], "quality": "画质", "limit": "最长边（像素）", "limitHint": "不修改",
-        "small": "不放大小图", "metadata": "拍摄时间、位置等附加信息会一并清除。", "result": "处理结果", "count": "图片", "fromSize": "原大小", "toSize": "处理后", "saved": "节省", "all": "全部下载"
-      },
-      "js": { "noFile": "未选择图片", "working": "处理中…", "download": "下载", "remove": "移除 {name}", "count": "{n} 张", "larger": "体积变大", "before": "原图", "after": "处理后", "skipped": "已跳过 {names}：只支持静态的 JPG、PNG 和 WebP。", "zipName": "images.zip" }
-    },
-    "image-to-pdf": {
-      "lead": "把多张图片合成一个 PDF。每张图片一页，拖动即可调整顺序。",
-      "ui": {
-        "pages": "页面预览", "order": "拖动或用箭头调整顺序", "clear": "清空", "drop": "拖入图片，或点击选择文件", "settings": "页面设置",
+        "tabsLabel": "功能", "tabs": { "format": "格式压缩", "size": "分辨率", "crop": "裁剪旋转", "adjust": "调色", "water": "水印", "strip": "拼长图", "pdf": "转 PDF" },
+        "clear": "清空列表", "position": "对比位置", "drop": "拖入图片，或点击选择文件", "pages": "图片顺序", "order": "拖动或用箭头调整", "reset": "恢复默认",
+        "format": "格式", "formats": [["image/webp", "WebP"], ["image/jpeg", "JPG"], ["image/png", "PNG"], ["keep", "保持原格式"]], "quality": "画质", "target": "每张不超过（KB）", "targetHint": "不限制",
+        "formatTip": "填写大小上限后，会自动降低画质来满足要求。拍摄时间、位置等附加信息会一并清除。",
+        "mode": "修改方式", "modes": [["none", "不修改"], ["longest", "按最长边"], ["percent", "按百分比"], ["exact", "指定宽高"]], "limit": "最长边（像素）", "percent": "百分比（%）", "width": "宽（像素）", "height": "高（像素）",
+        "fit": "比例不同时", "fits": [["contain", "保持比例，放进范围内"], ["cover", "填满，裁掉多余部分"], ["stretch", "直接拉伸"]], "small": "不放大小图", "sizeTip": "对全部图片生效，转 PDF 和拼长图也使用修改后的尺寸。",
+        "cropCanvas": "裁剪预览", "cropBox": "裁剪范围，可用方向键移动", "turns": [["left", "向左转"], ["right", "向右转"], ["fliph", "左右翻转"], ["flipv", "上下翻转"]],
+        "ratio": "裁剪比例", "ratios": [["", "自由"], ["same", "原图比例"], ["1:1", "1 : 1"], ["4:3", "4 : 3"], ["3:4", "3 : 4"], ["3:2", "3 : 2"], ["2:3", "2 : 3"], ["16:9", "16 : 9"], ["9:16", "9 : 16"]], "cropAll": "用到全部图片", "cropReset": "还原这张图片", "cropTip": "只修改当前这张图片，在左侧列表中切换。",
+        "adjusts": [["bright", "亮度", -100], ["contrast", "对比度", -100], ["sat", "饱和度", -100], ["warm", "色温", -100], ["sharp", "锐化", 0]],
+        "wtype": "水印类型", "wtypes": [["text", "文字"], ["image", "图片"]], "wtext": "文字内容", "wtextHint": "留空则不加水印", "wcolor": "文字颜色", "logo": "选择水印图片", "wpos": "位置", "positions": [["br", "右下角"], ["bl", "左下角"], ["tr", "右上角"], ["tl", "左上角"], ["c", "居中"], ["tile", "斜向铺满"]], "wsize": "大小", "walpha": "不透明度",
+        "sdir": "方向", "dirs": [["down", "从上到下"], ["across", "从左到右"]], "sgap": "间距（像素）", "sback": "背景颜色", "stripTip": "图片会缩放到同样的宽度（横排时为同样的高度）。保存格式和画质使用“格式压缩”里的设置。", "stripNote": "总尺寸超出上限，会整体缩小。保存为 JPG 或 PNG 时，上限比 WebP 高。",
         "paper": "纸张", "papers": [["a4", "A4"], ["a3", "A3"], ["letter", "Letter"], ["image", "与图片一样大"]], "orientation": "方向", "orientations": [["auto", "跟随图片"], ["portrait", "纵向"], ["landscape", "横向"]],
-        "margin": "页边距", "margins": [["10", "10 毫米"], ["0", "无"], ["20", "20 毫米"]], "compact": "缩小文件体积", "compactHint": "开启后，图片最长边限制为 2000 像素，并降低一些画质。", "result": "文件", "count": "页数", "total": "图片总大小", "make": "生成 PDF"
+        "margin": "页边距", "margins": [["10", "10 毫米"], ["0", "无"], ["20", "20 毫米"]], "compact": "缩小文件体积", "compactHint": "开启后，图片最长边限制为 2000 像素，并降低一些画质。“格式压缩”里的设置不影响 PDF。",
+        "result": "处理结果", "count": "图片", "fromSize": "原大小", "toSize": "处理后", "saved": "节省", "stripSize": "长图尺寸", "all": "全部下载", "doStrip": "生成长图", "make": "生成 PDF"
       },
-      "js": { "working": "正在读取图片…", "count": "{n} 页", "forward": "第 {n} 页前移", "backward": "第 {n} 页后移", "removePage": "删除第 {n} 页", "skipped": "无法读取 {names}，已跳过。", "making": "正在处理第 {i} 页，共 {n} 页…", "made": "已生成 {n} 页，文件大小 {size}。", "pdfName": "images.pdf" }
-    }
+      "js": {
+        "noFile": "未选择图片", "working": "处理中…", "download": "下载", "remove": "移除 {name}", "count": "{n} 张", "larger": "体积变大", "over": "超过上限", "before": "原图", "after": "处理后", "changed": "已修改",
+        "skipped": "已跳过 {names}：只支持静态的 JPG、PNG、WebP、AVIF 和 BMP。", "zipName": "images.zip", "copied": "已用到其他 {n} 张图片。", "noLogo": "还没有选择图片",
+        "forward": "第 {n} 张前移", "backward": "第 {n} 张后移", "removePage": "移除第 {n} 张", "making": "正在处理第 {i} 张，共 {n} 张…",
+        "stripName": "long-image", "stripMade": "已生成长图，{w} × {h}，文件大小 {size}。", "stripScaled": "已生成长图，{w} × {h}，文件大小 {size}。总尺寸超出上限，已整体缩小。",
+        "pdfName": "images.pdf", "made": "已生成 {n} 页，文件大小 {size}。"
+      }
+    },
+    "image-to-pdf": { "lead": "把多张图片合成一个 PDF，每张一页，拖动即可调整顺序。裁剪、改尺寸和加水印也在同一页完成。" }
   }
 }

@@ -158,6 +158,8 @@ export function imageType(bytes) {
   if (bytes[0] === 0xff && bytes[1] === 0xd8) return 'image/jpeg';
   if (bytes[0] === 137 && pick(bytes, 1, 3) === 'PNG') return 'image/png';
   if (pick(bytes, 0, 4) === 'RIFF' && pick(bytes, 8, 4) === 'WEBP') return 'image/webp';
+  if (pick(bytes, 4, 4) === 'ftyp' && /avi[fs]/.test(pick(bytes, 8, 24))) return 'image/avif';
+  if (pick(bytes, 0, 2) === 'BM') return 'image/bmp';
   return '';
 }
 function* jpegSegments(bytes) {
@@ -218,6 +220,7 @@ export function stripMetadata(bytes) {
 export function isAnimated(bytes) {
   const type = imageType(bytes);
   if (type === 'image/webp') return pick(bytes, 12, 4) === 'VP8X' && Boolean(bytes[20] & 2);
+  if (type === 'image/avif') return pick(bytes, 8, 4) === 'avis';
   if (type !== 'image/png') return false;
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
   for (let at = 8; at + 8 <= bytes.length; at += 12 + view.getUint32(at)) { const name = pick(bytes, at + 4, 4); if (name === 'acTL') return true; if (name === 'IDAT') return false; }
@@ -229,6 +232,72 @@ export function fitSize(width, height, limit, keepSmall) {
   const longest = Math.max(width, height);
   if (!limit || keepSmall && longest <= limit) return [width, height];
   return [Math.max(1, Math.round(width * limit / longest)), Math.max(1, Math.round(height * limit / longest))];
+}
+
+// 单张图片的方向与裁剪：先顺时针转 rot 个 90 度，再按 flip 左右翻转；crop 用转好后的画面比例（0–1）表示，null 为整张。
+export const noEdit = () => ({ rot: 0, flip: false, crop: null, ratio: '' });
+export const orientedSize = (width, height, { rot }) => rot % 2 ? [height, width] : [width, height];
+export function turn(edit, action) {
+  const { rot, flip, crop: c } = edit, spin = { left: 3, right: 1, flipv: 2, fliph: 0 }[action];
+  const crop = c && { right: { x: 1 - c.y - c.h, y: c.x, w: c.h, h: c.w }, left: { x: c.y, y: 1 - c.x - c.w, w: c.h, h: c.w }, fliph: { ...c, x: 1 - c.x - c.w }, flipv: { ...c, y: 1 - c.y - c.h } }[action];
+  return { ...edit, rot: (rot + (flip ? 4 - spin : spin)) % 4, flip: action.startsWith('flip') ? !flip : flip, crop };
+}
+// 固定比例换算成画面比例坐标下的宽高比；自由裁剪返回 0。
+export function cropRatio(ratio, width, height) {
+  if (!ratio) return 0;
+  if (ratio === 'same') return 1;
+  const [w, h] = ratio.split(':').map(Number);
+  return w / h * height / width;
+}
+export function centerCrop(ratio) {
+  const w = Math.min(1, ratio), h = Math.min(1, 1 / ratio);
+  return { x: (1 - w) / 2, y: (1 - h) / 2, w, h };
+}
+// handle 为 move 或 n/s/e/w 的组合；ratio 不为 0 时只用四角，并保持比例。
+export function dragCrop({ x, y, w, h }, handle, dx, dy, ratio = 0, min = .02) {
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  if (handle === 'move') return { x: clamp(x + dx, 0, 1 - w), y: clamp(y + dy, 0, 1 - h), w, h };
+  const west = handle.includes('w'), north = handle.includes('n'), right = x + w, bottom = y + h;
+  const roomX = west ? right : 1 - x, roomY = north ? bottom : 1 - y;
+  let nw = west || handle.includes('e') ? clamp(w + (west ? -dx : dx), Math.min(min, roomX), roomX) : w, nh = north || handle.includes('s') ? clamp(h + (north ? -dy : dy), Math.min(min, roomY), roomY) : h;
+  if (ratio) { nw = Math.min(Math.max(nw, nh * ratio), roomX, roomY * ratio); nh = nw / ratio; }
+  return { x: west ? right - nw : x, y: north ? bottom - nh : y, w: nw, h: nh };
+}
+// 算出从转好方向的画面里取哪一块（像素），以及输出多大。
+export function planImage(width, height, edit, { mode, limit, percent, width: tw, height: th, fit, small }) {
+  const [ow, oh] = orientedSize(width, height, edit), c = edit.crop || { x: 0, y: 0, w: 1, h: 1 }, side = (v) => Math.min(16384, Math.max(1, Math.round(v)));
+  const w = Math.max(1, Math.round(c.w * ow)), h = Math.max(1, Math.round(c.h * oh)), crop = { x: Math.min(ow - w, Math.round(c.x * ow)), y: Math.min(oh - h, Math.round(c.y * oh)), w, h };
+  if (mode === 'longest') return { crop, size: fitSize(w, h, Math.min(16384, Math.round(limit)), small) };
+  if (mode === 'percent' && percent > 0) { const k = Math.min(percent / 100, Math.max(1, 16384 / Math.max(w, h))); return { crop, size: [Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))] }; }
+  if (mode !== 'exact' || !(tw > 0) && !(th > 0)) return { crop, size: [w, h] };
+  if (!(tw > 0) || !(th > 0) || fit === 'contain') { const k = Math.min(tw > 0 ? tw / w : Infinity, th > 0 ? th / h : Infinity, small ? 1 : 16384 / Math.max(w, h)); return { crop, size: [side(w * k), side(h * k)] }; }
+  const k = Math.min(1, 16384 / tw, 16384 / th, small ? Math.min(w / tw, h / th) : 1), size = [side(tw * k), side(th * k)];
+  if (fit === 'stretch') return { crop, size };
+  const scale = Math.max(size[0] / w, size[1] / h), cw = Math.min(w, Math.max(1, Math.round(size[0] / scale))), ch = Math.min(h, Math.max(1, Math.round(size[1] / scale)));
+  return { crop: { x: crop.x + Math.round((w - cw) / 2), y: crop.y + Math.round((h - ch) / 2), w: cw, h: ch }, size };
+}
+// 直接改写 RGBA 像素；各项范围 -100 到 100，锐化 0 到 100。
+export function adjustPixels(data, width, height, { bright = 0, contrast = 0, sat = 0, warm = 0, sharp = 0 }) {
+  if (sharp) {
+    const from = data.slice(), k = sharp / 200, row = width * 4;
+    for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) for (let i = (y * width + x) * 4, c = 0; c < 3; c++, i++) data[i] = from[i] + k * (4 * from[i] - from[i - 4] - from[i + 4] - from[i - row] - from[i + row]);
+  }
+  if (!bright && !contrast && !sat && !warm) return;
+  const c = contrast * 1.27, slope = 259 * (c + 255) / (255 * (259 - c)), curve = (shift) => Float32Array.from({ length: 256 }, (_, v) => Math.min(255, Math.max(0, (v + bright * 1.27 + shift - 128) * slope + 128)));
+  const r = curve(warm * .4), g = curve(0), b = curve(-warm * .4), s = 1 + sat / 100;
+  for (let i = 0; i < data.length; i += 4) {
+    const R = r[data[i]], G = g[data[i + 1]], B = b[data[i + 2]], gray = .2126 * R + .7152 * G + .0722 * B;
+    data[i] = gray + (R - gray) * s; data[i + 1] = gray + (G - gray) * s; data[i + 2] = gray + (B - gray) * s;
+  }
+}
+// 拼长图：统一成最宽（横排时最高）那张的尺寸后依次排开；超出上限时整体缩小。
+export function stripLayout(sizes, { across, gap, side, area }) {
+  const cross = Math.max(...sizes.map(([w, h]) => across ? h : w)), along = sizes.map(([w, h]) => across ? w * cross / h : h * cross / w), total = along.reduce((n, v) => n + v, 0) + gap * (sizes.length - 1);
+  const k = Math.min(1, side / total, side / cross, Math.sqrt(area / total / cross)), breadth = Math.max(1, Math.floor(cross * k)), boxes = [];
+  let at = 0;
+  for (const v of along) { const start = Math.round(at * k), size = Math.max(1, Math.round((at + v) * k) - start); boxes.push(across ? [start, 0, size, breadth] : [0, start, breadth, size]); at += v + gap; }
+  const last = boxes.at(-1), length = across ? last[0] + last[2] : last[1] + last[3];
+  return { width: across ? length : breadth, height: across ? breadth : length, boxes, scaled: k < 1 };
 }
 
 const MM = 72 / 25.4;
