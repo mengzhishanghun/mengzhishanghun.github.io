@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {enhanceWorkBody,enhanceCaseBody,enhanceProse} from './enhance.mjs';
+import * as tools from '../tools/render.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 // 界面文案按语言放在 ui/<code>.json；以后加新语言须先写 ui/<code>.json，缺少时构建直接失败。
@@ -13,7 +14,7 @@ for(const [code,copy] of Object.entries(ui)){const missing=missingKeys(ui.zh,cop
 export function requireUI(code){if(!ui[code])throw Error('缺少界面文案: ui/'+code+'.json；以后加新语言须先写 ui/'+code+'.json');return ui[code];}
 const workFacts=JSON.parse(fs.readFileSync(path.join(here,'works.json'),'utf8'));
 const reviewNote=(t,slug)=>{const r=workFacts[slug]?.review;return r?`<p class="callout review-note" role="note">${esc(t.review.replaceAll('{version}',r.version).replaceAll('{date}',r.date))}</p>`:'';};
-export const clientFiles={'assets/site/site.css':path.join(here,'client/site.css'),'assets/site/site.js':path.join(here,'client/site.js')};
+export const clientFiles={'assets/site/site.css':path.join(here,'client/site.css'),'assets/site/site.js':path.join(here,'client/site.js'),...tools.files};
 
 const esc=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
@@ -24,7 +25,7 @@ const icon={
   share:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>',
   heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
 };
-const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works-index','works'],['page:blog-index','blog']];
+const navigation=[['page:home','home'],['page:cases-index','cases'],['page:works-index','works'],['page:blog-index','blog'],[tools.indexId,'tools']];
 const listPages=['page:works-index','page:cases-index','page:blog-index','page:home','page:contact','page:support'];
 // Umami 统计：写法与 analytics/inject.mjs 识别的标签一致；404 页不计入统计（沿用旧规则）。
 const analytics='<script defer src="/assets/analytics.js" data-mzsh-analytics data-website-id="9cca2387-fae9-4a77-8e5e-40dfd9897fce"></script>';
@@ -34,7 +35,7 @@ function route(ctx,id){const target=ctx.entries.find(item=>item.id===id);if(!tar
 
 function header(ctx){
   const t=ui[ctx.locale],current=ctx.urls[ctx.locale];
-  const links=navigation.map(([id,key])=>{const href=route(ctx,id),on=current===href||id!=='page:home'&&current.startsWith(href);return `<a href="${href}"${on?' class="on" aria-current="page"':''}>${esc(t.nav[key])}</a>`;}).join('');
+  const links=navigation.filter(([id])=>id!==tools.indexId||tools.text[ctx.locale]).map(([id,key])=>{const href=route(ctx,id),on=current===href||id!=='page:home'&&current.startsWith(href);return `<a href="${href}"${on?' class="on" aria-current="page"':''}>${esc(key==='tools'?tools.text[ctx.locale].nav:t.nav[key])}</a>`;}).join('');
   const langs=ctx.config.languages.map(l=>`<a href="${esc(ctx.urls[l.code])}" data-site-locale="${l.code}" hreflang="${l.code}" lang="${l.htmlLang}"${l.code===ctx.locale?' class="on" aria-current="true"':''}><b>${esc(l.label)}</b><small>${esc(t.languageNames[l.code]||l.label)}</small><i>✓</i></a>`).join('');
   const label=ctx.config.languages.find(l=>l.code===ctx.locale).label;
   return `<a class="skip" href="#main">${esc(t.skip)}</a><header class="site-header"><div class="wrap"><a class="logo" href="${route(ctx,'page:home')}">MZSH<i>·</i></a><nav id="main-navigation" class="main-nav">${links}</nav><div class="hd-r"><div class="lng" data-lang-menu><button type="button" class="lng-b" aria-haspopup="true" aria-expanded="false" aria-label="${esc(t.language)}">${icon.globe}<span>${esc(label)}</span>${icon.chevron}</button><div class="lng-m" role="menu">${langs}</div></div><a class="btn btn-b" href="${route(ctx,'page:contact')}">${esc(t.contact)}</a><a class="btn btn-o" href="${route(ctx,'page:support')}">${esc(t.support)}</a></div></div></header>`;
@@ -50,16 +51,16 @@ function ctaLink(ctx,[label,target],cls){
   return `<a class="btn ${cls}" href="${route(ctx,ids[target])}">${esc(label)}</a>`;
 }
 function footer(ctx,kind='default'){
-  const t=ui[ctx.locale],c=t.cta[kind]||t.cta.default;
+  const t=ui[ctx.locale],c=typeof kind==='object'?kind:t.cta[kind]||t.cta.default;
   // 联系页、赞赏页本身就是联系入口，不再放底部引流。
   return `<footer class="ft site-footer${kind==='none'?' ft-bare':''}"><div class="wrap">${kind==='none'?'':`<div class="ft-cta"><div><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></div><div class="cta">${ctaLink(ctx,c.a,'btn-b')}${c.b?ctaLink(ctx,c.b,'btn-g'):''}</div></div>`}<div class="ft-bot"><span>© 2026 MZSH</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${esc(t.footer.icp)}</a><a class="icp police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=14082502000144" target="_blank" rel="noopener noreferrer"><img src="/assets/beian-official.png" alt="" width="16" height="16" loading="lazy" decoding="async">${esc(t.footer.police)}</a></div></div></footer>`;
 }
 
-export function layout(ctx,{title,description,main,cta,article=false,bodyClass='',noindex=false}){
+export function layout(ctx,{title,description,main,cta,article=false,bodyClass='',noindex=false,head=''}){
   const t=ui[ctx.locale],lang=ctx.config.languages.find(l=>l.code===ctx.locale).htmlLang,url=ctx.urls[ctx.locale];
   const alternates=ctx.config.languages.map(l=>`<link rel="alternate" hreflang="${l.code}" href="https://mzsh.me${esc(ctx.urls[l.code])}">`).join('');
   const engagement=article?`<link rel="stylesheet" href="${asset(ctx,'/assets/site-ui/engagement.css')}"><script defer src="${asset(ctx,'/assets/site-ui/engagement.js')}"></script>`:'';
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0d0e12">${noindex?'<meta name="robots" content="noindex">':''}<link rel="canonical" href="https://mzsh.me${esc(url)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(t.rss)}" href="/${ctx.locale}/blog/rss.xml">${alternates}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="https://mzsh.me${esc(url)}"><link rel="stylesheet" href="${asset(ctx,'/assets/site/site.css')}"><script defer src="${asset(ctx,'/assets/site/site.js')}"></script>${bodyClass==='p-404'?'':analytics}${engagement}</head><body class="${esc(bodyClass)}">${header(ctx)}<main id="main" class="pg">${main}</main>${footer(ctx,cta)}<script type="application/json" data-site-language>${json(ctx.runtime)}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0d0e12">${noindex?'<meta name="robots" content="noindex">':''}<link rel="canonical" href="https://mzsh.me${esc(url)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(t.rss)}" href="/${ctx.locale}/blog/rss.xml">${alternates}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="https://mzsh.me${esc(url)}"><link rel="stylesheet" href="${asset(ctx,'/assets/site/site.css')}">${head}<script defer src="${asset(ctx,'/assets/site/site.js')}"></script>${bodyClass==='p-404'?'':analytics}${engagement}</head><body class="${esc(bodyClass)}">${header(ctx)}<main id="main" class="pg">${main}</main>${footer(ctx,cta)}<script type="application/json" data-site-language>${json(ctx.runtime)}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>`;
 }
 
 // 状态胶囊：在售/开源渠道按域名区分 Fab、GitHub。
@@ -318,12 +319,16 @@ export function notFoundPage(ctx){
   return layout(ctx,{title:n.title+' · '+t.siteName,description:n.description,main,cta:'none',bodyClass:'p-404',noindex:true});
 }
 
+const toolPages=tools.createPages({layout,esc,json,asset,route,enhanceProse,siteText:locale=>ui[locale]});
+
 export function renderPage(ctx){
   requireUI(ctx.locale);
   if(ctx.entry.id==='page:not-found')return notFoundPage(ctx);
   if(ctx.entry.id==='page:home')return homePage(ctx);
   if(ctx.entry.id==='page:contact')return contactPage(ctx);
   if(ctx.entry.id==='page:support')return supportPage(ctx);
+  if(ctx.entry.id===tools.indexId)return toolPages.index(ctx);
+  if(tools.slugOf(ctx.entry))return toolPages.tool(ctx);
   if(ctx.entry.docPage)return docPage(ctx);
   if(ctx.entry.id==='page:works-index')return worksIndex(ctx);
   if(ctx.entry.id==='page:cases-index')return casesIndex(ctx);

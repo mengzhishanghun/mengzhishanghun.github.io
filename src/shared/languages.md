@@ -68,6 +68,11 @@ languages:
       page:works-index: works/content/zh/works-index.md
       page:cases-index: cases/content/zh/cases-index.md
       page:blog-index: blog/content/zh/blog-index.md
+      page:tools-index: tools/content/zh/tools-index.md
+      page:tool-model-viewer: tools/content/zh/model-viewer.md
+      page:tool-texture-channels: tools/content/zh/texture-channels.md
+      page:tool-image-compress: tools/content/zh/image-compress.md
+      page:tool-image-to-pdf: tools/content/zh/image-to-pdf.md
       page:contact: contact/content/zh/contact.md
       page:support: contact/content/zh/support.md
       page:not-found: shared/content/zh/not-found.md

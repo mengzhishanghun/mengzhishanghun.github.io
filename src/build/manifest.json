@@ -11453,6 +11453,87 @@
       ]
     },
     {
+      "id": "page:tools-index",
+      "type": "page",
+      "slug": "tools-index",
+      "legacyRoutes": [
+        "/tools/"
+      ],
+      "title": "工具",
+      "translationKey": "tools-index",
+      "baselineTemplate": "tools/index.html",
+      "supplementTranslationKeys": [],
+      "mediaOccurrences": []
+    },
+    {
+      "id": "page:tool-model-viewer",
+      "type": "page",
+      "slug": "tool-model-viewer",
+      "legacyRoutes": [
+        "/tools/model-viewer/"
+      ],
+      "title": "模型查看器",
+      "translationKey": "tool-model-viewer",
+      "baselineTemplate": "tools/model-viewer/index.html",
+      "supplementTranslationKeys": [],
+      "mediaOccurrences": [],
+      "cover": {
+        "websiteUrl": "/media/covers/tools/model-viewer-20261224.webp",
+        "sha256": "15c0ba98a4800de96ff9d9e6be610ecb01490e506976e4a383aed23a62a256dc"
+      }
+    },
+    {
+      "id": "page:tool-texture-channels",
+      "type": "page",
+      "slug": "tool-texture-channels",
+      "legacyRoutes": [
+        "/tools/texture-channels/"
+      ],
+      "title": "贴图通道工具",
+      "translationKey": "tool-texture-channels",
+      "baselineTemplate": "tools/texture-channels/index.html",
+      "supplementTranslationKeys": [],
+      "mediaOccurrences": [],
+      "cover": {
+        "websiteUrl": "/media/covers/tools/texture-channels-20261224.webp",
+        "sha256": "3492af6793354c0554c055588a22f0aef6e2d6371912f74a25d5ad43fda7dae0"
+      }
+    },
+    {
+      "id": "page:tool-image-compress",
+      "type": "page",
+      "slug": "tool-image-compress",
+      "legacyRoutes": [
+        "/tools/image-compress/"
+      ],
+      "title": "图片压缩与格式转换",
+      "translationKey": "tool-image-compress",
+      "baselineTemplate": "tools/image-compress/index.html",
+      "supplementTranslationKeys": [],
+      "mediaOccurrences": [],
+      "cover": {
+        "websiteUrl": "/media/covers/tools/image-compress-20261224.webp",
+        "sha256": "54be2c982c70b1491797bc090ae4d07c8c784edb76351aaca59c50fe42e8dd6e"
+      }
+    },
+    {
+      "id": "page:tool-image-to-pdf",
+      "type": "page",
+      "slug": "tool-image-to-pdf",
+      "legacyRoutes": [
+        "/tools/image-to-pdf/"
+      ],
+      "title": "图片转 PDF",
+      "translationKey": "tool-image-to-pdf",
+      "baselineTemplate": "tools/image-to-pdf/index.html",
+      "supplementTranslationKeys": [],
+      "mediaOccurrences": [],
+      "cover": {
+        "websiteUrl": "/media/covers/tools/image-to-pdf-20261224.webp",
+        "sha256": "e1963e6bed8e4990b5555ae4dabdee1492ad5cfca8118d5b54f8df6833aa11e3"
+      }
+    },
+    {
       "id": "page:contact",
       "type": "page",
       "slug": "contact",

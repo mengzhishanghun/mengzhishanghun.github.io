@@ -3744,6 +3744,46 @@
       ],
       "sha256": "cc777bc08dbb7e11a0f218c879f221f0efe7832498ab613b8cb99cf1fab90740",
       "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/media/covers/tools/model-viewer-20261224.webp",
+      "outputs": [
+        "media/covers/tools/model-viewer-20261224.webp"
+      ],
+      "sha256": "15c0ba98a4800de96ff9d9e6be610ecb01490e506976e4a383aed23a62a256dc",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/media/covers/tools/texture-channels-20261224.webp",
+      "outputs": [
+        "media/covers/tools/texture-channels-20261224.webp"
+      ],
+      "sha256": "3492af6793354c0554c055588a22f0aef6e2d6371912f74a25d5ad43fda7dae0",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/media/covers/tools/image-compress-20261224.webp",
+      "outputs": [
+        "media/covers/tools/image-compress-20261224.webp"
+      ],
+      "sha256": "54be2c982c70b1491797bc090ae4d07c8c784edb76351aaca59c50fe42e8dd6e",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/images/media/covers/tools/image-to-pdf-20261224.webp",
+      "outputs": [
+        "media/covers/tools/image-to-pdf-20261224.webp"
+      ],
+      "sha256": "e1963e6bed8e4990b5555ae4dabdee1492ad5cfca8118d5b54f8df6833aa11e3",
+      "mode": "frozen"
+    },
+    {
+      "source": "attachments/other/licenses/online-tools-third-party.txt",
+      "outputs": [
+        "licenses/online-tools-third-party.txt"
+      ],
+      "sha256": "3004d9065aceaffaa07798a1c985d7848851310986ad17730fa274fe5cad5f17",
+      "mode": "frozen"
     }
   ]
 }

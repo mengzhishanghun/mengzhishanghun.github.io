@@ -1,0 +1,92 @@
+{
+  "nav": "工具", "eyebrow": "Tools", "title": "在线工具", "search": "搜索工具", "empty": "没有找到匹配的工具，换个关键词试试。",
+  "safe": "文件只在你的浏览器里处理，不会上传", "open": "打开工具 →", "free": "免费使用", "more": "其他工具",
+  "noscript": "这个工具需要启用浏览器的 JavaScript 才能使用。",
+  "categories": { "3d": "3D 与贴图", "image": "图片", "pdf": "PDF" },
+  "cta": { "h": "缺少你需要的小工具？", "p": "告诉我使用场景，合适的会加进来；也可以单独定制。", "a": ["联系合作", "contact"], "b": ["支持创作", "support"] },
+  "cards": {
+    "model-viewer": { "sub": "GLB · glTF · OBJ · STL", "search": "3d 模型 预览 查看 面数 ue 虚幻" },
+    "texture-channels": { "sub": "ORM · 法线贴图", "search": "rgba 通道 合并 拆分 orm tga normal directx opengl ue 虚幻" },
+    "image-compress": { "sub": "JPG · PNG · WebP", "search": "压缩 转换 缩放 jpeg" },
+    "image-to-pdf": { "sub": "多图合并", "search": "jpg png webp pdf a4" }
+  },
+  "errors": {
+    "other": "处理失败，请重试；仍然不行时，换一张较小的图片。",
+    "decode": "无法读取这张图片，文件可能已损坏，或浏览器不支持这种格式。",
+    "canvas": "图片太大，浏览器内存不够，请先缩小尺寸。",
+    "encode-type": "当前浏览器不能导出这种格式，请改选 JPG 或 PNG。",
+    "webgl": "浏览器没有启用 WebGL，无法使用这个功能。请更新浏览器，或开启硬件加速。",
+    "too-large": "贴图宽高不能超过 8192 像素，部分设备的上限更低。",
+    "tga-unsupported": "只支持 8 位灰度、24 位和 32 位的 TGA。",
+    "tga-broken": "TGA 文件不完整，无法读取。",
+    "zip-too-large": "文件总大小超过 4 GB，请分批下载。"
+  },
+  "tools": {
+    "model-viewer": {
+      "lead": "打开 GLB、glTF、OBJ 或 STL 文件，检查模型外观、面数、尺寸和材质。",
+      "ui": {
+        "mode": "显示方式", "modes": [["solid", "实体"], ["wire", "线框"], ["normal", "法线"]], "replace": "更换文件", "canvas": "模型预览",
+        "drop": "拖入模型，或点击选择文件", "formats": "glTF 和 OBJ 请连同 bin、mtl 和贴图一起选中", "sample": "先看示例", "hint": "拖动旋转 · 滚轮缩放 · 右键平移",
+        "info": "模型信息", "infos": [["triangles", "三角面"], ["vertices", "顶点"], ["size", "长宽高"], ["materials", "材质"], ["textures", "贴图"], ["animations", "动画"]],
+        "checks": "导入 UE 前检查", "display": "显示", "spin": "自动旋转", "grid": "地面网格", "zup": "模型以 Z 轴朝上", "play": "播放动画", "shot": "保存截图"
+      },
+      "js": {
+        "noFile": "未选择文件", "loading": "正在读取模型…", "none": "无", "units": "单位", "sampleName": "示例模型", "textures": "{n} 张，最大 {size}", "animations": "{n} 段",
+        "checks": {
+          "good": ["没有发现常见问题", "UV、贴图和尺寸都在正常范围内。"],
+          "missing": ["缺少文件", "模型引用了 {names}。请把这些文件和模型一起选中。"],
+          "stl": ["STL 不能直接导入", "UE 的常规导入不支持 STL，请先转成 FBX、OBJ 或 glTF。STL 也不包含 UV 和材质。"],
+          "noNormals": ["文件里没有法线", "预览时已自动计算。导入 UE 时，请选择重新计算法线。"],
+          "noUv": ["部分网格没有 UV", "{all} 个网格中有 {n} 个没有 UV，贴图无法正常显示。"],
+          "noUv2": ["没有第二套 UV", "使用烘焙光照时，需要在 UE 里生成光照贴图 UV。"],
+          "notPower": ["贴图尺寸不是 2 的幂", "有 {n} 张贴图不能正常生成 Mipmap 或使用纹理流送，建议改成 1024、2048 这类尺寸。"],
+          "largeTexture": ["贴图较大", "最大的贴图为 {size} 像素，注意显存占用。"],
+          "scale": ["尺寸不太正常", "模型小于 1 厘米或大于 1 千米，请检查建模软件的导出单位。"],
+          "noUnit": ["文件不带单位", "OBJ 和 STL 只记录数值。UE 里 1 个单位等于 1 厘米，导入时请核对缩放。"],
+          "dense": ["面数较高", "超过 50 万个三角面。静态模型可以考虑在 UE 里启用 Nanite。"]
+        },
+        "errors": {
+          "model": "无法打开 {name}，文件可能已损坏，或缺少配套文件。", "ktx2": "暂不支持使用 KTX2 贴图的模型，请改用 PNG、JPG 或 WebP 贴图导出。",
+          "fbx": "暂不支持 FBX，请先在建模软件里导出为 GLB。", "type": "请选择 GLB、glTF、OBJ 或 STL 文件。", "empty": "文件里没有可以显示的网格。"
+        }
+      }
+    },
+    "texture-channels": {
+      "lead": "把几张灰度图合成一张 ORM 贴图，拆开已有贴图的通道，或转换法线贴图的方向。",
+      "ui": {
+        "mode": "功能", "modes": [["merge", "合并通道"], ["split", "拆分通道"], ["normal", "法线转换"]], "clear": "移除", "pick": "选择图片", "from": "取自哪个通道",
+        "sources": [["4", "灰度"], ["0", "R 通道"], ["1", "G 通道"], ["2", "B 通道"], ["3", "A 通道"]], "invert": "反相", "value": "固定值",
+        "single": "拖入贴图，或点击选择文件（PNG、JPG、WebP、TGA）", "download": "下载", "before": "转换前", "after": "转换后",
+        "output": "输出设置", "preset": "用途", "presetOptions": [["orm", "ORM（UE 常用）"], ["custom", "自定义"]], "size": "尺寸", "sizes": [["0", "与最大的图片相同"], ["512", "512 × 512"], ["1024", "1024 × 1024"], ["2048", "2048 × 2048"], ["4096", "4096 × 4096"]],
+        "alpha": "写入 A 通道", "current": "当前贴图",
+        "ueMerge": ["导入 UE 后", "把贴图的压缩设置改为 Masks，并关闭 sRGB，否则数值会有偏差。"],
+        "ueSplit": ["导出格式", "每个通道保存为一张 8 位灰度 PNG。原图没有透明度时，不导出 A 通道。"],
+        "ueNormal": ["该用哪一种", "UE 使用 DirectX 法线，Blender 默认使用 OpenGL 法线。两者只差绿色通道的方向，所以来回转换都用这一个按钮。"],
+        "doMerge": "下载合并后的贴图", "doSplit": "全部下载（ZIP）", "doNormal": "下载转换后的法线"
+      },
+      "js": {
+        "working": "正在处理…", "slotEmpty": "未选图片，使用固定值", "noFile": "还没有选择贴图",
+        "presets": { "orm": ["R · 环境光遮蔽", "G · 粗糙度", "B · 金属度", "A · 备用"], "custom": ["R 通道", "G 通道", "B 通道", "A 通道"] }, "fileNames": { "orm": "T_ORM.png", "custom": "T_RGBA.png" },
+        "mergeHint": "至少选择一张图片。没有图片的通道使用固定值。", "sizeSame": "输出 {w} × {h}。", "sizeResized": "输出 {w} × {h}，尺寸不同的图片会缩放。", "notPower": "宽高不是 2 的幂，在 UE 里不能正常生成 Mipmap。"
+      }
+    },
+    "image-compress": {
+      "lead": "批量压缩 JPG、PNG 和 WebP，也可以修改尺寸和格式。下载前先对比画质。",
+      "ui": {
+        "clear": "清空列表", "position": "对比位置", "drop": "拖入图片，或点击选择文件", "settings": "输出设置", "format": "格式",
+        "formats": [["image/webp", "WebP"], ["image/jpeg", "JPG"], ["image/png", "PNG"], ["keep", "保持原格式"]], "quality": "画质", "limit": "最长边（像素）", "limitHint": "不修改",
+        "small": "不放大小图", "metadata": "拍摄时间、位置等附加信息会一并清除。", "result": "处理结果", "count": "图片", "fromSize": "原大小", "toSize": "处理后", "saved": "节省", "all": "全部下载"
+      },
+      "js": { "noFile": "未选择图片", "working": "处理中…", "download": "下载", "remove": "移除 {name}", "count": "{n} 张", "larger": "体积变大", "before": "原图", "after": "处理后", "skipped": "已跳过 {names}：只支持静态的 JPG、PNG 和 WebP。", "zipName": "images.zip" }
+    },
+    "image-to-pdf": {
+      "lead": "把多张图片合成一个 PDF。每张图片一页，拖动即可调整顺序。",
+      "ui": {
+        "pages": "页面预览", "order": "拖动或用箭头调整顺序", "clear": "清空", "drop": "拖入图片，或点击选择文件", "settings": "页面设置",
+        "paper": "纸张", "papers": [["a4", "A4"], ["a3", "A3"], ["letter", "Letter"], ["image", "与图片一样大"]], "orientation": "方向", "orientations": [["auto", "跟随图片"], ["portrait", "纵向"], ["landscape", "横向"]],
+        "margin": "页边距", "margins": [["10", "10 毫米"], ["0", "无"], ["20", "20 毫米"]], "compact": "缩小文件体积", "compactHint": "开启后，图片最长边限制为 2000 像素，并降低一些画质。", "result": "文件", "count": "页数", "total": "图片总大小", "make": "生成 PDF"
+      },
+      "js": { "working": "正在读取图片…", "count": "{n} 页", "forward": "第 {n} 页前移", "backward": "第 {n} 页后移", "removePage": "删除第 {n} 页", "skipped": "无法读取 {names}，已跳过。", "making": "正在处理第 {i} 页，共 {n} 页…", "made": "已生成 {n} 页，文件大小 {size}。", "pdfName": "images.pdf" }
+    }
+  }
+}
