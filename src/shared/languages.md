@@ -401,6 +401,11 @@ languages:
       page:works-index: works/content/en/works-index.md
       page:cases-index: cases/content/en/cases-index.md
       page:blog-index: blog/content/en/blog-index.md
+      page:tools-index: tools/content/en/tools-index.md
+      page:tool-model-viewer: tools/content/en/model-viewer.md
+      page:tool-texture-channels: tools/content/en/texture-channels.md
+      page:tool-image: tools/content/en/image.md
+      page:tool-image-to-pdf: tools/content/en/image-to-pdf.md
       page:contact: contact/content/en/contact.md
       page:support: contact/content/en/support.md
       page:not-found: shared/content/en/not-found.md

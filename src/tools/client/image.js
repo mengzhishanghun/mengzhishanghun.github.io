@@ -279,7 +279,7 @@ onFiles($('.stage'), $('[data-input]'), [$('.drop')], async (files) => {
     items.push({ file, type, edit: noEdit(), done: false });
   }
   current ||= items[0] || null; loadView();
-  say(bad.length ? fill(t.skipped, { names: bad.slice(0, 3).join('、') + (bad.length > 3 ? ' …' : '') }) : '', true);
+  say(bad.length ? fill(t.skipped, { names: bad.slice(0, 3).join(t.comma) + (bad.length > 3 ? ' …' : '') }) : '', true);
   if (items.length) schedule();
   draw();
 });

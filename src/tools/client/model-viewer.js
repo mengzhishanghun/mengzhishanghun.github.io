@@ -108,7 +108,7 @@ function report() {
   put('triangles', number(s.triangles)); put('vertices', number(s.vertices)); put('size', dims.map(round).join(' × ') + ' ' + (metric ? 'cm' : t.units)); put('materials', number(s.materials.size));
   put('textures', s.images.length ? fill(t.textures, { n: s.images.length, size: largest }) : t.none); put('animations', model.animations.length ? fill(t.animations, { n: model.animations.length }) : t.none);
   const notes = [], add = (key, values = {}, info) => notes.push([key, values, info]);
-  if (model.missing.size) add('missing', { names: [...model.missing].slice(0, 5).join('、') + (model.missing.size > 5 ? ' …' : '') });
+  if (model.missing.size) add('missing', { names: [...model.missing].slice(0, 5).join(t.comma) + (model.missing.size > 5 ? ' …' : '') });
   if (kind === 'stl') add('stl');
   if (model.noNormals) add('noNormals');
   if (kind !== 'stl' && s.noUv) add('noUv', { n: s.noUv, all: s.meshes }); else if (kind !== 'stl' && s.noUv2) add('noUv2');

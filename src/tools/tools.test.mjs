@@ -99,5 +99,5 @@ test('页面文件存在，错误码和文案都有对应文字',()=>{
   for(const f of Object.values(files))assert.ok(fs.existsSync(f),f);
   const code=['lib','page','texture-channels','image','model-viewer'].map(n=>fs.readFileSync(files[`assets/tools/${n}.js`],'utf8')).join('\n');
   for(const [locale,t] of Object.entries(text))for(const [,id] of code.matchAll(/new Error\((?:[^()']*\? )?'([\w-]+)'/g))assert.ok(t.errors[id]||t.tools['model-viewer'].js.errors[id],`${locale} 缺少错误文案 ${id}`);
-  for(const [slug,{js}] of Object.entries(text.zh.tools))if(js){const source=fs.readFileSync(files[`assets/tools/${slug}.js`],'utf8');for(const [,key] of source.matchAll(/(?<![\w.$])t\.(\w+)/g))if(key!=='errors')assert.ok(key in js,`${slug} 缺少文案 ${key}`);}
+  for(const t of Object.values(text))for(const [slug,{js}] of Object.entries(t.tools))if(js){const source=fs.readFileSync(files[`assets/tools/${slug}.js`],'utf8');for(const [,key] of source.matchAll(/(?<![\w.$])t\.(\w+)/g))if(key!=='errors')assert.ok(key in js,`${slug} 缺少文案 ${key}`);}
 });

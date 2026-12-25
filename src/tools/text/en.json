@@ -1,0 +1,100 @@
+{
+  "nav": "Tools", "eyebrow": "Tools", "title": "Online Tools", "search": "Search tools", "empty": "No matching tools. Try another keyword.",
+  "safe": "Files are processed in your browser and never uploaded", "open": "Open tool →", "free": "Free", "more": "More tools",
+  "noscript": "This tool needs JavaScript. Please enable it in your browser.",
+  "categories": { "3d": "3D & textures", "image": "Images" },
+  "cta": { "h": "Need a tool that isn't here?", "p": "Tell me what you need it for. I add tools that suit the site, and can also build a custom one for you.", "a": ["Get in touch", "contact"], "b": ["Support my work", "support"] },
+  "cards": {
+    "model-viewer": { "sub": "GLB · glTF · OBJ · STL", "search": "3d model viewer preview polygon triangle count ue unreal engine" },
+    "texture-channels": { "sub": "ORM · Normal maps", "search": "rgba channel pack merge split orm tga normal directx opengl ue unreal engine" },
+    "image": { "sub": "Compress · Crop · Watermark · PDF", "search": "jpg jpeg png webp avif bmp convert format resize resolution rotate flip color stitch long image a4" }
+  },
+  "errors": {
+    "other": "Something went wrong. Please try again, or use a smaller image if it keeps failing.",
+    "decode": "This image can't be read. The file may be damaged, or your browser may not support the format.",
+    "canvas": "The image is too large for your browser's memory. Please reduce its size first.",
+    "encode-type": "This browser can't export that format. Please choose JPG or PNG.",
+    "webgl": "WebGL isn't available, so this tool can't run. Update your browser or turn on hardware acceleration.",
+    "too-large": "Textures can't be wider or taller than 8192 pixels. Some devices have a lower limit.",
+    "tga-unsupported": "Only 8-bit grayscale, 24-bit and 32-bit TGA files are supported.",
+    "tga-broken": "The TGA file is incomplete and can't be read.",
+    "zip-too-large": "The files total more than 4 GB. Please download them in batches."
+  },
+  "tools": {
+    "model-viewer": {
+      "lead": "Open a GLB, glTF, OBJ or STL file to check how the model looks, along with its triangle count, size and materials.",
+      "ui": {
+        "mode": "Display mode", "modes": [["solid", "Solid"], ["wire", "Wireframe"], ["normal", "Normals"]], "replace": "Change file", "canvas": "Model preview",
+        "drop": "Drop a model here, or click to choose files", "formats": "For glTF and OBJ, select the bin, mtl and texture files too", "sample": "Try a sample", "hint": "Drag to rotate · Scroll to zoom · Right-drag to pan",
+        "info": "Model info", "infos": [["triangles", "Triangles"], ["vertices", "Vertices"], ["size", "L × W × H"], ["materials", "Materials"], ["textures", "Textures"], ["animations", "Animations"]],
+        "checks": "Before importing into UE", "display": "Display", "spin": "Auto-rotate", "grid": "Ground grid", "zup": "Model is Z-up", "play": "Play animation", "shot": "Save screenshot"
+      },
+      "js": {
+        "noFile": "No file selected", "loading": "Loading model…", "none": "None", "units": "units", "sampleName": "Sample model", "comma": ", ", "textures": "{n}, up to {size}", "animations": "{n}",
+        "checks": {
+          "good": ["No common problems found", "UVs, textures and size are all within the normal range."],
+          "missing": ["Missing files", "The model refers to {names}. Select these files together with the model."],
+          "stl": ["STL can't be imported directly", "UE's standard import doesn't support STL. Convert the file to FBX, OBJ or glTF first. STL also has no UVs or materials."],
+          "noNormals": ["No normals in the file", "They were calculated for this preview. When importing into UE, choose to recompute normals."],
+          "noUv": ["Some meshes have no UVs", "Meshes without UVs: {n} of {all}. Textures won't display correctly on them."],
+          "noUv2": ["No second UV set", "If you use baked lighting, generate lightmap UVs in UE."],
+          "notPower": ["Texture size isn't a power of two", "Textures affected: {n}. They can't generate mipmaps or use texture streaming properly. Consider sizes such as 1024 or 2048."],
+          "largeTexture": ["Large textures", "The largest texture is {size} pixels. Keep an eye on video memory."],
+          "scale": ["Unusual size", "The model is smaller than 1 cm or larger than 1 km. Check the export units in your modeling software."],
+          "noUnit": ["The file has no units", "OBJ and STL store numbers only. One unit in UE is 1 cm, so check the scale when importing."],
+          "dense": ["High triangle count", "The model has more than 500,000 triangles. For a static mesh, consider enabling Nanite in UE."]
+        },
+        "errors": {
+          "model": "Can't open {name}. The file may be damaged, or some related files may be missing.", "ktx2": "Models with KTX2 textures aren't supported yet. Please export with PNG, JPG or WebP textures.",
+          "fbx": "FBX isn't supported yet. Please export the model as GLB from your modeling software first.", "type": "Please choose a GLB, glTF, OBJ or STL file.", "empty": "The file has no meshes to display."
+        }
+      }
+    },
+    "texture-channels": {
+      "lead": "Pack grayscale images into an ORM texture, split a texture into its channels, or switch the direction of a normal map.",
+      "ui": {
+        "mode": "Function", "modes": [["merge", "Merge channels"], ["split", "Split channels"], ["normal", "Convert normals"]], "clear": "Remove", "pick": "Choose image", "from": "Source channel",
+        "sources": [["4", "Grayscale"], ["0", "R channel"], ["1", "G channel"], ["2", "B channel"], ["3", "A channel"]], "invert": "Invert", "value": "Fixed value",
+        "single": "Drop a texture here, or click to choose a file (PNG, JPG, WebP, TGA)", "download": "Download", "before": "Before", "after": "After",
+        "output": "Output", "preset": "Use", "presetOptions": [["orm", "ORM (common in UE)"], ["custom", "Custom"]], "size": "Size", "sizes": [["0", "Same as the largest image"], ["512", "512 × 512"], ["1024", "1024 × 1024"], ["2048", "2048 × 2048"], ["4096", "4096 × 4096"]],
+        "alpha": "Write the A channel", "current": "Current texture",
+        "ueMerge": ["After importing into UE", "Set the texture's compression to Masks and turn off sRGB. Otherwise the values will be off."],
+        "ueSplit": ["Export format", "Each channel is saved as an 8-bit grayscale PNG. The A channel isn't exported if the original has no transparency."],
+        "ueNormal": ["Which one do I need?", "UE uses DirectX normals, and Blender uses OpenGL normals by default. Only the direction of the green channel differs, so the same button converts both ways."],
+        "doMerge": "Download merged texture", "doSplit": "Download all (ZIP)", "doNormal": "Download converted normal map"
+      },
+      "js": {
+        "working": "Processing…", "slotEmpty": "No image, using the fixed value", "noFile": "No texture selected",
+        "presets": { "orm": ["R · Ambient occlusion", "G · Roughness", "B · Metallic", "A · Spare"], "custom": ["R channel", "G channel", "B channel", "A channel"] }, "fileNames": { "orm": "T_ORM.png", "custom": "T_RGBA.png" },
+        "mergeHint": "Choose at least one image. Channels without an image use the fixed value.", "sizeSame": "Output: {w} × {h}.", "sizeResized": "Output: {w} × {h}. Images of a different size will be scaled.", "notPower": "The width or height isn't a power of two, so UE can't generate mipmaps properly."
+      }
+    },
+    "image": {
+      "lead": "Compress, convert, resize, crop, adjust colors, add watermarks, stitch images or make a PDF. Add your images once and do it all here.",
+      "ui": {
+        "tabsLabel": "Functions", "tabs": { "format": "Format", "size": "Resize", "crop": "Crop", "adjust": "Adjust", "water": "Watermark", "strip": "Stitch", "pdf": "PDF" },
+        "clear": "Clear list", "position": "Comparison position", "drop": "Drop images here, or click to choose files", "pages": "Image order", "order": "Drag or use the arrows to reorder", "reset": "Reset to defaults",
+        "format": "Format", "formats": [["image/webp", "WebP"], ["image/jpeg", "JPG"], ["image/png", "PNG"], ["keep", "Keep original format"]], "quality": "Quality", "target": "Max size per image (KB)", "targetHint": "No limit",
+        "formatTip": "If you set a maximum size, quality is lowered automatically to meet it. Embedded details such as the date and location are removed.",
+        "mode": "Resize by", "modes": [["none", "Don't resize"], ["longest", "Longest side"], ["percent", "Percentage"], ["exact", "Width and height"]], "limit": "Longest side (px)", "percent": "Percentage (%)", "width": "Width (px)", "height": "Height (px)",
+        "fit": "If proportions differ", "fits": [["contain", "Keep proportions, fit inside"], ["cover", "Fill and crop the excess"], ["stretch", "Stretch"]], "small": "Don't enlarge small images", "sizeTip": "Applies to all images. PDFs and stitched images use the new size too.",
+        "cropCanvas": "Crop preview", "cropBox": "Crop area. Use the arrow keys to move it", "turns": [["left", "Rotate left"], ["right", "Rotate right"], ["fliph", "Flip horizontal"], ["flipv", "Flip vertical"]],
+        "ratio": "Crop ratio", "ratios": [["", "Free"], ["same", "Original ratio"], ["1:1", "1 : 1"], ["4:3", "4 : 3"], ["3:4", "3 : 4"], ["3:2", "3 : 2"], ["2:3", "2 : 3"], ["16:9", "16 : 9"], ["9:16", "9 : 16"]], "cropAll": "Apply to all images", "cropReset": "Restore this image", "cropTip": "Changes the current image only. Switch images in the list on the left.",
+        "adjusts": [["bright", "Brightness", -100], ["contrast", "Contrast", -100], ["sat", "Saturation", -100], ["warm", "Temperature", -100], ["sharp", "Sharpness", 0]],
+        "wtype": "Watermark type", "wtypes": [["text", "Text"], ["image", "Image"]], "wtext": "Text", "wtextHint": "Leave empty for no watermark", "wcolor": "Text color", "logo": "Choose watermark image", "wpos": "Position", "positions": [["br", "Bottom right"], ["bl", "Bottom left"], ["tr", "Top right"], ["tl", "Top left"], ["c", "Center"], ["tile", "Tiled diagonally"]], "wsize": "Size", "walpha": "Opacity",
+        "sdir": "Direction", "dirs": [["down", "Top to bottom"], ["across", "Left to right"]], "sgap": "Spacing (px)", "sback": "Background color", "stripTip": "Images are scaled to the same width, or to the same height when placed side by side. The format and quality come from the Format tab.", "stripNote": "The total size is over the limit, so the whole image will be scaled down. JPG and PNG allow a larger image than WebP.",
+        "paper": "Paper", "papers": [["a4", "A4"], ["a3", "A3"], ["letter", "Letter"], ["image", "Same as the image"]], "orientation": "Orientation", "orientations": [["auto", "Match each image"], ["portrait", "Portrait"], ["landscape", "Landscape"]],
+        "margin": "Margins", "margins": [["10", "10 mm"], ["0", "None"], ["20", "20 mm"]], "compact": "Reduce file size", "compactHint": "Limits the longest side of each image to 2000 pixels and lowers the quality a little. Settings in the Format tab don't affect the PDF.",
+        "result": "Result", "count": "Images", "fromSize": "Original size", "toSize": "New size", "saved": "Saved", "stripSize": "Stitched size", "all": "Download all", "doStrip": "Create stitched image", "make": "Create PDF"
+      },
+      "js": {
+        "noFile": "No image selected", "working": "Processing…", "download": "Download", "remove": "Remove {name}", "count": "{n}", "larger": "Larger than before", "over": "Over the limit", "before": "Original", "after": "Processed", "changed": "Edited", "comma": ", ",
+        "skipped": "Skipped {names}. Only still JPG, PNG, WebP, AVIF and BMP images are supported.", "zipName": "images.zip", "copied": "Applied to the other images ({n}).", "noLogo": "No image selected",
+        "forward": "Move image {n} earlier", "backward": "Move image {n} later", "removePage": "Remove image {n}", "making": "Processing image {i} of {n}…",
+        "stripName": "long-image", "stripMade": "Stitched image created: {w} × {h}, {size}.", "stripScaled": "Stitched image created: {w} × {h}, {size}. It was over the size limit, so the whole image was scaled down.",
+        "pdfName": "images.pdf", "made": "PDF created. Pages: {n}. File size: {size}."
+      }
+    },
+    "image-to-pdf": { "lead": "Combine images into one PDF with one image per page, and drag to change the order. You can also crop, resize and add watermarks on the same page." }
+  }
+}
