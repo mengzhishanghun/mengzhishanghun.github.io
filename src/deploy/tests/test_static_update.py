@@ -144,6 +144,18 @@ class PublicTreeTests(unittest.TestCase):
                         'size': len(body), 'sha': self.m.git_blob_hash(body)})
         self.assertIn('fr/article/index.html', self.tree(entries, bodies))
 
+    def test_tool_page_index_is_public_but_other_tool_files_are_not(self):
+        entries, bodies = fixture(self.m)
+        public = {'tools/index.html', 'tools/image-to-pdf/index.html'}
+        private = {'tools/private.py', 'tools/image/extra.html', 'tools/a/b/index.html'}
+        body = b'<html>tool</html>'
+        for path in sorted(public | private):
+            entries.append({'path': path, 'type': 'blob', 'mode': '100644',
+                            'size': len(body), 'sha': self.m.git_blob_hash(body)})
+        result = set(self.tree(entries, bodies))
+        self.assertLessEqual(public, result)
+        self.assertFalse(private & result)
+
     def test_short_link_index_is_public_but_other_files_are_not(self):
         entries, bodies = fixture(self.m)
         for path in ('404.html', 'b/index.html', 'b/extra.html', 'bb/index.html'):

@@ -52,6 +52,8 @@ PUBLIC_ROOT_FILES = {'.nojekyll', 'favicon.svg', 'index.html', '404.html', 'site
                      'sitemap.xml', 'robots.txt', 'site-languages.json', 'about/index.html'}
 # 平台短链接：单个小写字母目录只公开其 index.html
 SHORT_LINK_FILE = re.compile(r'[a-z]/index\.html')
+# 在线工具：tools/ 仍是私有目录，只公开汇总页和各工具页的 index.html
+TOOL_PAGE_FILE = re.compile(r'tools/(?:[a-z0-9-]+/)?index\.html')
 PRIVATE_ROOTS = {'src', 'tools', 'content', 'ob', 'obsidian', 'website-next'}
 MAX_LANGUAGES = 32
 MAX_FILE_BYTES = 100_000_000
@@ -417,6 +419,7 @@ def tree_for(sha, *, history=False):
         # 私有/源码树不参与公开容量与类型门禁；可疑公开路径仍按原值拒绝。
         candidate_root = path.replace('\\', '/').lstrip('/').split('/')[0]
         if (path not in PUBLIC_ROOT_FILES and not SHORT_LINK_FILE.fullmatch(path)
+                and not TOOL_PAGE_FILE.fullmatch(path)
                 and candidate_root not in roots):
             continue
         if not validate_public_item(item):

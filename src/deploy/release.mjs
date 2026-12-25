@@ -8,6 +8,8 @@ const manifestPath='src/deploy/release-manifest.json',provenancePath='release-pr
 const previews=new Set(['design-preview/index.html','design-preview/docs/index.html']);
 const roots=new Set(['_astro','assets','blog-search','blog','cases','contact','docs','en','licenses','media','support','works','zh']);
 const rootFiles=new Set(['.nojekyll','favicon.svg','index.html','404.html','site-router.js','sitemap.xml','robots.txt','site-languages.json','about/index.html']);
+// tools/ 只公开工具页的 index.html，其他文件仍按非公开处理。
+const toolPage=/^tools\/(?:[a-z0-9-]+\/)?index\.html$/;
 const suffixes=new Set(['.html','.css','.js','.json','.xml','.svg','.png','.jpg','.jpeg','.webp','.ico','.txt','.pagefind','.pf_fragment','.pf_index','.pf_meta','.mp4','.webm']);
 function validateVideo(relative,bytes){
   const ext=path.extname(relative).toLowerCase();
@@ -24,7 +26,7 @@ function filesIn(root){
 function languageCodes(siteOutput){const file=path.join(siteOutput,'site-languages.json');return fs.existsSync(file)?publicLanguageCodes(JSON.parse(fs.readFileSync(file,'utf8'))):new Set();}
 function targetFor(relative,codes){
   safeRelative(relative);if(previews.has(relative))return 'pages-only';
-  if(relative.split('/').some(p=>p.startsWith('.'))&&relative!=='.nojekyll'||/(?:\.openai|\.env|private|audit|source\.zip)/i.test(relative)||!rootFiles.has(relative)&&!roots.has(relative.split('/')[0])&&!codes.has(relative.split('/')[0])||!suffixes.has(path.posix.extname(relative).toLowerCase())&&!rootFiles.has(relative))throw new Error('非公开路径: '+relative);
+  if(relative.split('/').some(p=>p.startsWith('.'))&&relative!=='.nojekyll'||/(?:\.openai|\.env|private|audit|source\.zip)/i.test(relative)||!rootFiles.has(relative)&&!roots.has(relative.split('/')[0])&&!toolPage.test(relative)&&!codes.has(relative.split('/')[0])||!suffixes.has(path.posix.extname(relative).toLowerCase())&&!rootFiles.has(relative))throw new Error('非公开路径: '+relative);
   return 'both';
 }
 function validateManifest(manifest,codes){
