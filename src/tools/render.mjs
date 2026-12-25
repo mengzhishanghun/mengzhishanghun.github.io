@@ -17,6 +17,7 @@ export const files={'assets/tools/tools.css':local('client/tools.css'),
   'assets/tools/three-viewer.js':local('vendor/three-viewer.js'),'assets/tools/png-worker.js':local('vendor/png-worker.js'),'assets/tools/draco/draco_decoder.js':local('vendor/draco/draco_decoder.js')};
 
 const paths={
+  play:'<path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M8 5v14M16 5v14"/>',
   up:'<path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"/>',
   lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
@@ -55,8 +56,8 @@ export function createPages({layout,esc,json,asset,route,enhanceProse,siteText})
 
   const bodies={
     'model-viewer':(ctx,u,js)=>app(
-      `<div class="tb"><span class="fn"><span data-name>${esc(js.noFile)}</span><small data-bytes></small></span>${seg(u.mode,u.modes)}<button type="button" class="btn btn-g busy-hide" data-open>${esc(u.replace)}</button></div><div class="view"><canvas aria-label="${esc(u.canvas)}"></canvas><div class="pick">${drop(u.drop,'data-open')}<p>${esc(u.formats)}</p><button type="button" class="btn btn-g" data-sample>${esc(u.sample)}</button></div><span class="hint">${esc(u.hint)}</span></div>${file('.glb,.gltf,.bin,.obj,.mtl,.stl,image/*')}`,
-      `<div><h2>${esc(u.info)}</h2>${kv(u.infos.map(([k,l])=>[l,`data-info="${k}"`]))}</div><div class="filled"><h2>${esc(u.checks)}</h2><div class="notes" data-checks></div></div><div><h2>${esc(u.display)}</h2>${check(u.spin,'data-spin',true)}${check(u.grid,'data-grid',true)}${check(u.zup,'data-zup')}<div data-play-row hidden>${check(u.play,'data-play',true)}</div></div>`,
+      `<div class="tb"><span class="fn"><span data-name>${esc(js.noFile)}</span><small data-bytes></small></span>${seg(u.mode,u.modes)}<button type="button" class="btn btn-g busy-hide" data-open>${esc(u.replace)}</button></div><div class="view"><canvas aria-label="${esc(u.canvas)}"></canvas><div class="pick">${drop(u.drop,'data-open')}<p>${esc(u.formats)}</p><button type="button" class="btn btn-g" data-sample>${esc(u.sample)}</button></div><span class="hint">${esc(u.hint)}</span></div><div class="anim" data-anim hidden><button type="button" class="anim-p" data-play>${svg('play')}</button><select data-clip aria-label="${esc(u.clip)}"></select><input type="range" min="0" max="1" step="0.01" value="0" data-time aria-label="${esc(u.time)}"><span data-clock></span><select data-speed aria-label="${esc(u.speed)}">${['0.25','0.5','1','1.5','2'].map(v=>`<option value="${v}"${v==='1'?' selected':''}>${v}×</option>`).join('')}</select></div>${file('.glb,.gltf,.bin,.fbx,.obj,.mtl,.stl,.tga,image/*')}`,
+      `<div><h2>${esc(u.info)}</h2>${kv(u.infos.map(([k,l])=>[l,`data-info="${k}"`]))}</div><div class="filled"><h2>${esc(u.checks)}</h2><div class="notes" data-checks></div></div><div><h2>${esc(u.display)}</h2>${check(u.spin,'data-spin',true)}${check(u.grid,'data-grid',true)}${check(u.zup,'data-zup')}<div data-bones-row hidden>${check(u.bones,'data-bones')}</div></div>`,
       {cls:'blank',attrs:'data-draco="/assets/tools/draco/"'})+`<button type="button" class="btn btn-b wide" data-shot disabled>${esc(u.shot)}</button></div></div></div>`,
 
     'texture-channels':(ctx,u)=>app(

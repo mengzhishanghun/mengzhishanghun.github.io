@@ -5,7 +5,7 @@
   "categories": { "3d": "3D 与贴图", "image": "图片" },
   "cta": { "h": "缺少你需要的小工具？", "p": "告诉我使用场景，合适的会加进来；也可以单独定制。", "a": ["联系合作", "contact"], "b": ["支持创作", "support"] },
   "cards": {
-    "model-viewer": { "sub": "GLB · glTF · OBJ · STL", "search": "3d 模型 预览 查看 面数 ue 虚幻" },
+    "model-viewer": { "sub": "GLB · glTF · FBX · OBJ · STL", "search": "3d 模型 预览 查看 面数 ue 虚幻 fbx 动画 骨骼 骨架" },
     "texture-channels": { "sub": "ORM · 法线贴图", "search": "rgba 通道 合并 拆分 orm tga normal directx opengl ue 虚幻" },
     "image": { "sub": "压缩 · 裁剪 · 水印 · PDF", "search": "jpg jpeg png webp avif bmp 转换 转格式 缩放 分辨率 旋转 翻转 调色 拼长图 拼接 长图 a4" }
   },
@@ -22,15 +22,15 @@
   },
   "tools": {
     "model-viewer": {
-      "lead": "打开 GLB、glTF、OBJ 或 STL 文件，检查模型外观、面数、尺寸和材质。",
+      "lead": "打开 GLB、glTF、FBX、OBJ 或 STL 文件，检查模型外观、面数、尺寸和材质，也可以播放动画、查看骨架。",
       "ui": {
         "mode": "显示方式", "modes": [["solid", "实体"], ["wire", "线框"], ["normal", "法线"]], "replace": "更换文件", "canvas": "模型预览",
-        "drop": "拖入模型，或点击选择文件", "formats": "glTF 和 OBJ 请连同 bin、mtl 和贴图一起选中", "sample": "先看示例", "hint": "拖动旋转 · 滚轮缩放 · 右键平移",
-        "info": "模型信息", "infos": [["triangles", "三角面"], ["vertices", "顶点"], ["size", "长宽高"], ["materials", "材质"], ["textures", "贴图"], ["animations", "动画"]],
-        "checks": "导入 UE 前检查", "display": "显示", "spin": "自动旋转", "grid": "地面网格", "zup": "模型以 Z 轴朝上", "play": "播放动画", "shot": "保存截图"
+        "drop": "拖入模型或动画，或点击选择文件", "formats": "glTF、FBX 和 OBJ 请连同贴图等配套文件一起选中，动画文件也可以一起选", "sample": "先看示例", "hint": "拖动旋转 · 滚轮缩放 · 右键平移",
+        "info": "模型信息", "infos": [["triangles", "三角面"], ["vertices", "顶点"], ["size", "长宽高"], ["materials", "材质"], ["textures", "贴图"], ["bones", "骨骼"], ["animations", "动画"]],
+        "checks": "导入 UE 前检查", "display": "显示", "spin": "自动旋转", "grid": "地面网格", "zup": "模型以 Z 轴朝上", "bones": "显示骨架", "clip": "选择动画", "time": "动画进度", "speed": "播放速度", "shot": "保存截图"
       },
       "js": {
-        "noFile": "未选择文件", "comma": "、", "loading": "正在读取模型…", "none": "无", "units": "单位", "sampleName": "示例模型", "textures": "{n} 张，最大 {size}", "animations": "{n} 段",
+        "noFile": "未选择文件", "comma": "、", "loading": "正在读取模型…", "none": "无", "units": "单位", "sampleName": "示例模型", "textures": "{n} 张，最大 {size}", "animations": "{n} 段", "play": "播放", "pause": "暂停", "seconds": "秒",
         "checks": {
           "good": ["没有发现常见问题", "UV、贴图和尺寸都在正常范围内。"],
           "missing": ["缺少文件", "模型引用了 {names}。请把这些文件和模型一起选中。"],
@@ -42,11 +42,14 @@
           "largeTexture": ["贴图较大", "最大的贴图为 {size} 像素，注意显存占用。"],
           "scale": ["尺寸不太正常", "模型小于 1 厘米或大于 1 千米，请检查建模软件的导出单位。"],
           "noUnit": ["文件不带单位", "OBJ 和 STL 只记录数值。UE 里 1 个单位等于 1 厘米，导入时请核对缩放。"],
-          "dense": ["面数较高", "超过 50 万个三角面。静态模型可以考虑在 UE 里启用 Nanite。"]
+          "dense": ["面数较高", "超过 50 万个三角面。静态模型可以考虑在 UE 里启用 Nanite。"],
+          "bonesOnly": ["只有骨架和动画", "文件里没有网格。再拖入骨骼名称一致的模型，就能在模型上播放。"],
+          "collision": ["碰撞体已隐藏", "名称以 UCX_ 等前缀开头的 {n} 个网格是 UE 碰撞体，预览时不显示。"]
         },
         "errors": {
           "model": "无法打开 {name}，文件可能已损坏，或缺少配套文件。", "ktx2": "暂不支持使用 KTX2 贴图的模型，请改用 PNG、JPG 或 WebP 贴图导出。",
-          "fbx": "暂不支持 FBX，请先在建模软件里导出为 GLB。", "type": "请选择 GLB、glTF、OBJ 或 STL 文件。", "empty": "文件里没有可以显示的网格。"
+          "fbxOld": "这个 FBX 的版本太旧，请用建模软件重新导出为 FBX 2011 或更新的版本。", "type": "请选择 GLB、glTF、FBX、OBJ 或 STL 文件。", "empty": "文件里没有可以显示的网格或骨架。",
+          "mismatch": "没有套用 {names}：骨骼名称和模型对不上，或文件格式不同。", "alone": "动画和当前模型的骨骼对不上，已单独显示骨架。", "extra": "一次只显示一个模型，没有打开 {names}。"
         }
       }
     },

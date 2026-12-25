@@ -5,7 +5,7 @@
   "categories": { "3d": "3D & textures", "image": "Images" },
   "cta": { "h": "Need a tool that isn't here?", "p": "Tell me what you need it for. I add tools that suit the site, and can also build a custom one for you.", "a": ["Get in touch", "contact"], "b": ["Support my work", "support"] },
   "cards": {
-    "model-viewer": { "sub": "GLB · glTF · OBJ · STL", "search": "3d model viewer preview polygon triangle count ue unreal engine" },
+    "model-viewer": { "sub": "GLB · glTF · FBX · OBJ · STL", "search": "3d model viewer preview polygon triangle count ue unreal engine fbx animation skeleton bones" },
     "texture-channels": { "sub": "ORM · Normal maps", "search": "rgba channel pack merge split orm tga normal directx opengl ue unreal engine" },
     "image": { "sub": "Compress · Crop · Watermark · PDF", "search": "jpg jpeg png webp avif bmp convert format resize resolution rotate flip color stitch long image a4" }
   },
@@ -22,15 +22,15 @@
   },
   "tools": {
     "model-viewer": {
-      "lead": "Open a GLB, glTF, OBJ or STL file to check how the model looks, along with its triangle count, size and materials.",
+      "lead": "Open a GLB, glTF, FBX, OBJ or STL file to check how the model looks, along with its triangle count, size and materials. You can also play animations and view the skeleton.",
       "ui": {
         "mode": "Display mode", "modes": [["solid", "Solid"], ["wire", "Wireframe"], ["normal", "Normals"]], "replace": "Change file", "canvas": "Model preview",
-        "drop": "Drop a model here, or click to choose files", "formats": "For glTF and OBJ, select the bin, mtl and texture files too", "sample": "Try a sample", "hint": "Drag to rotate · Scroll to zoom · Right-drag to pan",
-        "info": "Model info", "infos": [["triangles", "Triangles"], ["vertices", "Vertices"], ["size", "L × W × H"], ["materials", "Materials"], ["textures", "Textures"], ["animations", "Animations"]],
-        "checks": "Before importing into UE", "display": "Display", "spin": "Auto-rotate", "grid": "Ground grid", "zup": "Model is Z-up", "play": "Play animation", "shot": "Save screenshot"
+        "drop": "Drop a model or animation here, or click to choose files", "formats": "For glTF, FBX and OBJ, select the textures and other related files too. You can add animation files at the same time", "sample": "Try a sample", "hint": "Drag to rotate · Scroll to zoom · Right-drag to pan",
+        "info": "Model info", "infos": [["triangles", "Triangles"], ["vertices", "Vertices"], ["size", "L × W × H"], ["materials", "Materials"], ["textures", "Textures"], ["bones", "Bones"], ["animations", "Animations"]],
+        "checks": "Before importing into UE", "display": "Display", "spin": "Auto-rotate", "grid": "Ground grid", "zup": "Model is Z-up", "bones": "Show skeleton", "clip": "Choose animation", "time": "Animation progress", "speed": "Playback speed", "shot": "Save screenshot"
       },
       "js": {
-        "noFile": "No file selected", "loading": "Loading model…", "none": "None", "units": "units", "sampleName": "Sample model", "comma": ", ", "textures": "{n}, up to {size}", "animations": "{n}",
+        "noFile": "No file selected", "loading": "Loading model…", "none": "None", "units": "units", "sampleName": "Sample model", "comma": ", ", "textures": "{n}, up to {size}", "animations": "{n}", "play": "Play", "pause": "Pause", "seconds": "s",
         "checks": {
           "good": ["No common problems found", "UVs, textures and size are all within the normal range."],
           "missing": ["Missing files", "The model refers to {names}. Select these files together with the model."],
@@ -42,11 +42,14 @@
           "largeTexture": ["Large textures", "The largest texture is {size} pixels. Keep an eye on video memory."],
           "scale": ["Unusual size", "The model is smaller than 1 cm or larger than 1 km. Check the export units in your modeling software."],
           "noUnit": ["The file has no units", "OBJ and STL store numbers only. One unit in UE is 1 cm, so check the scale when importing."],
-          "dense": ["High triangle count", "The model has more than 500,000 triangles. For a static mesh, consider enabling Nanite in UE."]
+          "dense": ["High triangle count", "The model has more than 500,000 triangles. For a static mesh, consider enabling Nanite in UE."],
+          "bonesOnly": ["Skeleton and animation only", "The file has no meshes. Add a model with the same bone names to play the animation on it."],
+          "collision": ["Collision meshes hidden", "Meshes with a UE collision prefix such as UCX_: {n}. They are not shown in the preview."]
         },
         "errors": {
           "model": "Can't open {name}. The file may be damaged, or some related files may be missing.", "ktx2": "Models with KTX2 textures aren't supported yet. Please export with PNG, JPG or WebP textures.",
-          "fbx": "FBX isn't supported yet. Please export the model as GLB from your modeling software first.", "type": "Please choose a GLB, glTF, OBJ or STL file.", "empty": "The file has no meshes to display."
+          "fbxOld": "This FBX version is too old. Please export it again as FBX 2011 or later.", "type": "Please choose a GLB, glTF, FBX, OBJ or STL file.", "empty": "The file has no meshes or skeleton to display.",
+          "mismatch": "{names} not applied: the bone names don't match the model, or the file format is different.", "alone": "The animation doesn't match the bones of the current model, so its skeleton is shown on its own.", "extra": "Only one model is shown at a time. Not opened: {names}."
         }
       }
     },

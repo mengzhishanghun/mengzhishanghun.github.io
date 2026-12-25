@@ -2,7 +2,7 @@
 
 | 文件 | 来源 | 许可证 |
 |---|---|---|
-| `three-viewer.js` | three 0.188.0（含 meshopt 解码器），入口 `three-viewer.entry.mjs` | MIT |
+| `three-viewer.js` | three 0.188.0（含 meshopt 解码器和 fflate 0.8.4），入口 `three-viewer.entry.mjs` | MIT |
 | `draco/draco_decoder.js` | three 0.188.0 附带的 Draco glTF 解码器，原样复制 | Apache-2.0 |
 | `png-worker.js` | upng-js 2.1.0、pako 1.0.11，入口 `png-worker.entry.mjs` | MIT；MIT AND Zlib |
 
