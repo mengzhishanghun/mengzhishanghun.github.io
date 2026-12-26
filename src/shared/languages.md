@@ -407,6 +407,7 @@ languages:
       page:tool-texture-channels: tools/content/en/texture-channels.md
       page:tool-image: tools/content/en/image.md
       page:tool-image-to-pdf: tools/content/en/image-to-pdf.md
+      page:tool-markdown-image-embed: tools/content/en/markdown-image-embed.md
       page:contact: contact/content/en/contact.md
       page:support: contact/content/en/support.md
       page:not-found: shared/content/en/not-found.md
