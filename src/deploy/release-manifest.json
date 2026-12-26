@@ -1004,30 +1004,51 @@
     },
     {
       "path": "assets/tools/image.js",
-      "size": 26476,
-      "gitBlob": "25cf2370de5a96a69763006fa5a7abf5013a9e81",
-      "sha256": "e2827810b5c2fd905111719eb9486ec76536dd45d657b64052c16ba93cfada67",
+      "size": 28990,
+      "gitBlob": "5976e5bdf5a133e791111f27b86bbc6d457acc30",
+      "sha256": "e2b6d7cc241e878a14f5c59ff326c5e910193677cfd7b0c3577a1f2702632f67",
       "target": "both"
     },
     {
       "path": "assets/tools/lib.js",
-      "size": 22176,
-      "gitBlob": "54cf70257eebda46c7e4e9ddb2dd3639ad63d0b7",
-      "sha256": "f0b1cbc0d5a2189088f85fdab16bedccf2ed0ab19bb6e66c4c017ad63f7ca99d",
+      "size": 23511,
+      "gitBlob": "82e208bbfb6016ef8f75eb4127824007a42a3783",
+      "sha256": "644b12d15420afa6a3c87f8410c872d4e2f162250f3151c5d5cd177e89f83e0b",
+      "target": "both"
+    },
+    {
+      "path": "assets/tools/markdown-image-embed.js",
+      "size": 23813,
+      "gitBlob": "aef25e3e9b4b78d27b6afdd1d04393b24f3a4653",
+      "sha256": "2ab124927b6bab55a3aec77c8bf40c9affc349a06937eb6afed9dfabc622b9dd",
+      "target": "both"
+    },
+    {
+      "path": "assets/tools/markdown.js",
+      "size": 11876,
+      "gitBlob": "54376e337d2aaaeabc2afbd4d3b192789d2dd9c7",
+      "sha256": "559880a6659a78ec438a82f44f2f12e7bbcfd5983cff809fc2272f5bd5d7f07c",
+      "target": "both"
+    },
+    {
+      "path": "assets/tools/marked.js",
+      "size": 41055,
+      "gitBlob": "2b5a3aa643bef524ae16497d70bf45b6d6218c67",
+      "sha256": "a3bacc0bf238a75da5d32c971dfc2acf766cd7419dde25e4bd721cdc7978414e",
       "target": "both"
     },
     {
       "path": "assets/tools/model-viewer.js",
-      "size": 12352,
-      "gitBlob": "160acecd6331b02ee9a6604b7b2a070af5208016",
-      "sha256": "7e469dc045f065bd01c9604389e495ea7827358a900dea07e53938f3f7e3a21a",
+      "size": 23184,
+      "gitBlob": "86349bc2d58068b181ace433c9dbdb54b37148ad",
+      "sha256": "d233f6b1398aeadf6f28881bf72b18e9548b0204291635755d35c1bf4627e6e3",
       "target": "both"
     },
     {
       "path": "assets/tools/page.js",
-      "size": 4555,
-      "gitBlob": "114775ef9b1eccb36b1d0cec796e1f10607cfaaf",
-      "sha256": "e19e441d26d15fe8f5dcd451794a104d856bd60b7525c27622638e0e1ffe5436",
+      "size": 5833,
+      "gitBlob": "ee1d60ce88f7af78b7fb7783cc2b53dd18e6a328",
+      "sha256": "9af8ae16b8aee45e167635ff0d3ab784d3e55db8f80e10eb6a52a9f3808a442e",
       "target": "both"
     },
     {
@@ -1039,23 +1060,23 @@
     },
     {
       "path": "assets/tools/texture-channels.js",
-      "size": 6756,
-      "gitBlob": "2f8c68b306c7813ba31254b7690b20bb92c3799a",
-      "sha256": "af1afb1322f34cde683a7aeef466190587812d991161b749be019bafb7175589",
+      "size": 7294,
+      "gitBlob": "e111617e9fd06da1f702bb283ca3db4e30d250d6",
+      "sha256": "57f6d09e2ede1c20f5b3db7ef870a7bad2d41460ec5db3d5e984cfeb1d3ee2b9",
       "target": "both"
     },
     {
       "path": "assets/tools/three-viewer.js",
-      "size": 725841,
-      "gitBlob": "82256a4f3b5352858593c218e3440e4bb675fe0b",
-      "sha256": "235ee2bae5442948d19ba16edbb1be1432fd512024284c3bcc88dae3773b602f",
+      "size": 794907,
+      "gitBlob": "374ecc2457cece93b1e45650b988b0b0d5d0518a",
+      "sha256": "8cee8adeeee344883a68f77848890f26441937c90700c918915d3ced42cc5989",
       "target": "both"
     },
     {
       "path": "assets/tools/tools.css",
-      "size": 11733,
-      "gitBlob": "b2ee5ac05bd7711345d1d3e674dfaa8bd8664925",
-      "sha256": "8368002d21b4b954f27d9b5ed4f098bc70f0326dd9f83d5d8df999cf77dca8e9",
+      "size": 14628,
+      "gitBlob": "53a3c098e6475c716d19b89ca6be915b2859604b",
+      "sha256": "a293a7a9fbd67abd557fd5fc57a65fbc230b4231f46f602df8894067ae2958e1",
       "target": "both"
     },
     {
@@ -2145,37 +2166,44 @@
     },
     {
       "path": "en/tools/image-to-pdf/index.html",
-      "size": 21280,
-      "gitBlob": "afbca11dc2c07ba421f365123ebe076dd25c323d",
-      "sha256": "c327aacf2f7fd5f01fd47e204b52d92403c8390fb0be0e8e4bb010dca7f1565d",
+      "size": 22362,
+      "gitBlob": "e159f6f10437506914a806b87fc2f2df931e451e",
+      "sha256": "3e09214db8d197034f8a0277796bb059d84ae3e2275509508cbc88e176cc7b29",
       "target": "both"
     },
     {
       "path": "en/tools/image/index.html",
-      "size": 22560,
-      "gitBlob": "23d043e7610f2217f825fc0611f6e096f40682b5",
-      "sha256": "834eef3fff00422913ead0673c78c6036686b553fe206a65a87a0aeec3d39162",
+      "size": 23642,
+      "gitBlob": "717c9e74d70ca8d019d135722982084829820cc3",
+      "sha256": "9329912a4e9fcaab5f552965a3c4423dcc70ef646651832ba7aa0d948faa5e3e",
       "target": "both"
     },
     {
       "path": "en/tools/index.html",
-      "size": 7298,
-      "gitBlob": "33af621f9348ad3ce662c98d318733ef95d2a810",
-      "sha256": "63f916bb3421b66a195773a4c5954fe63c519f66a4cbc6153fcb925afffd3c1b",
+      "size": 8396,
+      "gitBlob": "9b751cd9b5ac950ec602be8af376d62bd964fa5c",
+      "sha256": "af770237e40c17e1e5b922a1192085ff8adf73df70cceaa84be0ea581877f3bb",
+      "target": "both"
+    },
+    {
+      "path": "en/tools/markdown-image-embed/index.html",
+      "size": 17904,
+      "gitBlob": "f28688158fe7bbf9074e1ee928a4e11d6cb4562c",
+      "sha256": "4ce4181ea7bce9250dd5699bebf77287256b55c0b46e8d6769b68e381480d7ef",
       "target": "both"
     },
     {
       "path": "en/tools/model-viewer/index.html",
-      "size": 13562,
-      "gitBlob": "037ec3729720ca838db928cc5a7c89837c6dd5b1",
-      "sha256": "3e5669f121a888b9ba68baf47efa3f2feee32cd30af8e29c8e47c336e46f10c0",
+      "size": 17514,
+      "gitBlob": "aabb5f7c78fd1d5c5f96d2dc0662722b893b1df3",
+      "sha256": "d9abf3e902e69481e9324ede167e8b70bfa963ab9fd4a17eab61f87d4d6e2499",
       "target": "both"
     },
     {
       "path": "en/tools/texture-channels/index.html",
-      "size": 17208,
-      "gitBlob": "40015de98a18522e4face4302bfce7a4d5b0f288",
-      "sha256": "187d134a928f063cfc71a187b22c07f295341d7be305eaa200a8db4fd4d9b01e",
+      "size": 18204,
+      "gitBlob": "71e0377fc898c1f5b54647d59b1b5af1730490a1",
+      "sha256": "284d41fb952978e2865e3fc0adde33b3ddd9bea032663aab347519abb7c93acd",
       "target": "both"
     },
     {
@@ -3881,9 +3909,9 @@
     },
     {
       "path": "licenses/online-tools-third-party.txt",
-      "size": 20265,
-      "gitBlob": "0d96360a6d5a6de44985737736ae0b20be790370",
-      "sha256": "3004d9065aceaffaa07798a1c985d7848851310986ad17730fa274fe5cad5f17",
+      "size": 24619,
+      "gitBlob": "6ca9b0a307be776771727d89c0eee7e923a9a563",
+      "sha256": "e714cafa9dd44f0bdf30836543c59007410a219991d43d65c1412580dcb05c4f",
       "target": "both"
     },
     {
@@ -3905,6 +3933,13 @@
       "size": 120042,
       "gitBlob": "b3db6d9bfb856b0701da91437939eac740812ad3",
       "sha256": "e1963e6bed8e4990b5555ae4dabdee1492ad5cfca8118d5b54f8df6833aa11e3",
+      "target": "both"
+    },
+    {
+      "path": "media/covers/tools/markdown-image-embed-20261226.webp",
+      "size": 88362,
+      "gitBlob": "a558a46966f066f017f3387734a300a383ddb70f",
+      "sha256": "f90b516c7781878ddff1c3b98dfd955fa27f29f793eb12bd26027e177339c94d",
       "target": "both"
     },
     {
@@ -6380,9 +6415,9 @@
     },
     {
       "path": "sitemap.xml",
-      "size": 186704,
-      "gitBlob": "3b390f654850a5dc6ba571b6c819e53c184f51c5",
-      "sha256": "3b57338d0082435a0f31d7b5226e8f7cc412c914a33a1d0184a1077d3eef2d7c",
+      "size": 187228,
+      "gitBlob": "464276f2bb2a5cdb378c0ef23655f3269feac865",
+      "sha256": "bc3fbb5679195bb0b98c69f7200caa8032d51e25697b3e544ec6d973172b0afe",
       "target": "both"
     },
     {
@@ -6414,10 +6449,17 @@
       "target": "both"
     },
     {
+      "path": "tools/markdown-image-embed/index.html",
+      "size": 2196,
+      "gitBlob": "1372497b3a2b8b073da070443370de8c78225224",
+      "sha256": "6c02af6f2f436b08895682fc1b41c3fbb6803de06092cac1de04e455bfd3ab3b",
+      "target": "both"
+    },
+    {
       "path": "tools/model-viewer/index.html",
-      "size": 1410,
-      "gitBlob": "33ff53b94bb4bfc9d4746f592ad996075cdc727b",
-      "sha256": "e62403437c2a43ab8fe4e117d01c2f552b1e5818af48073184b4d251b1e9d356",
+      "size": 1851,
+      "gitBlob": "797f2b97c1dc112c1600e128c6a36e282a92e076",
+      "sha256": "38640c94f092ea2c67ba6470dc62b38d62e1e1a2448914bcc2cf46eaeeadc39f",
       "target": "both"
     },
     {
@@ -7171,37 +7213,44 @@
     },
     {
       "path": "zh/tools/image-to-pdf/index.html",
-      "size": 20876,
-      "gitBlob": "8a1bb2373c67c60cc80ea2b5648226be3f211548",
-      "sha256": "a60e21f7149eb36904f84f70e80d2d927903f8d109db1846219f187f31ed191f",
+      "size": 21925,
+      "gitBlob": "8db7774f8b637f4ab3e4b986a1a9a470916daf45",
+      "sha256": "a23b3faeaa6efaf3571921c7467f46b6106514c15c36102dfa5f3895b66e6a16",
       "target": "both"
     },
     {
       "path": "zh/tools/image/index.html",
-      "size": 21984,
-      "gitBlob": "5a91010682c71e590514ed86e06d39984bd43908",
-      "sha256": "e5a2f84f551f3197fe29d4d1822c7a1b18df2f25860be452c9b646578aa588db",
+      "size": 23033,
+      "gitBlob": "90c9182ec5f76b343f5f4b835581a615f9ab9708",
+      "sha256": "82ae4be72e01a95b0687c113886c3914df692cbb5aad710a647608c4be120bef",
       "target": "both"
     },
     {
       "path": "zh/tools/index.html",
-      "size": 7237,
-      "gitBlob": "2e0e6be9252014c19bda675d9626d5c991b4bbb3",
-      "sha256": "ec7d579295097f9ce4e655b4c4362caaadf97dffe98f79a8cdb97c806e1dc018",
+      "size": 8310,
+      "gitBlob": "d1defba96086e417d6055f871a7cf21a124950a3",
+      "sha256": "b709b6cbef94d2efb905a6c9c5a607aa027c076e0fd8c9858e4e41c327a752f7",
+      "target": "both"
+    },
+    {
+      "path": "zh/tools/markdown-image-embed/index.html",
+      "size": 17017,
+      "gitBlob": "0d994817167139a425044cc1eafb9f481e85bc00",
+      "sha256": "9a75295fd39dddd78d1850199c9673dbce1cb1a19bdd4cbca2f59e627c9a2161",
       "target": "both"
     },
     {
       "path": "zh/tools/model-viewer/index.html",
-      "size": 13046,
-      "gitBlob": "7636f7301db3b640759ce99a60e827e1c998e769",
-      "sha256": "c0a1ef2caf7593e5479947840eb830b2e8b707c949f52af6fcc9f1172af886dc",
+      "size": 16703,
+      "gitBlob": "0f3cf5d73d7894808fdc16c93070cfc8d3503135",
+      "sha256": "745ef293e88662aac495118630a989a9ef1ae7fce2e99f452208b825c08b7a59",
       "target": "both"
     },
     {
       "path": "zh/tools/texture-channels/index.html",
-      "size": 16920,
-      "gitBlob": "1ee8bdef0ddf58ebc46e81c530980dc40d1c7e60",
-      "sha256": "c32911b123ddfe334b7d2943d549125a326100add0ee51bccc982b4cbe5a26ce",
+      "size": 17888,
+      "gitBlob": "6614bbafccddd6d2be9d3df18a53057275dce221",
+      "sha256": "d3a46a917ff7d3879c79bfbe108fd6a379a4d370c02f4d1b34c93c61705f02fb",
       "target": "both"
     },
     {
