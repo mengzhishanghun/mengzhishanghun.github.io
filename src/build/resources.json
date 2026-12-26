@@ -3778,11 +3778,19 @@
       "mode": "frozen"
     },
     {
+      "source": "attachments/images/media/covers/tools/markdown-image-embed-20261226.webp",
+      "outputs": [
+        "media/covers/tools/markdown-image-embed-20261226.webp"
+      ],
+      "sha256": "f90b516c7781878ddff1c3b98dfd955fa27f29f793eb12bd26027e177339c94d",
+      "mode": "frozen"
+    },
+    {
       "source": "attachments/other/licenses/online-tools-third-party.txt",
       "outputs": [
         "licenses/online-tools-third-party.txt"
       ],
-      "sha256": "79d370df3a849af943b2363e0b9096514457e60e43e932bcb13f09a405601632",
+      "sha256": "e714cafa9dd44f0bdf30836543c59007410a219991d43d65c1412580dcb05c4f",
       "mode": "frozen"
     }
   ]

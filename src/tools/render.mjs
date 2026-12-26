@@ -7,14 +7,16 @@ const here=path.dirname(fileURLToPath(import.meta.url)),local=file=>path.join(he
 export const text=Object.fromEntries(fs.readdirSync(local('text')).filter(f=>f.endsWith('.json')).map(f=>[f.slice(0,-5),JSON.parse(fs.readFileSync(local('text/'+f),'utf8'))]));
 export const indexId='page:tools-index';
 // 汇总页按这里的顺序显示。
-const tools=['model-viewer','texture-channels','image'];
-const categories={'model-viewer':'3d','texture-channels':'3d',image:'image'};
+const tools=['model-viewer','texture-channels','image','markdown-image-embed'];
+const categories={'model-viewer':'3d','texture-channels':'3d',image:'image','markdown-image-embed':'doc'};
+// 各工具额外用到的模块。
+const modules={'model-viewer':[['tools/three','three-viewer']],'markdown-image-embed':[['tools/markdown','markdown'],['tools/marked','marked']]};
 // 有独立网址、但打开同一个工具的页面：tab 是默认标签，汇总页不单独列出。
 const aliases={'image-to-pdf':{tool:'image',tab:'pdf'}};
 export const slugOf=entry=>[...tools,...Object.keys(aliases)].find(slug=>entry.id==='page:tool-'+slug);
 export const files={'assets/tools/tools.css':local('client/tools.css'),
-  ...Object.fromEntries(['lib','page',...tools].map(name=>[`assets/tools/${name}.js`,local(`client/${name}.js`)])),
-  'assets/tools/three-viewer.js':local('vendor/three-viewer.js'),'assets/tools/png-worker.js':local('vendor/png-worker.js'),'assets/tools/draco/draco_decoder.js':local('vendor/draco/draco_decoder.js')};
+  ...Object.fromEntries(['lib','page','markdown',...tools].map(name=>[`assets/tools/${name}.js`,local(`client/${name}.js`)])),
+  'assets/tools/three-viewer.js':local('vendor/three-viewer.js'),'assets/tools/marked.js':local('vendor/marked.js'),'assets/tools/png-worker.js':local('vendor/png-worker.js'),'assets/tools/draco/draco_decoder.js':local('vendor/draco/draco_decoder.js')};
 
 const paths={
   play:'<path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M8 5v14M16 5v14"/>',
@@ -27,6 +29,8 @@ export function createPages({layout,esc,json,asset,route,enhanceProse,siteText})
   const safe=t=>`<div class="safe">${svg('lock')}${esc(t.safe)}</div>`;
   const head=(ctx,extra='')=>`<link rel="stylesheet" href="${asset(ctx,'/assets/tools/tools.css')}">${extra}`;
   const entryOf=(ctx,slug)=>{const e=ctx.entries.find(e=>e.id==='page:tool-'+slug);if(!e)throw Error('工具页缺失: '+slug);return e;};
+  // 说明还没有译文的工具，在该语言里不列出。
+  const listed=ctx=>tools.filter(slug=>entryOf(ctx,slug).sources[ctx.locale]);
   const card=(ctx,slug)=>{
     const t=text[ctx.locale],entry=entryOf(ctx,slug),data=entry.sources[ctx.locale].data,sub=t.cards[slug].sub;
     return `<a class="work it content-card" href="${esc(ctx.localeRoute(entry,ctx.locale))}" data-item data-slug="${slug}" data-category="${categories[slug]}" data-search="${esc([data.title,data.description,sub,t.cards[slug].search].join(' ').toLowerCase())}"><div class="thumb"><img src="${esc(data.websiteCoverUrl)}" alt="" loading="lazy" decoding="async"></div><h3>${esc(data.title)}</h3><p class="sub">${esc(sub)}</p><p>${esc(data.description)}</p><div class="row"><b>${esc(t.open)}</b><span class="st ok">${esc(t.free)}</span></div></a>`;
@@ -34,8 +38,8 @@ export function createPages({layout,esc,json,asset,route,enhanceProse,siteText})
 
   function index(ctx){
     const t=text[ctx.locale],site=siteText(ctx.locale),data=ctx.entry.sources[ctx.locale].data;
-    const chips=`<button type="button" class="fchip on" data-filter="">${esc(site.all)}</button>`+Object.entries(t.categories).map(([id,name])=>`<button type="button" class="fchip" data-filter="${id}">${esc(name)}</button>`).join('');
-    const main=`<section class="phero"><div class="wrap"><div class="eyebrow">${esc(t.eyebrow)}</div><h1>${esc(data.title)}</h1><p class="lead">${esc(data.description)}</p>${safe(t)}</div></section><div class="bar"><div class="wrap">${chips}<label class="search"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="${esc(t.search)}" aria-label="${esc(t.search)}"></label></div></div><section class="blk" data-list data-legacy="{}"><div class="wrap"><div class="grp" data-group="tools"><div class="works">${tools.map(slug=>card(ctx,slug)).join('')}</div></div><p class="empty" data-empty hidden>${esc(t.empty)}</p></div></section>`;
+    const chips=`<button type="button" class="fchip on" data-filter="">${esc(site.all)}</button>`+Object.entries(t.categories).filter(([id])=>listed(ctx).some(slug=>categories[slug]===id)).map(([id,name])=>`<button type="button" class="fchip" data-filter="${id}">${esc(name)}</button>`).join('');
+    const main=`<section class="phero"><div class="wrap"><div class="eyebrow">${esc(t.eyebrow)}</div><h1>${esc(data.title)}</h1><p class="lead">${esc(data.description)}</p>${safe(t)}</div></section><div class="bar"><div class="wrap">${chips}<label class="search"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="${esc(t.search)}" aria-label="${esc(t.search)}"></label></div></div><section class="blk" data-list data-legacy="{}"><div class="wrap"><div class="grp" data-group="tools"><div class="works">${listed(ctx).map(slug=>card(ctx,slug)).join('')}</div></div><p class="empty" data-empty hidden>${esc(t.empty)}</p></div></section>`;
     return layout(ctx,{title:t.title+' · '+site.siteName,description:data.description,main,cta:t.cta,bodyClass:'p-tools',head:head(ctx)});
   }
 
@@ -65,6 +69,11 @@ export function createPages({layout,esc,json,asset,route,enhanceProse,siteText})
       `<div data-for="merge"><h2>${esc(u.output)}</h2>${select(u.preset,'data-preset',u.presetOptions)}${select(u.size,'data-size',u.sizes)}${check(u.alpha,'data-alpha')}<p class="tip" data-merge-info></p></div><div data-for="split normal" hidden><h2>${esc(u.current)}</h2><p class="tip" data-single-name></p></div><div class="note" data-for="merge"><b>${esc(u.ueMerge[0])}</b><br>${esc(u.ueMerge[1])}</div><div class="note" data-for="split" hidden><b>${esc(u.ueSplit[0])}</b><br>${esc(u.ueSplit[1])}</div><div class="note" data-for="normal" hidden><b>${esc(u.ueNormal[0])}</b><br>${esc(u.ueNormal[1])}</div>`)
       +`<button type="button" class="btn btn-b wide" data-merge data-for="merge" disabled>${esc(u.doMerge)}</button><button type="button" class="btn btn-b wide" data-split-all data-for="split" hidden disabled>${esc(u.doSplit)}</button><button type="button" class="btn btn-b wide" data-normal data-for="normal" hidden disabled>${esc(u.doNormal)}</button></div></div></div>`,
 
+    'markdown-image-embed':(ctx,u)=>app(
+      `<div class="tb busy-hide"><span class="fn"><span data-folder></span><small data-count></small></span>${small(u.refresh,'data-refresh')}${small(u.change,'data-open')}${small(u.close,'data-close')}</div><div class="md-in"><div class="pick">${drop(u.open,'data-open')}<p>${esc(u.openTip)}</p><div class="md-b">${small('','data-resume hidden')}${small(u.files,'data-files')}</div></div><div class="busy-hide" data-list><input type="search" class="md-s" data-find placeholder="${esc(u.search)}" aria-label="${esc(u.search)}"><div class="md-l" data-notes></div><p class="tip" data-more></p></div><div class="busy-hide" data-note hidden><div class="md-h"><button type="button" class="lk" data-back>${esc(u.back)}</button><b data-title></b><small data-path></small></div><div class="md-l" data-images></div><p class="tip" data-none hidden>${esc(u.none)}</p></div></div><div class="busy-hide">${drop(u.add,'data-files')}</div>${file('.md,.markdown,image/*')}${file('image/*','data-one',false)}<input type="file" data-dir webkitdirectory hidden>`,
+      `<div><h2>${esc(u.options)}</h2>${select(u.limit,'data-limit',u.limits)}<p class="tip">${esc(u.limitTip)}</p>${check(u.web,'data-web')}<p class="tip">${esc(u.webTip)}</p></div><div class="sum"><h2>${esc(u.result)}</h2>${kv([[u.total,'data-total'],[u.ok,'data-ok'],[u.size,'data-size']])}<p class="tip bad" data-lost hidden></p></div>`,
+      {cls:'blank'})+`<div class="md-a"><button type="button" class="btn btn-b wide" data-out data-copy-md disabled>${esc(u.copy)}</button>${small(u.md,'data-out data-md disabled')}${small(u.html,'data-out data-html disabled')}${small(u.zip,'data-out data-zip disabled')}</div></div></div></div>`,
+
     image:(ctx,u,js,tab='format')=>{
       const edit='format size crop adjust water',merge='strip pdf',names=Object.keys(u.tabs);
       const pane=(name,body,reset=true)=>`<div class="pane" data-pane="${name}" data-on="${name}" role="tabpanel" id="pane-${name}" aria-labelledby="tab-${name}"${name===tab?'':' hidden'}>${body}${reset?`<button type="button" class="lk" data-reset>${esc(u.reset)}</button>`:''}</div>`;
@@ -86,9 +95,9 @@ export function createPages({layout,esc,json,asset,route,enhanceProse,siteText})
   function tool(ctx){
     const page=slugOf(ctx.entry),{tool:slug=page,tab}=aliases[page]||{},t=text[ctx.locale],site=siteText(ctx.locale),data=ctx.entry.sources[ctx.locale].data,{ui,js}=t.tools[slug],{lead}=t.tools[page];
     // 模块之间用固定名字引用，由这里映射到带版本号的地址，更新后浏览器不会混用新旧文件。
-    const imports=Object.fromEntries([['tools/lib','lib'],['tools/page','page'],...(slug==='model-viewer'?[['tools/three','three-viewer']]:[])].map(([name,f])=>[name,asset(ctx,`/assets/tools/${f}.js`)]));
+    const imports=Object.fromEntries([['tools/lib','lib'],['tools/page','page'],...(modules[slug]||[])].map(([name,f])=>[name,asset(ctx,`/assets/tools/${f}.js`)]));
     const script=`<script type="importmap">${json({imports})}</script><script type="module" src="${asset(ctx,`/assets/tools/${slug}.js`)}"></script>`;
-    const main=`<section class="t-hero"><div class="wrap"><div class="crumb"><a href="${route(ctx,indexId)}">${esc(t.nav)}</a><i>/</i>${esc(t.categories[categories[slug]])}</div><h1>${esc(data.title)}</h1><p class="lead">${esc(lead)}</p>${safe(t)}</div></section><div class="wrap">${bodies[slug](ctx,ui,js,tab)}<p class="note t-msg" data-message role="status" hidden></p><script type="application/json" data-tool-text>${json({...js,errors:{...t.errors,...js.errors}})}</script><noscript><p class="note w t-msg">${esc(t.noscript)}</p></noscript><article class="prose t-help">${enhanceProse(ctx.body.code)}</article></div><section class="t-more"><div class="wrap"><h2 class="sub">${esc(t.more)}</h2><div class="works">${tools.filter(s=>s!==slug).map(s=>card(ctx,s)).join('')}</div></div></section>`;
+    const main=`<section class="t-hero"><div class="wrap"><div class="crumb"><a href="${route(ctx,indexId)}">${esc(t.nav)}</a><i>/</i>${esc(t.categories[categories[slug]])}</div><h1>${esc(data.title)}</h1><p class="lead">${esc(lead)}</p>${safe(t)}</div></section><div class="wrap">${bodies[slug](ctx,ui,js,tab)}<p class="note t-msg" data-message role="status" hidden></p><script type="application/json" data-tool-text>${json({...js,errors:{...t.errors,...js.errors}})}</script><noscript><p class="note w t-msg">${esc(t.noscript)}</p></noscript><article class="prose t-help">${enhanceProse(ctx.body.code)}</article></div><section class="t-more"><div class="wrap"><h2 class="sub">${esc(t.more)}</h2><div class="works">${listed(ctx).filter(s=>s!==slug).map(s=>card(ctx,s)).join('')}</div></div></section>`;
     return layout(ctx,{title:data.title+' · '+site.siteName,description:data.description,main,cta:t.cta,bodyClass:'p-tool',head:head(ctx,script)});
   }
   return {index,tool};

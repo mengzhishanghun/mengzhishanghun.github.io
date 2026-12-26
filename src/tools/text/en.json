@@ -2,12 +2,13 @@
   "nav": "Tools", "eyebrow": "Tools", "title": "Online Tools", "search": "Search tools", "empty": "No matching tools. Try another keyword.",
   "safe": "Files are processed in your browser and never uploaded", "open": "Open tool →", "free": "Free", "more": "More tools",
   "noscript": "This tool needs JavaScript. Please enable it in your browser.",
-  "categories": { "3d": "3D & textures", "image": "Images" },
+  "categories": { "3d": "3D & textures", "image": "Images", "doc": "Documents" },
   "cta": { "h": "Need a tool that isn't here?", "p": "Tell me what you need it for. I add tools that suit the site, and can also build a custom one for you.", "a": ["Get in touch", "contact"], "b": ["Support my work", "support"] },
   "cards": {
     "model-viewer": { "sub": "GLB · glTF · FBX · OBJ · STL", "search": "3d model viewer preview polygon triangle count ue unreal engine fbx animation skeleton bones" },
     "texture-channels": { "sub": "ORM · Normal maps", "search": "rgba channel pack merge split orm tga normal directx opengl ue unreal engine" },
-    "image": { "sub": "Compress · Crop · Watermark · PDF", "search": "jpg jpeg png webp avif bmp convert format resize resolution rotate flip color stitch long image a4" }
+    "image": { "sub": "Compress · Crop · Watermark · PDF", "search": "jpg jpeg png webp avif bmp convert format resize resolution rotate flip color stitch long image a4" },
+    "markdown-image-embed": { "sub": "Obsidian · Base64 · HTML · ZIP", "search": "md markdown base64 image embed inline notes obsidian typora export" }
   },
   "errors": {
     "other": "Something went wrong. Please try again, or use a smaller image if it keeps failing.",
@@ -98,6 +99,11 @@
         "pdfName": "images.pdf", "made": "PDF created. Pages: {n}. File size: {size}."
       }
     },
-    "image-to-pdf": { "lead": "Combine images into one PDF with one image per page, and drag to change the order. You can also crop, resize and add watermarks on the same page." }
+    "image-to-pdf": { "lead": "Combine images into one PDF with one image per page, and drag to change the order. You can also crop, resize and add watermarks on the same page." },
+    "markdown-image-embed": {
+      "lead": "Open your notes folder and the tool follows the links, finds each image and writes it into the Markdown. You can also export a web page or a ZIP.",
+      "ui": {"open": "Open folder", "openTip": "Choose the folder that holds your notes and images. It is read on this computer and never uploaded. Images are read only when you open a note that uses them.", "files": "Choose files instead", "refresh": "Refresh", "change": "Change folder", "close": "Close", "search": "Search notes", "back": "← All notes", "none": "This note has no images. You can still export it as a web page.", "add": "Drop Markdown files or images, or click to choose", "options": "Options", "limit": "Image size", "limits": [["0", "Original"], ["1920", "Up to 1920 px"], ["1280", "Up to 1280 px"], ["800", "Up to 800 px"]], "limitTip": "Images are also compressed to WebP when a limit is set.", "web": "Embed web images too", "webTip": "Links to web images are kept by default.", "result": "Result", "total": "Images", "ok": "Processed", "size": "Markdown size", "copy": "Copy Markdown", "md": "Download Markdown", "html": "Download web page (HTML)", "zip": "Download ZIP (separate images)"},
+      "js": {"loose": "Selected files", "counts": "{notes} notes, {images} images", "scanning": "Reading the folder, {n} files found…", "folderGone": "The folder “{name}” was not found. It may have been moved or deleted. Please choose it again.", "denied": "Permission to read the folder was not given. Please try again.", "wrongType": "Please choose Markdown files or images.", "needNote": "Images added. Now choose or drop a Markdown file.", "noteGone": "Could not read {name}. It may have been moved or deleted. Please refresh.", "reading": "Processing image {i} of {n}…", "copied": "Copied, {size}.", "copyFailed": "The browser blocked copying. Please download the file.", "more": "{n} more. Use search to find them.", "noMatch": "No matching notes.", "noNotes": "There are no Markdown files here.", "states": {"missing": "Not found, the link is kept", "read": "Could not be read, the link is kept", "type": "Not a supported image, the link is kept", "web": "The site blocks downloads or the image is gone, the link is kept", "keep": "Web image, the link is kept"}, "already": "Embedded image", "picked": "Chosen by you: ", "byName": "Path does not match, found by file name: ", "same": "Choose image", "sameName": "{n} images share this name. Please check: ", "pick": "Choose image", "lost": "{n} images were not processed. Their original links are kept.", "resume": "Continue with “{name}”"}
+    }
   }
 }

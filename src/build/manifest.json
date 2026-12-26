@@ -11534,6 +11534,23 @@
       }
     },
     {
+      "id": "page:tool-markdown-image-embed",
+      "type": "page",
+      "slug": "tool-markdown-image-embed",
+      "legacyRoutes": [
+        "/tools/markdown-image-embed/"
+      ],
+      "title": "Markdown 图片打包",
+      "translationKey": "tool-markdown-image-embed",
+      "baselineTemplate": "tools/markdown-image-embed/index.html",
+      "supplementTranslationKeys": [],
+      "mediaOccurrences": [],
+      "cover": {
+        "websiteUrl": "/media/covers/tools/markdown-image-embed-20261226.webp",
+        "sha256": "f90b516c7781878ddff1c3b98dfd955fa27f29f793eb12bd26027e177339c94d"
+      }
+    },
+    {
       "id": "page:contact",
       "type": "page",
       "slug": "contact",

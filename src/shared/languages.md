@@ -73,6 +73,7 @@ languages:
       page:tool-texture-channels: tools/content/zh/texture-channels.md
       page:tool-image: tools/content/zh/image.md
       page:tool-image-to-pdf: tools/content/zh/image-to-pdf.md
+      page:tool-markdown-image-embed: tools/content/zh/markdown-image-embed.md
       page:contact: contact/content/zh/contact.md
       page:support: contact/content/zh/support.md
       page:not-found: shared/content/zh/not-found.md

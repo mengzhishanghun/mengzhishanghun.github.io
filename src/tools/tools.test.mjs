@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import * as lib from './client/lib.js';
+import * as md from './client/markdown.js';
 import {files,text} from './render.mjs';
 
 const bytes=s=>new TextEncoder().encode(s),image=(width,height,data)=>({width,height,data:Uint8Array.from(data)});
@@ -98,9 +99,37 @@ test('拼长图：对齐、间距和上限',()=>{
   assert.deepEqual(lib.stripLayout([[100,50],[50,100]],{...free,across:true}),{width:260,height:100,boxes:[[0,0,200,100],[210,0,50,100]],scaled:false});
   const big=lib.stripLayout(Array(30).fill([1000,1000]),{gap:0,side:16383,area:64e6});assert.ok(big.scaled&&big.height<=16383);big.boxes.forEach((b,i)=>i&&assert.equal(b[1],big.boxes[i-1][1]+big.boxes[i-1][3]));
 });
+test('Markdown：找出各种写法的图片，跳过代码',()=>{
+  const src=text=>md.findImages(text).map(i=>i.src);
+  assert.deepEqual(src('![a](a.png) ![b](<我 的/b (1).png> "标题") ![c](c d(2).png) ![d](d.png \'t\')![e](e.png)'),['a.png','我 的/b (1).png','c d(2).png','d.png','e.png']);
+  assert.deepEqual(src('![[x.png]] ![[图/y.jpg|说明|300]] ![[笔记]] ![[z.png#right]] \\![no](no.png) [链接](l.png)'),['x.png','图/y.jpg','z.png']);
+  assert.deepEqual(src('![甲][p] ![P][] ![q]\n\n[p]: 甲.png "t"\n[q]: <q r.png>\n[没用到]: n.png'),['甲.png','q r.png']);
+  assert.deepEqual(src('<img alt="a>b" width=3 src="i.png"><img src=\'j&amp;k.png\'/><img\nsrc=l.png><img src="x.png'),['i.png','j&k.png','l.png']);
+  assert.deepEqual(src('---\ncover: ![f](f.png)\n---\n`![a](a.png)` ``![b](`b.png)`` \\`![c](c.png)`\n\n```md\n![d](d.png)\n~~~\n```\n~~~\n![e](e.png)\n~~~\n- ```\n  ![g](g.png)\n  ```\n<!-- ![h](h.png) -->\n![z](z.png)'),['c.png','z.png']);
+  assert.deepEqual(src('没成对的 ` 反引号\n\n![a](a.png) `x`'),['a.png']);assert.deepEqual(src('[![a](a.png)](https://x.y)'),['a.png']);assert.deepEqual(src('![a [b] c](a.png)'),['a.png']);
+  const data='data:image/png;base64,'+'A'.repeat(8e6),big=`![a](${data})\n![b](b.png)`,start=performance.now();assert.deepEqual(src(big).map(s=>s.length),[data.length,5]);assert.ok(performance.now()-start<3000);
+  for(const text of ['!['.repeat(20000),'![a]('.repeat(20000),'`'.repeat(1)+' ``'.repeat(20000),'<img '.repeat(20000),'<!--'.repeat(20000)]){const at=performance.now();md.findImages(text);assert.ok(performance.now()-at<4000,text.slice(0,8));}
+});
+test('Markdown：替换后其余内容不变',()=>{
+  const run=(text,url='U')=>md.replaceImages(text,md.findImages(text),i=>i.src.startsWith('no')?'':url);
+  assert.equal(run('前![a](a b.png "标题")后\r\n![no](no.png)'),'前![a](U "标题")后\r\n![no](no.png)');
+  assert.equal(run('![[图/a.png]] ![[a.png|300]] ![[a.png|说明|300x200]] ![[a.png|说[明]]]'),'![a.png](U) ![a.png|300](U) ![说明|300x200](U) ![说\\[明\\]](U)');
+  assert.equal(run('<img src="a.png" alt=x> <img src=b.png>'),'<img src="U" alt=x> <img src="U">');assert.equal(run('![a][p]\n\n[p]: <a b.png> "t"'),'![a][p]\n\n[p]: U "t"');
+  assert.equal(md.linkPath('图 片/a(1)#.png'),'图%20片/a%281%29%23.png');
+});
+test('Markdown：按路径找图片',()=>{
+  const index=md.createIndex(['笔记/ue/a.md','笔记/ue/img/a.png','附件/b.png','附件/x/c.png','附件/y/c.png','根.png','附件/50%.png','附件/a#b.png','Caf\u00e9.png'].map(path=>({path})));
+  const find=(src,note='笔记/ue/a.md')=>{const r=md.findFile(index,note,src);return [r.files.map(f=>f.path).join(),r.by];};
+  assert.deepEqual(find('img/a.png'),['笔记/ue/img/a.png','path']);assert.deepEqual(find('./IMG\\A.PNG'),['笔记/ue/img/a.png','path']);assert.deepEqual(find('../../附件/b.png'),['附件/b.png','path']);
+  assert.deepEqual(find('%E9%99%84%E4%BB%B6/b.png?x=1'),['附件/b.png','path']);assert.deepEqual(find('/附件/b.png'),['附件/b.png','path']);assert.deepEqual(find('根.png'),['根.png','path']);
+  assert.deepEqual(find('D:\\库\\附件\\b.png'),['附件/b.png','path']);assert.deepEqual(find('file:///D:/%E5%BA%93/附件/x/c.png'),['附件/x/c.png','path']);assert.deepEqual(find('file:///Users/me/库/附件/b.png'),['附件/b.png','path']);
+  assert.deepEqual(find('E:\\别处\\b.png'),['附件/b.png','name']);assert.deepEqual(find('b.png'),['附件/b.png','path']);assert.deepEqual(find('c.png'),['附件/x/c.png,附件/y/c.png','path']);assert.deepEqual(find('c.png','附件/y/n.md')[0],'附件/y/c.png');
+  assert.deepEqual(find('附件/50%.png'),['附件/50%.png','path']);assert.deepEqual(find('附件/a#b.png'),['附件/a#b.png','path']);assert.deepEqual(find('Cafe\u0301.png'),['Caf\u00e9.png','path']);assert.deepEqual(find('没有.png'),['','']);assert.deepEqual(find('b.png',null),['附件/b.png','path']);
+  assert.deepEqual([...md.readData('data:image/png;base64,QUI=').bytes],[65,66]);assert.equal(Buffer.from(md.readData("data:image/svg+xml,%3Csvg%3E").bytes).toString(),'<svg>');assert.equal(md.readData('data:image/png;base64,***'),null);
+});
 test('页面文件存在，错误码和文案都有对应文字',()=>{
   for(const f of Object.values(files))assert.ok(fs.existsSync(f),f);
-  const code=['lib','page','texture-channels','image','model-viewer'].map(n=>fs.readFileSync(files[`assets/tools/${n}.js`],'utf8')).join('\n');
+  const code=['lib','page','markdown','texture-channels','image','model-viewer','markdown-image-embed'].map(n=>fs.readFileSync(files[`assets/tools/${n}.js`],'utf8')).join('\n');
   for(const [locale,t] of Object.entries(text))for(const [,id] of code.matchAll(/new Error\((?:[^()']*\? )?'([\w-]+)'/g))assert.ok(t.errors[id]||t.tools['model-viewer'].js.errors[id],`${locale} 缺少错误文案 ${id}`);
   for(const t of Object.values(text))for(const [slug,{js}] of Object.entries(t.tools))if(js){const source=fs.readFileSync(files[`assets/tools/${slug}.js`],'utf8');for(const [,key] of source.matchAll(/(?<![\w.$])t\.(\w+)/g))if(key!=='errors')assert.ok(key in js,`${slug} 缺少文案 ${key}`);}
 });

@@ -2,12 +2,13 @@
   "nav": "工具", "eyebrow": "Tools", "title": "在线工具", "search": "搜索工具", "empty": "没有找到匹配的工具，换个关键词试试。",
   "safe": "文件只在你的浏览器里处理，不会上传", "open": "打开工具 →", "free": "免费使用", "more": "其他工具",
   "noscript": "这个工具需要启用浏览器的 JavaScript 才能使用。",
-  "categories": { "3d": "3D 与贴图", "image": "图片" },
+  "categories": { "3d": "3D 与贴图", "image": "图片", "doc": "文档" },
   "cta": { "h": "缺少你需要的小工具？", "p": "告诉我使用场景，合适的会加进来；也可以单独定制。", "a": ["联系合作", "contact"], "b": ["支持创作", "support"] },
   "cards": {
     "model-viewer": { "sub": "GLB · glTF · FBX · OBJ · STL", "search": "3d 模型 预览 查看 面数 ue 虚幻 fbx 动画 骨骼 骨架" },
     "texture-channels": { "sub": "ORM · 法线贴图", "search": "rgba 通道 合并 拆分 orm tga normal directx opengl ue 虚幻" },
-    "image": { "sub": "压缩 · 裁剪 · 水印 · PDF", "search": "jpg jpeg png webp avif bmp 转换 转格式 缩放 分辨率 旋转 翻转 调色 拼长图 拼接 长图 a4" }
+    "image": { "sub": "压缩 · 裁剪 · 水印 · PDF", "search": "jpg jpeg png webp avif bmp 转换 转格式 缩放 分辨率 旋转 翻转 调色 拼长图 拼接 长图 a4" },
+    "markdown-image-embed": { "sub": "Obsidian · Base64 · HTML · ZIP", "search": "md markdown base64 图片 内嵌 笔记 obsidian typora 网页 导出" }
   },
   "errors": {
     "other": "处理失败，请重试；仍然不行时，换一张较小的图片。",
@@ -98,6 +99,11 @@
         "pdfName": "images.pdf", "made": "已生成 {n} 页，文件大小 {size}。"
       }
     },
-    "image-to-pdf": { "lead": "把多张图片合成一个 PDF，每张一页，拖动即可调整顺序。裁剪、改尺寸和加水印也在同一页完成。" }
+    "image-to-pdf": { "lead": "把多张图片合成一个 PDF，每张一页，拖动即可调整顺序。裁剪、改尺寸和加水印也在同一页完成。" },
+    "markdown-image-embed": {
+      "lead": "打开笔记所在的文件夹，按链接自动找到图片，直接写进 Markdown。也可以导出网页或 ZIP。",
+      "ui": {"open": "打开文件夹", "openTip": "选择存放笔记和图片的文件夹。只在这台电脑上读取，不会上传，点开笔记后才读取它用到的图片。", "files": "只选几个文件", "refresh": "刷新", "change": "换文件夹", "close": "关闭", "search": "搜索笔记", "back": "← 全部笔记", "none": "这篇笔记没有图片，仍然可以导出网页。", "add": "拖入 md 或图片，或点击选择文件", "options": "选项", "limit": "图片大小", "limits": [["0", "保持原图"], ["1920", "最长 1920 像素"], ["1280", "最长 1280 像素"], ["800", "最长 800 像素"]], "limitTip": "限制大小时会同时压缩成 WebP。", "web": "网络图片也内嵌", "webTip": "默认保留网络图片的链接。", "result": "结果", "total": "图片", "ok": "已处理", "size": "Markdown 大小", "copy": "复制 Markdown", "md": "下载 Markdown", "html": "下载网页（HTML）", "zip": "下载 ZIP（图片单独存放）"},
+      "js": {"loose": "已选文件", "counts": "{notes} 篇笔记，{images} 张图片", "scanning": "正在读取文件夹，已找到 {n} 个文件…", "folderGone": "找不到文件夹“{name}”，可能已移动或删除，请重新选择。", "denied": "没有得到读取文件夹的允许，请再试一次。", "wrongType": "请选择 md 文件或图片。", "needNote": "图片已加入，再选择或拖入 md 文件。", "noteGone": "无法读取 {name}，文件可能已移动或删除，请刷新。", "reading": "正在处理图片 {i} / {n}…", "copied": "已复制，共 {size}。", "copyFailed": "浏览器不允许复制，请改用下载。", "more": "还有 {n} 篇，请搜索。", "noMatch": "没有找到匹配的笔记。", "noNotes": "这里没有 md 文件。", "states": {"missing": "没有找到，将保留原链接", "read": "无法读取，将保留原链接", "type": "不是能识别的图片，将保留原链接", "web": "对方网站不允许下载，或图片已失效，将保留原链接", "keep": "网络图片，保留链接"}, "already": "已内嵌的图片", "picked": "手动选择：", "byName": "路径不一致，按文件名找到：", "same": "选择图片", "sameName": "有 {n} 张同名图片，请确认：", "pick": "选择图片", "lost": "有 {n} 张图片没有处理，结果里保留原来的链接。", "resume": "继续使用“{name}”"}
+    }
   }
 }
