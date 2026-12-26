@@ -1,19 +1,21 @@
 // 图片处理：所有标签共用一份图片和顺序。设置对全部图片生效，只有裁剪与旋转按单张保存。
 import { adjustPixels, baseName, buildPdf, centerCrop, cropRatio, dragCrop, fitSize, formatSize, imageType, isAnimated, jpegInfo, noEdit, orientedSize, pageLayout, planImage, pngColors, stripLayout, stripMetadata, turn, uniqueNames, zip } from 'tools/lib';
-import { $, $$, canvasOf, decode, download, el, errorText, fill, nextFrame, onFiles, say, t, toBlob } from 'tools/page';
+import { $, $$, canvasOf, decode, download, el, errorText, fill, initial, nextFrame, onFiles, restore, say, t, toBlob } from 'tools/page';
 
 const app = $('.app'), items = [], fields = Object.fromEntries($$('[data-f]').map((n) => [n.dataset.f, n]));
 const ext = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' }, whole = { x: 0, y: 0, w: 1, h: 1 };
 let current = null, tab = app.dataset.tab, round = 0, timer = 0, busy = false, dragged = null, logo = null, view = null;
 
+// Safari 不能把图片保存成 WebP：停用这个选项，默认保持原格式。
+const webp = el('canvas', { width: 1, height: 1 }).toDataURL('image/webp').startsWith('data:image/webp'), WEBP_SIDE = 16383;
+if (!webp) for (const option of fields.format.options) { if (option.value === 'image/webp') { option.disabled = true; option.textContent += t.noWebp; } option.defaultSelected = option.value === 'keep'; }
+
 /* 设置 */
 // 数字留空读作 0，表示不限制。
 const read = (n) => n.type === 'checkbox' ? n.checked : n.type === 'range' || n.type === 'number' ? (n.value === '' ? 0 : Math.max(Number(n.min) || 0, Number(n.value) || 0)) : n.value;
-const initial = (n) => n.type === 'checkbox' ? n.defaultChecked : n.tagName === 'SELECT' ? ([...n.options].find((o) => o.defaultSelected) || n.options[0]).value : n.defaultValue;
-const restore = (n) => { if (n.type === 'checkbox') n.checked = initial(n); else n.value = initial(n); };
-const settings = () => Object.fromEntries(Object.entries(fields).map(([k, n]) => [k, read(n)]));
+const settings = () => ({ ...Object.fromEntries(Object.entries(fields).map(([k, n]) => [k, read(n)])), logo });
 const adjusted = (s) => Boolean(s.bright || s.contrast || s.sat || s.warm || s.sharp);
-const marked = (s) => Boolean(s.wtype === 'text' ? s.wtext.trim() : logo);
+const marked = (s) => Boolean(s.wtype === 'text' ? s.wtext.trim() : s.logo);
 const edited = ({ edit }) => Boolean(edit.rot || edit.flip || edit.crop);
 const paneOf = (node) => node.closest('[data-pane]').dataset.pane;
 const inPane = (name) => Object.values(fields).filter((n) => paneOf(n) === name);
@@ -29,6 +31,13 @@ function encodeIndexed(canvas, colors) {
   }
   const { width, height } = canvas, { buffer } = canvas.getContext('2d').getImageData(0, 0, width, height).data, id = ++sequence;
   return new Promise((done, fail) => { waiting.set(id, { done, fail }); worker.postMessage({ id, buffer, width, height, colors }, [buffer]); });
+}
+// 设置又有改动时，还没做完的 PNG 不再继续。合成长图也用它，那时不能停。
+function cancelIndexed() {
+  if (!waiting.size || busy) return;
+  worker.terminate(); worker = null;
+  for (const job of waiting.values()) job.fail(new Error('other'));
+  waiting.clear();
 }
 // 画质从设定值开始；超过目标大小时逐步降低，直到放得下。设置又有改动时 alive 返回 false，提前停下。
 async function encode(canvas, type, quality, target, alive = () => true) {
@@ -66,8 +75,8 @@ function watermark(ctx, w, h, s) {
   if (s.wtype === 'text') {
     bw = measure(); if (bw > w - pad * 2) { size *= (w - pad * 2) / bw; bw = measure(); }
     bh = size * 1.2; ctx.fillStyle = s.wcolor; ctx.textBaseline = 'middle'; ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = size * .08;
-  } else { const k = Math.min(size * 2 / logo.height, (w - pad * 2) / logo.width); bw = logo.width * k; bh = logo.height * k; }
-  const put = (x, y) => s.wtype === 'text' ? ctx.fillText(text, x, y + bh / 2) : ctx.drawImage(logo, x, y, bw, bh);
+  } else { const k = Math.min(size * 2 / s.logo.height, (w - pad * 2) / s.logo.width); bw = s.logo.width * k; bh = s.logo.height * k; }
+  const put = (x, y) => s.wtype === 'text' ? ctx.fillText(text, x, y + bh / 2) : ctx.drawImage(s.logo, x, y, bw, bh);
   if (s.wpos === 'tile') {
     const reach = Math.hypot(w, h) / 2, stepX = bw + size * 3, stepY = bh + size * 3;
     ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 6);
@@ -87,19 +96,26 @@ async function render(item, s) {
 }
 const flatten = (canvas) => { const ctx = canvas.getContext('2d'); ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.globalCompositeOperation = 'source-over'; };
 const free = (canvas) => { canvas.width = canvas.height = 0; };
-const outType = (item, s) => s.format !== 'keep' ? s.format : ext[item.type] ? item.type : item.type === 'image/avif' ? 'image/webp' : 'image/png';
+function outType(item, s) {
+  const type = s.format !== 'keep' ? s.format : ext[item.type] ? item.type : item.type === 'image/avif' ? 'image/webp' : 'image/png';
+  return type === 'image/webp' && !webp ? 'image/png' : type;
+}
 async function convert(item, s, alive) {
-  const type = outType(item, s), { canvas, from, untouched } = await render(item, s), { width, height } = canvas;
-  if (type === 'image/jpeg') flatten(canvas);
-  let blob = await encode(canvas, type, s.quality, s.target, alive);
-  // 重新保存后反而更大时，沿用原图数据，只去掉附加信息。
-  if (untouched && type === item.type && blob.size >= item.file.size) {
-    const kept = stripMetadata(new Uint8Array(await item.file.arrayBuffer()));
-    if (kept && kept.length < blob.size) blob = new Blob([kept], { type });
-  }
-  const small = canvasOf(canvas, ...fitSize(width, height, 480, true), '#fff'), thumb = await toBlob(small, 'image/jpeg', .8);
-  free(canvas); free(small);
-  return { blob, thumb, width, height, from, over: s.target > 0 && blob.size > s.target * 1024 };
+  const wanted = outType(item, s), { canvas, from, untouched } = await render(item, s), { width, height } = canvas;
+  // WebP 存不下的长图改存 PNG。
+  const tooLong = wanted === 'image/webp' && Math.max(width, height) > WEBP_SIDE, type = tooLong ? 'image/png' : wanted;
+  try {
+    if (type === 'image/jpeg') flatten(canvas);
+    let blob = await encode(canvas, type, s.quality, s.target, alive);
+    // 重新保存后反而更大时，沿用原图数据，只去掉附加信息。
+    if (untouched && type === item.type && blob.size >= item.file.size) {
+      const kept = stripMetadata(new Uint8Array(await item.file.arrayBuffer()));
+      if (kept && kept.length < blob.size) blob = new Blob([kept], { type });
+    }
+    const small = canvasOf(canvas, ...fitSize(width, height, 480, true), '#fff'), thumb = await toBlob(small, 'image/jpeg', .8);
+    free(small);
+    return { blob, thumb, width, height, from, tooLong, over: s.target > 0 && blob.size > s.target * 1024 };
+  } finally { free(canvas); }
 }
 const release = (item) => { for (const name of ['url', 'thumb']) { if (item[name]) URL.revokeObjectURL(item[name]); item[name] = ''; } };
 // 先处理正在看的图片，再依次处理其余的；期间有改动时，旧的一轮发现编号不同就停下。
@@ -109,12 +125,13 @@ async function run() {
     let result = null, error = '';
     try { result = await convert(item, s, () => id === round); } catch (e) { error = errorText(e); }
     if (id !== round) return;
+    if (!items.includes(item)) continue;
     release(item);
     Object.assign(item, { done: true, error, result, url: result ? URL.createObjectURL(result.blob) : '', thumb: result ? URL.createObjectURL(result.thumb) : '' });
     draw();
   }
 }
-const schedule = () => { clearTimeout(timer); round++; timer = setTimeout(run, 250); };
+const schedule = () => { clearTimeout(timer); round++; cancelIndexed(); timer = setTimeout(run, 250); };
 function redo(list = items) { for (const item of list) { item.done = false; item.error = ''; } if (items.length) schedule(); draw(); }
 
 /* 当前图片的预览底图：缩小后留在内存里，供裁剪框和“原图”对比使用。 */
@@ -133,9 +150,8 @@ function paint(canvas, name, made) {
   canvas.item = current; canvas.name = name;
 }
 function drawOld(s) {
-  const canvas = $('[data-old]'), name = JSON.stringify([current.edit, current.result.width, current.result.height]);
+  const canvas = $('[data-old]'), { crop, size } = planImage(view.width, view.height, current.edit, s), name = JSON.stringify([current.edit, crop, size]);
   if (canvas.item === current && canvas.name === name) return;
-  const { crop, size } = planImage(view.width, view.height, current.edit, s);
   paint(canvas, name, shape(view.canvas, view.width, view.height, current.edit, { crop, size: fitSize(...size, 1600, true) }));
 }
 
@@ -208,20 +224,36 @@ function remove(item) {
 }
 function move(item, to) { const from = items.indexOf(item); if (from < 0 || to < 0 || to >= items.length || from === to) return; items.splice(from, 1); items.splice(to, 0, item); draw(); }
 const removeButton = (item, label, className) => el('button', { type: 'button', className, 'aria-label': label, title: label, disabled: busy, onclick: () => remove(item) }, '×');
+// 列表会随处理进度重画。按住鼠标时先不画，免得点击落空；重画后把键盘焦点放回同一张图片的同一个按钮。
+let pressed = false, stale = false;
+app.addEventListener('pointerdown', (e) => { pressed = e.button === 0 && Boolean(e.target.closest('[data-rows], [data-pages]')); }, true);
+app.addEventListener('click', () => { pressed = false; }, true);
+for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, () => setTimeout(() => { pressed = false; if (stale) draw(); }), true);
+function rebuild(box, nodes) {
+  if (pressed) { stale = true; return; }
+  stale = false;
+  const at = box.contains(document.activeElement) ? document.activeElement : null, card = at && [...box.children].find((n) => n.contains(at)), order = card && $$('button', card).indexOf(at), list = nodes();
+  box.replaceChildren(...list);
+  const again = card && list.find((n) => n.item === card.item), buttons = again ? $$('button', again) : [];
+  // 处理完会多出“下载”按钮，先按样式名找同一个按钮，再按位置找。
+  const same = at && (buttons.find((b) => at.className && b.className === at.className) || buttons[order]);
+  if (at) (same && !same.disabled ? same : buttons.find((b) => !b.disabled))?.focus({ preventScroll: true });
+}
 function drawRows() {
-  $('[data-rows]').replaceChildren(...items.map((item) => {
+  rebuild($('[data-rows]'), () => items.map((item) => {
     const r = item.done && item.result;
-    return el('div', { className: 'fr2' + (item === current ? ' on' : '') },
+    const row = el('div', { className: 'fr2' + (item === current ? ' on' : '') },
       el('button', { type: 'button', className: 'nm2', title: item.file.name, onclick: () => select(item) }, item.file.name),
-      el('span', { className: item.error || r?.over ? 'sz bad' : 'sz' }, item.error || (r ? `${formatSize(item.file.size)} → ${formatSize(r.blob.size)}${r.over ? ' · ' + t.over : ''}` : t.working)),
+      el('span', { className: item.error || r?.over ? 'sz bad' : 'sz' }, item.error || (r ? `${formatSize(item.file.size)} → ${formatSize(r.blob.size)}${r.over ? ' · ' + t.over : ''}${r.tooLong ? ' · ' + t.asPng : ''}` : t.working)),
       el('b', { className: r && r.blob.size > item.file.size ? 'up' : '' }, r ? change(item.file.size, r.blob.size) : ''),
       r ? el('button', { type: 'button', className: 'lk', onclick: () => download(r.blob, outName(item)) }, t.download) : el('i'),
       removeButton(item, fill(t.remove, { name: item.file.name }), 'rm'));
+    row.item = item; return row;
   }));
 }
 function drawPages(s) {
   if (dragged) return;
-  $('[data-pages]').replaceChildren(...items.map((item, i) => {
+  rebuild($('[data-pages]'), () => items.map((item, i) => {
     const sheet = el('div', { className: 'sheet' }), r = item.result;
     if (r) {
       const { page, box } = tab === 'pdf' ? pageLayout(r, s) : { page: [r.width, r.height], box: [0, 0, r.width, r.height] }, pct = (v, n) => (v / page[n] * 100).toFixed(2) + '%', image = el('img', { src: item.thumb, alt: '', draggable: false });
@@ -230,7 +262,8 @@ function drawPages(s) {
     } else { sheet.classList.add('none'); sheet.append(item.error || t.working); }
     const act = (label, text, off, to) => el('button', { type: 'button', 'aria-label': fill(label, { n: i + 1 }), title: fill(label, { n: i + 1 }), disabled: off || busy, onclick: () => move(item, to) }, text);
     const card = el('div', { className: 'pgc', draggable: !busy, title: item.file.name }, el('div', { className: 'pgv' }, sheet), el('div', { className: 'pga' }, el('span', {}, String(i + 1)), act(t.forward, '←', i === 0, i - 1), act(t.backward, '→', i === items.length - 1, i + 1), removeButton(item, fill(t.removePage, { n: i + 1 }), '')));
-    card.addEventListener('dragstart', (e) => { dragged = item; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', item.file.name); });
+    card.item = item;
+    card.addEventListener('dragstart', (e) => { dragged = item; pressed = false; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', item.file.name); });
     card.addEventListener('dragend', () => { dragged = null; draw(); });
     card.addEventListener('dragover', (e) => { if (dragged) { e.preventDefault(); card.classList.add('to'); } });
     card.addEventListener('dragleave', () => card.classList.remove('to'));
@@ -238,8 +271,8 @@ function drawPages(s) {
     return card;
   }));
 }
-// WebP 单边最多 16383 像素，其他格式按浏览器画布能承受的大小限制。
-const strip = (list, s) => { const type = outType(list[0], s); return { type, ...stripLayout(list.map((i) => [i.result.width, i.result.height]), { across: s.sdir === 'across', gap: Math.min(1000, s.sgap), side: type === 'image/webp' ? 16383 : 65000, area: 64e6 }) }; };
+// WebP 单边有上限，其他格式按浏览器画布能承受的大小限制。
+const strip = (list, s) => { const type = outType(list[0], s); return { type, ...stripLayout(list.map((i) => [i.result.width, i.result.height]), { across: s.sdir === 'across', gap: Math.min(1000, s.sgap), side: type === 'image/webp' ? WEBP_SIDE : 65000, area: 64e6 }) }; };
 function drawCompare(s) {
   const r = current?.result, shown = Boolean(r && ready());
   $('.cmp').classList.toggle('off', !shown);
@@ -274,7 +307,8 @@ function draw() {
 onFiles($('.stage'), $('[data-input]'), [$('.drop')], async (files) => {
   const bad = [];
   for (const file of files) {
-    const bytes = new Uint8Array(await file.arrayBuffer()), type = imageType(bytes);
+    let bytes; try { bytes = new Uint8Array(await file.arrayBuffer()); } catch (_) { bad.push(file.name); continue; }
+    const type = imageType(bytes);
     if (!type || isAnimated(bytes)) { bad.push(file.name); continue; }
     items.push({ file, type, edit: noEdit(), done: false });
   }
@@ -290,7 +324,7 @@ for (const [i, node] of tabs.entries()) {
   node.addEventListener('keydown', (e) => { const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); const next = tabs[(to + tabs.length) % tabs.length]; open(next.dataset.tab); next.focus(); });
 }
 $('[data-pos]').addEventListener('input', (e) => $('.cmp').style.setProperty('--pos', e.target.value + '%'));
-$('[data-clear-all]').addEventListener('click', () => { items.forEach(release); items.length = 0; current = view = null; round++; clearTimeout(timer); say(''); draw(); });
+$('[data-clear-all]').addEventListener('click', () => { items.forEach(release); items.length = 0; current = view = null; round++; clearTimeout(timer); cancelIndexed(); say(''); draw(); });
 // 拼长图和 PDF 的设置只影响最后的合成，不用重新处理图片。
 for (const node of Object.values(fields)) node.addEventListener('input', () => { if (['strip', 'pdf'].includes(paneOf(node))) draw(); else redo(); });
 for (const node of $$('[data-reset]')) node.addEventListener('click', () => { const name = paneOf(node); inPane(name).forEach(restore); if (name === 'water') setLogo(null); redo(); });
@@ -300,7 +334,8 @@ $('[data-logo-input]').addEventListener('change', async (e) => { const [file] = 
 
 async function job(work) {
   busy = true; draw();
-  try { await work(items.filter((i) => i.result), settings()); } catch (error) { say(errorText(error), true); }
+  // 传副本：处理途中改设置，不影响正在生成的文件。
+  try { await work(items.filter((i) => i.result).map((i) => ({ ...i })), settings()); } catch (error) { say(errorText(error), true); }
   busy = false; draw();
 }
 $('[data-all]').addEventListener('click', () => job(async (done) => {
@@ -322,7 +357,8 @@ async function pdfImage(item, s) {
   const { canvas, untouched } = await render(item, s);
   if (untouched && !s.compact && item.type === 'image/jpeg') {
     const bytes = new Uint8Array(await item.file.arrayBuffer()), info = jpegInfo(bytes), clean = [0xc0, 0xc1, 0xc2].includes(info.sof) && info.bits === 8 && [1, 3].includes(info.components) && info.adobe !== 0 ? stripMetadata(bytes) : null;
-    if (clean) { free(canvas); return { jpeg: clean, width: info.width, height: info.height, gray: info.components === 1 }; }
+    const space = info.icc && String.fromCharCode(...info.icc.subarray(16, 20)), gray = info.components === 1;
+    if (clean) { free(canvas); return { jpeg: clean, width: info.width, height: info.height, gray, icc: space === (gray ? 'GRAY' : 'RGB ') ? info.icc : null }; }
   }
   const [width, height] = fitSize(canvas.width, canvas.height, s.compact ? 2000 : 0, true), sized = width === canvas.width && height === canvas.height ? canvas : canvasOf(canvas, width, height);
   flatten(sized); const blob = await toBlob(sized, 'image/jpeg', s.compact ? .75 : .95); free(canvas); free(sized);

@@ -17,6 +17,9 @@ export function download(blob, name) {
 }
 const message = $('[data-message]');
 export function say(text, bad = false) { message.textContent = text || ''; message.hidden = !text; message.classList.toggle('w', bad); }
+// 刷新后浏览器可能保留上次的选择，用这两个函数回到默认值。
+export const initial = (n) => n.type === 'checkbox' ? n.defaultChecked : n.tagName === 'SELECT' ? ([...n.options].find((o) => o.defaultSelected) || n.options[0]).value : n.defaultValue;
+export const restore = (n) => { if (n.type === 'checkbox') n.checked = initial(n); else n.value = initial(n); };
 export const nextFrame = () => new Promise((done) => setTimeout(done, 30));
 
 // 选择按钮和拖放区域共用一个文件选择框。
@@ -25,7 +28,22 @@ export function onFiles(zone, input, buttons, handle) {
   input.addEventListener('change', () => { const files = [...input.files]; input.value = ''; if (files.length) handle(files); });
   zone.addEventListener('dragover', (e) => { e.preventDefault(); e.stopPropagation(); if (e.dataTransfer.types.includes('Files')) zone.classList.add('over'); });
   zone.addEventListener('dragleave', (e) => { if (!zone.contains(e.relatedTarget)) zone.classList.remove('over'); });
-  zone.addEventListener('drop', (e) => { if (!e.dataTransfer.types.includes('Files')) return; e.preventDefault(); e.stopPropagation(); zone.classList.remove('over'); const files = [...e.dataTransfer.files]; if (files.length) handle(files); });
+  zone.addEventListener('drop', async (e) => { if (!e.dataTransfer.types.includes('Files')) return; e.preventDefault(); e.stopPropagation(); zone.classList.remove('over'); const files = await dropped(e.dataTransfer); if (files.length) handle(files); });
+}
+// 拖入的文件夹展开成里面的文件。条目必须在事件结束前取出。
+async function dropped(data) {
+  const files = [...data.files], entries = [...data.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean), list = [];
+  if (!entries.some((n) => n.isDirectory)) return files;
+  // 读不了的跳过，其余照常加入。
+  const skip = () => {}, walk = async (entry) => {
+    if (entry.name.startsWith('.')) return;
+    if (entry.isFile) { list.push(await new Promise((done, fail) => entry.file(done, fail))); return; }
+    const reader = entry.createReader();
+    // 每次最多返回 100 项，读到空为止。
+    for (let some; (some = await new Promise((done, fail) => reader.readEntries(done, fail))).length;) for (const one of some) await walk(one).catch(skip);
+  };
+  for (const entry of entries) await walk(entry).catch(skip);
+  return list;
 }
 // 拖到区域外时不让浏览器直接打开文件，以免丢失当前内容。
 for (const type of ['dragover', 'drop']) window.addEventListener(type, (e) => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); });

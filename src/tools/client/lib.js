@@ -65,7 +65,10 @@ export const deflate = (bytes) => pipe(bytes, new CompressionStream('deflate'));
 // PNG：直接写入通道数值。浏览器画布会按透明度改动颜色，不能用来保存通道贴图。
 export async function encodePng(data, width, height, channels) {
   const stride = width * channels, raw = new Uint8Array((stride + 1) * height), row = new Uint8Array(stride), best = new Uint8Array(stride);
+  let rested = Date.now();
   for (let y = 0; y < height; y++) {
+    // 大图要算好几秒，隔一会儿让页面响应一次。切到后台时定时器很慢，也没人操作，就不停顿。
+    if (Date.now() - rested > 60 && !globalThis.document?.hidden) { await new Promise((done) => setTimeout(done)); rested = Date.now(); }
     const at = y * stride;
     let bestSum = Infinity, bestType = 0;
     for (const type of [0, 1, 2, 4]) {
@@ -183,13 +186,26 @@ function exifOrientation(tiff) {
   return 1;
 }
 export function jpegInfo(bytes) {
-  const info = { width: 0, height: 0, components: 0, bits: 0, orientation: 1, adobe: -1 };
+  const info = { width: 0, height: 0, components: 0, bits: 0, orientation: 1, adobe: -1, icc: null }, profile = [];
   for (const { marker, at, end } of jpegSegments(bytes)) {
     if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) Object.assign(info, { sof: marker, bits: bytes[at + 4], height: bytes[at + 5] << 8 | bytes[at + 6], width: bytes[at + 7] << 8 | bytes[at + 8], components: bytes[at + 9] });
     if (marker === 0xe1 && pick(bytes, at + 4, 4) === 'Exif') info.orientation = exifOrientation(bytes.subarray(at + 10, end));
     if (marker === 0xee && pick(bytes, at + 4, 5) === 'Adobe') info.adobe = bytes[at + 15];
+    if (marker === 0xe2 && pick(bytes, at + 4, 11) === 'ICC_PROFILE') profile[bytes[at + 16]] = bytes.subarray(at + 18, end);
   }
+  if (profile.length) info.icc = concat(profile.filter(Boolean));
   return info;
+}
+// 从扫描数据开始找到真正的结尾；手机的动态照片会在结尾后附带视频等内容。找不到时返回 0。
+function jpegEnd(bytes, at) {
+  for (at += 2 + (bytes[at + 2] << 8 | bytes[at + 3]); at + 1 < bytes.length;) {
+    const next = bytes[at + 1];
+    if (bytes[at] !== 0xff || next === 0xff) at++;
+    else if (next === 0xd9) return at + 2;
+    else if (!next || next >= 0xd0 && next <= 0xd7) at += 2;
+    else at += 2 + (bytes[at + 2] << 8 | bytes[at + 3]);
+  }
+  return 0;
 }
 // 去掉拍摄时间、位置、软件等附加信息，保留颜色配置。依赖附加信息才能摆正的 JPG 返回 null。
 export function stripMetadata(bytes) {
@@ -198,7 +214,7 @@ export function stripMetadata(bytes) {
     if (jpegInfo(bytes).orientation > 1) return null;
     const parts = [bytes.subarray(0, 2)];
     for (const { marker, at, end } of jpegSegments(bytes)) {
-      if (marker === 0xda) { parts.push(bytes.subarray(at)); return concat(parts); }
+      if (marker === 0xda) { const stop = jpegEnd(bytes, at); if (!stop) return null; parts.push(bytes.subarray(at, stop)); return concat(parts); }
       const app = marker >= 0xe0 && marker <= 0xef, icc = marker === 0xe2 && pick(bytes, at + 4, 11) === 'ICC_PROFILE';
       if (!(marker === 0xfe || app && marker !== 0xe0 && marker !== 0xee && !icc)) parts.push(bytes.subarray(at, end));
     }
@@ -310,7 +326,7 @@ export function pageLayout({ width, height }, { paper, orientation, margin }) {
   const scale = Math.min((page[0] - gap * 2) / width, (page[1] - gap * 2) / height), w = width * scale, h = height * scale;
   return { page, box: [(page[0] - w) / 2, (page[1] - h) / 2, w, h] };
 }
-// images 为 [{jpeg, width, height, gray, page, box}]，JPG 数据原样写入。
+// images 为 [{jpeg, width, height, gray, icc, page, box}]，JPG 数据原样写入；icc 是颜色配置，没有时按普通 RGB 显示。
 export function buildPdf(images) {
   const parts = [], offsets = [], num = (n) => Number(n.toFixed(3));
   let length = 0;
@@ -319,13 +335,15 @@ export function buildPdf(images) {
   add('%PDF-1.4\n'); add(Uint8Array.of(37, 226, 227, 207, 211, 10));
   object(1, '<</Type/Catalog/Pages 2 0 R>>');
   object(2, `<</Type/Pages/Count ${images.length}/Kids[${images.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}]>>`);
-  images.forEach(({ jpeg, width, height, gray, page, box: [x, y, w, h] }, i) => {
-    const id = 3 + i * 3, content = text(`q ${num(w)} 0 0 ${num(h)} ${num(x)} ${num(y)} cm /I Do Q`);
+  let extra = 3 + images.length * 3;
+  images.forEach(({ jpeg, width, height, gray, icc, page, box: [x, y, w, h] }, i) => {
+    const id = 3 + i * 3, plain = gray ? '/DeviceGray' : '/DeviceRGB', color = icc ? `[/ICCBased ${extra} 0 R]` : plain, content = text(`q ${num(w)} 0 0 ${num(h)} ${num(x)} ${num(y)} cm /I Do Q`);
     object(id, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${num(page[0])} ${num(page[1])}]/Resources<</XObject<</I ${id + 1} 0 R>>>>/Contents ${id + 2} 0 R>>`);
-    object(id + 1, `<</Type/XObject/Subtype/Image/Width ${width}/Height ${height}/ColorSpace/${gray ? 'DeviceGray' : 'DeviceRGB'}/BitsPerComponent 8/Filter/DCTDecode/Length ${jpeg.length}>>`, jpeg);
+    object(id + 1, `<</Type/XObject/Subtype/Image/Width ${width}/Height ${height}/ColorSpace${color}/BitsPerComponent 8/Filter/DCTDecode/Length ${jpeg.length}>>`, jpeg);
     object(id + 2, `<</Length ${content.length}>>`, content);
+    if (icc) object(extra++, `<</N ${gray ? 1 : 3}/Alternate${plain}/Length ${icc.length}>>`, icc);
   });
-  const start = length, count = 3 + images.length * 3;
+  const start = length, count = extra;
   add(`xref\n0 ${count}\n0000000000 65535 f \n` + Array.from({ length: count - 1 }, (_, i) => String(offsets[i + 1]).padStart(10, '0') + ' 00000 n \n').join(''));
   add(`trailer\n<</Size ${count}/Root 1 0 R>>\nstartxref\n${start}\n%%EOF\n`);
   return concat(parts);

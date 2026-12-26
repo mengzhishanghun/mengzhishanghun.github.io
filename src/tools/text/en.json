@@ -30,7 +30,7 @@
         "checks": "Before importing into UE", "display": "Display", "spin": "Auto-rotate", "grid": "Ground grid", "zup": "Model is Z-up", "bones": "Show skeleton", "clip": "Choose animation", "time": "Animation progress", "speed": "Playback speed", "shot": "Save screenshot"
       },
       "js": {
-        "noFile": "No file selected", "loading": "Loading model…", "none": "None", "units": "units", "sampleName": "Sample model", "comma": ", ", "textures": "{n}, up to {size}", "animations": "{n}", "play": "Play", "pause": "Pause", "seconds": "s",
+        "noFile": "No file selected", "loading": "Loading model…", "none": "None", "units": "units", "sampleName": "Sample model", "touchHint": "Drag to rotate · Pinch to zoom · Two fingers to pan", "comma": ", ", "textures": "{n}, up to {size}", "animations": "{n}", "play": "Play", "pause": "Pause", "seconds": "s",
         "checks": {
           "good": ["No common problems found", "UVs, textures and size are all within the normal range."],
           "missing": ["Missing files", "The model refers to {names}. Select these files together with the model."],
@@ -91,7 +91,7 @@
         "result": "Result", "count": "Images", "fromSize": "Original size", "toSize": "New size", "saved": "Saved", "stripSize": "Stitched size", "all": "Download all", "doStrip": "Create stitched image", "make": "Create PDF"
       },
       "js": {
-        "noFile": "No image selected", "working": "Processing…", "download": "Download", "remove": "Remove {name}", "count": "{n}", "larger": "Larger than before", "over": "Over the limit", "before": "Original", "after": "Processed", "changed": "Edited", "comma": ", ",
+        "noFile": "No image selected", "working": "Processing…", "download": "Download", "remove": "Remove {name}", "count": "{n}", "larger": "Larger than before", "over": "Over the limit", "asPng": "too long for WebP, saved as PNG", "noWebp": " (not supported by this browser)", "before": "Original", "after": "Processed", "changed": "Edited", "comma": ", ",
         "skipped": "Skipped {names}. Only still JPG, PNG, WebP, AVIF and BMP images are supported.", "zipName": "images.zip", "copied": "Applied to the other images ({n}).", "noLogo": "No image selected",
         "forward": "Move image {n} earlier", "backward": "Move image {n} later", "removePage": "Remove image {n}", "making": "Processing image {i} of {n}…",
         "stripName": "long-image", "stripMade": "Stitched image created: {w} × {h}, {size}.", "stripScaled": "Stitched image created: {w} × {h}, {size}. It was over the size limit, so the whole image was scaled down.",

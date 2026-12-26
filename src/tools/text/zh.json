@@ -30,7 +30,7 @@
         "checks": "导入 UE 前检查", "display": "显示", "spin": "自动旋转", "grid": "地面网格", "zup": "模型以 Z 轴朝上", "bones": "显示骨架", "clip": "选择动画", "time": "动画进度", "speed": "播放速度", "shot": "保存截图"
       },
       "js": {
-        "noFile": "未选择文件", "comma": "、", "loading": "正在读取模型…", "none": "无", "units": "单位", "sampleName": "示例模型", "textures": "{n} 张，最大 {size}", "animations": "{n} 段", "play": "播放", "pause": "暂停", "seconds": "秒",
+        "noFile": "未选择文件", "comma": "、", "loading": "正在读取模型…", "none": "无", "units": "单位", "sampleName": "示例模型", "touchHint": "单指旋转 · 双指缩放或平移", "textures": "{n} 张，最大 {size}", "animations": "{n} 段", "play": "播放", "pause": "暂停", "seconds": "秒",
         "checks": {
           "good": ["没有发现常见问题", "UV、贴图和尺寸都在正常范围内。"],
           "missing": ["缺少文件", "模型引用了 {names}。请把这些文件和模型一起选中。"],
@@ -91,7 +91,7 @@
         "result": "处理结果", "count": "图片", "fromSize": "原大小", "toSize": "处理后", "saved": "节省", "stripSize": "长图尺寸", "all": "全部下载", "doStrip": "生成长图", "make": "生成 PDF"
       },
       "js": {
-        "noFile": "未选择图片", "comma": "、", "working": "处理中…", "download": "下载", "remove": "移除 {name}", "count": "{n} 张", "larger": "体积变大", "over": "超过上限", "before": "原图", "after": "处理后", "changed": "已修改",
+        "noFile": "未选择图片", "comma": "、", "working": "处理中…", "download": "下载", "remove": "移除 {name}", "count": "{n} 张", "larger": "体积变大", "over": "超过上限", "asPng": "图片太长，已存为 PNG", "noWebp": "（当前浏览器不支持）", "before": "原图", "after": "处理后", "changed": "已修改",
         "skipped": "已跳过 {names}：只支持静态的 JPG、PNG、WebP、AVIF 和 BMP。", "zipName": "images.zip", "copied": "已用到其他 {n} 张图片。", "noLogo": "还没有选择图片",
         "forward": "第 {n} 张前移", "backward": "第 {n} 张后移", "removePage": "移除第 {n} 张", "making": "正在处理第 {i} 张，共 {n} 张…",
         "stripName": "long-image", "stripMade": "已生成长图，{w} × {h}，文件大小 {size}。", "stripScaled": "已生成长图，{w} × {h}，文件大小 {size}。总尺寸超出上限，已整体缩小。",

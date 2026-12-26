@@ -48,14 +48,17 @@ test('清除 JPG、PNG、WebP 的附加信息',()=>{
   assert.deepEqual([lib.jpegInfo(jpg(6)).orientation,lib.jpegInfo(jpg(1)).width,lib.jpegInfo(jpg(1)).height],[6,3,2]);
   assert.equal(lib.stripMetadata(jpg(6)),null);
   const clean=Buffer.from(lib.stripMetadata(jpg(1))).toString('latin1');assert.ok(!clean.includes('Exif')&&!clean.includes('secret')&&clean.includes('ICC_PROFILE')&&clean.endsWith('\x05\x06\xff\xd9'));
+  // 结尾后的附加内容要去掉；扫描数据里的转义和重启标记不算结尾；没有结尾时不敢直接改。
+  const tail=Uint8Array.from([...jpg(1).slice(0,-2),0xff,0,0xff,0xd0,7,0xff,0xd9,...bytes('ftypmp42')]),cut=Buffer.from(lib.stripMetadata(tail)).toString('latin1');assert.ok(cut.endsWith('\xff\x00\xff\xd0\x07\xff\xd9'));assert.equal(lib.stripMetadata(jpg(1).slice(0,-2)),null);
+  const split=Uint8Array.from([0xff,0xd8,...seg(0xe2,[...bytes('ICC_PROFILE'),0,2,2,8,9]),...seg(0xe2,[...bytes('ICC_PROFILE'),0,1,2,6,7]),...seg(0xda,[1,2]),0xff,0xd9]);assert.deepEqual([...lib.jpegInfo(split).icc],[6,7,8,9]);
   const chunk=(name,b)=>[...bytes(name),b.length,0,0,0,...b,...(b.length&1?[0]:[])],body=[...bytes('WEBP'),...chunk('VP8X',[8,0,0,0,0,0,0,0,0,0]),...chunk('VP8 ',[1,2,3]),...chunk('EXIF',[1,2])],webp=Uint8Array.from([...bytes('RIFF'),body.length,0,0,0,...body]),out=lib.stripMetadata(webp);
   assert.equal(out.length,webp.length-10);assert.equal(out[4],out.length-8);assert.equal(out[20],0);assert.equal(lib.isAnimated(webp),false);
 });
 test('尺寸与 PDF 页面布局',()=>{
   assert.deepEqual(lib.fitSize(4000,2000,1000,true),[1000,500]);assert.deepEqual(lib.fitSize(400,200,1000,true),[400,200]);assert.deepEqual(lib.fitSize(400,200,1000,false),[1000,500]);
   const {page,box}=lib.pageLayout({width:200,height:100},{paper:'a4',orientation:'auto',margin:10});assert.ok(page[0]>page[1]);assert.ok(Math.abs(box[0]*2+box[2]-page[0])<1e-6&&Math.abs(box[2]/box[3]-2)<1e-6);
-  const pdf=Buffer.from(lib.buildPdf([{jpeg:bytes('J1'),width:1,height:1,page,box}])).toString('latin1'),xref=Number(/startxref\n(\d+)/.exec(pdf)[1]);
-  assert.ok(pdf.startsWith('xref',xref));[...pdf.matchAll(/^(\d{10}) 00000 n/gm)].forEach((m,i)=>assert.ok(pdf.startsWith(`${i+1} 0 obj`,Number(m[1]))));
+  const pdf=Buffer.from(lib.buildPdf([{jpeg:bytes('J1'),width:1,height:1,page,box,icc:bytes('P1')},{jpeg:bytes('J2'),width:1,height:1,gray:true,page,box},{jpeg:bytes('J3'),width:1,height:1,gray:true,page,box,icc:bytes('P2')}])).toString('latin1'),xref=Number(/startxref\n(\d+)/.exec(pdf)[1]);
+  assert.ok(pdf.startsWith('xref',xref));assert.equal([...pdf.matchAll(/^\d{10} 00000 n/gm)].length,13);assert.ok(pdf.includes('[/ICCBased 12 0 R]')&&pdf.includes('[/ICCBased 13 0 R]')&&pdf.includes('/ColorSpace/DeviceGray'));[...pdf.matchAll(/^(\d{10}) 00000 n/gm)].forEach((m,i)=>assert.ok(pdf.startsWith(`${i+1} 0 obj`,Number(m[1]))));
 });
 test('转向、翻转与裁剪框同步',()=>{
   // 用一张 4×2 的编号图实际转动像素，核对裁剪框始终框住同一块内容。
