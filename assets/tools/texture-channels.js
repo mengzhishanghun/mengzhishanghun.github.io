@@ -1,14 +1,18 @@
 import { baseName, encodePng, flipGreen, hasAlpha, mergeChannels, sampleChannel, zip } from 'tools/lib';
-import { $, $$, download, errorText, fill, nextFrame, onFiles, readPixels, say, t } from 'tools/page';
+import { $, $$, download, errorText, fill, nextFrame, onFiles, readPixels, restore, say, t } from 'tools/page';
 
 const names = ['R', 'G', 'B', 'A'], state = { mode: 'merge', slots: [255, 255, 0, 255].map((value) => ({ value, channel: 4, invert: false })) };
 let preset = 'orm';
 const png = (bytes) => new Blob([bytes], { type: 'image/png' });
-async function busy(work) {
-  const buttons = $$('.app button').filter((b) => !b.disabled);
-  buttons.forEach((b) => { b.disabled = true; }); say(t.working); await nextFrame();
+// 一次只做一件事；处理中又拖入图片时，排在后面。
+let queue = Promise.resolve(), working = false;
+const busy = (work) => (queue = queue.then(() => perform(work)));
+async function perform(work) {
+  const focused = document.activeElement, buttons = $$('.app button').filter((b) => !b.disabled);
+  working = true; buttons.forEach((b) => { b.disabled = true; }); say(t.working); await nextFrame();
   try { await work(); say(''); } catch (error) { say(errorText(error), true); }
-  buttons.forEach((b) => { b.disabled = false; }); refresh();
+  working = false; buttons.forEach((b) => { b.disabled = false; }); refresh();
+  if (document.activeElement === document.body) focused?.focus({ preventScroll: true });
 }
 // 预览最多取 512 像素，直接抽点，不改动原数据。
 function preview(canvas, image, color) {
@@ -21,8 +25,9 @@ const isPowerOfTwo = (n) => (n & (n - 1)) === 0;
 
 // 合并
 const slotNodes = $$('[data-slot]');
+const usedSlots = () => state.slots.slice(0, $('[data-alpha]').checked ? 4 : 3);
 function mergeSize() {
-  const images = state.slots.map((s) => s.image).filter(Boolean), fixed = Number($('[data-size]').value);
+  const images = usedSlots().map((s) => s.image).filter(Boolean), fixed = Number($('[data-size]').value);
   if (!images.length) return null;
   const largest = images.reduce((a, b) => b.width * b.height > a.width * a.height ? b : a);
   return { size: fixed ? [fixed, fixed] : [largest.width, largest.height], resized: images.some((i) => fixed ? i.width !== fixed || i.height !== fixed : i.width !== largest.width || i.height !== largest.height) };
@@ -45,10 +50,10 @@ slotNodes.forEach((node, i) => {
   $('[data-value] input', node).addEventListener('change', (e) => { e.target.value = slot.value; });
 });
 $('[data-preset]').addEventListener('change', (e) => { preset = e.target.value; refresh(); });
-$('[data-size]').addEventListener('change', () => refresh());
+for (const node of [$('[data-size]'), $('[data-alpha]')]) node.addEventListener('change', () => refresh());
 $('[data-merge]').addEventListener('click', () => busy(async () => {
-  const [w, h] = mergeSize().size, used = state.slots.slice(0, $('[data-alpha]').checked ? 4 : 3);
-  download(png(await encodePng(mergeChannels(used, w, h), w, h, used.length)), t.fileNames[preset]);
+  const [w, h] = mergeSize().size, used = usedSlots(), name = t.fileNames[preset];
+  download(png(await encodePng(mergeChannels(used, w, h), w, h, used.length)), name);
 }));
 
 // 拆分与法线共用一个输入区
@@ -74,7 +79,7 @@ function refresh() {
   $$('[data-for]').forEach((n) => { n.hidden = !n.dataset.for.split(' ').includes(state.mode); });
   slotNodes.forEach((n, i) => { $('[data-label]', n).textContent = t.presets[preset][i]; });
   const merged = mergeSize(), size = merged ? merged.size : single && state.mode !== 'merge' ? [single.width, single.height] : null;
-  $('[data-merge]').disabled = !merged; $('[data-split-all]').disabled = $('[data-normal]').disabled = !single;
+  $('[data-merge]').disabled = working || !merged; $('[data-split-all]').disabled = $('[data-normal]').disabled = working || !single;
   $('[data-merge-info]').textContent = merged ? fill(merged.resized ? t.sizeResized : t.sizeSame, { w: merged.size[0], h: merged.size[1] }) + (merged.size.every(isPowerOfTwo) ? '' : t.notPower) : t.mergeHint;
   $('[data-single]').classList.toggle('has', Boolean(single));
   $('[data-single-name]').textContent = single ? `${single.name} · ${single.width} × ${single.height}` : t.noFile;
@@ -82,4 +87,5 @@ function refresh() {
   return size;
 }
 $$('[data-mode]').forEach((b) => b.addEventListener('click', () => { state.mode = b.dataset.mode; say(''); refresh(); }));
+$$('.app select, .app input:not([type=file])').forEach(restore);
 refresh();
