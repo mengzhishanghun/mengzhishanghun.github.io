@@ -15,6 +15,7 @@ docPage:
   order: 79749497
 lang: zh
 translationKey: doc:simple-file-updater:updates-2025-05-03
+description: SimpleFileUpdater 首个版本 v1.0.0 的更新记录：工具按配置文件更新远端文件，附 GitHub Release 下载页链接。
 ---
 
 ## v1.0.0

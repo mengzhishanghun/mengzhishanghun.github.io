@@ -11,7 +11,7 @@ workIds:
   - p4-stream-switcher
 lang: en
 translationKey: doc:p4-stream-switcher:recycle-workspace
-sourceHash: 12aeebcf838e7c1e5695d4b98729406fada797f49d4b852dc12cb6b7f145c179
+sourceHash: faf0b75521b716d5e3926568e8db2960e5b655598eb1ede72042c27103ce2da8
 translationStatus: translated
 generatedBodyHash: 9af7985398cac321f4fd59c20753bc530785890dad4fd56809085c52cbe8799f
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: recycle-workspace
   order: 4
+description: How P4StreamSwitcher limits and reclaims pooled workspaces. The default limit is 5, the least recently used is reclaimed first, and deleting one leaves local files in place.
 ---
 
 ## Automatic reclamation and manual deletion

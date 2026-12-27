@@ -15,9 +15,10 @@ docPage:
   order: 79739887
 lang: en
 translationKey: doc:p4-stream-switcher:updates-2026-01-13
-sourceHash: 2e09b5403f987aceb6a49d0ef5b3cbc8c4e87817ba8ebcdaab95f849f6cd6e71
+sourceHash: 8d55df15436e55d7248d6bc8259fde6d0ecd7cb89ed687cec90942e7ca48d1ff
 translationStatus: translated
 generatedBodyHash: a739027ac05d3b76e7f1d54095ae7a36c988b847ab62feb0e81c1c68dbabb773
+description: P4StreamSwitcher v1.1.0 keeps local changes in offline folders through reconcile, opens P4V on the current client, and fixes deletion of read-only files.
 ---
 
 ## v1.1.0

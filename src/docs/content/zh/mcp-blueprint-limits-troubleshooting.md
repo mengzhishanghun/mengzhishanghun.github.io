@@ -16,6 +16,7 @@ docPage:
   order: 2
 lang: zh
 translationKey: doc:mcp-blueprint:limits-troubleshooting
+description: MCPBlueprint 的使用边界与排查方法：无法连接、找不到工具、写入被拒、编译失败、插件提示重建，以及 UE 5.5 提示项目文件过期时如何处理。
 ---
 
 ## 当前限制

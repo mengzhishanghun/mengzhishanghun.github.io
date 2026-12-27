@@ -15,6 +15,7 @@ docPage:
   order: 3
 lang: zh
 translationKey: doc:simple-udp:native-sockets
+description: 用虚幻引擎自带的 FSocket 创建 UDP Socket、绑定端口并收发数据，适合传感器采集、仿真器对接和局域网广播，附 C++ 示例。
 ---
 
 ## 适用场景

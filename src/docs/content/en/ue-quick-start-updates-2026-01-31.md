@@ -15,9 +15,10 @@ docPage:
   order: 79739869
 lang: en
 translationKey: doc:ue-quick-start:updates-2026-01-31
-sourceHash: ba1ad97b4f4091cb2530ab7000413689f71f15f164b606de3ea4dc92e8922eed
+sourceHash: 096ce7c4d1b417bb38a30988f82ff7a2c9281531c720d35e8e9633e82f32982a
 translationStatus: translated
 generatedBodyHash: 9955b7cc339c2176fc65827e04a9de582c777f95417840b8453f1d82b3d6ac5e
+description: "UEQuickStart v1.0.2 release notes: the log is now cleared automatically when you recompile an Unreal project. Includes a link to the GitHub release."
 ---
 
 ## v1.0.2

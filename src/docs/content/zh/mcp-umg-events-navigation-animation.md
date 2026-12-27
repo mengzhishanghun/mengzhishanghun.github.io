@@ -16,6 +16,7 @@ docPage:
   order: 11
 lang: zh
 translationKey: doc:mcp-umg:events-navigation-animation
+description: 给 UMG 控件事件追加或替换动作，并把已有函数绑定到控件属性，介绍 BindWidgetEvent、AddEventActions 和 SetPropertyBinding 的用法，适用 UE 5.2–5.9。
 ---
 
 配置事件动作和控件属性绑定。

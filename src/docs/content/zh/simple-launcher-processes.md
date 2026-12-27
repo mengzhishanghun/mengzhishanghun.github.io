@@ -15,6 +15,7 @@ docPage:
   order: 2
 lang: zh
 translationKey: doc:simple-launcher:processes
+description: 用 SimpleLauncher 按预设启动外部程序、查询是否仍在运行、监听退出事件并停止进程，同一预设可以同时启动多个进程。
 ---
 
 ## 从蓝图或 C++ 启动

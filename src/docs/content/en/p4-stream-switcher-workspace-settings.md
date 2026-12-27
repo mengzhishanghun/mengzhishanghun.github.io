@@ -11,7 +11,7 @@ workIds:
   - p4-stream-switcher
 lang: en
 translationKey: doc:p4-stream-switcher:workspace-settings
-sourceHash: ab1c94e1e2a5158fb5dfb10e4bffe758941efd94f44ab76818dbc94c8f7b398e
+sourceHash: 7acc4fccbeb6e247aee612f1d9d3a5d479d386f62b013a2e8ea8548231e325e0
 translationStatus: translated
 generatedBodyHash: 01efd74b89aa2a2a391104cf5127542648e07d2ba137a192c3868847c9fce943
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: workspace-settings
   order: 3
+description: Set the P4StreamSwitcher workspace identifier, folder, P4CONFIG, line endings, and empty folder cleanup, and see how workspaces are named and where local settings are stored.
 ---
 
 ## Workspace naming, directories, and sync options

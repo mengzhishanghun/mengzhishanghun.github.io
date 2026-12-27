@@ -16,6 +16,7 @@ docPage:
   order: 2
 lang: zh
 translationKey: doc:simple-config-exclude:copy-excluded
+description: 虚幻项目打包后，把标为 Disallowed 的 INI 文件复制到目标目录并保留 Config 目录结构，说明目标路径设置和复制前清理选项的影响。
 ---
 
 ## 设置目标目录并复制

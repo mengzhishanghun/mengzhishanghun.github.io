@@ -15,6 +15,7 @@ docPage:
   order: 79739790
 lang: zh
 translationKey: doc:p4-stream-switcher:updates-2026-02-10
+description: P4StreamSwitcher v1.4.2 更新：JSON 配置文件中的键名统一使用 PascalCase，附 GitHub Release 下载页链接。
 ---
 
 ## v1.4.2

@@ -17,6 +17,7 @@ docPage:
   order: 1
 lang: zh
 translationKey: doc:plugin-auto-packer:setup
+description: PluginAutoPacker 的两种运行方式：把 UEPluginPacker.exe 放到 .uproject 同目录后双击运行，或用 Python 3.8 及以上版本从源码启动 Main.py。
 ---
 
 ## 运行 EXE

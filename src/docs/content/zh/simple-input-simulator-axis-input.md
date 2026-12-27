@@ -16,6 +16,7 @@ docPage:
   order: 2
 lang: zh
 translationKey: doc:simple-input-simulator:axis-input
+description: 用 Simulate Axis Input 蓝图节点在虚幻引擎中模拟移动、鼠标增量和手柄摇杆输入，说明 Key、Axis Value 和 Player Index 参数的填法。
 ---
 
 ## 轴输入节点

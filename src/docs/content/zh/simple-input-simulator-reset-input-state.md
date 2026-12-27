@@ -16,6 +16,7 @@ docPage:
   order: 3
 lang: zh
 translationKey: doc:simple-input-simulator:reset-input-state
+description: 用 Flush Pressed Keys 节点清除虚幻引擎中仍处于按下状态的按键，避免自动化测试或输入回放结束、中断后出现按键卡住。
 ---
 
 ## 清除按下状态的节点

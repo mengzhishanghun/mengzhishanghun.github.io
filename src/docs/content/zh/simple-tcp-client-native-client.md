@@ -15,6 +15,7 @@ docPage:
   order: 3
 lang: zh
 translationKey: doc:simple-tcp-client:native-client
+description: 不用插件，直接用虚幻引擎的 FSocket 和 ISocketSubsystem 在 C++ 中连接 TCP 服务器、发送和接收数据，附示例代码。
 ---
 
 ## 适用场景

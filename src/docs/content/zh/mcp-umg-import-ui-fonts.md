@@ -16,6 +16,7 @@ docPage:
   order: 10
 lang: zh
 translationKey: doc:mcp-umg:import-ui-fonts
+description: 把本地 PNG、JPEG 图片和 TTF、OTF 字体导入虚幻项目，生成 Texture2D、FontFace 与 UFont 并用到 UMG 界面，适用 UE 5.2–5.9。
 ---
 
 导入图片、字体并保存 UI 资产。

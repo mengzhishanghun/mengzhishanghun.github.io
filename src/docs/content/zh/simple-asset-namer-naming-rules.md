@@ -16,6 +16,7 @@ docPage:
   order: 1
 lang: zh
 translationKey: doc:simple-asset-namer:naming-rules
+description: 在 SimpleAssetNamer 中按资产类型配置“前缀_名称_后缀”命名规则，默认提供 52 种类型规则，也可以自定义 BP_、SM_、M_ 等前缀。
 ---
 
 ## 按资产类型指定词缀

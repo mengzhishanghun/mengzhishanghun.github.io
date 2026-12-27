@@ -11,7 +11,7 @@ workIds:
   - mcp-blueprint
 lang: en
 translationKey: doc:mcp-blueprint:limits-troubleshooting
-sourceHash: 1a428ad1786318e91198bc283a70d0a8e4d3ac88dc75907ede91da1fe87d9f3a
+sourceHash: 2eefc96fc763253fe35e25b6917a74a04a13e1d7f78aca4e80d76860b4f56627
 translationStatus: translated
 generatedBodyHash: f4661ae35f67d1dc6f1923743c90e2d9bddc5a73e65e3a908282af2935f3d9df
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: reference
   slug: limits-troubleshooting
   order: 2
+description: What MCPBlueprint does not cover, and how to handle failed connections, missing tools, rejected writes, compile errors, rebuild prompts, and the UE 5.5 project file warning.
 ---
 
 ## Current limits

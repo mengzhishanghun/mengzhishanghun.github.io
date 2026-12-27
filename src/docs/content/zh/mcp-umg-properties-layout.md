@@ -16,6 +16,7 @@ docPage:
   order: 2
 lang: zh
 translationKey: doc:mcp-umg:properties-layout
+description: 读取并修改 UMG 控件属性、插槽布局和导航规则，包括位置、尺寸、边距与对齐；结构化布局和导航先预检再执行，适用 UE 5.2–5.9。
 ---
 
 编辑控件属性、插槽布局与导航。

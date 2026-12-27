@@ -11,7 +11,7 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:screenshots
-sourceHash: 3ccd4913c4621eeb57c89bdf1572f9159a67730fb108fb193c7a583beb948512
+sourceHash: 7bf813627d1ffb0288c9a6b88ecaf39c4ba18b0346fd710cd928514d5fe7c68e
 translationStatus: translated
 generatedBodyHash: 7d6e434c29243543a3616b57cf094aa70b7e20213880d9ee760039a84d5c9198
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: screenshots
   order: 18
+description: Capture PNG screenshots of UMG designs, temporary previews, and running UI, then compare two images with difference metrics and a heatmap.
 ---
 
 Generate previews and multi-state screenshots, and compare images.

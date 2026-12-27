@@ -15,9 +15,10 @@ docPage:
   order: 79739677
 lang: en
 translationKey: doc:p4-stream-switcher:updates-2026-03-23
-sourceHash: 25319a396f7e80c22aa42748e018a6acbff606fbd1f983d090a37f39b70dfdf7
+sourceHash: 4104b5a3c9636612166c6065538590660824ddbf91ff7d9f47a44b5df9e4e098
 translationStatus: translated
 generatedBodyHash: fc906413e9c25d37272d2bbfe34b79b2061ac10fbd0be04cf72bbd273ba5c79b
+description: P4StreamSwitcher v1.5.0 infers root folders from matching branches, adds workspace deletion, progress display, and line ending options, and fixes endless sync retries.
 ---
 
 ## v1.5.0

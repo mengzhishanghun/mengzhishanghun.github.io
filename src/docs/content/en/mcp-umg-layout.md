@@ -11,7 +11,7 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:layout
-sourceHash: a9b744eecd219cefd65b82c7867b8926e6d1de038f96bae66e3c26a758bfcb84
+sourceHash: ce85bb28f38c9dfa6213efb970db79efbab4ad0dfef587a3a7cb5288bcaa8338
 translationStatus: translated
 generatedBodyHash: 01cd5a6820dfb0ae6e4d9e2acd2716eb73b6a1958f34cc2bcd4efe7c4f416d71
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: layout
   order: 1
+description: Create, query, and rearrange Widget Blueprint widget trees with MCPUMG. Basic tools support UE 5.2 to 5.9; inherited blueprints and tree patches need UE 5.6 to 5.9.
 ---
 
 Create, query, and restructure the widget tree.

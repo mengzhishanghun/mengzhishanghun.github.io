@@ -16,6 +16,7 @@ docPage:
   order: 4
 lang: zh
 translationKey: doc:mcp-level-sequence:edit-sequence
+description: 用 MCP 工具增删 Level Sequence 的轨道、调整区段，说明 Transform、骨骼动画、音频、事件、Camera Cut 等 8 类轨道分别放在根级还是绑定下。
 ---
 
 ## 支持的轨道和区段类型

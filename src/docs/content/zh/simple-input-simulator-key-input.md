@@ -16,6 +16,7 @@ docPage:
   order: 1
 lang: zh
 translationKey: doc:simple-input-simulator:key-input
+description: 用 Simulate Key Input 蓝图节点在虚幻引擎中模拟键盘、鼠标和手柄按键的按下与释放，并附用于自动化测试的示例。
 ---
 
 ## 按下和释放节点

@@ -11,7 +11,7 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:properties-layout
-sourceHash: db73de49bba6c48481b2b3ee1e3882dadff5bcd581ee3b2cad94c8f6d22f494c
+sourceHash: 509d34d6a1ed46c9bb6e614eeed259cc01cf8eb5fd65cfc9b16c7c01abd10046
 translationStatus: translated
 generatedBodyHash: 6fbebaf355f7e5d1183111d95e7835b903c6a2c1a1f1a95ed927c89218afb684
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: properties-layout
   order: 2
+description: Read and edit UMG widget properties, slot layout, and navigation rules, including position, size, padding, and alignment. Layout and navigation edits run a preflight check first.
 ---
 
 Edit widget properties, slot layout, and navigation.

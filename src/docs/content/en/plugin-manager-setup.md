@@ -12,7 +12,7 @@ workIds:
   - plugin-manager
 lang: en
 translationKey: doc:plugin-manager:setup
-sourceHash: ae1c9c7481c46d21aa4dc36e7f0b559bbbd900152384f27ed2e5828a2c6a90eb
+sourceHash: 6d8a9cf21c839e4c3e2dd9d3deace04945320ba85ec69e6ceb241a4e1d16714d
 translationStatus: translated
 generatedBodyHash: a264e4a8f48215aba45ab3d7157210b25f59a63205ce427f4c19cd5ad054a385
 docPage:
@@ -20,6 +20,7 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
+description: Place UEPluginManager.exe next to your .uproject file and run it. It detects installed and source builds of Unreal Engine and lists project, marketplace, and engine plugins.
 ---
 
 ## Start and Detect the Engine

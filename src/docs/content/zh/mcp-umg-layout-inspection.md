@@ -16,6 +16,7 @@ docPage:
   order: 4
 lang: zh
 translationKey: doc:mcp-umg:layout-inspection
+description: 只读检查 UMG 界面的布局、裁剪、命中路径和控件树复杂度，用来排查按钮看得到却点不到等问题；复杂度检查需要 UE 5.6–5.9。
 ---
 
 检查布局、命中路径与控件树复杂度。

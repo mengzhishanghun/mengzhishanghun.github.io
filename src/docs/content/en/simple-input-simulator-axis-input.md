@@ -11,7 +11,7 @@ workIds:
   - simple-input-simulator
 lang: en
 translationKey: doc:simple-input-simulator:axis-input
-sourceHash: 2fc69c7d8ee1562532f63957a2a765ac04edaea7689842b95991689e3a83727a
+sourceHash: 34349919dd217965dd9c864bf88d6462b3b3d158276019658f313059a46d3644
 translationStatus: translated
 generatedBodyHash: 6090a52f401b1e6f5637312108aef50d1aa2c966f5d04f670ef80f2aa4c60a13
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: axis-input
   order: 2
+description: Simulate movement, mouse delta, and gamepad stick input in Unreal Engine with the Simulate Axis Input node, including its Key, Axis Value, and Player Index parameters.
 ---
 
 ## Axis Input Node

@@ -11,7 +11,7 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:layout-inspection
-sourceHash: a76b64e93afc85f2b07e3cd6b449f3b0b6aff5d38a55450476fb18cd2e1f94d6
+sourceHash: 7021432c7a00b6c8ab4a38299c35a6cf987288f100ec002f6980afdcae2d8f3b
 translationStatus: translated
 generatedBodyHash: 42e3839860761bcb8990f4a279a64aee76b0f2dd6c5765d8fb164caad215e27b
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: layout-inspection
   order: 4
+description: Inspect UMG layout, clipping, hit-test paths, and widget tree complexity without changing assets, for example when a visible button cannot be clicked.
 ---
 
 Inspect layout, hit paths, and widget tree complexity.

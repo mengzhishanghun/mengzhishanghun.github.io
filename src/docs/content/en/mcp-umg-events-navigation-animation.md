@@ -11,7 +11,7 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:events-navigation-animation
-sourceHash: 8efd9262f33c6dd1e1ad744ab578f29a006dc704fa0975caa1ba175d406705a1
+sourceHash: 6d523c2bf2fcd8b3676468d2ba1dac4be5f96311478e20ddceb9f37117a3061e
 translationStatus: translated
 generatedBodyHash: 2a1c6401d10a1b7e584dab1acbf04dfde9163f0e5bbd079b2060825b37e2a5d7
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: events-navigation-animation
   order: 11
+description: Append or replace actions on UMG widget events and bind existing functions to widget properties with BindWidgetEvent, AddEventActions, and SetPropertyBinding. UE 5.2 to 5.9.
 ---
 
 Configure event actions and widget property bindings.

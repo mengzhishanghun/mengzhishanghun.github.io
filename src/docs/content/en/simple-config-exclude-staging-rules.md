@@ -11,7 +11,7 @@ workIds:
   - simple-config-exclude
 lang: en
 translationKey: doc:simple-config-exclude:staging-rules
-sourceHash: 4db0f5ed67156e8c08a26162a140b1970ef14915d1df39a3cf3870fd3e94d6da
+sourceHash: b1e509126baf87d8c5093ee6b140daa016993db6dfbfa2890d3960f0f3ee6299
 translationStatus: translated
 generatedBodyHash: d0b87d72beb826808513c423636c30372e077e4a4ac8dbf0c210e84b19f34900
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: staging-rules
   order: 1
+description: Choose Default, Allowed, or Disallowed for each INI file in an Unreal project to control whether it goes into the packaged build, and refresh the config list.
 ---
 
 ## Choose a Packaging State for Each INI File

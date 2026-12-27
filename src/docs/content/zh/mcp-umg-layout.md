@@ -16,6 +16,7 @@ docPage:
   order: 1
 lang: zh
 translationKey: doc:mcp-umg:layout
+description: 用 MCPUMG 创建、查询和重组 Widget Blueprint 控件树。基础功能支持 UE 5.2–5.9，继承蓝图和批量修改控件树需要 UE 5.6–5.9。
 ---
 
 创建、查询和重组控件树。

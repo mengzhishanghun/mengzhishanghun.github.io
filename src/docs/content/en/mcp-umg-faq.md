@@ -11,7 +11,7 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:faq
-sourceHash: 41dff145f881217e9a6c65c033e3c1bf577851acac3990452c36b3baf0364b7f
+sourceHash: beccb48083ba364190f98ac82ce01105ed39ad29d642cbd1cb79d059666d2aec
 translationStatus: translated
 generatedBodyHash: 948a0252cf1468ac478be79b64b39d864ba4ebe94bf7755dc2e8e00d5db3a602
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: reference
   slug: faq
   order: 3
+description: "Fixes for common MCPUMG problems: failed connections, different tool lists, missing widgets or properties, occupied containers, expired instance tokens, and revision conflicts."
 ---
 
 | Symptom or message | What to do |

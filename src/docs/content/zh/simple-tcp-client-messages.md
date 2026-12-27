@@ -15,6 +15,7 @@ docPage:
   order: 2
 lang: zh
 translationKey: doc:simple-tcp-client:messages
+description: 用 SimpleTcpClient 在虚幻引擎中收发 TCP 字节数组：绑定接收回调、发送消息，并说明为什么要与服务器约定编码和消息边界。
 ---
 
 ## 接收消息

@@ -11,7 +11,7 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:import-ui-fonts
-sourceHash: 54a8741be94a7246a31140b7b534cce8c046e261494dcc7fd1850f092b89ab81
+sourceHash: 3b1501ca0323bd42205674530cf994e330adbcf88587508bc718dd82f9225b49
 translationStatus: translated
 generatedBodyHash: 6ab8dd4ae80e09e92e97c50cdf3f3bbe1ca7078a64ce4b568e5b3c7eb5e14be3
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: import-ui-fonts
   order: 10
+description: Import local PNG or JPEG images and TTF or OTF fonts into Unreal Engine as Texture2D, FontFace, and UFont assets, then use them in UMG. UE 5.2 to 5.9.
 ---
 
 Import images and fonts, and save UI assets.

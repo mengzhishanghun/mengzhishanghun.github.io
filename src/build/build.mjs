@@ -454,6 +454,13 @@ export async function buildSite(options) {
   // 发布工具不接受这个文件，误拿预览产物去发布会直接报错。
   if(primaryOnly)files.set('.preview',Buffer.alloc(0));
   files.set('site-languages.json',Buffer.from(safeJSON(publicLanguages(config))+'\n'));
+  // IndexNow 验证文件：放在语言目录下，只对该目录内的网址有效，根目录无需新增公开文件。
+  const indexNowFile=path.join(site,'src/deploy/indexnow.json');
+  if(fs.existsSync(indexNowFile)){
+    const {key}=JSON.parse(fs.readFileSync(indexNowFile,'utf8'));
+    if(!/^[a-f0-9]{32}$/.test(key))throw new Error('IndexNow 密钥格式无效');
+    for(const code of codes)files.set(code+'/'+key+'.txt',Buffer.from(key));
+  }
   files.set('robots.txt',Buffer.from('User-agent: *\nAllow: /\nSitemap: https://mzsh.me/sitemap.xml\n'));
   const xDefault='<xhtml:link rel="alternate" hreflang="x-default" href="https://mzsh.me/"/>',homeAlternates=codes.map(a=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="https://mzsh.me/'+a+'/"/>').join('')+xDefault;
   files.set('sitemap.xml',Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>https://mzsh.me/</loc>'+homeAlternates+'</url>'+entries.filter(e=>e.slug!=='not-found').flatMap(e=>codes.map(l=>'<url><loc>https://mzsh.me'+localeRoute(e,l)+'</loc>'+codes.map(a=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="https://mzsh.me'+localeRoute(e,a)+'"/>').join('')+(e.id==='page:home'?xDefault:'')+'</url>')).join('')+'</urlset>\n'));

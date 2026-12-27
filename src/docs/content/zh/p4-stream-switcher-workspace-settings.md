@@ -16,6 +16,7 @@ docPage:
   order: 3
 lang: zh
 translationKey: doc:p4-stream-switcher:workspace-settings
+description: 设置 P4StreamSwitcher 的工作区标识、目录、P4CONFIG、换行符和自动删除空文件夹，并说明工作区的命名方式与本机配置的保存位置。
 ---
 
 ## 工作区命名、目录与同步选项

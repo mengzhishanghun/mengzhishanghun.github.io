@@ -16,6 +16,7 @@ docPage:
   order: 18
 lang: zh
 translationKey: doc:mcp-umg:screenshots
+description: 给 UMG 设计视图、临时预览和运行中的界面截取 PNG，并比较两张图，输出差异指标与热图。临时预览和多状态截图需要 UE 5.6–5.9。
 ---
 
 生成预览、多状态截图并比较图像。

@@ -12,7 +12,7 @@ workIds:
   - plugin-auto-packer
 lang: en
 translationKey: doc:plugin-auto-packer:setup
-sourceHash: 1280af09678c7d4edb1fabe498f931842f0cbf6326b06f1a44944d885cde7484
+sourceHash: b00a3af6d99163ecaa26d59693cd846ca474da2757b054fc3222e6128d8c56cb
 translationStatus: translated
 generatedBodyHash: 7c0877ff55ce5e2c433a54d7959630ebc727169804bd447d643705a72591c041
 docPage:
@@ -20,6 +20,7 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
+description: Run PluginAutoPacker by placing UEPluginPacker.exe next to your .uproject file and double-clicking it, or start Main.py from source with Python 3.8 or later.
 ---
 
 ## Run the EXE

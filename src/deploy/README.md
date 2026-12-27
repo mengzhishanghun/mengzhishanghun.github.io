@@ -94,3 +94,7 @@ sudo systemctl daemon-reload && sudo systemctl enable --now mzsh-static-update.t
 ## 博客网址
 
 博客网址使用有主题的英文短语，如 `/blog/perforce-streams-guide/`，不用数字或其他平台的编号。2026-12-22 有 29 篇从 `cnblogs-数字` 改名，旧网址不保留跳转。现用网址登记在 `manifest.json` 的 `legacyRoutes`；内容 ID、`slug` 和 `translationKey` 仍是原值，点赞等互动数据按内容 ID 保存，不要跟着改。
+
+## 通知搜索引擎
+
+线上切换到新版本后，用 `node src/deploy/indexnow.mjs --base <上次发布提交> --head <本次发布提交>` 列出内容有变化的网址；核对后加 `--submit` 通知 IndexNow（Bing 等）。脚本会先确认线上已是本次发布，否则不发送。根首页和工具页等不在语言目录内的网址不包含在内。

@@ -16,6 +16,7 @@ docPage:
   order: 19
 lang: zh
 translationKey: doc:mcp-umg:runtime-diagnostics
+description: 在 PIE 或游戏运行时列出 UMG 界面实例、读取实时状态，并操作输入框、列表和下拉框。操作类工具需要 UE 5.6–5.9，不会保存控件蓝图。
 ---
 
 检查已有界面，操作输入、列表与下拉框。

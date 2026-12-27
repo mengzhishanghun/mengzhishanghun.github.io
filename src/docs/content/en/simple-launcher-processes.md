@@ -10,7 +10,7 @@ workIds:
   - simple-launcher
 lang: en
 translationKey: doc:simple-launcher:processes
-sourceHash: 6ada154c0fc2177b54a5a9a36f42bc17434ec7258d156439cd9e164308e0fcc2
+sourceHash: b9bba285e4c12486e2c523ca9392367a36ba55c9fad6ddb19bbacef140c75849
 translationStatus: translated
 generatedBodyHash: 919e11ca9d3146941b30ec31cd7be493cb55efafb7ae92a3a14471c55ee24082
 docPage:
@@ -18,6 +18,7 @@ docPage:
   group: features
   slug: processes
   order: 2
+description: Start external programs from presets with SimpleLauncher, check whether they are running, listen for exit events, and stop them. One preset can start several processes.
 ---
 
 ## Start from Blueprint or C++

@@ -11,7 +11,7 @@ workIds:
   - mcp-umg
 lang: en
 translationKey: doc:mcp-umg:runtime-diagnostics
-sourceHash: 9b7c855c0136880161268dcc724ddafc20803e5213945911b491145edd6f0699
+sourceHash: 7a656f30b91e316ceebb5ec7a0deda9dc3eeea02c13294f69b394c6ce496ff8c
 translationStatus: translated
 generatedBodyHash: f73ee0b8a3ff1316e15eb110625ea5151a2370757e212092becec13610fc48ae
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: runtime-diagnostics
   order: 19
+description: List UMG widget instances in PIE or a running game, read their live state, and operate text inputs, lists, and combo boxes. Interaction tools need UE 5.6 to 5.9.
 ---
 
 Inspect existing UI, and operate on input, lists, and dropdowns.

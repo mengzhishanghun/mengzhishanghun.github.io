@@ -10,7 +10,7 @@ workIds:
   - simple-tcp-client
 lang: en
 translationKey: doc:simple-tcp-client:native-client
-sourceHash: f60c6798dbb9aff8c56e5227c76a6c66955c41a71095d67fcf5898a8a9d7de86
+sourceHash: f30a8aaf92a9e8b72f2539130c5fd460d968196815cbd5c0d01b269940aa87fa
 translationStatus: translated
 generatedBodyHash: ff6d87a84435e8c01473756063636b9052b91bd1d9c39e7ed91d626d23f96a1d
 docPage:
@@ -18,6 +18,7 @@ docPage:
   group: features
   slug: native-client
   order: 3
+description: Connect to a TCP server from Unreal Engine C++ with FSocket and ISocketSubsystem, then send and receive data. Example code included, no plugin required.
 ---
 
 ## Use cases

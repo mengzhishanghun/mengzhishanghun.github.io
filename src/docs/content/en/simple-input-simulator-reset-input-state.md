@@ -11,7 +11,7 @@ workIds:
   - simple-input-simulator
 lang: en
 translationKey: doc:simple-input-simulator:reset-input-state
-sourceHash: 5fa722a3bbe8c8e35177a9b51a7dfa53adede2ebf73f4229ebc1a987a2145248
+sourceHash: 0b26f6070f2bc09eeec6708ea2fffee6db7c86e7b2e05a1e8d68fd862df3d8c5
 translationStatus: translated
 generatedBodyHash: 24b0dea9affaf7e1273f39faa70d66cc2450aaabcc2a619875c0a41d23c7358b
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: reset-input-state
   order: 3
+description: Use the Flush Pressed Keys node in Unreal Engine to clear keys that are still held down after an automated test or input replay ends or is interrupted.
 ---
 
 ## Clear Pressed Input

@@ -16,6 +16,7 @@ docPage:
   order: 1
 lang: zh
 translationKey: doc:simple-config-exclude:staging-rules
+description: 为虚幻项目的每个 INI 配置文件选择 Default、Allowed 或 Disallowed，控制它是否进入打包后的包体，并说明如何刷新配置文件列表。
 ---
 
 ## 为每个 INI 文件选择打包状态

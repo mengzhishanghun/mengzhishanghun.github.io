@@ -11,7 +11,7 @@ workIds:
   - simple-input-simulator
 lang: en
 translationKey: doc:simple-input-simulator:key-input
-sourceHash: 54697548500d6608186c3af580e1025f0f05e814f01b20dfd7abb060690ad90b
+sourceHash: 15024362189d629d37209b4ed0cd9fbc1fa4d98710351f5b893a6e86a0833405
 translationStatus: translated
 generatedBodyHash: f185c8444408f9c551e9558e5f5aaf3ee8255711c8d8e5bcdf27c0119e30cab2
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: key-input
   order: 1
+description: Simulate keyboard, mouse, and gamepad key presses and releases in Unreal Engine with the Simulate Key Input node, with an automated testing example.
 ---
 
 ## Press and Release Node

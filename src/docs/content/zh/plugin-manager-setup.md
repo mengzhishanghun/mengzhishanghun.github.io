@@ -17,6 +17,7 @@ docPage:
   order: 1
 lang: zh
 translationKey: doc:plugin-manager:setup
+description: 把 UEPluginManager.exe 放到 .uproject 所在目录即可运行，自动识别安装版和源码版虚幻引擎，并分标签页查看项目、商城和引擎插件。
 ---
 
 ## 启动并识别引擎

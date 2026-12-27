@@ -15,6 +15,7 @@ docPage:
   order: 79739677
 lang: zh
 translationKey: doc:p4-stream-switcher:updates-2026-03-23
+description: P4StreamSwitcher v1.5.0 更新：从同名分支推断根目录，新增删除工作区按钮、同步进度显示和换行符选项，并修复空 stream 与无限重试问题。
 ---
 
 ## v1.5.0

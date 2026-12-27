@@ -10,7 +10,7 @@ workIds:
   - simple-tcp-client
 lang: en
 translationKey: doc:simple-tcp-client:messages
-sourceHash: 66f712bd20522f0f831a158eed01340df37bcd5151ab68054471f694fdcf0d27
+sourceHash: abad7dc6fb4a8de9b089626e7711051a58488fb4df6b93574ce8227f470ddb56
 translationStatus: translated
 generatedBodyHash: c08ce36fbbc31477a13cc40c5ec54700e0e5501449ef6fede230f27d1cf5827b
 docPage:
@@ -18,6 +18,7 @@ docPage:
   group: features
   slug: messages
   order: 2
+description: Send and receive TCP byte arrays in Unreal Engine with SimpleTcpClient, and see why you and the server need to agree on encoding and message boundaries.
 ---
 
 ## Receive messages

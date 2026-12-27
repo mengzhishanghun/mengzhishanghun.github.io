@@ -15,6 +15,7 @@ docPage:
   order: 79739887
 lang: zh
 translationKey: doc:p4-stream-switcher:updates-2026-01-13
+description: P4StreamSwitcher v1.1.0 更新：离线目录经 reconcile 保留本地修改，可直接启动 P4V 并切到当前客户端，修复只读文件无法删除的问题。
 ---
 
 ## v1.1.0

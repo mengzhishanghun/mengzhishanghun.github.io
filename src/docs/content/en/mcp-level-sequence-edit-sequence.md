@@ -11,7 +11,7 @@ workIds:
   - mcp-level-sequence
 lang: en
 translationKey: doc:mcp-level-sequence:edit-sequence
-sourceHash: 10b8b0fab196ee69281d2d9e13d26774a1ce33b748755d7cf4961f2119422d1d
+sourceHash: b97a05dc01b0644e5580ed5114ac6e30d2d3d185850fbd19e39bc988107abeac
 translationStatus: translated
 generatedBodyHash: feedb5186ba3e05fbaa8cfca81150e3159950fb6f1a975d1b5bb259cd3643f9c
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: edit-sequence
   order: 4
+description: Add, remove, and adjust Level Sequence tracks and sections with MCP tools, and see which of the 8 track types belong at the root or under a binding.
 ---
 
 ## Supported tracks and sections

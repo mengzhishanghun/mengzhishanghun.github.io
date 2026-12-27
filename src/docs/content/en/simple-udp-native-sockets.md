@@ -10,7 +10,7 @@ workIds:
   - simple-udp
 lang: en
 translationKey: doc:simple-udp:native-sockets
-sourceHash: 88d79aa4a51dbfd66987fe058e74af89dff90fa85589bbd4e1889713e89b5c6c
+sourceHash: f405988a94e1dfc41e628eddb9fc327caeddc175c69970afd4f66b35e8482b55
 translationStatus: translated
 generatedBodyHash: 33c2a303654ca4e2cb039cb9ea2ba2a2769fc3ac463693aca7c5e3f10799f88d
 docPage:
@@ -18,6 +18,7 @@ docPage:
   group: features
   slug: native-sockets
   order: 3
+description: Create a UDP socket with Unreal Engine's FSocket in C++, bind a port, and send and receive data for sensors, simulators, or LAN broadcasts.
 ---
 
 ## Use cases

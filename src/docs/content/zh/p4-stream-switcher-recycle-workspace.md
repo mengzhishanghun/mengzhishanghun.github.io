@@ -16,6 +16,7 @@ docPage:
   order: 4
 lang: zh
 translationKey: doc:p4-stream-switcher:recycle-workspace
+description: P4StreamSwitcher 工作区池的上限设置与回收规则：默认保留 5 个，池满时回收最久未用的；手动删除只移除服务器客户端和工具缓存，不清空本地目录。
 ---
 
 ## 自动回收与手动删除

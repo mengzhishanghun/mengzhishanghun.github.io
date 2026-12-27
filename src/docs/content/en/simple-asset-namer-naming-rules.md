@@ -11,7 +11,7 @@ workIds:
   - simple-asset-namer
 lang: en
 translationKey: doc:simple-asset-namer:naming-rules
-sourceHash: 48cc8776a71da5a9b0c0e3d71e76416ac0551f2cd24742eff98f9c9db8b0b39b
+sourceHash: 43ecbb6297e1d13a11f7fde8a1788b46d5a478e9a655e0de93d600f8b4cb38f6
 translationStatus: translated
 generatedBodyHash: 8af67aafe1c24322acf99a43295ea4a86a6813801f94d7f49e1cd11af00875db
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: naming-rules
   order: 1
+description: Set prefix and suffix rules for each Unreal asset type in SimpleAssetNamer. It has default rules for 52 types, and you can customize prefixes such as BP_, SM_, and M_.
 ---
 
 ## Assign Affixes by Asset Type

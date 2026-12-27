@@ -11,7 +11,7 @@ workIds:
   - simple-asset-cleaner
 lang: en
 translationKey: doc:simple-asset-cleaner:setup
-sourceHash: 96779207591774c1a9efd540bc65e9d9ca7f70215900d4e2fce282f95fea5226
+sourceHash: 905f08078507f301d299deab1d4ab24e211555994d3e3ccd55fc29bac5466246
 translationStatus: translated
 generatedBodyHash: 3e4da1f1d6926378feea2d2a3ba442f6ee4f6ec59ce4de646a315c44f0ef1560
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: getting-started
   slug: setup
   order: 1
+description: Install SimpleAssetCleaner in an Unreal project, choose Perforce, Git, Subversion, or Plastic SCM as the provider, and check root assets before the first submit.
 ---
 
 ## Install and Enable the Plugin

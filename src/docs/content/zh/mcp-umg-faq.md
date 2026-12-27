@@ -16,6 +16,7 @@ docPage:
   order: 3
 lang: zh
 translationKey: doc:mcp-umg:faq
+description: MCPUMG 常见问题：连接失败、工具列表不同、控件或属性不存在、单子容器已被占用、预览未就绪、实例令牌失效和 revision 冲突的处理方法。
 ---
 
 | 现象或提示 | 处理方法 |

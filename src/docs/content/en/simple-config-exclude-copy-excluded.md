@@ -11,7 +11,7 @@ workIds:
   - simple-config-exclude
 lang: en
 translationKey: doc:simple-config-exclude:copy-excluded
-sourceHash: 70b5fd8543ec37c14dfda07b7bc733b8df3d2fb969d17f5b5cf0487f2d204429
+sourceHash: a51d58a86baee577fc2c1d540db17fe50f163f846f70d9228d6eb8d5663b156f
 translationStatus: translated
 generatedBodyHash: a989de6ef4f8b0d87c28a5b2f963d01a072a5c7325f7a9e4bf6384cb915a5939
 docPage:
@@ -19,6 +19,7 @@ docPage:
   group: features
   slug: copy-excluded
   order: 2
+description: Copy INI files marked Disallowed to a target folder after packaging an Unreal project, keeping the Config folder structure, and see what the clean option removes first.
 ---
 
 ## Set the Destination and Copy

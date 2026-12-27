@@ -16,6 +16,7 @@ docPage:
   order: 1
 lang: zh
 translationKey: doc:simple-asset-cleaner:setup
+description: 在虚幻项目中安装并启用 SimpleAssetCleaner，选择 Perforce、Git、Subversion 或 Plastic SCM 版本控制，并在首次提交清理前核对根资产。
 ---
 
 ## 安装并启用插件
