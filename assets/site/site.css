@@ -487,11 +487,11 @@ button.fchip.on{background:#fff}
 .work .sub{min-height:0;margin-top:6px;font-size:12.5px;color:var(--accent);line-height:1.5}
 .work p:not(.sub){flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .work .row{gap:8px;justify-content:flex-start}.work .row b{font-size:13px;font-weight:600;margin-right:auto}
-.st-fab,.st-sale{color:var(--accent2)}.st-developing{color:#e0b85a}
+.st-fab,.st-sale{color:var(--accent2)}.st-developing,.st-testing{color:#e0b85a}
 /* 详情 */
 .d-sub{margin-top:10px;font-size:16px;color:var(--accent);font-weight:600}
 .d-hero .lead{margin-top:14px}
-.d-tags .d-st-developing{color:#e0b85a;border-color:rgba(224,184,90,.35)}
+.d-tags .d-st-developing,.d-tags .d-st-testing{color:#e0b85a;border-color:rgba(224,184,90,.35)}
 .d-tags .d-st-github,.d-tags .d-st-open-source{color:#9ecbff;border-color:rgba(158,203,255,.35)}
 .d-cover figure{margin:0}
 /* 缩略图多时在栏内横向滚动，不把视频栏撑宽 */
@@ -725,4 +725,4 @@ button.fr{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 /* 代码块内的 code 不套行内代码的底色和边框（否则每行一个黑框）；底色统一为站内卡片色 */
 .prose pre code{background:none;border:0;padding:0;border-radius:0;font-size:inherit;display:block}
 .prose pre.astro-code{background-color:var(--card)!important}
-.review-note{margin:0 0 22px;background:rgba(224,184,90,.07);border-color:rgba(224,184,90,.32);color:#ecdcb4}
+.review-note,.testing-note{margin:0 0 22px;background:rgba(224,184,90,.07);border-color:rgba(224,184,90,.32);color:#ecdcb4}
