@@ -1102,9 +1102,9 @@
     },
     {
       "path": "blog/conda-in-cmd-without-default-python/index.html",
-      "size": 1209,
-      "gitBlob": "0401f7fe527b6a1ea936d47cb758b0c0a26c48d9",
-      "sha256": "e5c9afc32809ff3085fbde4a996df877887e254bce3558d528a6ec9e1307a52b",
+      "size": 1546,
+      "gitBlob": "bed2e8bf7bc2b3405312d154e466c49b6b6a55e2",
+      "sha256": "d5e06c6e26dfab3caf9c061fee17d3f1aa47fe8f337450272fbade72fd84d52e",
       "target": "both"
     },
     {
@@ -1158,9 +1158,9 @@
     },
     {
       "path": "blog/metahuman-head-clipping-fix/index.html",
-      "size": 1483,
-      "gitBlob": "20a94fd19c221e6feca1f56f82258cbb2e7ead0f",
-      "sha256": "c09afc44919d7c3f6c64b9d774e504cbf4713904c212f26c84b82e2c29dcbed1",
+      "size": 1735,
+      "gitBlob": "9084271c92b46aeee3e01e2d2c6370949b412e0a",
+      "sha256": "7b01bac8e55fb3660d62243c880cc6c0328f33e2ef49914290a7ba99994416e6",
       "target": "both"
     },
     {
@@ -1172,44 +1172,44 @@
     },
     {
       "path": "blog/perforce-chinese-encoding-fix/index.html",
-      "size": 1186,
-      "gitBlob": "8441aa8e81bedd85c9e6b7829158e6a7d7d831aa",
-      "sha256": "c675ee694a5ff3f128a9a8d93bed5d9f323ce7ea12090a14fa7ec9aa3d58acc0",
+      "size": 1330,
+      "gitBlob": "390ce8f82ec1c88916c9d2b21df1a32c421d69cf",
+      "sha256": "84f839cb33e6da761d7ea50416f214539fab61bc5a07f19a4357a9dfdabcef70",
       "target": "both"
     },
     {
       "path": "blog/perforce-client-operations/index.html",
-      "size": 2077,
-      "gitBlob": "9d972107e5e42c085ea6e2c1390fa5649445a699",
-      "sha256": "93969d90e0299809934c72099cdff1491516196696a1bc4fb4b2cc12e8a2007d",
+      "size": 2209,
+      "gitBlob": "1d5d54782f96604f77f8caf448e2931f4a4ed2ed",
+      "sha256": "cff517a81d5dc856edc5bcb55054bf1fb04ee128e2c92e9e90bf87e126dd1f4c",
       "target": "both"
     },
     {
       "path": "blog/perforce-client-setup/index.html",
-      "size": 1202,
-      "gitBlob": "6fa1e9a4e2143f3b452627c46dcd115a4ad79816",
-      "sha256": "8f82a6aea228aa4f7dd43513ec6f1e799e02a2471dcc541555eb80b6568e414e",
+      "size": 1371,
+      "gitBlob": "9e374eca1a77a56c037c4d6c9a692e2ed123c0da",
+      "sha256": "ff7fee38743e3fdec1081948a6463c0aed61a9a34c8659cb2e8c77155aabcbc3",
       "target": "both"
     },
     {
       "path": "blog/perforce-delete-stream-depot/index.html",
-      "size": 1418,
-      "gitBlob": "5130b49f9f8d84d8535693f8399a78b115ec7c31",
-      "sha256": "4172135b8e4d61e2a265f677c3b9409fa7a9453b86da6308e64a446701160510",
+      "size": 1619,
+      "gitBlob": "bd9d75aa295b96818b03407a86dc0c64d5ffcc29",
+      "sha256": "c84a6e7963b9c308210a18cfe095244510c693a4c99316f4f8a3f9b59862a3f4",
       "target": "both"
     },
     {
       "path": "blog/perforce-streams-guide/index.html",
-      "size": 2532,
-      "gitBlob": "1fbe5813e47109caa4b47eef828b82266c47a4e8",
-      "sha256": "4821ebd22b5bc23c2d13c51b50d935654617b12f1570c47d8ebbb10424ad644f",
+      "size": 2659,
+      "gitBlob": "e209eed88de454a43f96414ec726a1b7d2bebbad",
+      "sha256": "2cdb2da951a8d7cb7b865caeb876d28d6f206ed7890d87643277fb549dfb9288",
       "target": "both"
     },
     {
       "path": "blog/perforce-typemap-setup/index.html",
-      "size": 923,
-      "gitBlob": "856382b80f047a5496b9bd34c8581ff19c026860",
-      "sha256": "8b9dc11ddd68ed27242b8876f4a128f3caf024fb072e920a660175acc5108203",
+      "size": 1041,
+      "gitBlob": "6beafdbdd2e2cdbf27e84212a9c7a4376640f168",
+      "sha256": "8206321ef464f1b0a8bf6e853ba96f38372001fa95f4287fbb9788ccd20dd59a",
       "target": "both"
     },
     {
@@ -1263,9 +1263,9 @@
     },
     {
       "path": "blog/rss.xml",
-      "size": 24158,
-      "gitBlob": "0ec88798863eb18530685d872deeb6d2e52d6ec9",
-      "sha256": "5d7712c874d73422002ec2236b036dcdc6f3648c4daaf43edbdd43fa29e1ca1d",
+      "size": 25201,
+      "gitBlob": "a98f38d1a6e02c050ba76d77cc80a2a39fc0ce26",
+      "sha256": "5a83b67f88f8ecd3e3a35bd2c0d6e5555142feb86c41c3e44e522398f7fb496f",
       "target": "both"
     },
     {
@@ -1291,9 +1291,9 @@
     },
     {
       "path": "blog/ue-call-dll/index.html",
-      "size": 868,
-      "gitBlob": "e5191f3c53da43410a30ad15d7b723c827e5214c",
-      "sha256": "5a95b0b7dd58602a1188e9df19f2ce5fa34b96097fa7bea1be51fa49f9fb020e",
+      "size": 949,
+      "gitBlob": "d36cbcc4ea26f583d8240a40e9f41dc96740cafa",
+      "sha256": "5a3ec6b17eb867e489942e03be7dc3964a16b1a06b598913b84eb072d34c8b3e",
       "target": "both"
     },
     {
@@ -1312,9 +1312,9 @@
     },
     {
       "path": "blog/ue-cpp-mvvm/index.html",
-      "size": 1928,
-      "gitBlob": "dceeba56593781445d5fabe755d0eff1bec1c776",
-      "sha256": "47d1878c86894fa41685fb1dea97ad5bae78ec9b4c16feb98bbc32a54b56326f",
+      "size": 2027,
+      "gitBlob": "51fda684e8506eafaecd733697332330689a4292",
+      "sha256": "bf978a9d8a9a4a1f8be34fa19b7c3d0c31aa3f210306402bd7fb92d44eab3bac",
       "target": "both"
     },
     {
@@ -1326,9 +1326,9 @@
     },
     {
       "path": "blog/ue-create-basic-map/index.html",
-      "size": 908,
-      "gitBlob": "8a65d55bb6aaff870124de4c64d61d1d3d8c7a05",
-      "sha256": "14f5b2421b0af14f9996289ca40b644e583647a67f2f889a0ec9aa7df8052c89",
+      "size": 1021,
+      "gitBlob": "3b05646804ab62ec109c4f27867ee8f9f945340b",
+      "sha256": "55194861c343944a486fdf9e75df09b6d37e75f17e269d9b2cb4f4a8abe95c5b",
       "target": "both"
     },
     {
@@ -1354,16 +1354,16 @@
     },
     {
       "path": "blog/ue-derived-data-cache-path/index.html",
-      "size": 943,
-      "gitBlob": "393655ff6244a3281a281004ae0b7c91854f73aa",
-      "sha256": "8b1a6bd3527d1e04f808dadce83f1122ac20f8bac4aeb16719086a3098b0fa28",
+      "size": 1039,
+      "gitBlob": "21e0b88c2c0520c184dc456fd8fa5c3071889206",
+      "sha256": "3ce8e723993f84b2a892ac233297bea5b4efa6338d861ce51b47fe0b7ba6b20d",
       "target": "both"
     },
     {
       "path": "blog/ue-developer-settings/index.html",
-      "size": 1237,
-      "gitBlob": "fddaa73e09916eb4a7b3cd153b5abc771fc9cf43",
-      "sha256": "ce751a3ebc0fd46bc41ebf1d4bd3a5f72fdbb86cb947f4475934141c0a9bb435",
+      "size": 1397,
+      "gitBlob": "33a4fdd932a53eccfcddc9c5607dd2568d112586",
+      "sha256": "aaab33444b9ccd083b2b7a9606ade1d04f05363349b3e2c01888ce7810407ea7",
       "target": "both"
     },
     {
@@ -1375,9 +1375,9 @@
     },
     {
       "path": "blog/ue-editor-bilingual-settings/index.html",
-      "size": 953,
-      "gitBlob": "324700fd57e5418275dd86b9894c04bbf066e8b1",
-      "sha256": "9c8b6b451e32881c339bddd825c4998e7131cc2c1421dc614de7c142f6bbf6c9",
+      "size": 1103,
+      "gitBlob": "fecb89d092e9c23e36a72f8730d5bf560eb17488",
+      "sha256": "79c2c2243d3a8c799cee643ea8fcad34ad6d558fd8774badc34f59925c7035b7",
       "target": "both"
     },
     {
@@ -1396,9 +1396,9 @@
     },
     {
       "path": "blog/ue-inspect-packaged-files/index.html",
-      "size": 1057,
-      "gitBlob": "506de76d12d0968f21c43b249b2ea98c9330db29",
-      "sha256": "1df3fa742569b9c6be15c4e28ce42b047534963da63bb524d62bb47ad126c73c",
+      "size": 1257,
+      "gitBlob": "2bad24c850d687986fa4b67f23fc3ea8259c6aa2",
+      "sha256": "41c07efd2579320e90189299901a672634ec0b077dfa0ec47e45c65b57c88b37",
       "target": "both"
     },
     {
@@ -1410,23 +1410,23 @@
     },
     {
       "path": "blog/ue-listen-server-setup/index.html",
-      "size": 923,
-      "gitBlob": "7accb40c6592b8362fc1d1b296fd0ba2b8035936",
-      "sha256": "4c4671a68073f40b4dffbf107c0e9404f191eca734d7b26c7a473762efb4a64d",
+      "size": 1052,
+      "gitBlob": "ce16d9591406f1aca379b923f7306bb0afd94250",
+      "sha256": "51cb8870f1084266401f913c7d942cb34c5a68abaed7c122a6d0b3a8cbf83f8e",
       "target": "both"
     },
     {
       "path": "blog/ue-material-if-node/index.html",
-      "size": 908,
-      "gitBlob": "60a99cdbc18bc71cab696cf8855913dc1806c2d8",
-      "sha256": "9ca6121f1b0195cb7b44ad94792805a8260b08f50755215c9405baf229b6c422",
+      "size": 1058,
+      "gitBlob": "776269a6309876cbc864f2033024a4df2057f731",
+      "sha256": "2a42bcd62b8c9a81225980fcf63e0cc0e204e6b6be547c1a7a8fb1eff7a4e3db",
       "target": "both"
     },
     {
       "path": "blog/ue-material-rounded-rectangle/index.html",
-      "size": 1192,
-      "gitBlob": "af05b0b553243f0510589753d6bc1bc7b611648a",
-      "sha256": "03f169cfd114a9f1b6ed5a929f80fc98fc7824473f8ce71daa024dd9a5ec7249",
+      "size": 1356,
+      "gitBlob": "37e34b2a47fc9cbe1efe6e851fc49fdeb4d2aff2",
+      "sha256": "6ea5998aa1137ed03ceb3771b073a64da90577d5559ac8eb3214c701b774391e",
       "target": "both"
     },
     {
@@ -1438,16 +1438,16 @@
     },
     {
       "path": "blog/ue-multi-monitor-fullscreen/index.html",
-      "size": 1175,
-      "gitBlob": "96f1ad11711243dd96753d1fad13709681a2721c",
-      "sha256": "85b57adcac56a3d441d75b859322c96bfe009a19bf701a674d67807fa013629e",
+      "size": 1434,
+      "gitBlob": "25d14f76fbb6061c3749eb5cbf2610bd792da13b",
+      "sha256": "95115e292384c2b9f7d219b83570d7d4769520c3f3f84f8bd19334403cfcf9ca",
       "target": "both"
     },
     {
       "path": "blog/ue-multi-screen-exposure-sync/index.html",
-      "size": 958,
-      "gitBlob": "27e121198a4eb099e076152ec97d36220c6c0555",
-      "sha256": "f214fbf99b7a54dbadbdcb84257502b6e76762bd664dd0b89235e2bb8700a3b3",
+      "size": 1122,
+      "gitBlob": "8ff79291c6144a8bdf9dd2df0b8ff67e6cbad8c4",
+      "sha256": "3b734d34281ca0f3e71ef8c8c1505169633169af3487e9a0b6c09115876adade",
       "target": "both"
     },
     {
@@ -1459,9 +1459,9 @@
     },
     {
       "path": "blog/ue-packaging-config-exclusion/index.html",
-      "size": 2877,
-      "gitBlob": "54fc56beb596e9efff5a3db3676f1a0560cc1f94",
-      "sha256": "127ccc17227619336001a89b54dd9ccfd3f442024864368061156768b9d74ca7",
+      "size": 3079,
+      "gitBlob": "dd46c62f544ad4fdc3a38a5ebc0a5d0b3f6d7d7c",
+      "sha256": "e3f04a3ad57dbda71bc8f80f27214bfda395b111f59bb3cfa97aa1e93cf11e98",
       "target": "both"
     },
     {
@@ -1473,16 +1473,16 @@
     },
     {
       "path": "blog/ue-perforce-source-control/index.html",
-      "size": 1205,
-      "gitBlob": "fa06c64fd2608b45d702957ea0ae78baf16b7430",
-      "sha256": "21c9aa71b54360bbfc942ce38a720060cd5abd698cbcd656bc2cc324b910a59e",
+      "size": 1359,
+      "gitBlob": "612008e92209c6e2c57900c36c983e14e72b4f5b",
+      "sha256": "7de0f69ce420b564fd0fc493bd5cc5263d0d5ebb6d4d43521c482e8e42fada6e",
       "target": "both"
     },
     {
       "path": "blog/ue-pixel-streaming/index.html",
-      "size": 1869,
-      "gitBlob": "be924430a371663fe37d37254023d3a02bc01f91",
-      "sha256": "67d6aa7e0622e1e96cfa5f87ef73dc393a4cc3dc5c12d00576859eba1a806177",
+      "size": 1985,
+      "gitBlob": "4fcd633bfd0ac4d77a5104eaf532c24e19d8921a",
+      "sha256": "70f39de083ee51da698ace6108750f4377de2e21dbbfe7cde403755061224549",
       "target": "both"
     },
     {
@@ -1494,23 +1494,23 @@
     },
     {
       "path": "blog/ue-runtime-animation-recording/index.html",
-      "size": 4509,
-      "gitBlob": "518915f87d5eb7eb55394200a30de2a745886de5",
-      "sha256": "94b9be56bfb8579c16a933bcb883914ae43c6b861ade974e223bbf1539362c0f",
+      "size": 4810,
+      "gitBlob": "63a14ed2122bfc3c584cf400f692d0a88e0ac2a1",
+      "sha256": "117b58fcf4efdfdf1a9213f0dc85e142ac82b56d8318b3836040bf7737f565ec",
       "target": "both"
     },
     {
       "path": "blog/ue-seamless-travel/index.html",
-      "size": 1101,
-      "gitBlob": "4b76f07ea9c81f1459c6fa1715d32ed1747a0892",
-      "sha256": "61d58b134d1f37091995ea01e0c9322883471bd787a17ca99d1dea33ca5dd440",
+      "size": 1195,
+      "gitBlob": "a20f98bf92f285e9bde1f9231d7254a825c66510",
+      "sha256": "21d3eceb8ae997c9c33522c249422c40aa52c40e584285b1cdf4552762ba7a50",
       "target": "both"
     },
     {
       "path": "blog/ue-sequencer-record-actor-properties/index.html",
-      "size": 993,
-      "gitBlob": "78f577fdb47584d6d28681e18aad43841cab9275",
-      "sha256": "2d3b1836cb4d196a0d10d2a91c8072018d6d9ab7cd81fc27950a4b655937f2a9",
+      "size": 1202,
+      "gitBlob": "22d0530c9858eace3684fa8380f70174188c6c31",
+      "sha256": "2fcebc1511f675f1e50dd94abe31ac3bff2078a2fae43da7673b5061c123d4bc",
       "target": "both"
     },
     {
@@ -1529,16 +1529,16 @@
     },
     {
       "path": "blog/ue-umg-size-render-fix/index.html",
-      "size": 923,
-      "gitBlob": "e2a7af790e9ffa7ab4a2895caf5a3a508c36221e",
-      "sha256": "695c2752cd7a70e636f2159902fb5e2ac4407f072d7fd6bf8aab0086b84e2700",
+      "size": 1122,
+      "gitBlob": "5b2b4b99abd4080d2c6f074e6e9f24b238d9fb78",
+      "sha256": "c0100026f644c3fef60995184ed236ad42739aa0a577a31e8957eeedac0766fb",
       "target": "both"
     },
     {
       "path": "blog/ue-uobject-blueprint-world-context/index.html",
-      "size": 1101,
-      "gitBlob": "823da30cd26b5f6da2149ea60ee51524533d8788",
-      "sha256": "b7bcd4240ef597ae04ff8070379f446e33f7b53fbbef619cd6721788abf8754a",
+      "size": 1295,
+      "gitBlob": "9269dc54e24cbb1b346a7eec5977ccc0f172b542",
+      "sha256": "43c4e8b7d88c4c0def29638ce3c9c979d77f34635a2907c21493799aab6ef10c",
       "target": "both"
     },
     {
@@ -1550,9 +1550,9 @@
     },
     {
       "path": "blog/ue53-multiview-gi/index.html",
-      "size": 898,
-      "gitBlob": "5a124063a9d605fa04e6f1fa42c2e89c18b3d4af",
-      "sha256": "783f7ca13988c35134525ccfdb1cd51d8fe1828b830e03d2b04bff1fb6c95c9c",
+      "size": 1061,
+      "gitBlob": "1fd0c9dc24c44b6852504f476d52652a2749b19b",
+      "sha256": "d7576fca5ae804487340b1650eaa89ac89a889f7eac9c95a907b83c9943c925a",
       "target": "both"
     },
     {
@@ -1641,464 +1641,464 @@
     },
     {
       "path": "en/blog/ai-digital-human-integration/index.html",
-      "size": 13235,
-      "gitBlob": "2280d214f05be41133a85124ed62f045e7c97ec0",
-      "sha256": "4f9ac7b7e3cd8bfdcc93a2c0a9fd6322c62f407185233218e9cb5d4d458e84c7",
+      "size": 13299,
+      "gitBlob": "c1afdbb989e12a5cba27858febb6c565dc4c25dd",
+      "sha256": "48bf3e7cb26e02a7d49633564368c02987ed9e3c4500e267fa659b5f40d82c48",
       "target": "both"
     },
     {
       "path": "en/blog/conda-in-cmd-without-default-python/index.html",
-      "size": 12031,
-      "gitBlob": "4f502b7c50c30a98d06fbda0bc7aeb8b27926228",
-      "sha256": "a5cd19140fa0575320ea62e7c3e83f5893d3cb69a3d937da2de501282d2a85d4",
+      "size": 12087,
+      "gitBlob": "ca8cf80278e9450eae2e8c062db7aa795b99e7d9",
+      "sha256": "07e6d0bc848b4a868d4a6112307c61290ec8b460b00fe8fd1329175b9998920d",
       "target": "both"
     },
     {
       "path": "en/blog/cpp-algorithms-containers-value-categories/index.html",
-      "size": 24514,
-      "gitBlob": "9045f0698b05a26299b44d41a5545f4baffb5086",
-      "sha256": "6c59421a3f35a48157697cdeb68e60d886b25b8988b6e40bb4339369987253ba",
+      "size": 24521,
+      "gitBlob": "4e51ab1fbeeb5894f0ae9ca9c6c9fad6d7301e5d",
+      "sha256": "90cb74ee551226b9439f66e6bd5af4f55174210eede806ec1c8f427a9460e9d0",
       "target": "both"
     },
     {
       "path": "en/blog/driving-session-replay/index.html",
-      "size": 16668,
-      "gitBlob": "5ea246815063568074ea4ecbaa08a683cb435c0d",
-      "sha256": "4a6194c63ace1c6a58227185c53680c91db69a2b4263c858102cf57a74ebf855",
+      "size": 16723,
+      "gitBlob": "c54db02f50b917b924dfcd53b12b89b47354e122",
+      "sha256": "d5a8223289ba2d1a9687a3621f9c50a110da8e55c76ddf49d2e23888ecae8330",
       "target": "both"
     },
     {
       "path": "en/blog/flying-car-simulator/index.html",
-      "size": 15735,
-      "gitBlob": "596c0720eca5148d8598259a2b60af7b710b5482",
-      "sha256": "54000a01e8aa5ffc1c0250885e51e8b3883c65522a658057ecc36c7483de18c9",
+      "size": 15790,
+      "gitBlob": "6d405402a5ad12753af83a51116239b49be1d4ec",
+      "sha256": "319eaacc70fccfe40efb99216ee4babffad1a149f89bc44f322c64807b3f0ed6",
       "target": "both"
     },
     {
       "path": "en/blog/git-push-clash-proxy/index.html",
-      "size": 12904,
-      "gitBlob": "ae377728df4d30930854b594bd475fbab944cedc",
-      "sha256": "1d9c0c4e31575dbed211c1ad26f7e022afefb390d95dcd90bfd52f6680c00ef5",
+      "size": 12979,
+      "gitBlob": "3b61574ca7d0b9a2c681f2461012249c4da7828d",
+      "sha256": "685da3dd8845aaeed8ff801fddfdedaad7ac3b73f3d2e2dc3dbedc1816738e41",
       "target": "both"
     },
     {
       "path": "en/blog/index.html",
-      "size": 65129,
-      "gitBlob": "38ca14235a53e124fa9df16633c31c5cc9fc03c9",
-      "sha256": "d658100172dbe5885aa84e624d49929131777bcc4e94d1055a80bb3ce32a4b16",
+      "size": 66983,
+      "gitBlob": "671a3a950e48b029ffe81d177405d6acff7e49df",
+      "sha256": "73f8c989baeac02020f4cbe317c3ab6de8065abb99ac00e97c87a57351d68d14",
       "target": "both"
     },
     {
       "path": "en/blog/mac-mini-truenas-utm/index.html",
-      "size": 11516,
-      "gitBlob": "7d3149fe76a5b821920f840e8b617067c59f6a72",
-      "sha256": "19eeffa56a60c50d9533a85e471bf79ed983a2fe2f2bd71b69354640514267dc",
+      "size": 11590,
+      "gitBlob": "02a74be317b0c87654df7c920fd77ac01d3cccae",
+      "sha256": "8d4250904140f74b0be0483c6987aab54c8e8b3e910408fe117ddae21362f9b7",
       "target": "both"
     },
     {
       "path": "en/blog/markdown-publishing/index.html",
-      "size": 11505,
-      "gitBlob": "7eee8dad90069946e92a03310a1810857e20b094",
-      "sha256": "69dde01b40ac88b5d5e630ee2c8eea0abb8e005ef4bf9ea0e541f92be8274035",
+      "size": 11760,
+      "gitBlob": "33b1de23094bf3db85734a3635c3adca2c6418d5",
+      "sha256": "46fe7daa416bbdedcfd6d29bf4e982bed1348e023d1f3cb6675dfd90fc80fa1d",
       "target": "both"
     },
     {
       "path": "en/blog/metahuman-head-clipping-fix/index.html",
-      "size": 14495,
-      "gitBlob": "c5c7b74d4fe5e2fd0933e4df1bd172fd5eb78f78",
-      "sha256": "1fa218affc7a5f9cc325ea93390c12a5a4b30e1f466c220d237b00a9e639afcb",
+      "size": 14589,
+      "gitBlob": "0752a9146597b8f35b65fdd7c5ae0f5d48fe2603",
+      "sha256": "b44f4d8c9d806828ad7dccb10a61e89cf74fa0d2b5784a7faeaf9165c68dd045",
       "target": "both"
     },
     {
       "path": "en/blog/motion-capture-robot-control/index.html",
-      "size": 16463,
-      "gitBlob": "a9a9bb53baf7e4bd21c253e12fad48085cd9c9dd",
-      "sha256": "975c2f73b06c8c48d85a4d3b15d62025c0bb2555289518d6c978141934449e28",
+      "size": 16518,
+      "gitBlob": "419a769cec8b13fd66795bd3d2de51093c9e2a20",
+      "sha256": "6bff3af879dc877267653317cd5dd290e77ff620b13f824ef99a7484e84128f8",
       "target": "both"
     },
     {
       "path": "en/blog/perforce-chinese-encoding-fix/index.html",
-      "size": 10484,
-      "gitBlob": "534ca0002959ef5cbedf93f17eae800969e8209f",
-      "sha256": "186917ef3412d65a11e81e17aa05a9cbf59154c78ced9fe9436bf54c72074c26",
+      "size": 10867,
+      "gitBlob": "64db65cc30dff384a2c1288a6b692680dbb70c65",
+      "sha256": "1bf2eb7ed7ade52ce7f29687d67ff17f7e4546b067ab70f9df3d2ee5abe2178a",
       "target": "both"
     },
     {
       "path": "en/blog/perforce-client-operations/index.html",
-      "size": 21760,
-      "gitBlob": "ecc7f8ef55ec8c8754b5ebdac1fe5882f61b5184",
-      "sha256": "a083230c223a5644e93bfff345fadb800006869fb782e8294bb2850c46973e58",
+      "size": 22972,
+      "gitBlob": "53b3fc43ce6b65c262e71adbbb4996dcc6b0ff52",
+      "sha256": "9a11abd9244d1b6812c5d238e0ecc71fee7f4acaa2898a1d3bf4b0590f03f980",
       "target": "both"
     },
     {
       "path": "en/blog/perforce-client-setup/index.html",
-      "size": 13274,
-      "gitBlob": "1fffc5651620479a38c4cc1d4000b94c3331c3df",
-      "sha256": "e5a08fdd4825d3353866b6d24f6d4b1bd2c56085774d56b261f6d1f7ea24d4d1",
+      "size": 13862,
+      "gitBlob": "86bb49e543ca74dddc084f8f0c3c09afe3c390f4",
+      "sha256": "f3d7d3138d35ab83171d2fe4fcf7b2bfb5d3de3c9cb190c1ecab10d4bcff8c80",
       "target": "both"
     },
     {
       "path": "en/blog/perforce-delete-stream-depot/index.html",
-      "size": 13090,
-      "gitBlob": "c8cb3acb45c2d070a78d9d0ce19ba36389a9554e",
-      "sha256": "348205d98d119dbf84bed421c43d4a3c7683f711026f5e860869639d3a00611a",
+      "size": 13185,
+      "gitBlob": "939cd3847061287e36890133f5ee0fe30a38160d",
+      "sha256": "b0bb21ccdb82781658572c4392ca5de068b7653d0be67e0e13f0c3a68429d92a",
       "target": "both"
     },
     {
       "path": "en/blog/perforce-streams-guide/index.html",
-      "size": 26560,
-      "gitBlob": "5f0feaa810979a1ec6784eca536f547009bfddbe",
-      "sha256": "7bb38502efe3c828ce02617913d98a96a3c337a62c1b3c117b4c7f11cf745218",
+      "size": 27551,
+      "gitBlob": "ba24d2cefb08b5a29ccf42f0c06f436e48697433",
+      "sha256": "cdb9023959cabae974efe227415cedf6c6bd3226fb6403ea3cb2d965b0b1e492",
       "target": "both"
     },
     {
       "path": "en/blog/perforce-typemap-setup/index.html",
-      "size": 19374,
-      "gitBlob": "573453166abc23f6816148fb42329ea1da0629de",
-      "sha256": "c88f077f4ca3ea182736e47c5b8e43820500e27ffffaa32c3ba960022350adc8",
+      "size": 19546,
+      "gitBlob": "9df0bfe18b4c8f4ae4d0bda1f499fe7e7a09a719",
+      "sha256": "bc8104df0f255e953d0faa3b85e56c1a87f69496325f378abbe7d932e15be673",
       "target": "both"
     },
     {
       "path": "en/blog/perforce-ue-binaries/index.html",
-      "size": 24227,
-      "gitBlob": "0b582fe8b3c063c0087a214f058ca0ca02e1115f",
-      "sha256": "a2b025866635f72384f836b6bb193ca88c7e9eaadf99d6c88833c355f25406c5",
+      "size": 24302,
+      "gitBlob": "fa54fa2e92fd150f1cef2e30cbe58669ba44b635",
+      "sha256": "e6fdd7d9eb493832a98d7882784afb5902ba50f2b2ab306d4169704951e037c1",
       "target": "both"
     },
     {
       "path": "en/blog/perforce-workspace-pool/index.html",
-      "size": 12918,
-      "gitBlob": "8fba492f26e4eea39a46a3a7008ca738d979e516",
-      "sha256": "e361d6086e159cade9c3e833a15fee649d9faf88b49070beb5503e20e673c5ce",
+      "size": 13167,
+      "gitBlob": "e2b73485cecc55d0120c4854ac0dbe6ea53e3951",
+      "sha256": "81dcce795cb93b4b71fe632a25d0536561596c432856aa2bfe6eb544e42f85e7",
       "target": "both"
     },
     {
       "path": "en/blog/plugin-release-workflow/index.html",
-      "size": 12106,
-      "gitBlob": "37d4500e3c981377c7e8bd720dce42177562997e",
-      "sha256": "0a5c9a1edf937210d19908725fede5b91f6d7f5e041b6e3de3d9406200716e9c",
+      "size": 12487,
+      "gitBlob": "acb068f893b4d5893e19d57d40000b5767e36ccd",
+      "sha256": "a58f999cd7faea773c5c32540759424972a01b3031129a9e92932af9e1a209bf",
       "target": "both"
     },
     {
       "path": "en/blog/python-directory-diff-report/index.html",
-      "size": 28299,
-      "gitBlob": "39b36e64b7fb2eabc781a1a069eefe37189257c3",
-      "sha256": "c7a6834d3bb13708ffc2006c61bdad1e7b6776d1a5d7c325ca89524fe09ac06c",
+      "size": 28264,
+      "gitBlob": "a15556b839809ce9afa1b6a334f4d6a846a18e41",
+      "sha256": "c15f0a1e1ed9b244534ccfa4317bbaf74c37d93b476698918aef36397b18d7ca",
       "target": "both"
     },
     {
       "path": "en/blog/python-excel-column-update/index.html",
-      "size": 70892,
-      "gitBlob": "61713416feefcf92e8bd806dba21fd30dfbdf2b2",
-      "sha256": "eed3009e251ba09cb2549ac4490e719137f0ed5710d1d30a29297b96a8c6bea9",
+      "size": 70818,
+      "gitBlob": "aee79d6cfe139b82be37cf76d9aa7500bafdbb52",
+      "sha256": "b55b4d2af5060e7fb5cfef5e56ee56d3f86c93fbfc82816d6fbf1425d6a8b3f1",
       "target": "both"
     },
     {
       "path": "en/blog/python-perforce-stream-switch-safety/index.html",
-      "size": 46308,
-      "gitBlob": "8fdab2f6aa5106231f81fa959eff5a60164f6952",
-      "sha256": "c55e4f73df463cffe4d6830b7ab94e1b60bc80212bf897f201eaf4d6d7235444",
+      "size": 46423,
+      "gitBlob": "64a0646501e520ffd06895ef2c46ce4af0450706",
+      "sha256": "182bfa4a98c088f797ad03ddf7608415f43fb8fc0d5ed67f7fb6f850ef00f08d",
       "target": "both"
     },
     {
       "path": "en/blog/robot-realtime-ik-prototype/index.html",
-      "size": 17586,
-      "gitBlob": "51d07474a49b464e8c5d74247b686ebe838826ba",
-      "sha256": "1200e147065df98ef2218965970932d0b55470953aa0899169c26c002cecfa68",
+      "size": 17677,
+      "gitBlob": "04cc582669d797945449e296c2456785894da388",
+      "sha256": "34cbf65f1944ef8b4d004ccec7b22c1755985def555e8a8ea66884a17974158a",
       "target": "both"
     },
     {
       "path": "en/blog/rss.xml",
-      "size": 25278,
-      "gitBlob": "c5431850fe3ace4f06b511cfb044fe57567f1a7a",
-      "sha256": "24d6555ddc246a134dd652d0dc40efc122d5aeb00ba3085bd2dc5b7ab4c89971",
+      "size": 26205,
+      "gitBlob": "d258afe2ea6ae86f9d74ac8c5122af231f36285a",
+      "sha256": "a660aa6c80809b9f011f4306d303e81fba0da5521539134828bbf0f9357666aa",
       "target": "both"
     },
     {
       "path": "en/blog/six-dof-motion-platform/index.html",
-      "size": 17963,
-      "gitBlob": "3b688a8f346fc84f9cabeb9cba55d53ec43428aa",
-      "sha256": "531144880c02348c61f9c5717b8008030bf593b4b9c176ac6bf320de88ab3348",
+      "size": 18018,
+      "gitBlob": "d28f6acc2dd2cbb80adbab4cbe336d9a4ba36499",
+      "sha256": "8c50c8e39ab8bd1c859429fcbc3a551c9e0e039047c915c5aa42aa4dd9e0de66",
       "target": "both"
     },
     {
       "path": "en/blog/ue-batch-replace-level-materials/index.html",
-      "size": 27501,
-      "gitBlob": "c18016bc514e2c4970287ca5c2fec8e66d84a7d3",
-      "sha256": "e8c6ae0a33fff700555e9be7ba39bf9341056aa31eb5b3def5250d3137c98f62",
+      "size": 27647,
+      "gitBlob": "e69867a772805b40c5a211b19d3bc4ff2d102742",
+      "sha256": "dc6c97632c665476797459c911de300d2cf1596b4033292a90f6349afcaa80ee",
       "target": "both"
     },
     {
       "path": "en/blog/ue-blueprint-struct-serialization/index.html",
-      "size": 28783,
-      "gitBlob": "c2618364255c90ff3c1acea3c6082a31f74e4ecd",
-      "sha256": "6406fe5d1bb37286b7e95bcd36ec6d01b045596f6d366a9c4cecfd22af836b29",
+      "size": 29113,
+      "gitBlob": "6b767dfffd4785bde7c14a06f835498685e63de9",
+      "sha256": "17cd621c4a39c5619194fad374d9435d2d9d72d240e939cf8c5c5b5ce88f1ef0",
       "target": "both"
     },
     {
       "path": "en/blog/ue-call-dll/index.html",
-      "size": 13544,
-      "gitBlob": "5b7484080bdb3efbdbf24f3cff9b1e1205bb5274",
-      "sha256": "fa44ea3eafd89a681e56c4547acbe885c7303f028d4d9de29e117ea38b4cda52",
+      "size": 13806,
+      "gitBlob": "8b8dcfbc1b06babbbba49d68a26c375fb2aef709",
+      "sha256": "7d2646d8dbfdf1bc424ad8dff5823ed77fe11b4b43e5586b44ba58f526e3d7d3",
       "target": "both"
     },
     {
       "path": "en/blog/ue-cpp-dynamic-enum/index.html",
-      "size": 32530,
-      "gitBlob": "3196c0ec26cafb2038fd591f2c3e47c9b73ae489",
-      "sha256": "eaeee8709492ee9a459d4234c78c30324470dcdf045196fc9a25f7a51371c216",
+      "size": 32660,
+      "gitBlob": "0f2fe85cc3f490412d3c54ee69b0cc66a3c07b64",
+      "sha256": "4faee387ad2a566a180511d7bbbb6e2f7ab8afbd363bad21e327d6fda6f73099",
       "target": "both"
     },
     {
       "path": "en/blog/ue-cpp-editor-friendly-properties/index.html",
-      "size": 17953,
-      "gitBlob": "da0f2e5c57e59f8a6d79c7ef9adaeb0818f919a9",
-      "sha256": "ec53cebd94bd7516414fcb0d55ed4083a529518fa871a9fe60c8389d4e98a045",
+      "size": 18083,
+      "gitBlob": "28ccebd9f470183b4b4ce22316a29d26c8749c96",
+      "sha256": "53958d09d7ced70aa530d19377d95a797876f9d04be7529756cef6af94f5d65f",
       "target": "both"
     },
     {
       "path": "en/blog/ue-cpp-mvvm/index.html",
-      "size": 29205,
-      "gitBlob": "2bd3863f64593f137b67a164cd128840698f606e",
-      "sha256": "e211836abdeb8311569c5865c96655b81ee84335ea7dbb77eddd9916ca49548e",
+      "size": 29683,
+      "gitBlob": "6398a26cfcc125f0202a714faecf633ee6eaebec",
+      "sha256": "ac58104e219c64a809d2f1a0df782ee411b3e7ae19c8184b5c86731fb885c761",
       "target": "both"
     },
     {
       "path": "en/blog/ue-cpp-simple-udp/index.html",
-      "size": 40494,
-      "gitBlob": "4e0b444a25f2e476c8fef9ab8b1ffb9fbe6278e8",
-      "sha256": "38933338c594519d68253e1284797808c920e6daedaeefbb38c4c978e908cf4f",
+      "size": 40624,
+      "gitBlob": "7a2f2562805ed9c836c22423fc7a0fcdee18c167",
+      "sha256": "82ad996fa8c62997c82e4d3847a81e1d08e2ab7ea3075e1cde5b853122619096",
       "target": "both"
     },
     {
       "path": "en/blog/ue-create-basic-map/index.html",
-      "size": 11739,
-      "gitBlob": "53b03e27323fac897e39999770b0a7643510e80c",
-      "sha256": "0f2c1496c76996aa95b42a365f2cda6a2b2b0e5a7559d11e1087135bbe5d7fc2",
+      "size": 12423,
+      "gitBlob": "81ec324075049e44430e076e593aff16ec68b0b1",
+      "sha256": "537661dde3334de5355c8b456bf661ba102edb3f76d3e4917616f60d26148b5e",
       "target": "both"
     },
     {
       "path": "en/blog/ue-cursor-workflow-notes/index.html",
-      "size": 23920,
-      "gitBlob": "669dd19d90301ae7a24326ca3387bb9dc8953853",
-      "sha256": "8396939f50cbb3a243b5b6af28708d5b1feceb798030f4aae1952a53fab66817",
+      "size": 24015,
+      "gitBlob": "431dee638a037ee4819dfd9faf1b2f5a242d020d",
+      "sha256": "444182656c3b5c7b5d768c838550875eedfb5cee9fef24adc13d8d8590af4d44",
       "target": "both"
     },
     {
       "path": "en/blog/ue-customthunk-struct-conversion/index.html",
-      "size": 30414,
-      "gitBlob": "2efae199eac3f99a274a6cab05da3ea93a00864c",
-      "sha256": "998b733850b8b6a235f01f73bffe5dd5b995fd32dda8d9fe23b786034710cbb8",
+      "size": 30544,
+      "gitBlob": "342fa71a3985f47d646758889b42cf61d8594c4d",
+      "sha256": "6b8fdfa26f6451f2ee428a49ee6f99d8f2f9b009d93fc1b697461d95050b6562",
       "target": "both"
     },
     {
       "path": "en/blog/ue-datatable-json-import-export/index.html",
-      "size": 19124,
-      "gitBlob": "0c7c9a596c7c7792a8a00fe33bb9c4bc19051e8e",
-      "sha256": "7d65d07d37f03a0f04f0710993c408ab6746ba72541dff1b55c8c30321c288a4",
+      "size": 19230,
+      "gitBlob": "b78eedbf48d3f30ac6fe51f07ed1446a67c69e4f",
+      "sha256": "689f8387a4485a733b9ba33913b90f404d159de7d29025907b2b185d0875af92",
       "target": "both"
     },
     {
       "path": "en/blog/ue-derived-data-cache-path/index.html",
-      "size": 10615,
-      "gitBlob": "4bf2c4e205ed38d96d244697bd9e67541c760830",
-      "sha256": "a6170678fad3f26c9079e809c8fca471e3c5662c0eb3bf13bf534016ced194ca",
+      "size": 11157,
+      "gitBlob": "f42c58e3fc4a531b52e82c4f230eba2d24bbec63",
+      "sha256": "69d9d31265afd40fb823740912e180f22b7a2d6d38cb0f68a0c0f82363206c79",
       "target": "both"
     },
     {
       "path": "en/blog/ue-developer-settings/index.html",
-      "size": 14414,
-      "gitBlob": "994be5698fe5c355c125708824ba3ff65b074b07",
-      "sha256": "b15f7695a0e481093a82da3ba301a8d41d52671a2be42933f4dd3df0ae5fbb53",
+      "size": 15488,
+      "gitBlob": "21f7e992ae7fa8e15da470f58d22a374ed443774",
+      "sha256": "392758b1a09fcb57aff04f621c2ac78ed475dd4f0105fcf9a7e564a8628e051e",
       "target": "both"
     },
     {
       "path": "en/blog/ue-editor-asset-saving/index.html",
-      "size": 15915,
-      "gitBlob": "373307455cb331ff58f569ddf261032d93809e5b",
-      "sha256": "083ebf812623271ef48c615e471320b66d8b7ddc9a535ef5109e0ec65b1df1b7",
+      "size": 16022,
+      "gitBlob": "3b3035e9bfa6354156be7edea9e80abc2cb3c083",
+      "sha256": "e8ecc5f0db4f065b8ed8899bf0b8ea1b147971f085532c415b1a3e3e9495e491",
       "target": "both"
     },
     {
       "path": "en/blog/ue-editor-bilingual-settings/index.html",
-      "size": 12762,
-      "gitBlob": "6c0c2b3b6cc33927a5921c9b4dda6e590160e993",
-      "sha256": "2121e656899de33413234b5ddd96707cb7bf9ac9755acd9a19b5e7a875fb359f",
+      "size": 12877,
+      "gitBlob": "2375e2477fff8a88d16627708b8739bf02872293",
+      "sha256": "7fbaf55172e199509f9cce1d25d87d2a1011ca343505286a2162bec4b7cf6cf9",
       "target": "both"
     },
     {
       "path": "en/blog/ue-expression-parser-basics/index.html",
-      "size": 110303,
-      "gitBlob": "295a96334291ced138d32381ed68563b9cf32a64",
-      "sha256": "20acc316690bd00b30e62ce41966d02d4fc04e53a0e0ef9eae8bca2c5623d698",
+      "size": 110501,
+      "gitBlob": "64cdf632ea65924ef68a1642e7f02dde0b489fc3",
+      "sha256": "42eed9632d80d0010fc33fe031ee3a86edbd1541a2295eae13449663b6a2819c",
       "target": "both"
     },
     {
       "path": "en/blog/ue-fab-submission-notes/index.html",
-      "size": 20904,
-      "gitBlob": "3a6c48a3400699833221d2fde78e4f510e2a4dca",
-      "sha256": "31b7582639eed507788d5e4ba00ac6526b1b6c9eac525da0e1b3735feea945a3",
+      "size": 21011,
+      "gitBlob": "b173c136d329987664a4137ea3f4d42eb8be9522",
+      "sha256": "45a108ecc8f1f94115055f640ae0018f787d6872bf47c2f9f405da2800aca92d",
       "target": "both"
     },
     {
       "path": "en/blog/ue-inspect-packaged-files/index.html",
-      "size": 11574,
-      "gitBlob": "5c9d4a3af07090c6ceb792aff61eeee3dc264f72",
-      "sha256": "0b09532e7870315bbcd9ade091e79f716b204543d5aabe56b7850b3d882ee006",
+      "size": 11674,
+      "gitBlob": "27d30d34eece66d8684bce46337da31a11710bed",
+      "sha256": "5d4f236405557b319e6092e90c2b3a1a629ff0051fa32fb52b6b6f2c689dd491",
       "target": "both"
     },
     {
       "path": "en/blog/ue-level-instance-break-safety/index.html",
-      "size": 15789,
-      "gitBlob": "3ed92716cd7981998d298f513ef28aa4593c9f8d",
-      "sha256": "1904afd676738fc78bb174a0ccdd22d28275a932c9a62877883787d8c330bddf",
+      "size": 15875,
+      "gitBlob": "d9121c7e78670d617b99e63a36479501deadbc02",
+      "sha256": "4d2dfb6e986dbe84d35d4f71c7e005f90f1d41beb7b5e807a337a708904776df",
       "target": "both"
     },
     {
       "path": "en/blog/ue-listen-server-setup/index.html",
-      "size": 9686,
-      "gitBlob": "8873aa7d8a333185bf786088705fd1d9a98a2f5a",
-      "sha256": "c93e4627db7b8b9b93067cb560c13bf293aeb8bc6f27b633a485e6fb4e9bf9eb",
+      "size": 9884,
+      "gitBlob": "369d973a6e841ec5418c83d69a8ff960f49439f0",
+      "sha256": "ce128e0fa5280fc7bfdac60230615709b747737945909d344b6df25cdc1b48e1",
       "target": "both"
     },
     {
       "path": "en/blog/ue-material-if-node/index.html",
-      "size": 11586,
-      "gitBlob": "da545533204f0a7c22fd674596f87d831375f721",
-      "sha256": "671914a3024ec4dbf36de17696117d490e432a8141e111aac7a18714db7dd5d1",
+      "size": 11845,
+      "gitBlob": "1c627be1f2c7e8c8d2de0e6e8831a35776ce218f",
+      "sha256": "15723e7f95bceb261d8a1992de0902cf4d05b0abcb62dafccb9d72047642de66",
       "target": "both"
     },
     {
       "path": "en/blog/ue-material-rounded-rectangle/index.html",
-      "size": 13281,
-      "gitBlob": "8ddb749ee58d27105a73f579c7da3dc72e6e1bed",
-      "sha256": "01e2766ff3b61a2b6015f3bdd76addcb7650a817cde48b6e09fb17becaf83202",
+      "size": 13459,
+      "gitBlob": "8fd02432d8f4cdb2850e8d4fbf23571162e07232",
+      "sha256": "1bb4e0c52f74fd16e2701641a0aa1119e936baab01829949a92b346c8a6f223a",
       "target": "both"
     },
     {
       "path": "en/blog/ue-media-player-fixes/index.html",
-      "size": 17167,
-      "gitBlob": "e11738f33acb662a354e42bfff84bff5b6aa72da",
-      "sha256": "0b2b3887574adb545f0498889df72a11a6278a0fb459b61f321bdd8f00e0cb9c",
+      "size": 17297,
+      "gitBlob": "d2f8c2266db55b5c4b3fda90dcbead62fef2cb52",
+      "sha256": "ef8c54b3a4759f6dc8d733d539c3564e30041a33b58108d05acbf2405d63f418",
       "target": "both"
     },
     {
       "path": "en/blog/ue-multi-monitor-fullscreen/index.html",
-      "size": 36359,
-      "gitBlob": "9f43e081ebfcdfefc4ef6359953e4e26f1060166",
-      "sha256": "59712557764bf4cce41986bfb59204fbf20b77f5d208d7870d407f3b7f7cb188",
+      "size": 36525,
+      "gitBlob": "abe71654ab5da660687740f58bc58599053f98c5",
+      "sha256": "2815f21de09faa501efbf3164717f4e3861059d68507507221b209ec81880d21",
       "target": "both"
     },
     {
       "path": "en/blog/ue-multi-screen-exposure-sync/index.html",
-      "size": 10818,
-      "gitBlob": "9d3abc9722890e7ddaa69e9707ae6828e668377f",
-      "sha256": "8ad90af1608c78856e15fb516b158ff08cbb3cc0658bb6d043335c2e57d50501",
+      "size": 11566,
+      "gitBlob": "07cef267524cce41385eea7dae7543c5de0c6dd4",
+      "sha256": "718eb98d650dd5ab8f2cc0637b28f0e5af346995c566bbe9f418b19229e75742",
       "target": "both"
     },
     {
       "path": "en/blog/ue-multiwindow-interface/index.html",
-      "size": 15288,
-      "gitBlob": "80be53ba1ef0f3f85fb5063d852d31093202e224",
-      "sha256": "b0913509bb26d8eed7f13f59fd99701ccb237726a04d3ab7be8a31a7a388e1cd",
+      "size": 15343,
+      "gitBlob": "2dac84015063837c996b6ecb0820696534c030b6",
+      "sha256": "0a192eb9247c5fde2205fd26724966d46b60c82ade46530a63662a39500533ab",
       "target": "both"
     },
     {
       "path": "en/blog/ue-packaging-config-exclusion/index.html",
-      "size": 25045,
-      "gitBlob": "e705ad6a2bbd3c0837bbf1eea71cf585c9136f65",
-      "sha256": "455948014400736de43ab37b9c192e93be9908b298c03a236c1867d5bd693583",
+      "size": 25130,
+      "gitBlob": "12655daa96294b9bcc83dd6340fb05add1ac078f",
+      "sha256": "ff31d26cffde9b4c15ac05c31085e8a5cc4afac29205c43c613293e29668fb17",
       "target": "both"
     },
     {
       "path": "en/blog/ue-packaging-errors/index.html",
-      "size": 21293,
-      "gitBlob": "2cedfc12f89140aefbe9bcf8159997bf334b9254",
-      "sha256": "8f14e440d8ac975b2054bab1826acd956e36e28a1bcf5607638b38dbabaf50ac",
+      "size": 21348,
+      "gitBlob": "cf3f34b9d627fda187e3355ef32657d06eb1a5ed",
+      "sha256": "dfa9156ff6faecf527d683844a40a24515910976f44d2da5eff0793f2566a691",
       "target": "both"
     },
     {
       "path": "en/blog/ue-perforce-source-control/index.html",
-      "size": 13590,
-      "gitBlob": "b9f39d744c30de6eb72afc8c6245518b02445df0",
-      "sha256": "2c509f763e5c1efbb502c7e4ab5f32b0ef6793284f09ce7b0f3575e2c4e04196",
+      "size": 13769,
+      "gitBlob": "19b945359825c901b91e3ce4c25167899416fbdc",
+      "sha256": "06f9978e56a407fa914ac208fb70846c60f7ae39a40d46cc07d260995db5e22f",
       "target": "both"
     },
     {
       "path": "en/blog/ue-pixel-streaming/index.html",
-      "size": 15218,
-      "gitBlob": "5b835753fff079f1a9619342223e9361d7470db6",
-      "sha256": "4f2f52db1e7d837505f67d97931dc6e62716a2f0e7748e4b1d82518424d69287",
+      "size": 15512,
+      "gitBlob": "3083b74679589c8964652bb6e3d67bc6d5bbd242",
+      "sha256": "f79141119023841dab993c16f35523cb1c1d0f008c185a17f3eb2b6ccdcd3561",
       "target": "both"
     },
     {
       "path": "en/blog/ue-quick-fixes/index.html",
-      "size": 21448,
-      "gitBlob": "39f2621137d34f80ff838da9f8fcc83df9b7d335",
-      "sha256": "bbb1c48e5720340ac5a346931c44f331adc11d9f461da7675bc6a35b94c0705f",
+      "size": 21578,
+      "gitBlob": "3ad20487255fe42102d556b13185e0de54aa5aba",
+      "sha256": "f5ffd0016a12562f5e3f47b5293ba485bf325f137086e517ae7a3bddfa4fd20b",
       "target": "both"
     },
     {
       "path": "en/blog/ue-runtime-animation-recording/index.html",
-      "size": 68171,
-      "gitBlob": "7cd9720693be0ef67e5f94dec79b9f2c0eeb98de",
-      "sha256": "dd538f0160ef58ca683f5f04540037c3565c76c70e7382fa748dce597df15c14",
+      "size": 68321,
+      "gitBlob": "447987d94b232a44571a48946339128ec579c747",
+      "sha256": "a8cbffa0596cbacf47235a610b23702ae4269eba04b2140e08467e3c4c332117",
       "target": "both"
     },
     {
       "path": "en/blog/ue-seamless-travel/index.html",
-      "size": 15759,
-      "gitBlob": "0d1bf6f0171f0af94b1f5d4dae40b230faed30b4",
-      "sha256": "be21c0734d3608bdbb0059d733f20a497cfca90a388cf53b883b194fe8e69d92",
+      "size": 16215,
+      "gitBlob": "837be268aa9c1c9cc7d9a943c9e67da8ed3d84fb",
+      "sha256": "af86c4266c3d368672944dd79d43e3f6fe5a1c66e2aeaaf327a2b5dc0d066b88",
       "target": "both"
     },
     {
       "path": "en/blog/ue-sequencer-record-actor-properties/index.html",
-      "size": 13033,
-      "gitBlob": "612696322d04e260ed129372dac0c6d41f7f942c",
-      "sha256": "a3a908e5495e8b643ff860b672a1972c963863521d854a79bc688bbfa5835f8f",
+      "size": 13211,
+      "gitBlob": "2a1f3ef14800cfbab4caab01811e087d56190eef",
+      "sha256": "12043971b6dfea938d20c0f0783ed15783648d2e9c70d94385816f63c31ac3d2",
       "target": "both"
     },
     {
       "path": "en/blog/ue-source-engine-association/index.html",
-      "size": 15970,
-      "gitBlob": "e4a13eea6574d15681f7127d7c46be7a6e4b157b",
-      "sha256": "6f5fd62f9e29fa1a3aa9c1d7bc2c699b59e7167412717f490c4cfff21dcce76f",
+      "size": 16081,
+      "gitBlob": "0c0356081c2a077f773114612ad13992df647825",
+      "sha256": "89cc256b48207d9c5ac32c17882a0cb7395f586df0f57963cf2accf4c589d6e9",
       "target": "both"
     },
     {
       "path": "en/blog/ue-splitscreen-layout/index.html",
-      "size": 14517,
-      "gitBlob": "471f043413417500dff892a677cccc7e1168111e",
-      "sha256": "2c070ca02f70d87a1d5c862c605306ef5b61103e9bc0ada45da4609a69eb988b",
+      "size": 14647,
+      "gitBlob": "ea14a06b8cdd4b312fbf88402a77c78f1da5afa1",
+      "sha256": "58c913a811472e5b690681b30e4284b595fe0c7a0f3c0d56388ad95db20a54fc",
       "target": "both"
     },
     {
       "path": "en/blog/ue-umg-size-render-fix/index.html",
-      "size": 10733,
-      "gitBlob": "f70797aa8c7accb5b2155a6c0aacdbaf72705f4c",
-      "sha256": "b9a597008e3a1cd013e85d3f2f6b12c2e670dc2ce3eec88687c25aacc34cefbe",
+      "size": 10872,
+      "gitBlob": "27d0c780430f80fdff99976b8c7448fdc79504f3",
+      "sha256": "dcb11034837e461a9388519384a75bb0b5c969da98a7f3a7f81da31fd3a60667",
       "target": "both"
     },
     {
       "path": "en/blog/ue-uobject-blueprint-world-context/index.html",
-      "size": 13408,
-      "gitBlob": "718851fe094c96e5dae88890120c1b7708fe4f46",
-      "sha256": "ff959bce765492cdb1cce0e31c0829000220e8da9a34901ee65592d53ae189a6",
+      "size": 13982,
+      "gitBlob": "a6abed8213144ad1c05c7cdd1c43ac25aff20d25",
+      "sha256": "aba479b4164bffb2cbee5facc18b3f3746a5aee6d5b816fd02d02959dc112f1a",
       "target": "both"
     },
     {
       "path": "en/blog/ue-uparam-reference-metadata/index.html",
-      "size": 18431,
-      "gitBlob": "96d9ac13234611aaf6b18aa53778fc089a0635fe",
-      "sha256": "c291c4ec8aae486e81b2358bce69804575a83f6448f9db0aac2a3cf552f63e5f",
+      "size": 18597,
+      "gitBlob": "c68e42373460fcbd706a5cfb5eb24b8c7f1d8358",
+      "sha256": "eec1f15f6155e8164d99929554ed4fc0a9a7e6ce1eb3f8e049fffa8780640372",
       "target": "both"
     },
     {
       "path": "en/blog/ue53-multiview-gi/index.html",
-      "size": 10137,
-      "gitBlob": "c93a4fde975720f5dc21be610f0b939653ccbe06",
-      "sha256": "d1cc6e1600458f090fa29748a6b98e100779a92016debaf0ab24ed7da46c0abb",
+      "size": 10283,
+      "gitBlob": "bf028373ba20ae68fc034dd68c5a53353df7d101",
+      "sha256": "11e0e4b4d4be4c92a304f4828c4892ee858f07f9acdd960e31a280fcdb292de9",
       "target": "both"
     },
     {
@@ -2166,9 +2166,9 @@
     },
     {
       "path": "en/index.html",
-      "size": 16350,
-      "gitBlob": "d7a2aced0bf7d3ff248eecdae59e4a794c01cfae",
-      "sha256": "4d8665d7226b1c441bfd240b00508a39e2b4fdbc746ea2d5dd3e7780fc299273",
+      "size": 16426,
+      "gitBlob": "f52b630aa549a3775beb4c68b7392439e4045cdf",
+      "sha256": "dff7a32c793262ea190774718e5e5217f6ec746b6c19c2b25e0c4cb723738d5f",
       "target": "both"
     },
     {
@@ -2180,51 +2180,51 @@
     },
     {
       "path": "en/tools/image-to-pdf/index.html",
-      "size": 23244,
-      "gitBlob": "ac77e4a7fd49be8bab3551f808f2ff0da9e3cf54",
-      "sha256": "9070407ecbd059e788a8fd1185ac2bbde65f3d7cde3b8f73098c74d15ebcceb0",
+      "size": 23396,
+      "gitBlob": "5a1b74bc78cacb57da3b872a98085e780de932ed",
+      "sha256": "9214dbbc2854d227db452b6e27a3cdd22969f7e74e945ac8d071c69c39fb07ef",
       "target": "both"
     },
     {
       "path": "en/tools/image/index.html",
-      "size": 24524,
-      "gitBlob": "70d39254f5d21700a2590e2bef2ebe2da6262d16",
-      "sha256": "4f5fc15140d980ecbed7550bf10254a4ad4e73f19f7c912b5ed4f4325cd0bf18",
+      "size": 24686,
+      "gitBlob": "533ac2431f1b107544b44e546f65ef24449c1ca9",
+      "sha256": "7fb81772a8a669decf580a19355960f014856f89fe92ba537cd4d7fd49b54819",
       "target": "both"
     },
     {
       "path": "en/tools/index.html",
-      "size": 9480,
-      "gitBlob": "56c5605ac706c6089c6b4b066de0d0bb62fb66e1",
-      "sha256": "817d435c7a417fcbc162a3edd2e02e61f07cb6878521c01882db3dd4e6c18ffa",
+      "size": 9586,
+      "gitBlob": "76b89e02bb2bf6a66c046c552b6f8eaad52058e7",
+      "sha256": "2d5c8e4f8ceffb7171bfbbf7c8e9124f08798f19483c00ef8ada30521ad52c65",
       "target": "both"
     },
     {
       "path": "en/tools/markdown-image-embed/index.html",
-      "size": 18786,
-      "gitBlob": "6a0a998e3272dd34bf673fe816e41efba29dca2d",
-      "sha256": "fc40f6914c9a5ce378817e1594d64f3cec866f4ded69d2e3437ccd7c4986db99",
+      "size": 18938,
+      "gitBlob": "941877c9a555142d9d4bdd23b6e255eee8e8a107",
+      "sha256": "000c304dad8f1da4c6a98df268e8495670060e9dca3cca73095fe8d2b7a97e1b",
       "target": "both"
     },
     {
       "path": "en/tools/model-viewer/index.html",
-      "size": 18396,
-      "gitBlob": "2caf0242198e904c64839cea8d48a512e0658a0f",
-      "sha256": "6a0bb50a49f2f5305570bf9784153d91b9737aae57d9bc36a1201392bc601418",
+      "size": 18568,
+      "gitBlob": "08d89d78ac956232285d9241d3fcf94a12eb53a3",
+      "sha256": "ce87259f29d7b11c185029ac2ca26a33e5226e4c255714b3e7755d93d0de05a1",
       "target": "both"
     },
     {
       "path": "en/tools/question-bank/index.html",
-      "size": 51942,
-      "gitBlob": "f340a95711e4257348eabc91fb988044e5b83e72",
-      "sha256": "8c16d6e2c69a302c0c41b1275c534639537b2dc7472ee5fcf9ffa20bdbd23809",
+      "size": 52158,
+      "gitBlob": "03cb96e808c946cfb87c17fe0d2c9c3c09b98a13",
+      "sha256": "da9cbade3d89068f6e2c6b7ba51890ebf6bb222726ac5a29d456d08b28f56ed1",
       "target": "both"
     },
     {
       "path": "en/tools/texture-channels/index.html",
-      "size": 19086,
-      "gitBlob": "e13d8492d26b3410009641bcbc2f7a523685968a",
-      "sha256": "fb9dda1889948cae04522211a0ac5a13ebaf0d8292c34fa4d8a41fc5ae83ae63",
+      "size": 19254,
+      "gitBlob": "34ed81ac9a2631e7e484128cb8de192eb8759144",
+      "sha256": "83519da97664334356e6e888d0cf1dfaa285bb8dc17558ace4905df7e18e94f2",
       "target": "both"
     },
     {
@@ -2250,16 +2250,16 @@
     },
     {
       "path": "en/works/ai-data-asset/index.html",
-      "size": 17379,
-      "gitBlob": "4f1390b1f6c10b01bc4f061facf8c4650a3a2006",
-      "sha256": "673d2b4471a83c469e4232b963d68fa95d1c29e62faf4e4234b158c64b4594ca",
+      "size": 17405,
+      "gitBlob": "8852268111d6981836e34a77d97514cc1a36f223",
+      "sha256": "22e679cca6fecf7599ca023d694c3ce16fe1d2e100bb2ad2bf2abfd6c4470ed9",
       "target": "both"
     },
     {
       "path": "en/works/index.html",
-      "size": 36156,
-      "gitBlob": "b007619b5577144f20efa14b266c34509b240946",
-      "sha256": "41d8597b907971153f9d084b3955214d0d7bcea5d432a748494feceea2637567",
+      "size": 36522,
+      "gitBlob": "8d7c272e93e4ef91af8ecb8538765d5c7e75cd06",
+      "sha256": "36f733704088d0c89a2d9738eaa34049e29efc80115c586fc9a24d311c8e0c54",
       "target": "both"
     },
     {
@@ -2460,9 +2460,9 @@
     },
     {
       "path": "en/works/mcp-blueprint/index.html",
-      "size": 35372,
-      "gitBlob": "ea846a1abd541d0c036d1f556ae624b11e2034f3",
-      "sha256": "549628a71b4aa554811ec85d5f08fd65ca3dcd4bcceebe58c0c62988fd2edded",
+      "size": 35408,
+      "gitBlob": "3abc9117f1dc166a4057c7dac50b24db3e1d53dd",
+      "sha256": "904bc0152a061d4e88b392ddc12a485aa47bf0ede471f7bb508cbfa1729a8946",
       "target": "both"
     },
     {
@@ -2537,9 +2537,9 @@
     },
     {
       "path": "en/works/mcp-dev-tools/index.html",
-      "size": 30362,
-      "gitBlob": "226cd4f5e904a286f4482658bae26a7ea23e3143",
-      "sha256": "b252a2dd4f649332a04301e893bc45df4884e05c69038d5a6ad73242bc6aa707",
+      "size": 30420,
+      "gitBlob": "f32db75fbd6f02846dbde5ef6594732ac3d7b47f",
+      "sha256": "07d76809d6c9eec41f3f531c6609eb6936694e250e284266daecc18301224a2f",
       "target": "both"
     },
     {
@@ -2635,9 +2635,9 @@
     },
     {
       "path": "en/works/mcp-material/index.html",
-      "size": 26590,
-      "gitBlob": "ce90dd098ffb70b76c7159d26d7614be07562742",
-      "sha256": "fd53068b8311b6b618ac9f8afc71c8f7f0196ce50f1ddc6f3864002306b36e08",
+      "size": 26624,
+      "gitBlob": "4a2da6e67cebb62600abc4262204cad05be5ab08",
+      "sha256": "e0a19b92b34d74b5a3c6527e045ff2d068a77294ac911023ddd357c2ff10a072",
       "target": "both"
     },
     {
@@ -2691,9 +2691,9 @@
     },
     {
       "path": "en/works/mcp-niagara/index.html",
-      "size": 29317,
-      "gitBlob": "25aaad6563e7f79015a6f9a2c6e8120bc8f44520",
-      "sha256": "1af07c14fc5315da9062d9441f75fa7d0f6aed14a2c4fd91b52568e9815c6e8a",
+      "size": 29363,
+      "gitBlob": "52518b6525de2bd9e2117ad87c569c65f16ffa22",
+      "sha256": "6d72f23c5e6ee2b6814ee47620a4ae26d03c445c4c3634673847b109f9994e79",
       "target": "both"
     },
     {
@@ -2873,9 +2873,9 @@
     },
     {
       "path": "en/works/mcp-umg/index.html",
-      "size": 36123,
-      "gitBlob": "d717996a82df3101660c2e5c078ba08da8a57384",
-      "sha256": "2dd2879cabae8875a1eac912d98d3a25797e00d04ed9884da102a9e0e0022671",
+      "size": 36169,
+      "gitBlob": "473701eb075ff287408520c57f8aac6ea890da83",
+      "sha256": "08976a17b7596dd66d75308cc41281cb75a089c81ff00aaa74c8d3af7e6a9be6",
       "target": "both"
     },
     {
@@ -3041,9 +3041,9 @@
     },
     {
       "path": "en/works/mcp-world-editor/index.html",
-      "size": 25964,
-      "gitBlob": "433b0e78302056e4f34f327d8af85cf370dd68e8",
-      "sha256": "20ae70f8da0be21d842d64fcb42468f890b4e0088739fb403a39e30e79330a17",
+      "size": 25992,
+      "gitBlob": "f0793ea5d5abe9f8fdb5f9ef65ae63e704822cad",
+      "sha256": "e6a163b7394635b92fcf05056b6fbed4c67932a20e85094ccf8ea0fbc0a40610",
       "target": "both"
     },
     {
@@ -3076,9 +3076,9 @@
     },
     {
       "path": "en/works/md-blog-packer/index.html",
-      "size": 14307,
-      "gitBlob": "569175e75e3ce76efa96f9680ab50537ad9f06d2",
-      "sha256": "7d369148f5e10075da92b093b0e1d3666716931450d2203d513252b853d21ab1",
+      "size": 14323,
+      "gitBlob": "f9e30575e790207cd4a8978eebc950f8952969cc",
+      "sha256": "cd71b55f172d23631ce96f17fea7545a3764e8d4653ef689b34ca842ef1321c4",
       "target": "both"
     },
     {
@@ -3118,9 +3118,9 @@
     },
     {
       "path": "en/works/p4-case-sync/index.html",
-      "size": 13589,
-      "gitBlob": "f8ff7561fe23fa8867720f599132d58ce79ea716",
-      "sha256": "a3270e3964c29bab38db46a7a8e9e132cdb35332b6cac67a88b659289d97b9a6",
+      "size": 13573,
+      "gitBlob": "d4845ba69405702eabadb5b67772dc1a8e395e7e",
+      "sha256": "b05ca687f8692ee88f00feaa2f23e11d3b6958a2fbdb2ce8bd8ccdfce3b31ac8",
       "target": "both"
     },
     {
@@ -3209,9 +3209,9 @@
     },
     {
       "path": "en/works/p4-stream-switcher/index.html",
-      "size": 12709,
-      "gitBlob": "85f3a2c467df90122c60d5f4e477b6a1ee15d905",
-      "sha256": "5af003c75f981840bd79c7b7f8d3974d4ba529d93c7299e73b55beab84737e3e",
+      "size": 12703,
+      "gitBlob": "213b95fd2ebb005c7805daf62345fe2954e94ecf",
+      "sha256": "d402094d49d241b48605b5b5a925ebbc2538f61a870a747e75d0078d50aff6d1",
       "target": "both"
     },
     {
@@ -3293,9 +3293,9 @@
     },
     {
       "path": "en/works/plugin-auto-packer/index.html",
-      "size": 15081,
-      "gitBlob": "0045601596e8e178528a67290548b66fa582c6cc",
-      "sha256": "e1b144921df8306f27af9ce3fe9d0e5265fdc513169eff5047c4de2ef4771121",
+      "size": 15091,
+      "gitBlob": "db5b7759d93ca13fe85ff0f2cc0d8ef6f661463e",
+      "sha256": "0a5d390c2917aafe99e1ee1d75e4f8e06b3a399d50d3029c58afaadde883c081",
       "target": "both"
     },
     {
@@ -3335,9 +3335,9 @@
     },
     {
       "path": "en/works/plugin-manager/index.html",
-      "size": 14753,
-      "gitBlob": "4944ec26fbeb17bdd1eb61b31371fe34d1387eb9",
-      "sha256": "395daa387c32b82bf3586813bcbfc71d075bf12b9a0f6e68eda3903103078b77",
+      "size": 14771,
+      "gitBlob": "3fa8d9a95876c6795565ab27e5aa9f7081dc817f",
+      "sha256": "766ee8a1bf18b45b13c4fa96523bca783e202b62a9e41e4573e12bc2476634f1",
       "target": "both"
     },
     {
@@ -3370,9 +3370,9 @@
     },
     {
       "path": "en/works/simple-asset-cleaner/index.html",
-      "size": 16634,
-      "gitBlob": "680fcfad716096120ee71e7f50318cda1218f2d2",
-      "sha256": "e2c11ee8461bccb2faad84c581cda57f21ad6c7ab736fa275c6b48b469182847",
+      "size": 16726,
+      "gitBlob": "2d4726d8705d31d3d86cb6c8ba8915f3336c3e88",
+      "sha256": "4961f7b7deea9c1e71e964f2fd287cbe10f4f92f0aa2fd3c9a99714dd804dd40",
       "target": "both"
     },
     {
@@ -3398,9 +3398,9 @@
     },
     {
       "path": "en/works/simple-asset-namer/index.html",
-      "size": 14533,
-      "gitBlob": "d719c3734c37b16800dafbb1082184f9bf63327b",
-      "sha256": "ffc31b115cdda679e16f9a6bc95846ec541b8f40643798cf6027f40fcf3ab372",
+      "size": 14643,
+      "gitBlob": "132beee3e041d9abe2629d7698a65330326bcaaa",
+      "sha256": "fdc6f820a6c49dedc68b7b941a0d4d9e56e503ef0dae2250f6b2f046f4cc82ad",
       "target": "both"
     },
     {
@@ -3426,9 +3426,9 @@
     },
     {
       "path": "en/works/simple-auto-enum/index.html",
-      "size": 17084,
-      "gitBlob": "60f20353637beb20d6a2323b72be93404284bcb1",
-      "sha256": "79994dcc570621cc8ac5ccd5f097189866435c3d74eaf6cd835ad78e3c396164",
+      "size": 17140,
+      "gitBlob": "8cd21d68efa77da6fd0ec5aa94a739405c0658f0",
+      "sha256": "44a78fcb53d3edadfacf3a0964b08f06edb215d5fb41b07af4694663d9a5a864",
       "target": "both"
     },
     {
@@ -3454,9 +3454,9 @@
     },
     {
       "path": "en/works/simple-bp-inherit-fix/index.html",
-      "size": 15534,
-      "gitBlob": "9b4f1a7be3c5213cde742a03cd9213312fc0a85d",
-      "sha256": "1966ad356847bb26640680a830c54a10457ee43a84e74e28ddfceda82cc5fbdc",
+      "size": 15551,
+      "gitBlob": "d8af3e9044d1dfef580a3fb39d07679e0b8b376e",
+      "sha256": "f3bd3f7ee31b5b2c03e7d10ab49a8e8bb2e7169e57d614a184dbcfc0fdcc52f1",
       "target": "both"
     },
     {
@@ -3482,9 +3482,9 @@
     },
     {
       "path": "en/works/simple-byte-conversion/index.html",
-      "size": 16061,
-      "gitBlob": "047ab8e6f6724d64984516c45fdac90d6ac379bf",
-      "sha256": "de5d04529f8837e87d6e2c37f391de2253e23177c1c91edee18e23fc959f7714",
+      "size": 16189,
+      "gitBlob": "2917fbf3a88b741da68c10b72f9e73ac2fc4e8dc",
+      "sha256": "f6463b1ebc5b8de15e244138da1cb09f4a5b8430da2a74f50fc509eb204f08eb",
       "target": "both"
     },
     {
@@ -3510,9 +3510,9 @@
     },
     {
       "path": "en/works/simple-config-exclude/index.html",
-      "size": 15595,
-      "gitBlob": "712038d017d83167df13117ad513b3f0ed655844",
-      "sha256": "0a78ccc541fe375e38dbfb52a12b08c912e30cc596c1ce488b94a4c6db8b8ec4",
+      "size": 15688,
+      "gitBlob": "2a7396ca69d7a064ac26f5aedbe9019fac9baafa",
+      "sha256": "62bc5c2cbd736d377b80e17f69e6e565d1bd0cf9f4a63d3c34ad66104a2a3d55",
       "target": "both"
     },
     {
@@ -3545,9 +3545,9 @@
     },
     {
       "path": "en/works/simple-file-updater/index.html",
-      "size": 14020,
-      "gitBlob": "8e9355795d30b8e5809dff0b876cde8ec852f042",
-      "sha256": "ff34bd2edfe0906257514e51a12f2473e219016ce138cc73139639a3bfd77c35",
+      "size": 14012,
+      "gitBlob": "f2dc0dc1df5fc08d9b44176be0b67fe716684740",
+      "sha256": "949d3ff1f4b3ed0551e7ca12731b60eef9579169435b2f95d0403081e86b26eb",
       "target": "both"
     },
     {
@@ -3580,9 +3580,9 @@
     },
     {
       "path": "en/works/simple-input-simulator/index.html",
-      "size": 15411,
-      "gitBlob": "4c02f2e6369262e64f7e432a4d6971000a9bb1a4",
-      "sha256": "c1af6be0f64b534f9054c200f65e2f493c685bc9274bfd23b7880e2662164ef9",
+      "size": 15447,
+      "gitBlob": "a1e64661772926f9dcfc8d5270df15c18121c9be",
+      "sha256": "ab7f006b9fb418db20e6357e49c04dc91ff12e434bb05f131d655eaadff80e32",
       "target": "both"
     },
     {
@@ -3608,9 +3608,9 @@
     },
     {
       "path": "en/works/simple-launcher/index.html",
-      "size": 15437,
-      "gitBlob": "5e3cf0edde844323fd5bd6a9986f1862587cd7f2",
-      "sha256": "1d1c518e4d34d5884c87be4fb0ac920ce4288be9e5f52e473184b86b1cbcb685",
+      "size": 15516,
+      "gitBlob": "14791091715e6b926237fcee836c2953831b227d",
+      "sha256": "a40b1ffc423a5e663cf7b05dbd7bf549daf0642c0afd3f37f828c7fdeced9ca3",
       "target": "both"
     },
     {
@@ -3629,9 +3629,9 @@
     },
     {
       "path": "en/works/simple-level-seq-smooth/index.html",
-      "size": 15082,
-      "gitBlob": "73195bbcbdfcfbae756b9e8a5e0a54abd9d8b795",
-      "sha256": "1cc8b6ff89969e2989722de6c142e36f39eaae33837e55d07800a501d1a886de",
+      "size": 15133,
+      "gitBlob": "5c6b54fed65b104ee2a6118f973cd16459f4ed03",
+      "sha256": "3abed0fd1cfef2ae1026838913fad97ee0357c2622222b45347874063a0576d3",
       "target": "both"
     },
     {
@@ -3657,9 +3657,9 @@
     },
     {
       "path": "en/works/simple-ssh-tunnel/index.html",
-      "size": 15121,
-      "gitBlob": "e90f564e124bd54adca0edd62f82d4c6e7c106b6",
-      "sha256": "b8a250b62b34d7c3d4c18918b337c512c5269db6bfcf0e1a10271910ee76e0ac",
+      "size": 15145,
+      "gitBlob": "ce8e0f1b33031b937c56d24d7a5720d361db12e4",
+      "sha256": "c4c637308be3f00f9c4929abbafc4cb0b0d59609dc6fe38ff591c5e4dc0bf628",
       "target": "both"
     },
     {
@@ -3685,9 +3685,9 @@
     },
     {
       "path": "en/works/simple-static-mesh-merger/index.html",
-      "size": 16164,
-      "gitBlob": "e5d9337155f06bc459e736b3f9989034d74b4dbc",
-      "sha256": "5be97b195ac1a8d0766ea212c71f76eb56fe79d5b911651420109a56e149cbb3",
+      "size": 16250,
+      "gitBlob": "33f49d21fbab72cd4277f8676776f192cea5918b",
+      "sha256": "634c4c91c2f1e8f390a201783ee151f9c4591469c8be6669d997b2a694182420",
       "target": "both"
     },
     {
@@ -3720,9 +3720,9 @@
     },
     {
       "path": "en/works/simple-tcp-client/index.html",
-      "size": 17134,
-      "gitBlob": "26fa7225e74eec3bfaa13958167535415099b37a",
-      "sha256": "1b14aea9aac592d74f73ff3a818659e37efe34f80fa3b6290d200a79bd084eeb",
+      "size": 17182,
+      "gitBlob": "230487f9b6ce7c64c9d52bc8ba58650d1de4becb",
+      "sha256": "dae53494decd4ac956b27598d931b502690ef4302a1ea63dcbfd8aa8f6e9f81f",
       "target": "both"
     },
     {
@@ -3755,9 +3755,9 @@
     },
     {
       "path": "en/works/simple-tcp-server/index.html",
-      "size": 15243,
-      "gitBlob": "40f162f2500318cac0a6baea396b885d00d568c2",
-      "sha256": "9809e80a31d1bf942132d8b67818d57c2b75e459140e6c006f0bad240e129bda",
+      "size": 15228,
+      "gitBlob": "5d7366d800040af508cce6e7c916123803f2d499",
+      "sha256": "647d6c899d83863f91b1b0e90a630621fe48a2362d56fe4317355b3fac934916",
       "target": "both"
     },
     {
@@ -3790,9 +3790,9 @@
     },
     {
       "path": "en/works/simple-udp/index.html",
-      "size": 15387,
-      "gitBlob": "e2c4947cd7bbc2fc22f60408e2c08ec4f2ef22ac",
-      "sha256": "56d35dfdd24fbd141ec0a53d61cfa87eecb1db391ac77af6d84c145ccac8cc74",
+      "size": 15415,
+      "gitBlob": "4e378cb0ba5bb4a759355afcc6871f55900d8843",
+      "sha256": "a38cf2a7bd0d62a794bf4f65643065aa2aedbca715802941d196bb03f7dda1d2",
       "target": "both"
     },
     {
@@ -3818,9 +3818,9 @@
     },
     {
       "path": "en/works/simple-websocket/index.html",
-      "size": 15043,
-      "gitBlob": "696ede0d4cfe926fe05616003839f990a6a6cde5",
-      "sha256": "b934440388bba3102d553d58f866024cf9971781f81a87a1661a3c1a339517dd",
+      "size": 15035,
+      "gitBlob": "71f150e6f52524cd26f038f851c78964c91d5ae9",
+      "sha256": "df698a61c4ac2b36cb518428162fc4f8f9c6c745309adad03780158ede331a0c",
       "target": "both"
     },
     {
@@ -3874,9 +3874,9 @@
     },
     {
       "path": "en/works/ue-package-manager/index.html",
-      "size": 14846,
-      "gitBlob": "46d18303f2a812be747489988c7ed53d2b55d4bd",
-      "sha256": "217f72c41ed9f7266494e7f32923b7867334ecd2244657f4113cd77916242d22",
+      "size": 14884,
+      "gitBlob": "414c0fbf472351abd33dc76d75d07d577e231ba6",
+      "sha256": "a1cdc102c17a5ac55c040dc85f635302ca54c7bbbd9f3f3940bf4aa1b954e8e9",
       "target": "both"
     },
     {
@@ -3937,9 +3937,9 @@
     },
     {
       "path": "en/works/ue-quick-start/index.html",
-      "size": 12788,
-      "gitBlob": "8856f617c66a3006abe5d4932dfe1634ddd29623",
-      "sha256": "36e2c56f47ac76c14be9ade4923014536febeb4c80e9d15dee5b66df54da603c",
+      "size": 12814,
+      "gitBlob": "132e1ddf40add556e317c3d471c08cd0af087e8d",
+      "sha256": "d88a445de51fbddf4389b912700e72e89d6e459aa6b379e6d9128c3322f2cc55",
       "target": "both"
     },
     {
@@ -3951,9 +3951,9 @@
     },
     {
       "path": "index.html",
-      "size": 768,
-      "gitBlob": "6ac0b48675edc133627493cd042f7e21973129e6",
-      "sha256": "157717a2b161593a228c034220f58bfab61a4ea92cb1b27c76e18b902ee57b24",
+      "size": 1870,
+      "gitBlob": "72d6cb556d7330b21e51ecce5e75f555e8949fb0",
+      "sha256": "8bfd3c1cb4d4c37f92081d50dbb0d7e62b1fc41200bbc9a134da49893fe9fe57",
       "target": "both"
     },
     {
@@ -6499,9 +6499,9 @@
     },
     {
       "path": "sitemap.xml",
-      "size": 189638,
-      "gitBlob": "2f3300464be01bf8d198edcb5379fc0150a02979",
-      "sha256": "70d7423521fd22cab83614549087968cc16822444700ac09c739e8a3a9bccad4",
+      "size": 190038,
+      "gitBlob": "2f7e85cbd3223413721bef1796055757c9cd4e9d",
+      "sha256": "1309d555594ef0ed955c010ce68e3cd0bd6a811a2cb039479505eac63bc0e523",
       "target": "both"
     },
     {
@@ -6779,163 +6779,163 @@
     },
     {
       "path": "zh/blog/ai-digital-human-integration/index.html",
-      "size": 12654,
-      "gitBlob": "224cc5320c7214e1d92d409559e9b8ff0465456b",
-      "sha256": "3752a8601233431430805e2f34272b88c1656a3081a46592359d892ac7ce7620",
+      "size": 12793,
+      "gitBlob": "aa9f4423be710d75beead890e7a26eb70c466cbb",
+      "sha256": "9b5c50ef7440c90b4dc68a48488ced546a8f9ec71c8ef1538e51ff5f3c36d6d6",
       "target": "both"
     },
     {
       "path": "zh/blog/conda-in-cmd-without-default-python/index.html",
-      "size": 11537,
-      "gitBlob": "830999c3d24967b5ac7b6ffbd30fa3c8a1d6d711",
-      "sha256": "c6298db56ad79d83404d4576fe965a17b22614a471c132a1dd7c0fcfe45e63bf",
+      "size": 12117,
+      "gitBlob": "39cb543b3eea3674b32c418ea46526e5c7dc2b0d",
+      "sha256": "4eec9b3181ca2ce90a085576ed3645ccc02599d5f943c878d785d79313559af4",
       "target": "both"
     },
     {
       "path": "zh/blog/cpp-algorithms-containers-value-categories/index.html",
-      "size": 23706,
-      "gitBlob": "e096efb07cebe9d9311a813522c69dbaba9e82fe",
-      "sha256": "94826a890ec5eb7faa0666bc0b65f50090175cadae2f41ecbbb494846e992849",
+      "size": 23739,
+      "gitBlob": "2240bc70f65224e52a1db2d74c0ab44a500e4861",
+      "sha256": "319e6d7ac71c2bbf02a6fa3a7cba3b3b240181c30fc42023458520a1151b6b2c",
       "target": "both"
     },
     {
       "path": "zh/blog/driving-session-replay/index.html",
-      "size": 15874,
-      "gitBlob": "6b2106574b2304c34caea8d03a4655c3f6014428",
-      "sha256": "7bd1c32c74f620cb4dc83c3d6436a1073f49d62437fef4db34c40a4fc19aa794",
+      "size": 15915,
+      "gitBlob": "d72e356eb09d54cacd900a9022ce3543139c2adb",
+      "sha256": "b4cfe7af3cee09a8ffc6242af137f11b002eea08571799652d2ca4705d2756f2",
       "target": "both"
     },
     {
       "path": "zh/blog/flying-car-simulator/index.html",
-      "size": 14778,
-      "gitBlob": "24a3946eb81627d7f0e4dfbb13e78d429d174fb2",
-      "sha256": "f586a59be792e0a5e50834b968d3a2c18b67f74aed6fd44a65189a54dcc78501",
+      "size": 14819,
+      "gitBlob": "5820dc8644989bdd4c133d70f5e1431e4a623a7e",
+      "sha256": "b47f8febe4d9bf67787b65f88e898c16343a4e4ffcccb4777006d62dc5db933c",
       "target": "both"
     },
     {
       "path": "zh/blog/git-push-clash-proxy/index.html",
-      "size": 12842,
-      "gitBlob": "e450d314a53eac0d33c43efb6760a4ebfd912b2d",
-      "sha256": "2835e5079b4e3be1f13c764525c28a88c0e91a17a057a54ebf2f85c89adad356",
+      "size": 12933,
+      "gitBlob": "8a9e9e53d6bf4ecc0df3921db8879e4e36f99f09",
+      "sha256": "7f25e29155a2be541a96ab732863d0b3d295eaf2a6751a8845659d39863e5af6",
       "target": "both"
     },
     {
       "path": "zh/blog/index.html",
-      "size": 61839,
-      "gitBlob": "861125ded3a38c8c3389ca57309d278decbb0845",
-      "sha256": "1103d1798da211e910b61d0604a0fcf2977678e316c2a28ce6dcc769f5de0a6f",
+      "size": 63925,
+      "gitBlob": "e5a8ec3b240a0d5ddabccd1bee232db2c0700c6b",
+      "sha256": "9698f57f989e3b0326e9e0d7edd402bb7e6585d4007ac17ad8b9983c58d09d6b",
       "target": "both"
     },
     {
       "path": "zh/blog/mac-mini-truenas-utm/index.html",
-      "size": 11231,
-      "gitBlob": "ec7fb84fedfad933d569e6ee2f116fd7e85b8f01",
-      "sha256": "11a029d81ab166438eb1f91f4fd285c88af7f015a11a4bad403ee800cb03f5da",
+      "size": 11335,
+      "gitBlob": "fe81c6aa508b83825f962d0aa979f401d2543d14",
+      "sha256": "773480b88272d5749f02f9afd3a8930bd04f5f7c874b776488ff226798681115",
       "target": "both"
     },
     {
       "path": "zh/blog/markdown-publishing/index.html",
-      "size": 11158,
-      "gitBlob": "708deb2ab9a7d94afb5528e5beb90e5c3f9f81ba",
-      "sha256": "7fae9bdd7bf562fdaa16216a95217b4a1991739c145011477e9403cdd64bd5a6",
+      "size": 11479,
+      "gitBlob": "bf45eff6de79d3251938c7a503b0a7079d58703a",
+      "sha256": "3c2db98d633113a07b738d5a9401dd864fc2f5366b1f0c588400b8c597957386",
       "target": "both"
     },
     {
       "path": "zh/blog/metahuman-head-clipping-fix/index.html",
-      "size": 13465,
-      "gitBlob": "f5b699b2da856489063688b3c7112feae4ca85cf",
-      "sha256": "0bca1e576e1a910737df114c98c3eb755cc9383c5968cdab5c859249b236d7e6",
+      "size": 14479,
+      "gitBlob": "dd9c3c34a36fda9523ca3432c0be45f7cdbf01c8",
+      "sha256": "3ac170bfcfd90cf4e9d02ad02f8d84182a3f4b642badcb5ff6b499a3a810d14a",
       "target": "both"
     },
     {
       "path": "zh/blog/motion-capture-robot-control/index.html",
-      "size": 15846,
-      "gitBlob": "c44ea62ac6dfd06880c10b9e651ed7c8b4900c0a",
-      "sha256": "2bca8d109445aba0e899f7a54813c8bf6b388a42261227c0bda424958cc5ce66",
+      "size": 15887,
+      "gitBlob": "1b7a84f31cf1c4e323192f1badcfb3518c39868e",
+      "sha256": "836f28239881ec51e63541699cf0e0ef4b52607a028a0cd360693d166b5c35c4",
       "target": "both"
     },
     {
       "path": "zh/blog/perforce-chinese-encoding-fix/index.html",
-      "size": 10295,
-      "gitBlob": "b68ccfdba566aa157b15e0c3a5282cf3847b6656",
-      "sha256": "1dfa075ebe7e83a8b47de9a7c39c99d159aab38f57352b503e3d1d1bc16a9f7c",
+      "size": 10739,
+      "gitBlob": "bca2b72990c06340f5b26d7362a56360b9f9c36d",
+      "sha256": "72b2603fbe39b615251bf34bcf14dd2899505e10729357acdd0ff5f7dc0bf1c0",
       "target": "both"
     },
     {
       "path": "zh/blog/perforce-client-operations/index.html",
-      "size": 21400,
-      "gitBlob": "664a2d3b980db1508a5308a03d792ed878ddc4a3",
-      "sha256": "555ed04cf7ab6ccb4fd0864b5b36f5a57e9707e74210657b70e25ace86610acb",
+      "size": 22608,
+      "gitBlob": "3b7e271ada9d2d148184783ef6e5db1aff8f14fb",
+      "sha256": "73b0f86fc05e6a93b338c670c6cc61c5db2733e14a5bad41fc82482ae3a402d2",
       "target": "both"
     },
     {
       "path": "zh/blog/perforce-client-setup/index.html",
-      "size": 12869,
-      "gitBlob": "61b930c82c3191d077ac6a196919c9836377f04a",
-      "sha256": "96ae1e07a4a0b9478ce8e883372aa425ed1cdedfaf52d21190344bfd074dbfd1",
+      "size": 13443,
+      "gitBlob": "081dc982c34c144f76f560efaab1ea7fe8914996",
+      "sha256": "a6b3da9b81c54408539b226dfc112d9ec98af6e4a3f9f69042d22abdb881b9b5",
       "target": "both"
     },
     {
       "path": "zh/blog/perforce-delete-stream-depot/index.html",
-      "size": 12577,
-      "gitBlob": "1380fceda6be2e1f6f770f913ddf51905e49630a",
-      "sha256": "3f2c3489fe3c629c504d1160fe4db4e65ed417437b2ed9ee52f9c38c32639937",
+      "size": 13046,
+      "gitBlob": "3dacd2c7ef63af08883401123675f3d61fb74b4b",
+      "sha256": "f81a11c09d16e5fc98d5673d86f07d0d0d849b72c1714bf6fb3523b156d4c1a8",
       "target": "both"
     },
     {
       "path": "zh/blog/perforce-streams-guide/index.html",
-      "size": 25692,
-      "gitBlob": "a15df794cbed3cc76ea2c94e3f6df876be005232",
-      "sha256": "8aea5bcd06e9d1af9196d1b0dd0593edb68894e1e78186c0c23f2957b27882b2",
+      "size": 26425,
+      "gitBlob": "bf5f3fdc440aebf60ee3d026c2db445eb0e07fce",
+      "sha256": "36e91a2ee2a5c575f2673aeef837b6c862465e2c4091276e45d8b2bb14f64012",
       "target": "both"
     },
     {
       "path": "zh/blog/perforce-typemap-setup/index.html",
-      "size": 18919,
-      "gitBlob": "05cd4fcb9a866e3452f1d23f33bda4b1bdf30969",
-      "sha256": "cbe875a1a4d6cc43bab49f0c77d5a3a3b619026e203d7fca40785e0a75022b3b",
+      "size": 19439,
+      "gitBlob": "f7ae24a2edcf774e230bc7453712a1b531d93e4a",
+      "sha256": "ec1f58cbcb6adb7e76692e04ac0a03498e1fff837a38f362bdc1337249ee071e",
       "target": "both"
     },
     {
       "path": "zh/blog/perforce-ue-binaries/index.html",
-      "size": 24153,
-      "gitBlob": "f2f200f034499260c47374e26dc5e86ec9e3d5cc",
-      "sha256": "fed32d1d09408d1e5e2df491408b3afed522c105487d8b581a6c248aeb06bf13",
+      "size": 24244,
+      "gitBlob": "3e7c55bc7316e59d3f3bb433099cdf6ba57f2fb4",
+      "sha256": "a32f292251eea93311ef8c72fe93d57d7109d47066bbc57e2cb10de3d2601b4f",
       "target": "both"
     },
     {
       "path": "zh/blog/perforce-workspace-pool/index.html",
-      "size": 12246,
-      "gitBlob": "e485f5db11c3d5f1006eac622fd828bdd0a31d61",
-      "sha256": "db335c6cb73c2e8259fef583dd26474f03b635029057b12ce6c619c00704869e",
+      "size": 12598,
+      "gitBlob": "f3be0bc476a2b174fbf355d71a77863d218b8a1f",
+      "sha256": "5dbebdbdc1ee6e8e1a6527a16318873a5b910cbed789e32a1009adb88b840324",
       "target": "both"
     },
     {
       "path": "zh/blog/plugin-release-workflow/index.html",
-      "size": 11599,
-      "gitBlob": "3f6b2047bcd66277ad2abf6ecf018facaee5c916",
-      "sha256": "735f15e1b373d59f787706ee8fabb997909df9549e78d98b1f5b87e23d150a75",
+      "size": 11936,
+      "gitBlob": "6f1deb4bc77bc0ea79be9f20c34868022a71ad71",
+      "sha256": "d5bb892a0f303d3cebf8501e2f7601bbb2379f8dacf4943428ac2efc2fd4b121",
       "target": "both"
     },
     {
       "path": "zh/blog/python-directory-diff-report/index.html",
-      "size": 27775,
-      "gitBlob": "6d82be1620debfc3d16833ae03d2faf38d1d3ff6",
-      "sha256": "2d907d825e91b27665dadc5dc81b5872ed8829fe3a36c95afddfb3a6b91cce7b",
+      "size": 27796,
+      "gitBlob": "e8c8a4591513e0d8f8ae34a97dfe96dad99b4f05",
+      "sha256": "f8c8f91279000d9346f65e910a08696aef01e5e65ee246af673d33132705fe0b",
       "target": "both"
     },
     {
       "path": "zh/blog/python-excel-column-update/index.html",
-      "size": 70420,
-      "gitBlob": "619df14cb8526eea5cb3aa3e2e5fe3127c3a999c",
-      "sha256": "699df2720dced7b915d3bf601eaf2c8806a9a17ddc8434c775453290128f4058",
+      "size": 70384,
+      "gitBlob": "877bdb6e907a698b88388c5d74f7f9b94751bb47",
+      "sha256": "ed1c44d4e1761ab389f9b832182bfb872b1b0a431833abd9e2021f939bfb9ea8",
       "target": "both"
     },
     {
       "path": "zh/blog/python-perforce-stream-switch-safety/index.html",
-      "size": 46162,
-      "gitBlob": "c2d7e5a5ddebe55e33ee64803dbf22ca397273e5",
-      "sha256": "a78c9373397480090e6b6b6c91ec740ad9912b3cad4ba64cc9f2ba6608a4ec41",
+      "size": 46305,
+      "gitBlob": "5f341491234395107261bf86bc0aae82c38958f7",
+      "sha256": "1fd0703765c9bfa97715fe50b8a84611f4ae3ce3663db84a12e3e6527b59e5e5",
       "target": "both"
     },
     {
@@ -6954,303 +6954,303 @@
     },
     {
       "path": "zh/blog/robot-realtime-ik-prototype/index.html",
-      "size": 16539,
-      "gitBlob": "25bce1d14771f81adb7e5e6ce64ee6b065ddd2e3",
-      "sha256": "655918f1ed346644402f11f17fc0f5e26c3f8c70dcb98f9f7d1ee8a52a367446",
+      "size": 16616,
+      "gitBlob": "fd5a173900e1faa7bf31d6e861619a8bce6d12bf",
+      "sha256": "8e623e38cb27efde6ed0457ea842af879a842f5b6d9a61ef38f73807266e2de4",
       "target": "both"
     },
     {
       "path": "zh/blog/rss.xml",
-      "size": 24158,
-      "gitBlob": "0ec88798863eb18530685d872deeb6d2e52d6ec9",
-      "sha256": "5d7712c874d73422002ec2236b036dcdc6f3648c4daaf43edbdd43fa29e1ca1d",
+      "size": 25201,
+      "gitBlob": "a98f38d1a6e02c050ba76d77cc80a2a39fc0ce26",
+      "sha256": "5a83b67f88f8ecd3e3a35bd2c0d6e5555142feb86c41c3e44e522398f7fb496f",
       "target": "both"
     },
     {
       "path": "zh/blog/six-dof-motion-platform/index.html",
-      "size": 17070,
-      "gitBlob": "0e138bca8a1f0eb150e2424354cabc7f58782246",
-      "sha256": "0a134f58c10e4bf910ef9d16a8bb5c3361f31c7b65cdf02c47d3def9b37e81a2",
+      "size": 17111,
+      "gitBlob": "b77e43d22354598f1e0a55ff03a48a16add69e9e",
+      "sha256": "9be37b7c839f4bdce68555805b1c13d0105d21fcb36e221c2a301a87410b7dc6",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-batch-replace-level-materials/index.html",
-      "size": 26939,
-      "gitBlob": "14aca52f5a9b58cd74ab624defc3c07279fb5896",
-      "sha256": "0750472c6380749d5da0b1307f66242a996342fccab6d5735aab1f163de5a48e",
+      "size": 27089,
+      "gitBlob": "515196ae1cae18abc9d88ee421d00059b4e73dcf",
+      "sha256": "5a858e4ebd30e8fc95c80a26343b9279e0f5034c0ff5fd2a72d05e247cbc3127",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-blueprint-struct-serialization/index.html",
-      "size": 28312,
-      "gitBlob": "2138db345b6dd7cf220002f573e379da643e0227",
-      "sha256": "47b0c1c0ce8077ae8a3c9efa2a2b5fdd174f9b6f359df45ea772e8ce008b85d2",
+      "size": 28662,
+      "gitBlob": "e466b6fb659bbaf2633fee5cef497af07b9794b9",
+      "sha256": "0daa9be9916690e1fcacb6b879b6a68e6ed68833539018a07a246d6138c5c898",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-call-dll/index.html",
-      "size": 12861,
-      "gitBlob": "c0c5c695f25826a41765fb6dca83c0a513eb72ef",
-      "sha256": "cf47e527f83fe12e5a63655b61af2523aba7f4d48876f0cc7905f2470adeb8ee",
+      "size": 13478,
+      "gitBlob": "85f6509d65b1ba3b4d1af6319b7cc057b40603ef",
+      "sha256": "cb99f9b216821049d04b97014698fb4e268889e47cafb9e84f1273775344ca06",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-cpp-dynamic-enum/index.html",
-      "size": 32318,
-      "gitBlob": "1341907141b218fbafee3f70a6ff68ba98c69276",
-      "sha256": "5f722571428e9bada6790bc05482f5541fbdd0f0c97597ca3b108d32bf763a13",
+      "size": 32455,
+      "gitBlob": "9655d250c839598ea94f1564e207aebf5136420d",
+      "sha256": "31c6174ff901b1b6f4b8fabcdb469dd1c1f009c05d48e92f14a606917c2fb0f6",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-cpp-editor-friendly-properties/index.html",
-      "size": 18076,
-      "gitBlob": "10ebb0452763688ae49720a580953e3143fbec68",
-      "sha256": "2fafd35c8e6006d2ab202b4aa6d6e54eeac140c05c97e789a3a5a7f0810e655e",
+      "size": 18213,
+      "gitBlob": "46225b98681eeb8acb05ab896965ada50dd5b317",
+      "sha256": "94b08db5c10538d92a19fe953c716d0ef2b0e80ffd2d33c76d786b9c8e5f458b",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-cpp-mvvm/index.html",
-      "size": 28724,
-      "gitBlob": "552e652a479a079a242b6c55f24149eb01ab8a08",
-      "sha256": "ed60ea42286136a28b1082da83e00a125b57abcd0b6cb19591ea766e7a490774",
+      "size": 29189,
+      "gitBlob": "402caff7ba535ab2fc67f293b09e7d791865fe60",
+      "sha256": "bce69695b626a1f559c211e24cd7a5ba3c9d96d527a9dd489b1424e9970ce4fe",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-cpp-simple-udp/index.html",
-      "size": 40125,
-      "gitBlob": "4bf08e755817a70920ba715a9379008dddbb7a65",
-      "sha256": "79937ad9ba1c46be4ef21016126ec11c0b1bd91ff7ef89473daab2933d484495",
+      "size": 40262,
+      "gitBlob": "7af5569772a043a1058a300bf7127b26a93205ad",
+      "sha256": "e5c40290ae9fdb0fc331058961e0e67191f7bdea690667163c92f000e9561f57",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-create-basic-map/index.html",
-      "size": 11635,
-      "gitBlob": "15e8e71565bffe0a97787b91e30e47f8db1bf8ac",
-      "sha256": "26f9b4a588877d805a74da2388b0426530a20e16809b8522a35fcb93669cd572",
+      "size": 12433,
+      "gitBlob": "bd46ce2ee8ef9c8cef74a54422cbab3a1295d96b",
+      "sha256": "921711fad50f6b22e07f6f32b50866fba34e933abd96e94de7c73271a821a2b4",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-cursor-workflow-notes/index.html",
-      "size": 22998,
-      "gitBlob": "369fec8457eec09f7aa4bbb50213cafa2c0c68e0",
-      "sha256": "0360f0626cc8c82f500b68ae5c87ae561ffec7757df38e59310285d38ab271e0",
+      "size": 23034,
+      "gitBlob": "2bef97ce53d62e787562f10c814523dd8526c5ad",
+      "sha256": "cf4b36ea77e0fc49cdb92e4eafdf8cad168f1a65a18ba30818bc175f9bad32e6",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-customthunk-struct-conversion/index.html",
-      "size": 30110,
-      "gitBlob": "e8cac40452859bbce88473a17b99ad0a9a53eb7b",
-      "sha256": "05c9496a29283f108a8652ff23cb13dea4d9ea1694dea0d2b74b0a9cc75ca36a",
+      "size": 30247,
+      "gitBlob": "6337d5dd53560b84e0faa8285ffa595c53f8b823",
+      "sha256": "7728436458ff6cff08d7ca9548d76fcecc7937708bbd9cb423c2087a0e9cbfde",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-datatable-json-import-export/index.html",
-      "size": 18821,
-      "gitBlob": "dab01aa802a5e12aa37ad9466fc9226ecda99db2",
-      "sha256": "813a68df1d1b447d114542115218d0a190b6f205c1496bc2c1622f52ee1230cb",
+      "size": 18970,
+      "gitBlob": "3905363498621ecefc170a971edbc221e746dc15",
+      "sha256": "fb1c5bd782e24cdb73cc9b00a394d2c0aa141081b3fc75564eb48faea55f516d",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-derived-data-cache-path/index.html",
-      "size": 10388,
-      "gitBlob": "fda6dbc3fb3956fc0c70c02f825d642318675764",
-      "sha256": "d83f2f4d4de5221bc44ad063f9aeaa74de23e5cd4f82f2ee478341ef40442d3f",
+      "size": 10933,
+      "gitBlob": "79eff4ca8494c89b5fbf083c6e64929c2a3a2647",
+      "sha256": "ab43ba8fbe3e316e9b5581e11d85602c0dbdd5e4fae478efb4c1281f695e388c",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-developer-settings/index.html",
-      "size": 14071,
-      "gitBlob": "589308e9e017d63bc26f4450ed58df30b456378c",
-      "sha256": "b611355121ef35f34794938a6c22db13f777d5d043c586060c802310052d2cc6",
+      "size": 15022,
+      "gitBlob": "d65c4c399a305bfe9b3b0f6e3ab84c74f8a64a40",
+      "sha256": "6e04bb85aad844af17c64122d025466984d7ae755a3b609d0f6a975406385fc7",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-editor-asset-saving/index.html",
-      "size": 15658,
-      "gitBlob": "259b10e88cd0a6106378708707ec0da85dbbd9d1",
-      "sha256": "661e96fb309234c20985359769fde5030072158d0405cec025ac1f4e87c1b22b",
+      "size": 15760,
+      "gitBlob": "3f1e8dcc91abfd00d0c65902fe963255f2b489a5",
+      "sha256": "c85472b6af93e4c57b6eecdb101f3d0acccf6ab39e94084ea9e488d88e46bede",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-editor-bilingual-settings/index.html",
-      "size": 11611,
-      "gitBlob": "d4ded39e1ce386cfa7de57ad85cf34f331b820b4",
-      "sha256": "b8210db6a08cd6bf1321d9003a07fea24784ec5e57e19d068d3f3e3063ee5def",
+      "size": 12237,
+      "gitBlob": "20ddc661980d499835cf2dfe3950bd91df5af290",
+      "sha256": "e14d0a4aa82b177f78bdc545e8e30021072e405530ddc085fa907ad7af9262c3",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-expression-parser-basics/index.html",
-      "size": 110117,
-      "gitBlob": "803f73626afc5ebeb924f5a148b8b88852d16f4f",
-      "sha256": "d9f24884e88934430a80af519cec1914c416459b67e186eec4452d8f531a0c4f",
+      "size": 110301,
+      "gitBlob": "47c5563b7ede59301022ed5bf85e54b0be27c846",
+      "sha256": "e59e13bff6f6ec2780a126a55a4174d3e2b76213e6d1d9ca631c090a90b81a6d",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-fab-submission-notes/index.html",
-      "size": 20337,
-      "gitBlob": "d4cc2942ca7963fb20e75270a7836e29c06e4127",
-      "sha256": "cb8a69698f000eda7cb26b9e5c3d55cea5efd3cc517122aca648b130be6080af",
+      "size": 20409,
+      "gitBlob": "2aff1932b75ca8a4b9c5b7c5d169d0060053f149",
+      "sha256": "63bb1a72536343bac0cee07fca04d6a1f8d037e34d5a20f9d78500524f8d0bf4",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-inspect-packaged-files/index.html",
-      "size": 10982,
-      "gitBlob": "3ac0128a95c46c6822f2edfcdf364d34b70149c1",
-      "sha256": "535a932a3f5984e01eea1b67999fe42068e2b908a8368f00f7fff91977b88e11",
+      "size": 11611,
+      "gitBlob": "04c6bf4901e473970832a5fdcb60b8e584a5e96d",
+      "sha256": "be433c0bb63462cb756fae0c2ad2507b483d1167a35f9fbcbccfcd7c4b180e21",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-level-instance-break-safety/index.html",
-      "size": 15606,
-      "gitBlob": "5c747fe2211bd720fb1a230b22948ed18c5a3b8c",
-      "sha256": "b5f7a59be8f1215d889e38f2e6fd3fc5a568d9aaf94744d3ba3e63602d04fff4",
+      "size": 15726,
+      "gitBlob": "66b57a96af50650dbd318f24b59b770342e3c18b",
+      "sha256": "b1dac6986fb49295a07f87ce3c22cc0c929bab5cef4c08ff0eb5f6d6e8df6f1f",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-listen-server-setup/index.html",
-      "size": 9250,
-      "gitBlob": "6eaacf2c20531aa73e87ec60c6ee8e972a1b24eb",
-      "sha256": "34aea560cd3ac67a099646ddc0c2cbaa0ee5b0ed43783d18ea2edc0683cdd9b6",
+      "size": 9853,
+      "gitBlob": "58a9d1627430e7d1784fc7cc0893c2d1883f3699",
+      "sha256": "0542c7d8d6be3707f69d2bcc6006a43e8acd6e469aae79e4ec51f02f391ab326",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-material-if-node/index.html",
-      "size": 11005,
-      "gitBlob": "503fe5077e5f52c1376fe79606d6b43959af6e81",
-      "sha256": "2638affd1cc650eb1c6aef277bd22e75dc1f45797f619e7926056bcc9e1a2d1d",
+      "size": 11698,
+      "gitBlob": "363483e0b77ba0a6727c1623737927e5ecf65481",
+      "sha256": "71f8963721a66222c1143f15b3e37a0028884abb20ea1ecb0c09482923003fe2",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-material-rounded-rectangle/index.html",
-      "size": 12511,
-      "gitBlob": "fde861b7eb22ec9c3be11279081cb3c16fdb5708",
-      "sha256": "edcb8a3db6392d604aaddaeb8c9c67c554806c6722bf09cdec36c235eb136955",
+      "size": 13183,
+      "gitBlob": "13d2074828e7c06c5419ce19cc207c719fa810de",
+      "sha256": "dbf83dfc163335f853c10bce3e9233538ff7a4b514d2d52e5c593fdbbcd70777",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-media-player-fixes/index.html",
-      "size": 16929,
-      "gitBlob": "6e79b96f3f0789818b689340a1b0c9a6a211dc02",
-      "sha256": "3ef88e86b805e03ba1ed15dce475f2002136d0448d03c615c0ae3d9a14fa8a4f",
+      "size": 17066,
+      "gitBlob": "fe9c2870a2891243c2bfee558b2922e6b95162d2",
+      "sha256": "419c2a0763557129e47c5e1452e3375cc82a4a57909ed5b2b821ae6e8bfb5440",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-multi-monitor-fullscreen/index.html",
-      "size": 35360,
-      "gitBlob": "aaaad1f1f1a26f66ce6f023497d974a9b684b793",
-      "sha256": "94640ce30e956a440c31d85c5a98b98c150be6c4b7606bb92ddaf89c0b8c97e3",
+      "size": 36068,
+      "gitBlob": "8f25e6de86b132f0dd2b2b8e35d37c0b48e9db9d",
+      "sha256": "33d4ca915408f378ac84811d3a2be8480f9413d9dcce0fadced46de9ea3684e6",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-multi-screen-exposure-sync/index.html",
-      "size": 10687,
-      "gitBlob": "af50e05bb0b785c87ddc8e8b410bb239b1c167e9",
-      "sha256": "4f7717f911e5889e144e5c7f5902a3fa24601091420a8030339c7425d79253a6",
+      "size": 11444,
+      "gitBlob": "1fa6b5382f4ad2b137d12605f6ce18094d7b3ee2",
+      "sha256": "100bc474e2badd67f8b284868e0d504b07810e4e3d8920b1133dfef978b6ec7c",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-multiwindow-interface/index.html",
-      "size": 15057,
-      "gitBlob": "04cb78ba6ad3c3854ea738a03ae552ae67c26b81",
-      "sha256": "8c6338686444320c10084c31cbec10fe726c81681daa1cd1e68fb311e31f37f8",
+      "size": 15098,
+      "gitBlob": "234b0129da916d24de66065c57d4538fc30f8c3f",
+      "sha256": "fdcb82453fa8f6a1d1be2e8ae79998b4467da18a3012c555b2db28f46baee522",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-packaging-config-exclusion/index.html",
-      "size": 24896,
-      "gitBlob": "36d24d54a5ecd75cc5785de52570bc4732d0e585",
-      "sha256": "78f382c239cb01786c9079a2f122f2411ec0392913c4d7240d854077744dd140",
+      "size": 23736,
+      "gitBlob": "3a36923a48ceabfab0584d9c0199ce987d6e7cce",
+      "sha256": "5f108f21af046973fd5ee00cdcdb50ea84b2391b9d68023f8686506c2ab619a9",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-packaging-errors/index.html",
-      "size": 21022,
-      "gitBlob": "fbbf702a3c92b1be70c8a8e5616f2a2be718a219",
-      "sha256": "178bcd07d20a63a41996b3ddf2ecd732a96506251aa6c208da73718871eac8af",
+      "size": 21063,
+      "gitBlob": "68550705cbcc09fa0288ba49bfb0c9409a6e61c2",
+      "sha256": "a7bf67306674e24911511132d8b6a4e0c931329dbdb6e17435e0c365d5c7ff98",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-perforce-source-control/index.html",
-      "size": 13042,
-      "gitBlob": "3e5276a80b8fbb5d569634e0aaab05fdfe2cb625",
-      "sha256": "96f633d7757e637a9a607db6d869ef67897cbe23295e0f76c38698423acf2555",
+      "size": 13615,
+      "gitBlob": "dffe0c93ab76ee66001ba63925330c44e662d4f0",
+      "sha256": "9dec26f4826acede706ec2574c5474a016ff16c29e8c8a5b06f10d232da2da70",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-pixel-streaming/index.html",
-      "size": 15084,
-      "gitBlob": "93f4313ed4e8f29adecefbe70ff5134286f9ac41",
-      "sha256": "4e39c30192433efb5fc40d32dce21b3641d6c5dc02f37ff7a59ddbb2f232c616",
+      "size": 15640,
+      "gitBlob": "66f710bf9166e3398a4d1f784776cff134120715",
+      "sha256": "f4778df990a3e3998f8080842473cd904b5704c2379c851f2e880b8a13e0ef2f",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-quick-fixes/index.html",
-      "size": 21422,
-      "gitBlob": "28871a544517efa950c1a75247b88371d6ab0647",
-      "sha256": "8380dab2fb4103e14e590b9cc5c3a5a4893adca5b83ceab88545c62758ddd590",
+      "size": 21559,
+      "gitBlob": "c755a3ea7f43b846bb44ebd30522bee2fa94a069",
+      "sha256": "e824bab45b8a7ef756d0c40f7042a37892cb13a8faff592fc20f1b2ec85a3cba",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-runtime-animation-recording/index.html",
-      "size": 69122,
-      "gitBlob": "100b7284a554cf8e3af5d0c1056ff7fd956a9a1d",
-      "sha256": "ea9659ec97c387761001d40a9cfe65b3b2bde7a0288e1d702d20278b6fcbac87",
+      "size": 67797,
+      "gitBlob": "c191ca6ee126d930c0b6c97e46091a1376484069",
+      "sha256": "3b229dc000626f98a1906d06c867cc4d49bfde3e848e5b6eca393c92795aa3f4",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-seamless-travel/index.html",
-      "size": 15651,
-      "gitBlob": "a20b5e38664f02c9b2f847b45315cf82d55a5ecf",
-      "sha256": "c02b8d350be18b43c17167373bce9dfe8c51f170a23a8c65327264efdf262fab",
+      "size": 16215,
+      "gitBlob": "95d42b3e2d6794f4b36e757b895b848e8141bc18",
+      "sha256": "f7d86a4ddc146c82398ce87c3045edeb316fe8069190933afb9007c756db45ce",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-sequencer-record-actor-properties/index.html",
-      "size": 12343,
-      "gitBlob": "eff0ac234bf8c7d8937f09a1f718ca7a6dd19a86",
-      "sha256": "b76f53d3cdd7c3b2b9cb7efbcdad62c1c936be37e099dbd106abc3cb8fefe03e",
+      "size": 13041,
+      "gitBlob": "c4038befade13a0cb4a855dbe00940108f4970db",
+      "sha256": "8c67b62963f4a75e85e225dd5c5d64deeca9264e3366f284b87712cb8e91fc3a",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-source-engine-association/index.html",
-      "size": 15488,
-      "gitBlob": "a159ce9c04ec9dc76c979662519708d36141e29c",
-      "sha256": "73f3d058f825b23b043e1ee0460e6fe1a4fb189f0bbbb1264885e261aea42dd0",
+      "size": 15543,
+      "gitBlob": "705974b6e501177cdbd0269e61c3832952005045",
+      "sha256": "234e1618bc4f070c324c3a411a821eba33257a7c721a9c295bb0fb5368ab216a",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-splitscreen-layout/index.html",
-      "size": 14296,
-      "gitBlob": "4f011d4e0629a9c9063de73a601d5568d9033fe1",
-      "sha256": "9e0fa65d433e474be3dbfd57737eebfd2ad5cab79e9ad9a4a6933158c661f8b6",
+      "size": 14433,
+      "gitBlob": "bd3e95fc7e8cd93e0d246bea99ac3193d2f86435",
+      "sha256": "42a72cc0b1dbdb210b4d6afcfcbb6c13913cc85df76276c63137ea2e6f9bba9f",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-umg-size-render-fix/index.html",
-      "size": 10190,
-      "gitBlob": "2c5ca0da34e519a499f59dd6bca0f64b0e735055",
-      "sha256": "6c948b943271438bda330cee716f9bcaedd8f0846a2d84789daf92664eacd4d1",
+      "size": 10873,
+      "gitBlob": "d0e6c91c26c24b0fcde2516bc3cdc744a1682bf8",
+      "sha256": "2cf221ea3db8f2166fafe6dee7f43b9cf5b4341c97d01c074766c55c3337d543",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-uobject-blueprint-world-context/index.html",
-      "size": 13407,
-      "gitBlob": "daa0377191d8bdd6b00cc6e2ee75a3cb15d3083b",
-      "sha256": "6a6919c3de564350c0c34ec36e6ef94221d22fc4c4a6c4d20d2e57e80d599584",
+      "size": 14048,
+      "gitBlob": "be327186eae58c66ec3adcf9224856ab463851cb",
+      "sha256": "4662439a7db5bd11391614ce7fe05ebb752d8a2747c2f8f89b3fe1d34eecec4c",
       "target": "both"
     },
     {
       "path": "zh/blog/ue-uparam-reference-metadata/index.html",
-      "size": 18188,
-      "gitBlob": "57ec02fe978c105f58f0c52aa165e68b692f15d7",
-      "sha256": "a4d4de051ffc7681f2b979eb66b1fc6fc601815a6b834da641059f1c6e20c62b",
+      "size": 18349,
+      "gitBlob": "ff57af580823ff23876773cb5855fc6476f58210",
+      "sha256": "d02c3545a8800b351e861634139fcc142fa3b7e9479a9aef67dc7d450b47c20e",
       "target": "both"
     },
     {
       "path": "zh/blog/ue53-multiview-gi/index.html",
-      "size": 9615,
-      "gitBlob": "ff019e5210655f639f6d65b428096bd9959ec572",
-      "sha256": "303e9f16ecfde31ff4a2466f7fd182db10eb7262c7178e76f9fb1edcb2cb06e3",
+      "size": 10248,
+      "gitBlob": "0a516c62994c724f11ed5940c3909eac1482b7ed",
+      "sha256": "a794d9ca636e9751a0af5904e3049ee6d6e8672d65c09b2b610aeec328aaee02",
       "target": "both"
     },
     {
@@ -7318,9 +7318,9 @@
     },
     {
       "path": "zh/index.html",
-      "size": 15723,
-      "gitBlob": "2bad50ddbd705b589be14dbad1205595679cf9ba",
-      "sha256": "4f907c858dc6b22e9a24b675a6ca7d169ce09aa08e422096bb72f78a63f500ea",
+      "size": 15811,
+      "gitBlob": "8701db2bed0f5ea69f75a663648d86aad8260218",
+      "sha256": "935e55d69275f0c436e162e74ebc121097580421bfe5eabffb2fcd09761672b7",
       "target": "both"
     },
     {
@@ -7332,51 +7332,51 @@
     },
     {
       "path": "zh/tools/image-to-pdf/index.html",
-      "size": 22835,
-      "gitBlob": "5b6e4908ba12a9aefd8b806c1884d4ad2097bb3c",
-      "sha256": "73ea485168e2be2afd98a18432d3b3b04d243b6e391aa3c72c65f123cf9ea3f5",
+      "size": 23011,
+      "gitBlob": "a604cdc5efc3b91e7b9a93bb263f34fc1d4e6b23",
+      "sha256": "95d96ab72f3bddbed50e4fc933de7204686ef09707b9941ba352968c541b3392",
       "target": "both"
     },
     {
       "path": "zh/tools/image/index.html",
-      "size": 23943,
-      "gitBlob": "f0a668af9bfa569113549fd984c8d699fe163c1b",
-      "sha256": "83c057718126d1b0a742cd54c2082a87d26a2c8805c798071a5c3da3bf751c2d",
+      "size": 24125,
+      "gitBlob": "2dea891bbe5046db8096b8aa14dc87eb1da49780",
+      "sha256": "5287d6d29f072dfc006c86d9ea64e15c0848646a2a1df7f5c44405964603eeb2",
       "target": "both"
     },
     {
       "path": "zh/tools/index.html",
-      "size": 9372,
-      "gitBlob": "7eee442e055ec1a1df6f4479fbef96b960c70135",
-      "sha256": "1c3b3818fa595ad17b029a66f4451297021813f7228407da5dc681de18fed29c",
+      "size": 9500,
+      "gitBlob": "5d5649e13c7a74052ea132e2effa4f86c0c2e5dd",
+      "sha256": "e26055b5fb50a17003788953f6166049fcfc8d7f4a366e8a0a4ba3226f2d0993",
       "target": "both"
     },
     {
       "path": "zh/tools/markdown-image-embed/index.html",
-      "size": 17927,
-      "gitBlob": "474777fa693080f1db106a8bd3d9ea9ed0dc2aa4",
-      "sha256": "8c37336fdfb6c82bb363cc52c19ef25bdf17ff285856b679730ccb11564b6892",
+      "size": 18101,
+      "gitBlob": "b945dba5ce83e3176395c532b2bdf406c4291098",
+      "sha256": "1e47e53f6de8ea418260320cde5efdb42d965f45e84ea8630cc4f2c0ba3c8954",
       "target": "both"
     },
     {
       "path": "zh/tools/model-viewer/index.html",
-      "size": 17613,
-      "gitBlob": "14cb1f13cf276aec1c34ecd370c8928f8454396d",
-      "sha256": "f9c9baae3794408d3719bbe85660a166326d741c8adc73a21f29ee62d265ed78",
+      "size": 17823,
+      "gitBlob": "514563afef5abcf7150418ee89cbed5e5e47783c",
+      "sha256": "9ffb3af7c0a8843f451e5669264936b46c638afb643e0d84d433c23dbf9a0859",
       "target": "both"
     },
     {
       "path": "zh/tools/question-bank/index.html",
-      "size": 49712,
-      "gitBlob": "82092d3443b0e784f182779ef5973898f9351046",
-      "sha256": "6faba5b3e24d518ab1715be14f1fc99e55dd16bc39e1536763858d75ed842740",
+      "size": 49940,
+      "gitBlob": "ccbd027a2d35d32ca3795a6e6ccdb68e26e40cab",
+      "sha256": "8fa84f50294a6be8eed7635acee0e378b7e20080188704a9b3cbb78be64237f3",
       "target": "both"
     },
     {
       "path": "zh/tools/texture-channels/index.html",
-      "size": 18798,
-      "gitBlob": "be23c2be7599e013f2d0afff05d115d6acdac6e6",
-      "sha256": "64e6ad122d11278adc62493c248c9f09337943f2e50739837be280202089dc23",
+      "size": 19000,
+      "gitBlob": "12c87a6ebf46073c71e3251d0135d084b03ebe29",
+      "sha256": "3647c66be9bfef516b7f46bf7f0637fbedac213e1f4caa1b7561cbbbdb2d3419",
       "target": "both"
     },
     {
@@ -7402,16 +7402,16 @@
     },
     {
       "path": "zh/works/ai-data-asset/index.html",
-      "size": 16502,
-      "gitBlob": "8ec7160a7c8ba5324910ca1cda3ce7f2e3a4de69",
-      "sha256": "bcd612637d214b394323c0771adb71c5d59799452ae48f2cd8949550a733da87",
+      "size": 16546,
+      "gitBlob": "5b7c44381dc2d45035a695475f3bc8833d88c98a",
+      "sha256": "09816b625d03a63095b7e49be537cb173a58df7130383ba376087455092a4037",
       "target": "both"
     },
     {
       "path": "zh/works/index.html",
-      "size": 34452,
-      "gitBlob": "4c259cafdcae2f0cff46b1f3274369b95b4028d2",
-      "sha256": "4e234b1d6a3e1ac30a6be5b85ab9638ffe5cd5b415ec4bd19d40671f86da8192",
+      "size": 34802,
+      "gitBlob": "6e3244c4868194847a9107f64f068b994d876d20",
+      "sha256": "b3c001b1ba206f2361f61da8797b01f62ff566b90d24e6777b0782bd5982b0b7",
       "target": "both"
     },
     {
@@ -7612,9 +7612,9 @@
     },
     {
       "path": "zh/works/mcp-blueprint/index.html",
-      "size": 33024,
-      "gitBlob": "f52a4947caaa05f0366be9ff3ce90ffce5e9603e",
-      "sha256": "7a0f8ea8435c4ea546112ad84082755ad2ccbc68f1c526ac0cf06c086116c197",
+      "size": 33048,
+      "gitBlob": "ccd53f089f3e9cc5a1d2d30e6dfbc4d4b48aa827",
+      "sha256": "eea0a153859c34fda23f8f3f4fff0c5f3f6ec7e6c6094a5e0f1bbef61d6329e6",
       "target": "both"
     },
     {
@@ -7689,9 +7689,9 @@
     },
     {
       "path": "zh/works/mcp-dev-tools/index.html",
-      "size": 29813,
-      "gitBlob": "303f6a1f51f57c9e004807ae5260e417ade2911b",
-      "sha256": "dab3f0c8c4cf8e44870dbc113df084154c011bb1eb27730353d2a8cffdde67cb",
+      "size": 29867,
+      "gitBlob": "e7607fb7e456277190aa406eec56e84994057c98",
+      "sha256": "6c48570a0c7f7a8efa04279bb8c8dadb42588962ae7dbc3ccb5e0db435385369",
       "target": "both"
     },
     {
@@ -7787,9 +7787,9 @@
     },
     {
       "path": "zh/works/mcp-material/index.html",
-      "size": 22062,
-      "gitBlob": "ad386964ea614dd545de5dc5ad484d3657a86387",
-      "sha256": "5a34897055c95d011e2d1a6c4811adda738dbcca5358e37d984a55f9d8b0a4fd",
+      "size": 22086,
+      "gitBlob": "b346020c72f06b301ea28bee0bbde63c3a48fd99",
+      "sha256": "effd6f3dfe2a92f130ddfafe1213647e60fc087094b155d7fcc00fcb746b4ad6",
       "target": "both"
     },
     {
@@ -7843,9 +7843,9 @@
     },
     {
       "path": "zh/works/mcp-niagara/index.html",
-      "size": 28494,
-      "gitBlob": "5176302862bb39844ffcf2b2bcc77b874db6fdea",
-      "sha256": "0de103428b9e477c68a01f63f0c5292235a88e4438f1b82ae2d90d4e8f40ba94",
+      "size": 28534,
+      "gitBlob": "d43fcc6f739ddf47429daf0d13f1cea3a3541485",
+      "sha256": "9be7b7fc9775ac10028126f81c0bf65b7868581b9c60ec8e7756b48cf8f7dadd",
       "target": "both"
     },
     {
@@ -8025,9 +8025,9 @@
     },
     {
       "path": "zh/works/mcp-umg/index.html",
-      "size": 34727,
-      "gitBlob": "e0b5c47b8dfdd0c9e1173a6a2aab0cf3d8603792",
-      "sha256": "a906e8c5205cbba9a95363d98d264071c887d24111afd2e65dba4e8a244a4e1c",
+      "size": 34759,
+      "gitBlob": "fab7a6a557f7eca3b06a77a5ecadfb4aa713d7b8",
+      "sha256": "7fd2a340a851e5342df3fc04f8e717b0d97101d2c1a9d8393ffbd5c338b4cc6a",
       "target": "both"
     },
     {
@@ -8193,9 +8193,9 @@
     },
     {
       "path": "zh/works/mcp-world-editor/index.html",
-      "size": 25177,
-      "gitBlob": "9eacc6a77306d5968797eb13e9d35e60ebc43320",
-      "sha256": "dbfa9e456fd887a5d4c1fac98dcc0610712ce2541206b65c755f55ebd5803e4e",
+      "size": 25201,
+      "gitBlob": "7a261cee458e87366db75f158da7f0598492d9c1",
+      "sha256": "6c3b2d9c1938c88875e434aaaf9c7d7095e1e61ed54acc251d2159ccb91e6d68",
       "target": "both"
     },
     {
@@ -8228,9 +8228,9 @@
     },
     {
       "path": "zh/works/md-blog-packer/index.html",
-      "size": 13954,
-      "gitBlob": "bc35dd245c267fcb0012f9deb748f54212b82aaf",
-      "sha256": "4ed4b04f65a8fad3f113b06ecb2ec2404a1a09a86833bc6c408142061e5e1672",
+      "size": 13986,
+      "gitBlob": "4a5db7627c779ae00200d7325a4beceb0fc96a69",
+      "sha256": "51fc966ffe6d2be91de7620d9f93a38c50b2d7866b0d5bbc7a051488f84a626c",
       "target": "both"
     },
     {
@@ -8270,9 +8270,9 @@
     },
     {
       "path": "zh/works/p4-case-sync/index.html",
-      "size": 13343,
-      "gitBlob": "e1470e464c33f88cf3f410b46614c708135d5588",
-      "sha256": "7f57fc106f4dd42ead98287eab3730851afed8b3cbaef1c3ef6281b0c2380545",
+      "size": 13401,
+      "gitBlob": "286d04a12a411c8fc982bda6945cf20a8747863e",
+      "sha256": "e10c5583e812c8e7dda1c884f4f09fa5d2595857c9a0d993f170d16cb4674709",
       "target": "both"
     },
     {
@@ -8361,9 +8361,9 @@
     },
     {
       "path": "zh/works/p4-stream-switcher/index.html",
-      "size": 12230,
-      "gitBlob": "7750eaac577c24750d2b1a311c14f571511d3c7d",
-      "sha256": "4a3793924a334b6623199c46cfe8f35bed8a5314be3ba8d54f01a5d11ebba0d3",
+      "size": 12278,
+      "gitBlob": "041a0d61073fde87985fd82a7ffff13abb09ab95",
+      "sha256": "c295452f31f9a3a9b88a5975c191339b5e9ace9e0b59b89ff9f9a227b91b152a",
       "target": "both"
     },
     {
@@ -8445,9 +8445,9 @@
     },
     {
       "path": "zh/works/plugin-auto-packer/index.html",
-      "size": 14946,
-      "gitBlob": "c272f3b390226e8f343c4722f029aa1f1d3df09a",
-      "sha256": "8fca589293a850e6b40ad2d36359e5272e7b3fac3da6fe737ea4c9ddd2be6bdc",
+      "size": 14996,
+      "gitBlob": "7df2b76423153a655cd1221e6902805f3dddd564",
+      "sha256": "613cf8e3ed05e63db6436596a4ee74340ef138434214f654e428b9f965fccc43",
       "target": "both"
     },
     {
@@ -8487,9 +8487,9 @@
     },
     {
       "path": "zh/works/plugin-manager/index.html",
-      "size": 14313,
-      "gitBlob": "2cf4e0d750c7247e001af31469244addec251d02",
-      "sha256": "9d85fcb60b149f7c0adc97314449b1a66b32b64c4df6cd4b9a1f8a141cadd2e0",
+      "size": 14353,
+      "gitBlob": "34b054c0c3d3cba9c18a03bc70bb680ccc38e520",
+      "sha256": "72ec0d2f8ef06ee86e2d401f9238a5a3e056dd197b86f43abb29aa12b7becb09",
       "target": "both"
     },
     {
@@ -8522,9 +8522,9 @@
     },
     {
       "path": "zh/works/simple-asset-cleaner/index.html",
-      "size": 16300,
-      "gitBlob": "7b994d436b04383f11b9833febfc006662061ee5",
-      "sha256": "e19d59684c99e7ea3ea951bbc7fc95be4b3fdf1be64b6abfa77d52f19c24176b",
+      "size": 16382,
+      "gitBlob": "a490041a7e0faa0799e451884813d14726ce8dac",
+      "sha256": "fede596b6cccb598e2c9af66799ceb278edc7a1d8bf7d186eb34828a647a6611",
       "target": "both"
     },
     {
@@ -8550,9 +8550,9 @@
     },
     {
       "path": "zh/works/simple-asset-namer/index.html",
-      "size": 14468,
-      "gitBlob": "83a48a4d13f16d437c6bfef7bc8e62fa5a243197",
-      "sha256": "fd1a741fd590938bf909f90b9030b7feb4533e497dc8eac538807975cce99e47",
+      "size": 14580,
+      "gitBlob": "8b939892fe863c1a8285c660a9e1db5fa9ee7148",
+      "sha256": "a2f0a3182259a03fc2c1046e3acc4f4263a7315f47c48032cdacb431596edc5b",
       "target": "both"
     },
     {
@@ -8578,9 +8578,9 @@
     },
     {
       "path": "zh/works/simple-auto-enum/index.html",
-      "size": 16697,
-      "gitBlob": "f6fc762ffc234993ba143e2cef990222f9fe7400",
-      "sha256": "7940418d175e3e783d6a8b3b0b1bc3b9c2eb61b21c1eb1649dc3e90283c17c12",
+      "size": 16767,
+      "gitBlob": "9d6a883e4d48049ac3925c5adb682ab4d4c862f2",
+      "sha256": "d39a717fa8e764dd5ff66f04d5af247a67140baa1594c09b0bb37c82c98db936",
       "target": "both"
     },
     {
@@ -8606,9 +8606,9 @@
     },
     {
       "path": "zh/works/simple-bp-inherit-fix/index.html",
-      "size": 15023,
-      "gitBlob": "f270fd8529d65b5503d4a1ed366576664b699312",
-      "sha256": "49778efd3ca5b68e48a3ea3561b99d9aa735625f2c42f7c40e94a910a172d1e0",
+      "size": 15060,
+      "gitBlob": "767c299b83a75954536be78a6d5960ce98e23932",
+      "sha256": "998686ddf7eb1dd083c01055127f0ed31c1bbae1b267c5678c8540289e35ec4d",
       "target": "both"
     },
     {
@@ -8634,9 +8634,9 @@
     },
     {
       "path": "zh/works/simple-byte-conversion/index.html",
-      "size": 15870,
-      "gitBlob": "b0729d524ab713157521dbd6d89a5c59988cfd29",
-      "sha256": "11906c14987b7a30eab87e1aeee2f8d349c4827c1fe46fc809182f816d1a9b75",
+      "size": 16000,
+      "gitBlob": "f62fc3ab1e453936693806af07f127daabfaf142",
+      "sha256": "9731608a6bf774c1f3ccdda43117fe47f966cb09d0b595de6f55b67b4390ab2b",
       "target": "both"
     },
     {
@@ -8662,9 +8662,9 @@
     },
     {
       "path": "zh/works/simple-config-exclude/index.html",
-      "size": 15241,
-      "gitBlob": "7d14ae262aea395003bfd50848c9c9054a2d3365",
-      "sha256": "5b79e1cc74c755452416b4e6bdb2c32db007d4dc9fba15d635865bfb5af0f252",
+      "size": 15347,
+      "gitBlob": "7e024928a72190fc422b2d4dc009625275296891",
+      "sha256": "fd2c25c654aeb2ed352dfe15e9a97d480ac0eae3e1e83129813de2c89c57e795",
       "target": "both"
     },
     {
@@ -8697,9 +8697,9 @@
     },
     {
       "path": "zh/works/simple-file-updater/index.html",
-      "size": 13927,
-      "gitBlob": "9c9ccda786eeff26a64f8d1724fd07e44f19b5cd",
-      "sha256": "d3dce0a3849adb6f01af6097bb5240e42c373a956c80b16bcf4ea824fbb2d332",
+      "size": 13937,
+      "gitBlob": "65f3f4cdf0e95c0c2478f2c54c1eeb4a657249cc",
+      "sha256": "7234075f2f89c2b8c52c8761626d5fea3f566569348e4e5bb84ac106095910af",
       "target": "both"
     },
     {
@@ -8732,9 +8732,9 @@
     },
     {
       "path": "zh/works/simple-input-simulator/index.html",
-      "size": 15166,
-      "gitBlob": "891210fb2973866b2bbd22cea71dcf63e388f203",
-      "sha256": "195dc5c8acf5cc7883df6548c07fb1127dddb4930fad39128b10a88dec4c1b55",
+      "size": 15212,
+      "gitBlob": "2f8ad6efa270f714fb93adc9e7fea151bd33c184",
+      "sha256": "b647661edb1b8fa03983eb791f46a61362bb6d00c01be716693de97d8380b634",
       "target": "both"
     },
     {
@@ -8760,9 +8760,9 @@
     },
     {
       "path": "zh/works/simple-launcher/index.html",
-      "size": 15203,
-      "gitBlob": "f70571013ee4a41ef7612e6c6794b73ea9ed4545",
-      "sha256": "c3d81a1b225fa4d6264baa3ac32e40812eed420eb409850a635702a0d12b4251",
+      "size": 15267,
+      "gitBlob": "ce929902e7cd53cc11f45803f0cf57b694694a0a",
+      "sha256": "2c8b0a1d724a4626b14a9ba72332ad80285617db524ab1a5074f60da7cae5fdc",
       "target": "both"
     },
     {
@@ -8781,9 +8781,9 @@
     },
     {
       "path": "zh/works/simple-level-seq-smooth/index.html",
-      "size": 14654,
-      "gitBlob": "5f0f3ae741e2385c62328af1cee936c20a02566e",
-      "sha256": "3060985ecf81c5648067753ee1c9a26e1d9fbb77f6abc122276ea604f0f07e4a",
+      "size": 14709,
+      "gitBlob": "75f054628caa34cccde01d9040a044ac3b37867d",
+      "sha256": "7e971a3857c994c919342d36c3f97c2c9cdaf822f2993966b7f8da6398f67d5e",
       "target": "both"
     },
     {
@@ -8809,9 +8809,9 @@
     },
     {
       "path": "zh/works/simple-ssh-tunnel/index.html",
-      "size": 14860,
-      "gitBlob": "3c7328263604416f4291b385e34b3f8df2d10e11",
-      "sha256": "270c74f9c34ac12d3ee0b569fcbc028f433360f07f96fc7a5b94d5132f04ce15",
+      "size": 14886,
+      "gitBlob": "c054ca393c4b525c26b3715f5282bf4684eb4f2a",
+      "sha256": "3e93a2bcdfdeaca0802a4e18da47b72eb3e4f0fb7eff3ffbb5f79a8b55a642d6",
       "target": "both"
     },
     {
@@ -8837,9 +8837,9 @@
     },
     {
       "path": "zh/works/simple-static-mesh-merger/index.html",
-      "size": 16044,
-      "gitBlob": "752be6fcc06f39213084f81df47d2e2981beba1b",
-      "sha256": "0e6dbfedeb1e8533f87124f957b01faa626428e1cd76ea49b02791623790a9b6",
+      "size": 16116,
+      "gitBlob": "bd840290a4521d4d6784da8f97d10f3a1b0db13a",
+      "sha256": "b2f087761f327359aaa63dd236a8c285ea020f634686a3a8c06968ae1bec6342",
       "target": "both"
     },
     {
@@ -8872,9 +8872,9 @@
     },
     {
       "path": "zh/works/simple-tcp-client/index.html",
-      "size": 16408,
-      "gitBlob": "9b20268e3d038bb936b7bc50598151ea60d83661",
-      "sha256": "c8807fe8a45b466d116d73028379e879b159f3c1fa5e2b500f13a877484a44ba",
+      "size": 16459,
+      "gitBlob": "d0ee89a060cdd970db12371c4920b42ec000368f",
+      "sha256": "a3a575a4c5ba841ddbbfbe5e864e0ce30e2f80502cf21abfa1b6e6ea43c63800",
       "target": "both"
     },
     {
@@ -8907,9 +8907,9 @@
     },
     {
       "path": "zh/works/simple-tcp-server/index.html",
-      "size": 14899,
-      "gitBlob": "2166bf3dbaa066131f954cb8b02dbf86043cfb89",
-      "sha256": "fd7f0262181b3b432d0849c612d9ce0da3dcdc83247d10e73c20e50f52580a82",
+      "size": 14950,
+      "gitBlob": "ee93d3306eb303679d0b8a872c1b85faffc03388",
+      "sha256": "2133052fc9eae7223aa7ca31c79651ba3a515c27e6b49296e70a5f2e871532db",
       "target": "both"
     },
     {
@@ -8942,9 +8942,9 @@
     },
     {
       "path": "zh/works/simple-udp/index.html",
-      "size": 14910,
-      "gitBlob": "ec4dc4ad2e73b2d4940860cb728c808716dc3614",
-      "sha256": "2ce3a5e4a7a846503b215e70527f2525590c7b1e7dc91fc1eea7ec0e80ea415d",
+      "size": 14987,
+      "gitBlob": "be082a486e751047e5f538fca6448dc13fb7c332",
+      "sha256": "668fd71038cec39f9f8dcf3527fb4ac44d4fa9f304316a6b7800f52ee826118e",
       "target": "both"
     },
     {
@@ -8970,9 +8970,9 @@
     },
     {
       "path": "zh/works/simple-websocket/index.html",
-      "size": 14725,
-      "gitBlob": "0765bbcbc7e5a4cb6811b7e55c91c2770ad7dedf",
-      "sha256": "caf511a6afdf2777fdcc6d3e364fe64c9b3eaeb2924dce7e9a520475519f99c7",
+      "size": 14749,
+      "gitBlob": "e681ed17a6322558db7071c06593590bd1d6f8f5",
+      "sha256": "4896bd8dab37657d411996cb36b3ff07f36f9957171f1f264fcdc44c0bfb6396",
       "target": "both"
     },
     {
@@ -9026,9 +9026,9 @@
     },
     {
       "path": "zh/works/ue-package-manager/index.html",
-      "size": 14475,
-      "gitBlob": "e1d177478257b30db4fe82474f09b482cd40d13d",
-      "sha256": "3127c2305757bfc7596603d1007a2403d1067e020cdf4fb2715645faf603a20b",
+      "size": 14529,
+      "gitBlob": "ef20171aaa0947e9428cd24ca04f2a8b253bb382",
+      "sha256": "08e599a2be406e76534a170bd337113206726826d796e117eeecfc8be07d99f1",
       "target": "both"
     },
     {
@@ -9089,9 +9089,9 @@
     },
     {
       "path": "zh/works/ue-quick-start/index.html",
-      "size": 12624,
-      "gitBlob": "392989072fd2bea885ecc3a5cda1480c5e399b45",
-      "sha256": "1eba0240bc366db54bd8b1cc1e1b95090d7b85418be8e84da5d70f3d9cb7c562",
+      "size": 12654,
+      "gitBlob": "ec7aa4554fffe168d8837734282a1e40f3b2f302",
+      "sha256": "52eb75137ec313dae02f1222fd81d0749e6904a8883ed4a44558433b87293604",
       "target": "both"
     }
   ]
