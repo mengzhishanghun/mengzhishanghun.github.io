@@ -1,6 +1,6 @@
 ---
 title: SimpleInputSimulator
-description: Simulate key and axis input in Blueprints and clear lingering pressed-key states.
+description: "Simulate key and axis input in UE Blueprints and clear leftover pressed-key states."
 type: work
 slug: simple-input-simulator
 categoryId: ue-plugins
@@ -18,7 +18,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770939
 lang: en
 translationKey: simple-input-simulator
-sourceHash: a1ddc9f60e02543e70a6889d20b78a1a46589d4b5761176b0e4947aed1a5992e
+sourceHash: 8feda971f07d6cf0959c210ee1b2d64c6bae1bd9bf02be5dc7014fff95c44cd2
 translationStatus: translated
 generatedBodyHash: 2f4bf4509a04854bdc19a691ac39e22ca88fd9374ddcacb7039fb084a1c0fadf
 workInfo:

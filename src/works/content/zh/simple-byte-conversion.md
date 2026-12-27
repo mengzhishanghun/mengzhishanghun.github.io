@@ -1,6 +1,6 @@
 ---
 title: SimpleByteConversion
-description: 提供基础类型、结构体、字节数组与 JSON 字符串之间的转换接口。
+description: UE 蓝图插件，提供基础类型、结构体、字节数组与 JSON 字符串之间的转换接口。
 type: work
 slug: simple-byte-conversion
 categoryId: ue-plugins

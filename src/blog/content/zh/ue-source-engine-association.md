@@ -1,5 +1,5 @@
 ---
-title: Windows 源码版 UE：让团队使用一致的引擎关联名称
+title: UE 源码版引擎关联：统一团队的 .uproject 引擎名称
 description: 用批处理脚本把源码引擎目录注册到 Windows，并用一致的名称关联 .uproject，附初版、去重更新版与注册表修改注意事项。
 type: blog
 slug: ue-source-engine-association

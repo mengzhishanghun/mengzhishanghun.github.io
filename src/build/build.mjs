@@ -340,6 +340,15 @@ function redirect({pathname,entry,explicitLocale=null,anchors={},config,labels,s
   const target=urls[locale.code],runtime={...publicLanguages(config),urls,anchors,labels,redirect:{pathname,locale:explicitLocale,...(source?{source}:{})}};
   return '<!DOCTYPE html><html lang="'+locale.htmlLang+'"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://mzsh.me'+target+'"><title>'+escapeHTML(labels.group)+'</title></head><body><a href="'+target+'">'+escapeHTML(locale.label)+'</a><script type="application/json" data-site-language>'+safeJSON(runtime)+'</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>';
 }
+// 根首页给搜索引擎和关闭脚本的访客看：有标题、简介和各语言入口；正常访问由脚本按语言跳转。
+function rootPage(config,labels) {
+  const primary=config.languages.find(l=>l.code===config.primary),home=code=>siteRenderer.ui[code].home;
+  const urls=Object.fromEntries(config.languages.map(l=>[l.code,'/'+l.code+'/'])),runtime={...publicLanguages(config),urls,anchors:{},labels,redirect:{pathname:'/',locale:null}};
+  const title=escapeHTML(home(primary.code).title+' · '+siteRenderer.ui[primary.code].siteName),description=escapeHTML(home(primary.code).description);
+  const alternates=config.languages.map(l=>'<link rel="alternate" hreflang="'+l.code+'" href="https://mzsh.me'+urls[l.code]+'">').join('')+'<link rel="alternate" hreflang="x-default" href="https://mzsh.me/">';
+  const sections=config.languages.map((l,i)=>{const h=i?'h2':'h1';return '<section lang="'+l.htmlLang+'"><'+h+'>'+escapeHTML(home(l.code).title)+'</'+h+'><p>'+escapeHTML(home(l.code).description)+'</p><p><a href="'+urls[l.code]+'" hreflang="'+l.code+'">'+escapeHTML(l.label)+'</a></p></section>';}).join('');
+  return '<!DOCTYPE html><html lang="'+primary.htmlLang+'"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="description" content="'+description+'"><link rel="canonical" href="https://mzsh.me/">'+alternates+'<link rel="icon" href="/favicon.svg" type="image/svg+xml"></head><body>'+sections+'<script type="application/json" data-site-language>'+safeJSON(runtime)+'</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>';
+}
 export async function buildSite(options) {
   const {site,output,check=false,primaryOnly=false}=options;
   const validated=preflight(options),{config,copy,galleries,manifest}=validated,{primary,languages}=config,codes=languages.map(l=>l.code);
@@ -427,7 +436,7 @@ export async function buildSite(options) {
     }
     files.set(routeFile(pathname),Buffer.from(redirect({pathname,entry,explicitLocale,anchors,config,labels:copy[explicitLocale || primary].languageLabels})));
   }
-  files.set('index.html',Buffer.from(redirect({pathname:'/',config,labels:copy[primary].languageLabels})));
+  files.set('index.html',Buffer.from(rootPage(config,copy[primary].languageLabels)));
   // 平台短链接：/b/、/b/原路径 都不生成页面，统一由全站 404 页按语言跳转并把平台记为统计来源；/s/ 是站内分享按钮复制出去的链接。
   const shortLinksFile=path.join(site,'src/build/short-links.json'),shortLinks={};
   for(const [code,domain] of Object.entries(fs.existsSync(shortLinksFile)?JSON.parse(fs.readFileSync(shortLinksFile,'utf8')):{})){
@@ -446,7 +455,8 @@ export async function buildSite(options) {
   if(primaryOnly)files.set('.preview',Buffer.alloc(0));
   files.set('site-languages.json',Buffer.from(safeJSON(publicLanguages(config))+'\n'));
   files.set('robots.txt',Buffer.from('User-agent: *\nAllow: /\nSitemap: https://mzsh.me/sitemap.xml\n'));
-  files.set('sitemap.xml',Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+entries.filter(e=>e.slug!=='not-found').flatMap(e=>codes.map(l=>'<url><loc>https://mzsh.me'+localeRoute(e,l)+'</loc>'+codes.map(a=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="https://mzsh.me'+localeRoute(e,a)+'"/>').join('')+'</url>')).join('')+'</urlset>\n'));
+  const xDefault='<xhtml:link rel="alternate" hreflang="x-default" href="https://mzsh.me/"/>',homeAlternates=codes.map(a=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="https://mzsh.me/'+a+'/"/>').join('')+xDefault;
+  files.set('sitemap.xml',Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>https://mzsh.me/</loc>'+homeAlternates+'</url>'+entries.filter(e=>e.slug!=='not-found').flatMap(e=>codes.map(l=>'<url><loc>https://mzsh.me'+localeRoute(e,l)+'</loc>'+codes.map(a=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="https://mzsh.me'+localeRoute(e,a)+'"/>').join('')+(e.id==='page:home'?xDefault:'')+'</url>')).join('')+'</urlset>\n'));
   for(const locale of codes) {
     const blogs=entries.filter(e=>e.type==='blog').sort((a,b)=>String(b.sources[locale].data.date || '').localeCompare(String(a.sources[locale].data.date || '')));
     const rssTitle=siteRenderer.requireUI(locale).blog.title;

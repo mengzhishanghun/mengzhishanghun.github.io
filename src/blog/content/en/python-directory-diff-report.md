@@ -1,5 +1,5 @@
 ---
-title: "Comparing directories in Python: start with a content-difference report"
+title: "Compare two directories in Python: dircmp and a difference report"
 description: "Compare old and new directories with dircmp, copy additions and modifications, and generate a deletion list. Explains shallow comparison, filtering and cleanup risks, with a report-only implementation."
 type: blog
 slug: python-directory-diff-report
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: python-directory-diff-report
-sourceHash: "351ba2dd9d3ca50e0b432ecf69d2a449b17d80004548592f5dd2961722eeea6b"
+sourceHash: "86702a14937ab2cabc7b7b8a33eec53bfdaf1f3545071b81b92f7fc399b25da1"
 generatedBodyHash: "742be2f97bc48ff3b38dda55773a42d4a9ca72a07aa138d30c3ccef248796d5e"
 translationStatus: translated
 ---

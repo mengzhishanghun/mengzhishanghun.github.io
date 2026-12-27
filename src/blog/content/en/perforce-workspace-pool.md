@@ -1,6 +1,6 @@
 ---
-title: Managing Perforce branch workspaces and local caches
-description: Organize branch switching with a workspace pool, separate server synchronization from offline directory adoption, and define cache protection and cleanup boundaries.
+title: "Managing Perforce branch workspaces: reuse, recycling and local caches"
+description: "Switch Perforce branches with the P4StreamSwitcher workspace pool: how workspaces are reused and recycled, how normal sync differs from offline directories, and when cleanup puts local files at risk."
 type: blog
 slug: perforce-workspace-pool
 categoryId: blog-ae2a7f3fcbea
@@ -16,7 +16,7 @@ tags:
 lang: en
 translationKey: perforce-workspace-pool
 date: 2026-10-29
-sourceHash: "0ac791b48323904b71b87cfb936f50bcd819849364714e8823529c9a9b8d721a"
+sourceHash: "bae6d9644ce87b8d05caa8b44aedfe8eeb7250ff84e7fe539c20906b489b7466"
 translationStatus: translated
 generatedBodyHash: a658bd66aa57ca6bcd735ff34ac02a4de9eddce851342187ecd36ee3726691cd
 ---

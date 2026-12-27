@@ -1,6 +1,6 @@
 ---
 title: 模型查看器
-description: 在线打开 3D 模型，查看面数、尺寸、材质和贴图，播放动画、显示骨架，导入 UE 前先检查一遍。
+description: 在线打开 GLB、glTF、FBX、OBJ 和 STL 模型，查看面数、尺寸、材质和贴图，播放动画、显示骨架，导入 UE 前先检查一遍。
 type: page
 slug: tool-model-viewer
 draft: false

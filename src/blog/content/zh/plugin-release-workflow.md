@@ -1,6 +1,6 @@
 ---
-title: 插件开发到发布的工具链
-description: 围绕插件管理与多版本打包，把开发中分散的操作整理成专用工具。
+title: UE 插件管理与多版本打包：从开发到发布的工具链
+description: 用 UEPluginManager 查看插件来源和依赖关系，再用 UEPluginAutoPacker 按多个引擎版本构建插件并整理发布文件。
 type: blog
 slug: plugin-release-workflow
 categoryId: blog-5b81b3e117a9

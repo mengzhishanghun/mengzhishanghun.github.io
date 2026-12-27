@@ -1,5 +1,5 @@
 ---
-title: 本地集成 AI 数字人交互流程
+title: UE AI 数字人搭建：语音识别、大模型、语音合成与嘴型驱动
 description: 在 Unreal Engine 中接入语音识别、大模型问答、语音合成和嘴型驱动，完成纯本地、纯云端和混合三种部署方式。
 type: blog
 slug: ai-digital-human-integration

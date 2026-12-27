@@ -1,6 +1,6 @@
 ---
 title: SimpleTCPClient
-description: Manage multi-channel TCP client connections, asynchronous processing, and reconnection.
+description: "UE TCP client plugin with multi-channel connections, asynchronous processing and reconnection management."
 type: work
 slug: simple-tcp-client
 categoryId: ue-plugins
@@ -17,7 +17,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165484
 lang: en
 translationKey: simple-tcp-client
-sourceHash: c3fa925fc1c7e87a3c7da2b82003012bbe55bc24f5ed7dd0d6df5c1cf77b6d10
+sourceHash: 3aea55673a21a65791ab2fc14a82112b4109a6e843dea2644adb4fcaa3e334db
 translationStatus: translated
 generatedBodyHash: cd606e4222ca5ec8e60bf0b986608125e3ca15991034b96d04b1255136ecc057
 workInfo:

@@ -1,5 +1,5 @@
 ---
-title: Robot Realtime Data and Three-Axis IK Prototype
+title: "Real-time robot data and a three-axis IK prototype in UE"
 description: An in-development UDP JSON and three-joint position-IK prototype, awaiting testing with the actual mechanism and real data.
 type: blog
 slug: robot-realtime-ik-prototype
@@ -17,7 +17,7 @@ tags:
 lang: en
 translationKey: robot-realtime-ik-prototype
 date: 2026-10-29
-sourceHash: "d555c8168eaaebabda463d2d5b2573ff8dc0cfdbf18faff98981b4a7265bba0e"
+sourceHash: "55c28bfd31c7967592603d1934074c9658ec63afea64476e3c08f3cd33a6ab85"
 translationStatus: translated
 generatedBodyHash: 7863749efb185bb61257735713ae5d25c9790be5a0d5e435589f5294cc632bfb
 ---

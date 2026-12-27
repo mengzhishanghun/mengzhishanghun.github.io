@@ -1,5 +1,5 @@
 ---
-title: Perforce 切换流工作区：预检与失败边界
+title: Perforce 切换 Stream 工作区：P4Python 工具与本地保护
 description: 用 P4Python 与 Tkinter 筛选本机流工作区、选择项目和分支、修改 Stream 与 Root，结合 sync -k、clean 显示进度和日志，并说明切换前的本地保护与失败处理。
 type: blog
 slug: python-perforce-stream-switch-safety

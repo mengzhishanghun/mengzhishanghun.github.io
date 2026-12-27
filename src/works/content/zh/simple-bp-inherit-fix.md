@@ -1,6 +1,6 @@
 ---
 title: SimpleBPInheritFix
-description: 针对 Actor 蓝图继承链中组件状态污染的问题，扫描继承链并执行修复。
+description: 针对 UE Actor 蓝图继承链中组件状态污染的问题，扫描继承链并执行修复。
 type: work
 slug: simple-bp-inherit-fix
 categoryId: ue-plugins

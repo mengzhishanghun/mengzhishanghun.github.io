@@ -1,5 +1,5 @@
 ---
-title: "Saving Unreal editor assets: checkout, dirty state and results"
+title: "Saving UE editor assets in C++: checkout, dirty state and save results"
 description: "The complete SaveLoadedAsset declaration and implementation, including package dirty flags, path conversion and save results. Distinguishes read-only file attributes from Perforce checkout permissions."
 type: blog
 slug: ue-editor-asset-saving
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-editor-asset-saving
-sourceHash: "604d513f9b7f794aca605eb68527f00e78766c53f41d0debc190c04e9288cfb5"
+sourceHash: "cde7c8ed68c02292a12cd0d6731c4f5fec0c58092c6fc2937765eeb96ea7791b"
 generatedBodyHash: "3049ef36c2b5044b925341194c62e32e50621beb1a56bc35ae8c1ce3962e86b3"
 translationStatus: translated
 ---

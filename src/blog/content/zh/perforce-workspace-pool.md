@@ -1,6 +1,6 @@
 ---
-title: 管理 Perforce 分支工作区与本地缓存
-description: 用工作区池组织分支切换，区分服务端同步与离线目录接入，明确缓存保护和清理边界。
+title: Perforce 分支工作区管理：复用、回收与本地缓存
+description: 用 P4StreamSwitcher 的工作区池管理 Perforce 分支切换，说明工作区如何复用和回收、普通同步与离线目录的区别，以及本地文件的清理风险。
 type: blog
 slug: perforce-workspace-pool
 categoryId: blog-ae2a7f3fcbea

@@ -1,6 +1,6 @@
 ---
 title: SimpleBPInheritFix
-description: Scan and repair component state contamination within Actor Blueprint inheritance chains.
+description: "Scan UE Actor Blueprint inheritance chains and repair contaminated component state."
 type: work
 slug: simple-bp-inherit-fix
 categoryId: ue-plugins
@@ -17,7 +17,7 @@ tags:
   - Simple series
 lang: en
 translationKey: simple-bp-inherit-fix
-sourceHash: c2f86e0146bacdbb6e67bccfc88a077935d483c6f23a692ec365733f41256588
+sourceHash: 9b179de5fbd1d0da31b627ba62924b57a9ec387b5c4497d7a77029630277c20b
 translationStatus: translated
 generatedBodyHash: fa6d207d5c494062b639d539885a44c5594bdffff7cc03bff1e9705de024c4ef
 workInfo:

@@ -1,5 +1,5 @@
 ---
-title: "Game formula parsing: grammar and operator precedence"
+title: "Parsing game formulas in UE C++: arithmetic, conditions and precedence"
 description: "Parse text formulas containing arithmetic, conditions and game attributes with UE C++, from syntax checking to the calculated result."
 type: blog
 slug: ue-expression-parser-basics
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-expression-parser-basics
-sourceHash: "ca4a2a5345a2569953310f8cd9be07afc53d059c650be35f4cd7fe2a7a6515b7"
+sourceHash: "6655a1a9c7c40cfe6ac2d4982dfcd5ee82909518ed006ae532aeaf040b7b49e3"
 generatedBodyHash: "5b93e4544481df519a226b7adc37b019c4d3c23bbf12b356145b5d6b3a3fce6e"
 translationStatus: translated
 ---

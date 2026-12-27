@@ -1,6 +1,6 @@
 ---
 title: 图片处理
-description: 在一个页面里压缩图片、转换格式、修改分辨率、裁剪、调色、加水印、拼长图和转 PDF。
+description: 在线图片处理，在一个页面里压缩图片、转换格式、修改分辨率、裁剪、调色、加水印、拼长图和转 PDF。
 type: page
 slug: tool-image
 draft: false

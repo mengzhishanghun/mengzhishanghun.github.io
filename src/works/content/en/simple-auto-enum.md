@@ -1,6 +1,6 @@
 ---
 title: SimpleAutoEnum
-description: Bind configuration arrays to enum ranges through macros to reduce repeated initialization code.
+description: "UE plugin that binds configuration arrays to enum ranges through macros, reducing repeated initialization code."
 type: work
 slug: simple-auto-enum
 categoryId: ue-plugins
@@ -18,7 +18,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19136345
 lang: en
 translationKey: simple-auto-enum
-sourceHash: 2f2de98b2a8770f436e1f78cfc5c14491f3820489a92f9184c05fc818f1477d2
+sourceHash: 24ca32ecc6bd52939249300068d43afcdbebdd7666ad72b3e0e6ef5a29a5f0f9
 translationStatus: translated
 generatedBodyHash: 26a992904addd1716bec4d4ea753d1e6e704fa283f8075111ecc836235a50ba8
 workInfo:

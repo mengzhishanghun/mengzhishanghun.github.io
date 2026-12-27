@@ -1,5 +1,5 @@
 ---
-title: "Everyday C++ choices: containers, sorting and value categories"
+title: "C++ sorting algorithms, container choice, lvalue and rvalue references"
 description: "Common sorting steps and stability, vector/deque/list construction and selection, container adapters and value references. Examples distinguish historical implementation notes from C++17 semantics."
 type: blog
 slug: cpp-algorithms-containers-value-categories
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: cpp-algorithms-containers-value-categories
-sourceHash: "b65735348aa814c13bd500981fbfc3e5b5594909e900b043b0a100db91ec79e0"
+sourceHash: "ec838239f65ce168ab271fd6e2dc551153b4a0537230e9ed9b6ecccd3c437ad3"
 generatedBodyHash: "fb3a32efc8cd0e474dfff23965ac3cbea2de97617bcbf54df7dda347180b4d08"
 translationStatus: translated
 ---

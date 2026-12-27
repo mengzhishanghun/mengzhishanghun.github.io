@@ -1,6 +1,6 @@
 ---
 title: SimpleUDP
-description: 将 UDP 收发、多通道配置和地址过滤封装为蓝图接口。
+description: UE UDP 通信插件，将收发、多通道配置和地址过滤封装为蓝图接口。
 type: work
 slug: simple-udp
 categoryId: ue-plugins

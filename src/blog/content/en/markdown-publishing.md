@@ -1,6 +1,6 @@
 ---
-title: Publishing Markdown Images Together with the Article
-description: Reducing manual work when moving articles by converting local image paths into publishable text that can be copied.
+title: "Convert local Markdown images to Base64 and publish them with the article"
+description: "Images can break when you copy local Markdown to another platform. MDBlogPacker converts local images to Base64 in the exported text. Covers platform support and size limits."
 type: blog
 slug: markdown-publishing
 categoryId: blog-041baf3756ee
@@ -17,7 +17,7 @@ tags:
 lang: en
 translationKey: markdown-publishing
 date: 2026-10-29
-sourceHash: "f11ef89d6e4ce414a898fa238a1e00684cd934b41c89092ecb4c982d0010de67"
+sourceHash: "c8bfc9c746ee579b4eb25431bbc69bcd5b070875781776058557bad1e088ca2a"
 translationStatus: translated
 generatedBodyHash: f8d467d16167ca7e23ad156d3acbe43326f91ac8bc7d102f0cfaad555a8695a1
 ---

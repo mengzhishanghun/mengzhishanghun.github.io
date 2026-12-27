@@ -1,5 +1,5 @@
 ---
-title: "Updating Excel by column names in Python: tuple keys and separate output"
+title: "Batch update Excel in Python by matching column names"
 description: "Select reference and target workbooks with Tkinter and update chosen columns using multiple matching columns. Includes log export, saving, composite-key collisions, worksheet selection and overwrite considerations."
 type: blog
 slug: python-excel-column-update
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: python-excel-column-update
-sourceHash: "4cca3194959a00a4ec2bd8cb7aa1e7d43b4edff3eaa888417e00cdfc8ac893f1"
+sourceHash: "4a9e9dbd21bb81983017ab1f13e65e319c5b2bc01b24d3dd7b006984708286fb"
 generatedBodyHash: "0f585d005a8c64015fcfe6b0446acfba315d4503c62af5db04a133a33c3e867f"
 translationStatus: translated
 ---

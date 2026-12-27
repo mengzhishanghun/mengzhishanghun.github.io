@@ -12,6 +12,7 @@ export const ui=Object.fromEntries(fs.readdirSync(path.join(here,'ui')).filter(f
 const missingKeys=(base,other,prefix='')=>Object.keys(base).flatMap(key=>!Object.hasOwn(other,key)?[prefix+key]:base[key]&&typeof base[key]==='object'&&!Array.isArray(base[key])&&other[key]&&typeof other[key]==='object'?missingKeys(base[key],other[key],prefix+key+'.'):[]);
 for(const [code,copy] of Object.entries(ui)){const missing=missingKeys(ui.zh,copy);if(missing.length)throw Error('界面文案缺项: ui/'+code+'.json 缺少 '+missing.slice(0,5).join(', ')+(missing.length>5?' 等 '+missing.length+' 项':''));}
 export function requireUI(code){if(!ui[code])throw Error('缺少界面文案: ui/'+code+'.json；以后加新语言须先写 ui/'+code+'.json');return ui[code];}
+const pageTitles=JSON.parse(fs.readFileSync(path.join(here,'page-titles.json'),'utf8'));
 const workFacts=JSON.parse(fs.readFileSync(path.join(here,'works.json'),'utf8'));
 const reviewNote=(t,slug)=>{const r=workFacts[slug]?.review;return r?`<p class="callout review-note" role="note">${esc(t.review.replaceAll('{version}',r.version).replaceAll('{date}',r.date))}</p>`:'';};
 const testingNote=(t,slug)=>{const x=workFacts[slug]?.testing;return x?`<p class="callout testing-note" role="note">${esc(t.testing.replaceAll('{version}',x.version))}</p>`:'';};
@@ -59,7 +60,7 @@ function footer(ctx,kind='default'){
 
 export function layout(ctx,{title,description,main,cta,article=false,bodyClass='',noindex=false,head=''}){
   const t=ui[ctx.locale],lang=ctx.config.languages.find(l=>l.code===ctx.locale).htmlLang,url=ctx.urls[ctx.locale];
-  const alternates=ctx.config.languages.map(l=>`<link rel="alternate" hreflang="${l.code}" href="https://mzsh.me${esc(ctx.urls[l.code])}">`).join('');
+  const alternates=ctx.config.languages.map(l=>`<link rel="alternate" hreflang="${l.code}" href="https://mzsh.me${esc(ctx.urls[l.code])}">`).join('')+(ctx.entry?.id==='page:home'?'<link rel="alternate" hreflang="x-default" href="https://mzsh.me/">':'');
   const engagement=article?`<link rel="stylesheet" href="${asset(ctx,'/assets/site-ui/engagement.css')}"><script defer src="${asset(ctx,'/assets/site-ui/engagement.js')}"></script>`:'';
   return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0d0e12">${noindex?'<meta name="robots" content="noindex">':''}<link rel="canonical" href="https://mzsh.me${esc(url)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(t.rss)}" href="/${ctx.locale}/blog/rss.xml">${alternates}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="https://mzsh.me${esc(url)}"><link rel="stylesheet" href="${asset(ctx,'/assets/site/site.css')}">${head}<script defer src="${asset(ctx,'/assets/site/site.js')}"></script>${bodyClass==='p-404'?'':analytics}${engagement}</head><body class="${esc(bodyClass)}">${header(ctx)}<main id="main" class="pg">${main}</main>${footer(ctx,cta)}<script type="application/json" data-site-language>${json(ctx.runtime)}</script><script defer src="/assets/site-ui/language-switch.js"></script></body></html>`;
 }
@@ -159,12 +160,13 @@ export function workDetail(ctx){
   const tags=ctx.contentTags(entry,ctx.locale).tags,st=statuses(data,ctx.locale,entry.slug);
   const indexHref=route(ctx,'page:works-index'),seriesId=workSeries(entry);
   const back={...ctx.articleReturnTarget(entry,indexHref,ctx.locale,ctx.entries),href:indexHref+'?category='+seriesId};
+  const purpose=pageTitles[ctx.locale]?.works[entry.slug];
   const facts=workFacts[entry.slug]||{},spec=[facts.engines,facts.platforms?.join(' · ')].filter(Boolean);
   const buttons=info.channels.map((c,i)=>{const kind=c.kind==='docs'?'docs':channelKind(c),external=/^https?:/.test(c.href);return `<a class="btn ${i===0?'btn-b':'btn-g'}" href="${esc(c.href)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${esc(t.actions[kind]||t.actions[c.kind])}</a>`;}).join('');
   const cover=workCover(data);
   const hero=`<section class="d-hero"><div class="wrap d-head"><div><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.works)}</a><i>/</i>${esc(t.works.series[seriesId])}</div><h1>${esc(data.title)}</h1>${tags[0]?`<p class="d-sub">${esc(tags[0])}</p>`:''}<p class="lead">${esc(data.description||'')}</p><div class="d-tags">${st.map(([kind,label])=>`<span class="d-st d-st-${esc(kind)}">● ${esc(label)}</span>`).join('')}${tags.slice(1).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${spec.length?`<div class="d-meta d-spec">${spec.map(v=>`<span>${esc(v)}</span>`).join('<i></i>')}</div>`:''}<div class="d-act">${buttons}${mobileActions(ctx)}</div></div><div class="d-cover"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure></div></div></section>`;
   const main=hero+`<div class="wrap d-body"><article class="prose">${testingNote(t,entry.slug)}${reviewNote(t,entry.slug)}${enhanceProse(enhanceWorkBody(ctx.body.code))}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
-  return layout(ctx,{title:data.title+(tags[0]?' · '+tags[0]:'')+' · '+t.siteName,description:data.description||'',main,cta:'work',article:true,bodyClass:'p-work'});
+  return layout(ctx,{title:data.title+(purpose?(ctx.locale==='zh'?'：':': ')+purpose:tags[0]?' · '+tags[0]:'')+' · '+t.siteName,description:data.description||'',main,cta:'work',article:true,bodyClass:'p-work'});
 }
 
 // 手机端标题区的分享、点赞：点按后转交给右栏互动区（engagement.js 只绑定一处）。
@@ -321,7 +323,7 @@ export function notFoundPage(ctx){
   return layout(ctx,{title:n.title+' · '+t.siteName,description:n.description,main,cta:'none',bodyClass:'p-404',noindex:true});
 }
 
-const toolPages=tools.createPages({layout,esc,json,asset,route,enhanceProse,siteText:locale=>ui[locale]});
+const toolPages=tools.createPages({layout,esc,json,asset,route,enhanceProse,siteText:locale=>ui[locale],pageTitle:(locale,slug)=>pageTitles[locale]?.tools[slug]});
 
 export function renderPage(ctx){
   requireUI(ctx.locale);

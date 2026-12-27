@@ -1,6 +1,6 @@
 ---
 title: SimpleAssetNamer
-description: Apply automatic and batch asset renaming using asset type and path rules.
+description: "UE asset naming plugin that applies automatic naming and batch renaming by asset type and path rules."
 type: work
 slug: simple-asset-namer
 categoryId: ue-plugins
@@ -18,7 +18,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770922
 lang: en
 translationKey: simple-asset-namer
-sourceHash: 3640d9a0f56ebcc347d628af18182007c96c47b08c653ffaf816a375162f15fc
+sourceHash: f169b28e6bdfcdedc153bc5bbf9c25aec777d64be0d95fe4b242212572b61f62
 translationStatus: translated
 generatedBodyHash: 18fa15fb5406148c0cc3003abcaf2d4a818ff183a0be45a4e9b4de4c3e6500a9
 workInfo:

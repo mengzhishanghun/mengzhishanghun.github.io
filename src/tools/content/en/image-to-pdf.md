@@ -1,6 +1,6 @@
 ---
 title: Image to PDF
-description: Combine images into one PDF, with control over the page order, paper size and margins.
+description: "Combine images into one PDF online, with control over the page order, paper size and margins."
 type: page
 slug: tool-image-to-pdf
 draft: false
@@ -8,7 +8,7 @@ sitePublish: true
 websiteCoverUrl: /media/covers/tools/image-to-pdf-20261224.webp
 lang: en
 translationKey: tool-image-to-pdf
-sourceHash: 56ac17cca881899494e8c0827425cceb5581ace1f6583518eeae70d5f9e96258
+sourceHash: 0ec6ae5e7a8a546f1ef7befc3411883855ff7cb0039e1fa4692f9f1b653482ef
 translationStatus: translated
 generatedBodyHash: bc9750e23d81565accb5f5b93cf858ace44ee3bccde9d51fbbc206dddc91aa77
 ---

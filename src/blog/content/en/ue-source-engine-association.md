@@ -1,5 +1,5 @@
 ---
-title: "Source-built Unreal on Windows: a shared engine association"
+title: "UE source build association: one .uproject engine name for the whole team"
 description: "Register a source-engine directory in Windows with a batch script and use a shared association name for .uproject files. Includes the initial script, a deduplicated revision and registry precautions."
 type: blog
 slug: ue-source-engine-association
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-source-engine-association
-sourceHash: 5e15d2b2dd9f4dda42e97d84c85cae0df3369128fcca73fa36ce882ad8ee53c4
+sourceHash: f6fe94e9add2865a090ca40e9e0783c11b1b77a527c712301587c6c0bbcd83db
 generatedBodyHash: f7c9d369064c62ba7444cbb7d849950bb857ad174d1a6c4037dbdcd9e7218d47
 translationStatus: translated
 ---

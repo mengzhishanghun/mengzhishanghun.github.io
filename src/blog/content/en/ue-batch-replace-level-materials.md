@@ -1,5 +1,5 @@
 ---
-title: "Blueprint Script: Batch Replace Materials in Levels"
+title: "UE Blueprint script: batch replace materials in a level"
 description: "Use an AssetActionUtility to open levels in batches, replace every static mesh and decal material, and save the .umap correctly."
 type: blog
 slug: ue-batch-replace-level-materials
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-batch-replace-level-materials
-sourceHash: 4b2bed90f7b905ce99f514bbb79f09749276051765ca77a9b165615aaedd11ed
+sourceHash: 3b48566b4b19cba91947a926aef2c0c64bff1838ed06237b63ef5c4092d2fd2f
 generatedBodyHash: adfca955aa15fb11a2232dd1b5428652b2c081b89e67d81ee71e1ca892410d75
 translationStatus: translated
 ---

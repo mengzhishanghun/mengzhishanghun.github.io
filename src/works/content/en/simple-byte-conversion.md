@@ -1,6 +1,6 @@
 ---
 title: SimpleByteConversion
-description: Convert between basic types, structs, byte arrays, and JSON strings.
+description: "UE Blueprint plugin for converting between basic types, structs, byte arrays and JSON strings."
 type: work
 slug: simple-byte-conversion
 categoryId: ue-plugins
@@ -18,7 +18,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770934
 lang: en
 translationKey: simple-byte-conversion
-sourceHash: e5a66777c18642e18da83a10ad7ee26a4df154229abca41b0cadb6ccf797494c
+sourceHash: 5cea8b7d66bfa741b125c858d07254b81514fe412af6739855f11adbd574734e
 translationStatus: translated
 generatedBodyHash: 0ede9526772f841509874108addb38afee6ab72ef548c1bec033bd2dc57911bf
 workInfo:

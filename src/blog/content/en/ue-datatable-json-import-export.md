@@ -1,5 +1,5 @@
 ---
-title: "Unreal DataTable and JSON: validate before replacing"
+title: "Import and export UE DataTables as JSON in C++"
 description: "Use C++ to import a folder of JSON files into a DataTable and export each row back to JSON. Covers the implementation and considerations for both directions."
 type: blog
 slug: ue-datatable-json-import-export
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-datatable-json-import-export
-sourceHash: "2f0dcc42c040237d7a13d4b8f7aa1d4b989d371b645a5c8ddb358d4ba96dc576"
+sourceHash: "1d471ba83c58e61d780884466b4764d85f37b8e25920cfecc4ed8cda781d0591"
 generatedBodyHash: "c90bed1d2f46712c2525850c50aa35e007c25e99c9a34882752836aa8469c0a0"
 translationStatus: translated
 ---

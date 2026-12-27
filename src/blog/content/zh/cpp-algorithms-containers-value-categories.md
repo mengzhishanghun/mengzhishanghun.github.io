@@ -1,5 +1,5 @@
 ---
-title: C++ 常用选择：容器、排序与值类别
+title: C++ 常用排序算法、容器选择与左右值引用
 description: 介绍常用排序算法的步骤与稳定性、vector/deque/list 的构造和选择、容器适配器及左右值引用，结合示例说明历史实现记录与 C++17 标准语义的区别。
 type: blog
 slug: cpp-algorithms-containers-value-categories

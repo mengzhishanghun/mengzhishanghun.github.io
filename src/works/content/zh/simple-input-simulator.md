@@ -1,6 +1,6 @@
 ---
 title: SimpleInputSimulator
-description: 在蓝图中模拟按键、轴输入，并清理残留的按键状态。
+description: 在 UE 蓝图中模拟按键、轴输入，并清理残留的按键状态。
 type: work
 slug: simple-input-simulator
 categoryId: ue-plugins

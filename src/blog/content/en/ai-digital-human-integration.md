@@ -1,5 +1,5 @@
 ---
-title: Local Integration of an AI Digital Human Interaction Workflow
+title: "Building an AI digital human in UE: speech recognition, LLM, TTS and lip sync"
 description: Integrating speech recognition, LLM responses, speech synthesis, and lip sync in Unreal Engine, with local, cloud, and hybrid deployments.
 type: blog
 slug: ai-digital-human-integration
@@ -17,7 +17,7 @@ tags:
 lang: en
 translationKey: ai-digital-human-integration
 date: 2026-10-29
-sourceHash: "5ca015017c1169aa70c9e48b9653ce8e9fdd73b3a250700da7775959f2d787d9"
+sourceHash: "bcdc67131ca83903801f6c254f468bf7ad26ee53038eaa7966c020151bf63368"
 translationStatus: translated
 generatedBodyHash: 1c8793d43b71f71372ddf70c693953ea180de9347a29c92bc43c6c3e05ee6a2e
 ---

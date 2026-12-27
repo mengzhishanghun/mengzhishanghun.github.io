@@ -25,7 +25,7 @@ const paths={
 };
 const svg=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
 
-export function createPages({layout,esc,json,asset,route,enhanceProse,siteText}){
+export function createPages({layout,esc,json,asset,route,enhanceProse,siteText,pageTitle}){
   const safe=t=>`<div class="safe">${svg('lock')}${esc(t.safe)}</div>`;
   const head=(ctx,extra='')=>`<link rel="stylesheet" href="${asset(ctx,'/assets/tools/tools.css')}">${extra}`;
   const entryOf=(ctx,slug)=>{const e=ctx.entries.find(e=>e.id==='page:tool-'+slug);if(!e)throw Error('工具页缺失: '+slug);return e;};
@@ -101,7 +101,7 @@ export function createPages({layout,esc,json,asset,route,enhanceProse,siteText})
     const imports=Object.fromEntries([['tools/lib','lib'],['tools/page','page'],...(modules[slug]||[])].map(([name,f])=>[name,asset(ctx,`/assets/tools/${f}.js`)]));
     const script=`<script type="importmap">${json({imports})}</script><script type="module" src="${asset(ctx,`/assets/tools/${slug}.js`)}"></script>`;
     const main=`<section class="t-hero"><div class="wrap"><div class="crumb"><a href="${route(ctx,indexId)}">${esc(t.nav)}</a><i>/</i>${esc(t.categories[categories[slug]])}</div><h1>${esc(data.title)}</h1><p class="lead">${esc(lead)}</p>${safe(t)}</div></section><div class="wrap">${bodies[slug](ctx,ui,js,tab)}<p class="note t-msg" data-message role="status" hidden></p><script type="application/json" data-tool-text>${json({...js,errors:{...t.errors,...js.errors}})}</script><noscript><p class="note w t-msg">${esc(t.noscript)}</p></noscript><article class="prose t-help">${enhanceProse(ctx.body.code)}</article></div><section class="t-more"><div class="wrap"><h2 class="sub">${esc(t.more)}</h2><div class="works">${listed(ctx).filter(s=>s!==slug).map(s=>card(ctx,s)).join('')}</div></div></section>`;
-    return layout(ctx,{title:data.title+' · '+site.siteName,description:data.description,main,cta:t.cta,bodyClass:'p-tool',head:head(ctx,script)});
+    return layout(ctx,{title:(pageTitle(ctx.locale,page)||data.title)+' · '+site.siteName,description:data.description,main,cta:t.cta,bodyClass:'p-tool',head:head(ctx,script)});
   }
   return {index,tool};
 }

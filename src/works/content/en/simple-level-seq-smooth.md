@@ -1,6 +1,6 @@
 ---
 title: SimpleLevelSeqSmooth
-description: Filter and smooth Level Sequence data with batch processing and ControlRig parameter section support.
+description: "Filter and smooth UE Level Sequence data, with batch processing and support for ControlRig parameter sections."
 type: work
 slug: simple-level-seq-smooth
 categoryId: ue-plugins
@@ -18,7 +18,7 @@ tags:
   - Simple series
 lang: en
 translationKey: simple-level-seq-smooth
-sourceHash: 2ac6ea7e3a12e36497e7d72c642be3251aa6fc653cf274cced603469fa474138
+sourceHash: aafab8402173d835e5f89a263b717947eacce6854c2c2c44d5a36ac40772d59d
 translationStatus: translated
 generatedBodyHash: da45735df659497c4b265587f5cdc4eb44ef53b85dfb78e6f028d53478d92866
 workInfo:

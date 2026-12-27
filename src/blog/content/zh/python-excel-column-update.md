@@ -1,5 +1,5 @@
 ---
-title: Python 按列名更新 Excel：组合键与独立输出
+title: Python 按列名匹配并批量更新 Excel
 description: 用 Tkinter 选择参照表和待修改表，按多列匹配并更新指定列，支持日志导出与文件保存，并说明组合键冲突、工作表选择和覆盖保存的注意事项。
 type: blog
 slug: python-excel-column-update

@@ -1,6 +1,6 @@
 ---
-title: 让 Markdown 图片随文章一起发布
-description: 从本地图片路径到可复制的发布文本，减少文章迁移时的手动整理。
+title: Markdown 本地图片转 Base64，随文章一起发布
+description: 把本地 Markdown 复制到其他平台时，图片可能失效。用 MDBlogPacker 将本地图片转成 Base64 放进导出文本，并说明平台支持与体积限制。
 type: blog
 slug: markdown-publishing
 categoryId: blog-041baf3756ee

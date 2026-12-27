@@ -1,6 +1,6 @@
 ---
 title: Image Editor
-description: Compress, convert, resize, crop, color adjust, watermark and stitch images, or turn them into a PDF, all on one page.
+description: "Online image editor: compress, convert, resize, crop, color adjust, watermark and stitch images, or turn them into a PDF, all on one page."
 type: page
 slug: tool-image
 draft: false
@@ -8,7 +8,7 @@ sitePublish: true
 websiteCoverUrl: /media/covers/tools/image-compress-20261224.webp
 lang: en
 translationKey: tool-image
-sourceHash: da9918423568cfd57b908b515e0b9183ae7e6c29bc8438f6823707374666b77c
+sourceHash: 39670d7c81b4af7ec6ed506482dd1f7715b71d72191ce03c0585d315f28991ea
 translationStatus: translated
 generatedBodyHash: a928c0869d5089e1f7fea3e2587fbe9cfdcd8369e2b2dca3dbcf89e0be72a9f5
 ---

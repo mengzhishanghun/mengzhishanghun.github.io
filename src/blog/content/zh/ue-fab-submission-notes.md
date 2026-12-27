@@ -1,5 +1,5 @@
 ---
-title: Fab 提交经验：把发布包和使用说明一起检查
+title: UE 插件提交 Fab：目录结构、描述文件与交付检查
 description: 介绍 UE 插件上传 Fab 时的目录结构、.uplugin 描述符和 FilterPlugin.ini 配置，以及纯蓝图项目编译与交付包检查。
 type: blog
 slug: ue-fab-submission-notes

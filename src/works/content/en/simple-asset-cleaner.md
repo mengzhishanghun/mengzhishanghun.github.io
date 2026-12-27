@@ -1,6 +1,6 @@
 ---
 title: SimpleAssetCleaner
-description: Identify candidate unreferenced assets from roots and references, with submission-time handling and full cleanup actions.
+description: "UE asset cleanup plugin that finds candidate unreferenced assets from root assets and references, with submission-time handling and full cleanup."
 type: work
 slug: simple-asset-cleaner
 categoryId: ue-plugins
@@ -18,7 +18,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19183435
 lang: en
 translationKey: simple-asset-cleaner
-sourceHash: 9f6dafd05e60d84f47a16db76840ad78811abc97070a3d35e6cc41bc40d67453
+sourceHash: 65a6ad8bda788d46e10b1e2a89aa43cea675b864b77e5e0e9a3f538d859ca643
 translationStatus: translated
 generatedBodyHash: 2462b6780b8dbd43c3fe78bb3dabf97dc34ae8ab0837898dc0e2e173a531920b
 workInfo:

@@ -1,6 +1,6 @@
 ---
 title: Texture Channel Tool
-description: Merge or split RGBA channels, make ORM textures, and convert between DirectX and OpenGL normal maps.
+description: "Merge or split texture RGBA channels online, make ORM textures, and convert between DirectX and OpenGL normal maps."
 type: page
 slug: tool-texture-channels
 draft: false
@@ -8,7 +8,7 @@ sitePublish: true
 websiteCoverUrl: /media/covers/tools/texture-channels-20261224.webp
 lang: en
 translationKey: tool-texture-channels
-sourceHash: f2fc7f6594213cf1a1708420e1a3ee460361fb8a0deb0ce0666a17858b662b56
+sourceHash: b128f6652441a3d5219f4f2315582c70b8afc4dae7864c9535a79f6bbaf6b19e
 translationStatus: translated
 generatedBodyHash: c1734a92672dd1b587aaa2242659e336a936e141eb0d91312078167837e6019a
 ---

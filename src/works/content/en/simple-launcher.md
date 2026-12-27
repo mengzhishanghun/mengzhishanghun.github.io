@@ -1,6 +1,6 @@
 ---
 title: SimpleLauncher
-description: Manage external program launch, stop, multiple instances, and exit notifications through presets.
+description: "UE plugin that uses presets to start and stop external programs, run multiple instances and report when they exit."
 type: work
 slug: simple-launcher
 categoryId: ue-plugins
@@ -17,7 +17,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770928
 lang: en
 translationKey: simple-launcher
-sourceHash: d8e2877f0f85a399979200dd699e930403d976f2dcd0e6b6d8e48d0429150a9c
+sourceHash: f2f8a1612bbfadf43e0d04b21e010adb5e02e9d825ce0b5451057c2afb57f7b5
 translationStatus: translated
 generatedBodyHash: 6f56f16b944b48303c8d63d4862b22bcf3cd462f8ab85c7e75160ba9112192e9
 workInfo:

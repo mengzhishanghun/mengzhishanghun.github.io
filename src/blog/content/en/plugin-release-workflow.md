@@ -1,6 +1,6 @@
 ---
-title: A Toolchain from Plugin Development to Release
-description: Turning scattered development operations into dedicated tools for plugin management and multi-version packaging.
+title: "Managing and packaging UE plugins for multiple versions: a toolchain from development to release"
+description: "Check plugin sources and dependencies with UEPluginManager, then build for several engine versions and organize the release files with UEPluginAutoPacker."
 type: blog
 slug: plugin-release-workflow
 categoryId: blog-5b81b3e117a9
@@ -17,7 +17,7 @@ tags:
 lang: en
 translationKey: plugin-release-workflow
 date: 2026-10-29
-sourceHash: "19c5ff4213053cec6814b45d4433266a8d32f4d436a76caba0a23ac171105131"
+sourceHash: "49ce2fe03972925ec1848df1e608a168106700112704f2dbabf95d35123b3e96"
 translationStatus: translated
 generatedBodyHash: 69b6a760a47fb516eae38e794791ea3175d0ccd15f7194f34ad9bf70acd72f96
 ---

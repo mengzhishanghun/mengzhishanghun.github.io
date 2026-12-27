@@ -1,6 +1,6 @@
 ---
 title: 图片转 PDF
-description: 把多张图片合成一个 PDF，可调整顺序、纸张大小和页边距。
+description: 在线把多张图片合成一个 PDF，可调整顺序、纸张大小和页边距。
 type: page
 slug: tool-image-to-pdf
 draft: false

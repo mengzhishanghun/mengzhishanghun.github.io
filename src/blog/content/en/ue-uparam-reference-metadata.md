@@ -1,5 +1,5 @@
 ---
-title: "Unreal Blueprint parameters: references and display names"
+title: "UPARAM in UE C++: Blueprint reference parameters and display names"
 description: "Complete declaration examples for Blueprint reference parameters, display names, abstract-class selection, interface constraints and passing Lambdas to TFunctionRef."
 type: blog
 slug: ue-uparam-reference-metadata
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-uparam-reference-metadata
-sourceHash: "ce75c2a198f6e212a8cc537375bb8f15df1ea32d79f3b706b88481625eda95eb"
+sourceHash: "12eb6b98a73accc0c9ac49ccf2fb10499059c4a6274d788dd933e0d2e23fb99c"
 generatedBodyHash: "1676ef8a5bc5ba4065e087ee9aed773a7911eece2b0cbdb81a3836fbd651c00f"
 translationStatus: translated
 ---

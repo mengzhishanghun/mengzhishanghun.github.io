@@ -1,5 +1,5 @@
 ---
-title: 多视角GI丢失问题的解决办法
+title: UE5 三屏多视角 Lumen GI 丢失的解决办法
 description: 以 UE 5.3 源码版为例，将相关实现的最大视角数量从 2 调整为 3，处理三屏场景的 Lumen GI 丢失问题。七处源码修改用截图标出，修改后需要重新构建引擎。
 type: blog
 slug: ue53-multiview-gi

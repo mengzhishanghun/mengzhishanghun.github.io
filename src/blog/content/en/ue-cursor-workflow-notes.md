@@ -1,5 +1,5 @@
 ---
-title: "Cursor with Unreal 5.6 on Windows: establish the build first"
+title: "UE 5.6 C++ development in Cursor: building, IntelliSense and debugging"
 description: "Windows and UE 5.6 notes on build tools and extensions, workspace generation, IntelliSense, building and debugging, including the encountered unsupported cppvsdbg issue."
 type: blog
 slug: ue-cursor-workflow-notes
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-cursor-workflow-notes
-sourceHash: "5229d3a455e9d4ff7c265bb870b7c5b36de6865838883185fadbc390be4d827e"
+sourceHash: "eea6ab5fe92e7e06c75bbf6419671a6b5291d8cdf2f23401ef2d08b7eef3c3ab"
 generatedBodyHash: "52170ed031d610df3e7e6a6a7ee9cffc1a11a76dfcd5f550ef0b1e9d55ba8dfc"
 translationStatus: translated
 ---

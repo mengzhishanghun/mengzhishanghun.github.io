@@ -1,5 +1,5 @@
 ---
-title: "Breaking Level Instances in batches: bound the work and stop on failure"
+title: "Batch break Level Instances in UE C++, including nested ones"
 description: "Break Level Instances in a scene with C++, including nested instances exposed during the process, and examine the loop's exit conditions."
 type: blog
 slug: ue-level-instance-break-safety
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-level-instance-break-safety
-sourceHash: "0a0dc32bde7b94e7e5161be27fd2e23ab61c83217bfae4188a23c06c7ec0f9c0"
+sourceHash: "4bb033a04b8feaf03473b3a53c5fc08cd47a03b2cbb70275d3d00edf3846c9b9"
 generatedBodyHash: "419af752b561a69ac513db660f75df48995cf1838aeabaa27dfb14c7c40fabb3"
 translationStatus: translated
 ---

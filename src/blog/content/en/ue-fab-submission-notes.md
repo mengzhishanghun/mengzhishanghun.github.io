@@ -1,5 +1,5 @@
 ---
-title: "Fab submission notes: review the package and instructions together"
+title: "Submitting a UE plugin to Fab: folder structure, descriptor and delivery checks"
 description: "Directory layout, .uplugin descriptors and FilterPlugin.ini configuration for submitting UE plugins to Fab, with Blueprint-only project compilation and delivery-package checks."
 type: blog
 slug: ue-fab-submission-notes
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: ue-fab-submission-notes
-sourceHash: a42b51d1171d0aa7985b4d1da1ac56db3060775d875151b509f658110e9205ff
+sourceHash: b6836e452fa795f24bccc806e135b0457bd6e4ead3f00f0c487ab725a1c265d7
 generatedBodyHash: 8c29256eb2701062950066452de3cbbb1509abe45af871641933dd179d38045d
 translationStatus: translated
 ---

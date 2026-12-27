@@ -1,6 +1,6 @@
 ---
 title: SimpleTCPServer
-description: 提供 TCP 服务端多客户端会话与连接事件接口。
+description: UE TCP 服务端插件，提供多客户端会话与连接事件接口。
 type: work
 slug: simple-tcp-server
 categoryId: ue-plugins

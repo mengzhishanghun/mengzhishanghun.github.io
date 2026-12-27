@@ -1,6 +1,6 @@
 ---
 title: SimpleLevelSeqSmooth
-description: 对 Level Sequence 数据进行滤波和平滑，支持批量处理与 ControlRig 参数段。
+description: 对 UE Level Sequence 数据进行滤波和平滑，支持批量处理与 ControlRig 参数段。
 type: work
 slug: simple-level-seq-smooth
 categoryId: ue-plugins

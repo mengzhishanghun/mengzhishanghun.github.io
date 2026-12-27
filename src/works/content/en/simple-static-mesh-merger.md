@@ -1,6 +1,6 @@
 ---
 title: SimpleStaticMeshMerger
-description: Preview and filter StaticMeshActor groups, then organize selected objects as ISM/HISM instances.
+description: "UE plugin that previews and filters StaticMeshActor groups, then organizes the selected objects as ISM/HISM instances."
 type: work
 slug: simple-static-mesh-merger
 categoryId: ue-plugins
@@ -18,7 +18,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19204715
 lang: en
 translationKey: simple-static-mesh-merger
-sourceHash: cf83662e769cbb83a480d1a32e64ceebffdc344a46b9473c5211192ffa068b00
+sourceHash: 78f2569d74c5569f2c9b192b09ebdeb0b0a2e426994a24facefb6421e8fa0618
 translationStatus: translated
 generatedBodyHash: 5f753cd8dabba272000e3356d2ee0a0a7e2d57dcef6d80e0494e7ad20192bf2c
 workInfo:

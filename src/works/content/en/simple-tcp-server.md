@@ -1,6 +1,6 @@
 ---
 title: SimpleTCPServer
-description: Provide multi-client TCP server sessions and connection event interfaces.
+description: "UE TCP server plugin with multi-client sessions and connection events."
 type: work
 slug: simple-tcp-server
 categoryId: ue-plugins
@@ -17,7 +17,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165484
 lang: en
 translationKey: simple-tcp-server
-sourceHash: 49f3b37a23b26323b924776c202901b16ad3959c88f8698519b7faa1eee6565a
+sourceHash: 36a894a7d10122dac7cd4dfca64bb8ca99356f099645b2de5d713d12c22dc697
 translationStatus: translated
 generatedBodyHash: e6680192b53159142fad9c176e7a6a310d7954bd72385f414853ba1dbe580534
 workInfo:

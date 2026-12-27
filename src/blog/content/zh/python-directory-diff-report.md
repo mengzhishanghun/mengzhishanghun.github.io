@@ -1,5 +1,5 @@
 ---
-title: Python 比较目录：先生成内容差异报告
+title: Python 比较两个目录的差异：dircmp 用法与报告
 description: 用 dircmp 比较新旧目录，复制新增和修改文件并生成删除清单，说明浅比较、过滤规则和清理风险，并给出只生成报告的实现。
 type: blog
 slug: python-directory-diff-report

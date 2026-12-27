@@ -1,6 +1,6 @@
 ---
 title: SimpleTCPClient
-description: 提供 TCP 客户端多通道连接、异步处理和重连管理。
+description: UE TCP 客户端插件，提供多通道连接、异步处理和重连管理。
 type: work
 slug: simple-tcp-client
 categoryId: ue-plugins

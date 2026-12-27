@@ -1,6 +1,6 @@
 ---
 title: SimpleLauncher
-description: 通过预设管理外部程序的启动、停止、多实例和退出通知。
+description: UE 插件，通过预设管理外部程序的启动、停止、多实例和退出通知。
 type: work
 slug: simple-launcher
 categoryId: ue-plugins

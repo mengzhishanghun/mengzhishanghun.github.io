@@ -1,6 +1,6 @@
 ---
 title: 贴图通道工具
-description: 合并或拆分 RGBA 通道，生成 ORM 贴图，转换 DirectX 与 OpenGL 法线。
+description: 在线合并或拆分贴图的 RGBA 通道，生成 ORM 贴图，转换 DirectX 与 OpenGL 法线。
 type: page
 slug: tool-texture-channels
 draft: false

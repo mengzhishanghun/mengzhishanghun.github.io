@@ -1,6 +1,6 @@
 ---
 title: SimpleConfigExclude
-description: Manage default, included, and excluded configuration files in Project Settings and copy excluded files.
+description: "UE packaging plugin that sets config files to default, included or excluded in Project Settings and copies the excluded files."
 type: work
 slug: simple-config-exclude
 categoryId: ue-plugins
@@ -18,7 +18,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19770930
 lang: en
 translationKey: simple-config-exclude
-sourceHash: 13e5bc5888e59df30ae9cf02b7482dd8347faea600db78e385338b26e56f247d
+sourceHash: 4b2df1f5a305ff96e8d5fea55c98168c9204417474d7bbe24628f7aafd5faec7
 translationStatus: translated
 generatedBodyHash: c077446e9f93cb295bc6ddd5732befb988df06a219e2ce3ad280d48feeb2a168
 workInfo:

@@ -1,5 +1,5 @@
 ---
-title: Windows UE 5.6 与 Cursor：先跑通构建，再处理编辑体验
+title: 用 Cursor 开发 UE 5.6 C++：编译、IntelliSense 与调试
 description: 记录 Windows、UE 5.6 环境下安装编译工具与扩展、生成工作区、设置 IntelliSense、启动编译调试的步骤，以及遇到的 cppvsdbg 不受支持问题。
 type: blog
 slug: ue-cursor-workflow-notes

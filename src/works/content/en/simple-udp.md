@@ -1,6 +1,6 @@
 ---
 title: SimpleUDP
-description: Expose UDP sending, receiving, channel configuration, and address filtering through Blueprint interfaces.
+description: "UE UDP plugin that exposes sending, receiving, multi-channel configuration and address filtering to Blueprints."
 type: work
 slug: simple-udp
 categoryId: ue-plugins
@@ -17,7 +17,7 @@ tags:
 sourceUrl: https://www.cnblogs.com/mengzhishanghun/p/19165484
 lang: en
 translationKey: simple-udp
-sourceHash: 9959a6d4be915606d7d2667cb2017351790b589044d7412ee7e6302d4f442ff5
+sourceHash: d84f26309366f9968d710d0e2fe3cfd4835cb2c92efe6dc9bea428807fb8efde
 translationStatus: translated
 generatedBodyHash: 0af7cdd6e2f9d3e63cc00245c1b3a00223cc609c3215d2f6d5e2123fec542b56
 workInfo:

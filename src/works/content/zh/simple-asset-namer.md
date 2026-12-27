@@ -1,6 +1,6 @@
 ---
 title: SimpleAssetNamer
-description: 按资产类型和路径规则处理自动命名与批量重命名。
+description: UE 资产命名插件，按资产类型和路径规则处理自动命名与批量重命名。
 type: work
 slug: simple-asset-namer
 categoryId: ue-plugins

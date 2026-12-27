@@ -1,6 +1,6 @@
 ---
 title: SimpleStaticMeshMerger
-description: 预览并筛选 StaticMeshActor 分组，将选中的对象组织为 ISM/HISM 实例。
+description: UE 插件，预览并筛选 StaticMeshActor 分组，将选中的对象组织为 ISM/HISM 实例。
 type: work
 slug: simple-static-mesh-merger
 categoryId: ue-plugins

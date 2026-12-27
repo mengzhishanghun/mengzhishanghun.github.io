@@ -1,5 +1,5 @@
 ---
-title: UE 蓝图函数参数：引用方向与显示名称
+title: UE C++ UPARAM 用法：蓝图引用参数与显示名称
 description: 通过完整声明示例说明蓝图引用参数、显示名称、抽象类选择、接口约束，以及 TFunctionRef 接收 Lambda 的写法。
 type: blog
 slug: ue-uparam-reference-metadata

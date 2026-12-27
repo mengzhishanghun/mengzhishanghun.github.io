@@ -1,5 +1,5 @@
 ---
-title: "Switching Perforce stream workspaces: preflight and failure boundaries"
+title: "Switching Perforce stream workspaces: a P4Python tool with local file protection"
 description: "Use P4Python and Tkinter to select local stream workspaces, projects and branches and change Stream and Root. Covers sync -k, clean, progress, logs, local-change protection and failure handling."
 type: blog
 slug: python-perforce-stream-switch-safety
@@ -16,7 +16,7 @@ tags: []
 workIds: []
 lang: en
 translationKey: python-perforce-stream-switch-safety
-sourceHash: "fc9f7f058ef64e0b944619220cb6c52a0742860c2e254f8282399806ad374d75"
+sourceHash: "be9f016533103eaa403c2935f854e348a0a32b663a4ea919301f7da42d88480d"
 generatedBodyHash: "c289e658d1b06ffa6a060f9f3b7814ea242827dc499919c7571475e156344bd5"
 translationStatus: translated
 ---

@@ -1,5 +1,5 @@
 ---
-title: 机器人实时数据与三轴 IK 原型
+title: UE 机器人实时数据接入与三轴 IK 原型
 description: 开发中的 UDP JSON 数据接入与三关节位置 IK 原型，真实机构与真实数据测试待完成。
 type: blog
 slug: robot-realtime-ik-prototype

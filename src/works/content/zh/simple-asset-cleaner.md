@@ -1,6 +1,6 @@
 ---
 title: SimpleAssetCleaner
-description: 根据根资源与引用关系识别候选未引用资产，提供提交时处理与全量清理入口。
+description: UE 资产清理插件，根据根资源与引用关系识别候选未引用资产，提供提交时处理与全量清理入口。
 type: work
 slug: simple-asset-cleaner
 categoryId: ue-plugins

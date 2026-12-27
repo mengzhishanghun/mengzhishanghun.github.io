@@ -1,5 +1,5 @@
 ---
-title: 游戏公式解析：先定义语法，再处理优先级
+title: UE C++ 解析游戏公式：四则运算、条件判断与优先级
 description: 用 UE C++ 解析包含四则运算、条件判断和游戏属性的文本公式，说明从语法检查到计算结果的实现过程。
 type: blog
 slug: ue-expression-parser-basics

@@ -1,6 +1,6 @@
 ---
 title: SimpleAutoEnum
-description: 通过宏将配置数组绑定到枚举范围，减少重复的初始化代码。
+description: UE 插件，通过宏将配置数组绑定到枚举范围，减少重复的初始化代码。
 type: work
 slug: simple-auto-enum
 categoryId: ue-plugins

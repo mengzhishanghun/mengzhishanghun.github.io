@@ -1,5 +1,5 @@
 ---
-title: Fixing Missing GI Across Multiple Views in UE 5.3
+title: "How to fix missing Lumen GI across three views in UE5"
 description: "Increase the maximum view count from two to three in a UE 5.3 source build to address missing Lumen GI in a three-screen scene. Screenshots mark seven source changes; the engine must be rebuilt."
 type: blog
 slug: ue53-multiview-gi
@@ -18,7 +18,7 @@ tags:
   - UE 5.3
 lang: en
 translationKey: ue53-multiview-gi
-sourceHash: "b2b2e9aab9775b561934b0f78f0c1d2c8e27ec2cdddf6b6d421b94178da2e536"
+sourceHash: "b69fe3d0011caa5c3202cf3bbad2d083d007391bd2747bf292a523da211459e9"
 translationStatus: translated
 generatedBodyHash: "4c74508b6d95981f84f123ce0954f14e13be03b00a94d6fd6386aa235411ca9b"
 ---

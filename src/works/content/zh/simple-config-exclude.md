@@ -1,6 +1,6 @@
 ---
 title: SimpleConfigExclude
-description: 在项目设置中管理配置文件的默认、包含和排除状态，并复制排除文件。
+description: UE 打包配置插件，在项目设置中管理配置文件的默认、包含和排除状态，并复制排除文件。
 type: work
 slug: simple-config-exclude
 categoryId: ue-plugins

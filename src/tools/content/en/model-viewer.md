@@ -1,6 +1,6 @@
 ---
 title: 3D Model Viewer
-description: Open a 3D model online to check its triangle count, size, materials and textures, play animations and view the skeleton before importing it into UE.
+description: "Open GLB, glTF, FBX, OBJ and STL models online to check triangle count, size, materials and textures, play animations and view the skeleton before importing into UE."
 type: page
 slug: tool-model-viewer
 draft: false
@@ -8,7 +8,7 @@ sitePublish: true
 websiteCoverUrl: /media/covers/tools/model-viewer-20261224.webp
 lang: en
 translationKey: tool-model-viewer
-sourceHash: 770ef03f8891c7040ba07639d203a73ab948a4d1f7b7bc12568750f91e5f7846
+sourceHash: c4db368d5fba5a644f896a0645d0f9b9655e20468d68b4f1b8f80d0a74449d33
 translationStatus: translated
 generatedBodyHash: 186688194e63b374cdf7fd683885e91a0641d4ac47594dc6c4fbc75bfd939456
 ---

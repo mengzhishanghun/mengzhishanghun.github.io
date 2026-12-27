@@ -111,3 +111,19 @@ test('works in final testing show the testing note on the work page and every do
     }
   }
 });
+
+test('the root page is indexable and purpose titles match published works',()=>{
+  const html=read('index.html'),map=read('sitemap.xml');
+  assert.doesNotMatch(html,/noindex/);
+  assert.match(html,/<link rel="canonical" href="https:\/\/mzsh\.me\/">/);
+  assert.match(map,/<loc>https:\/\/mzsh\.me\/<\/loc>/);
+  for(const locale of ['zh','en']){
+    assert.ok(html.includes(`<a href="/${locale}/"`),locale);
+    for(const page of ['index.html',`${locale}/index.html`])assert.match(read(page),/hreflang="x-default" href="https:\/\/mzsh\.me\/"/,page);
+  }
+  const titles=JSON.parse(fs.readFileSync(fileURLToPath(new URL('./page-titles.json',import.meta.url)),'utf8'));
+  assert.deepEqual(Object.keys(titles.en.works).sort(),Object.keys(titles.zh.works).sort());
+  assert.deepEqual(Object.keys(titles.en.tools).sort(),Object.keys(titles.zh.tools).sort());
+  assert.ok(read('zh/works/simple-udp/index.html').includes('<title>SimpleUDP：'+titles.zh.works['simple-udp']));
+  assert.ok(read('en/works/simple-udp/index.html').includes('<title>SimpleUDP: '+titles.en.works['simple-udp']));
+});

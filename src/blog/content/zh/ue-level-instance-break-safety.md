@@ -1,5 +1,5 @@
 ---
-title: 批量拆开 Level Instance：范围明确，失败就停
+title: UE C++ 批量拆开 Level Instance（含嵌套实例）
 description: 用 C++ 批量拆开场景中的 Level Instance，包括拆开后出现的嵌套实例，并分析循环退出条件。
 type: blog
 slug: ue-level-instance-break-safety
