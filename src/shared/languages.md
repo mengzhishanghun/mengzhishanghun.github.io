@@ -74,6 +74,7 @@ languages:
       page:tool-image: tools/content/zh/image.md
       page:tool-image-to-pdf: tools/content/zh/image-to-pdf.md
       page:tool-markdown-image-embed: tools/content/zh/markdown-image-embed.md
+      page:tool-question-bank: tools/content/zh/question-bank.md
       page:contact: contact/content/zh/contact.md
       page:support: contact/content/zh/support.md
       page:not-found: shared/content/zh/not-found.md
@@ -408,6 +409,7 @@ languages:
       page:tool-image: tools/content/en/image.md
       page:tool-image-to-pdf: tools/content/en/image-to-pdf.md
       page:tool-markdown-image-embed: tools/content/en/markdown-image-embed.md
+      page:tool-question-bank: tools/content/en/question-bank.md
       page:contact: contact/content/en/contact.md
       page:support: contact/content/en/support.md
       page:not-found: shared/content/en/not-found.md

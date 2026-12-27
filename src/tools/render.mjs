@@ -7,15 +7,15 @@ const here=path.dirname(fileURLToPath(import.meta.url)),local=file=>path.join(he
 export const text=Object.fromEntries(fs.readdirSync(local('text')).filter(f=>f.endsWith('.json')).map(f=>[f.slice(0,-5),JSON.parse(fs.readFileSync(local('text/'+f),'utf8'))]));
 export const indexId='page:tools-index';
 // 汇总页按这里的顺序显示。
-const tools=['model-viewer','texture-channels','image','markdown-image-embed'];
-const categories={'model-viewer':'3d','texture-channels':'3d',image:'image','markdown-image-embed':'doc'};
+const tools=['model-viewer','texture-channels','image','markdown-image-embed','question-bank'];
+const categories={'model-viewer':'3d','texture-channels':'3d',image:'image','markdown-image-embed':'doc','question-bank':'study'};
 // 各工具额外用到的模块。
-const modules={'model-viewer':[['tools/three','three-viewer']],'markdown-image-embed':[['tools/markdown','markdown'],['tools/marked','marked']]};
+const modules={'model-viewer':[['tools/three','three-viewer']],'markdown-image-embed':[['tools/markdown','markdown'],['tools/marked','marked']],'question-bank':[['tools/quiz','quiz']]};
 // 有独立网址、但打开同一个工具的页面：tab 是默认标签，汇总页不单独列出。
 const aliases={'image-to-pdf':{tool:'image',tab:'pdf'}};
 export const slugOf=entry=>[...tools,...Object.keys(aliases)].find(slug=>entry.id==='page:tool-'+slug);
 export const files={'assets/tools/tools.css':local('client/tools.css'),
-  ...Object.fromEntries(['lib','page','markdown',...tools].map(name=>[`assets/tools/${name}.js`,local(`client/${name}.js`)])),
+  ...Object.fromEntries(['lib','page','markdown','quiz',...tools].map(name=>[`assets/tools/${name}.js`,local(`client/${name}.js`)])),
   'assets/tools/three-viewer.js':local('vendor/three-viewer.js'),'assets/tools/marked.js':local('vendor/marked.js'),'assets/tools/png-worker.js':local('vendor/png-worker.js'),'assets/tools/draco/draco_decoder.js':local('vendor/draco/draco_decoder.js')};
 
 const paths={
@@ -73,6 +73,9 @@ export function createPages({layout,esc,json,asset,route,enhanceProse,siteText})
       `<div class="tb busy-hide"><span class="fn"><span data-folder></span><small data-count></small></span>${small(u.refresh,'data-refresh')}${small(u.change,'data-open')}${small(u.close,'data-close')}</div><div class="md-in"><div class="pick">${drop(u.open,'data-open')}<p>${esc(u.openTip)}</p><div class="md-b">${small('','data-resume hidden')}${small(u.files,'data-files')}</div></div><div class="busy-hide" data-list><input type="search" class="md-s" data-find placeholder="${esc(u.search)}" aria-label="${esc(u.search)}"><div class="md-l" data-notes></div><p class="tip" data-more></p></div><div class="busy-hide" data-note hidden><div class="md-h"><button type="button" class="lk" data-back>${esc(u.back)}</button><b data-title></b><small data-path></small></div><div class="md-l" data-images></div><p class="tip" data-none hidden>${esc(u.none)}</p></div></div><div class="busy-hide">${drop(u.add,'data-files')}</div>${file('.md,.markdown,image/*')}${file('image/*','data-one',false)}<input type="file" data-dir webkitdirectory hidden>`,
       `<div><h2>${esc(u.options)}</h2>${select(u.limit,'data-limit',u.limits)}<p class="tip">${esc(u.limitTip)}</p>${check(u.web,'data-web')}<p class="tip">${esc(u.webTip)}</p></div><div class="sum"><h2>${esc(u.result)}</h2>${kv([[u.total,'data-total'],[u.ok,'data-ok'],[u.size,'data-size']])}<p class="tip bad" data-lost hidden></p></div>`,
       {cls:'blank'})+`<div class="md-a"><button type="button" class="btn btn-b wide" data-out data-copy-md disabled>${esc(u.copy)}</button>${small(u.md,'data-out data-md disabled')}${small(u.html,'data-out data-html disabled')}${small(u.zip,'data-out data-zip disabled')}</div></div></div></div>`,
+
+    // 训练题库的各个画面由脚本生成，这里只放容器、文件选择框和图标。
+    'question-bank':()=>`<div class="app" data-view="home"><div class="stage" data-stage></div><div class="panel" data-panel></div></div>${file('.json,.txt,.md,application/json')}<template data-icon>${svg('up')}</template>`,
 
     image:(ctx,u,js,tab='format')=>{
       const edit='format size crop adjust water',merge='strip pdf',names=Object.keys(u.tabs);

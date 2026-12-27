@@ -3786,6 +3786,14 @@
       "mode": "frozen"
     },
     {
+      "source": "attachments/images/media/covers/tools/question-bank-20261226.webp",
+      "outputs": [
+        "media/covers/tools/question-bank-20261226.webp"
+      ],
+      "sha256": "78014587d7b6e53e2ec448b0fc83bd7a57882995c10ae1e94b85b4aece216d02",
+      "mode": "frozen"
+    },
+    {
       "source": "attachments/other/licenses/online-tools-third-party.txt",
       "outputs": [
         "licenses/online-tools-third-party.txt"

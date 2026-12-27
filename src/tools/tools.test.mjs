@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import * as lib from './client/lib.js';
 import * as md from './client/markdown.js';
+import * as quiz from './client/quiz.js';
 import {files,text} from './render.mjs';
 
 const bytes=s=>new TextEncoder().encode(s),image=(width,height,data)=>({width,height,data:Uint8Array.from(data)});
@@ -127,9 +128,55 @@ test('Markdown：按路径找图片',()=>{
   assert.deepEqual(find('附件/50%.png'),['附件/50%.png','path']);assert.deepEqual(find('附件/a#b.png'),['附件/a#b.png','path']);assert.deepEqual(find('Cafe\u0301.png'),['Caf\u00e9.png','path']);assert.deepEqual(find('没有.png'),['','']);assert.deepEqual(find('b.png',null),['附件/b.png','path']);
   assert.deepEqual([...md.readData('data:image/png;base64,QUI=').bytes],[65,66]);assert.equal(Buffer.from(md.readData("data:image/svg+xml,%3Csvg%3E").bytes).toString(),'<svg>');assert.equal(md.readData('data:image/png;base64,***'),null);
 });
+test('题库：从 AI 的回复里取出 JSON',()=>{
+  const one='{"name":"甲","questions":[{"question":"1"}]}',two='[{"question":"2"}]';
+  assert.equal(quiz.readJson('\uFEFF'+one).name,'甲');assert.equal(quiz.readJson(`好的，如下：\n\`\`\`json\n${one}\n\`\`\`\n跳过了 [图1]。`).name,'甲');assert.equal(quiz.readJson(`如下 ${one} 完毕`).name,'甲');
+  assert.deepEqual(quiz.readJson(`第一批\n\`\`\`json\n${one}\n\`\`\`\n第二批\n\`\`\`\n${two}\n\`\`\``),{name:'甲',questions:[{question:'1'},{question:'2'}]});
+  for(const bad of ['','没有内容','123',one.slice(0,-3),`\`\`\`json\n${one.slice(0,-3)}\n\`\`\``])assert.equal(quiz.readJson(bad),undefined,bad);
+});
+test('题库：各题型的写法和问题提示',()=>{
+  const read=v=>quiz.readQuestion({question:'题',...v}),answer=v=>read(v).answer,problem=v=>read(v).problem,options=['甲','乙','丙'];
+  assert.deepEqual(answer({options,answer:'b'}),[1]);assert.deepEqual(answer({options,answer:'丙'}),[2]);assert.deepEqual(read({options:['A. 甲','B、乙'],answer:'A'}).options,['甲','乙']);
+  for(const a of ['AC','A,C','A、C',['C','A'],['甲','丙']])assert.deepEqual(answer({type:'多选题',options,answer:a}),[0,2]);
+  assert.equal(read({options,answer:['A','B']}).type,'multiple');assert.equal(read({answer:true}).type,'judge');for(const v of [{answer:'因为'},{type:'fill',question:'空____',answer:'x'},{type:'简答题',answer:'因为'}])assert.equal(problem(v),'type');
+  for(const a of [true,'对','正确','√','T'])assert.equal(answer({type:'judge',answer:a}),true);for(const a of [false,'错','×','false'])assert.equal(answer({type:'判断',answer:a}),false);assert.equal(answer({type:'judge',options:['对','错'],answer:'B'}),false);
+  assert.deepEqual([{question:' '},{type:'连线',answer:1},{options,answer:''},{type:'single',options:['甲'],answer:'A'},{type:'single',options:['甲','甲'],answer:'A'},{options,answer:'D'},{type:'single',options,answer:'AB'},{type:'judge',answer:'也许'},{type:'single',options,answer:[]}].map(problem),['question','type','answer','options','same','match','many','judge','answer']);
+  assert.equal(quiz.readQuestion('x').problem,'shape');
+  const bank=quiz.readBank({questions:[{question:'甲',answer:true},{question:'甲',answer:true},{question:'甲',answer:false},null]});assert.equal(bank.questions.length,1);assert.deepEqual(bank.problems.map(p=>[p.n,p.code,p.other]),[[2,'repeat',1],[3,'conflict',1],[4,'shape',undefined]]);
+  assert.equal(quiz.readBank({a:1}).error,'format');assert.equal(quiz.readBank([]).error,'none');
+  const source=fs.readFileSync(files['assets/tools/quiz.js'],'utf8'),codes=new Set([...source.matchAll(/problem: '(\w+)'/g)].map(m=>m[1]).concat('repeat','conflict'));
+  for(const t of Object.values(text))if(t.tools['question-bank'])for(const code of codes)assert.ok(t.tools['question-bank'].js.problems[code],code);
+});
+test('题库：判分和错题规则',()=>{
+  const q=v=>quiz.readQuestion({question:'题',...v}),many=q({type:'multiple',options:['甲','乙','丙'],answer:'AC'});
+  assert.ok(quiz.check(many,[2,0]));assert.ok(!quiz.check(many,[0]));assert.ok(!quiz.check(many,[0,1,2]));assert.ok(!quiz.check(many,undefined));
+  const judge=q({type:'judge',answer:false});assert.ok(quiz.check(judge,false));assert.ok(!quiz.check(judge,undefined));assert.ok(quiz.answered(judge,false));assert.ok(!quiz.answered(many,[]));
+  let r=null;const step=ok=>r=quiz.nextRecord(r,ok,3,1);step(true);assert.equal(r.inWrong,false);step(false);step(true);step(true);assert.equal(r.inWrong,true);step(false);step(true);step(true);step(true);assert.deepEqual([r.inWrong,r.streak,r.right,r.wrong],[false,0,6,2]);
+});
+test('题库：打乱选项后正确答案不变，提到位置的题不打乱',()=>{
+  const q=v=>quiz.readQuestion({question:'题',options:['甲','乙','丙','丁'],answer:'B',...v}),one=q({}),seen=new Set();
+  for(let i=0;i<200;i++){const order=quiz.optionOrder(one,true);assert.deepEqual([...order].sort(),[0,1,2,3]);const shown=order.map(v=>one.options[v]),at=order.indexOf(one.answer[0]);assert.equal(shown[at],'乙');assert.ok(quiz.check(one,[order[at]]));for(const v of order)if(v!==1)assert.ok(!quiz.check(one,[v]));seen.add(at)}
+  assert.equal(seen.size,4);assert.deepEqual(quiz.optionOrder(one,false),[0,1,2,3]);
+  for(const v of [{explanation:'故选 B。'},{explanation:'答案为AC'},{explanation:'B、D 错误'},{explanation:'A is correct.'},{explanation:'第二项不符合'},{options:['甲','乙','丙','以上都对']},{options:['甲','乙','A和B']},{options:['x','y','All of the above']}])assert.ok(quiz.keepsOrder(q(v)),JSON.stringify(v));
+  for(const v of [{explanation:'DNA 和 UE5 都可以'},{explanation:'A dog is an animal'},{explanation:'60 分以上及格'},{options:['A dog','A cat']},{options:['100','200']}])assert.ok(!quiz.keepsOrder(q(v)),JSON.stringify(v));
+});
+test('题库：导出再导入不丢内容，合并保留较新的记录',()=>{
+  const sample=text.zh.tools['question-bank'].js.sample,read=quiz.readBank(sample);assert.equal(read.problems.length,0);assert.equal(new Set(read.questions.map(q=>q.type)).size,3);assert.equal(read.hasRecords,false);assert.equal(read.shuffle,true);assert.ok(read.questions.filter(q=>q.options).every(q=>!quiz.keepsOrder(q)));
+  const bank={...read,clear:5,shuffle:false,exams:[{time:9,total:4,right:3,used:1000}]};bank.questions[0].record=quiz.nextRecord(null,false,3,100);bank.questions[1].record={...quiz.newRecord(),star:true,time:50};
+  const again=quiz.readBank(quiz.readJson(quiz.exportBank(bank,true)));assert.deepEqual(again.questions,bank.questions);assert.deepEqual([again.clear,again.shuffle,again.exams,again.hasRecords,again.name],[5,false,bank.exams,true,bank.name]);
+  const bare=quiz.readBank(quiz.readJson(quiz.exportBank(bank,false)));assert.equal(bare.hasRecords,false);assert.equal(bare.questions.length,6);
+  bare.questions[0].explanation='新解析';bare.questions.push(quiz.readQuestion({question:'新题',answer:'对'}));assert.equal(quiz.mergeBank(bank,bare),1);assert.equal(bank.questions[0].explanation,'新解析');assert.equal(bank.questions[0].record.wrong,1);assert.equal(bank.questions.length,7);
+  const newer=quiz.readBank(quiz.readJson(quiz.exportBank(again,true)));newer.questions[0].record.time=200;newer.questions[0].record.wrong=9;quiz.mergeBank(bank,newer);assert.equal(bank.questions[0].record.wrong,9);assert.equal(bank.exams.length,1);
+  const pick=(mode,o)=>quiz.pickQuestions(bank,mode,o).length;assert.deepEqual([pick('order'),pick('wrong'),pick('star'),pick('exam',{size:3}),pick('order',{category:'数学'})],[7,1,1,3,2]);assert.deepEqual([...quiz.pickQuestions(bank,'random')].sort(),bank.questions.map(q=>q.id).sort());
+  const stats=quiz.bankStats(bank);assert.deepEqual([stats.total,stats.done,stats.wrong,stats.star],[7,1,1,1]);
+});
+test('题库：页面上的格式说明本身能导入',()=>{
+  const doc=fs.readFileSync(new URL('./content/zh/question-bank.md',import.meta.url),'utf8').replace(/\r\n/g,'\n'),block=doc.match(/```text\n([\s\S]*?)\n```/)[1],bank=quiz.readBank(JSON.parse(block.slice(block.indexOf('{'),block.lastIndexOf('}')+1)));
+  assert.equal(bank.problems.length,0);assert.deepEqual(bank.questions.map(q=>q.type),quiz.types);
+});
 test('页面文件存在，错误码和文案都有对应文字',()=>{
   for(const f of Object.values(files))assert.ok(fs.existsSync(f),f);
-  const code=['lib','page','markdown','texture-channels','image','model-viewer','markdown-image-embed'].map(n=>fs.readFileSync(files[`assets/tools/${n}.js`],'utf8')).join('\n');
+  const code=['lib','page','markdown','texture-channels','image','model-viewer','markdown-image-embed','quiz','question-bank'].map(n=>fs.readFileSync(files[`assets/tools/${n}.js`],'utf8')).join('\n');
   for(const [locale,t] of Object.entries(text))for(const [,id] of code.matchAll(/new Error\((?:[^()']*\? )?'([\w-]+)'/g))assert.ok(t.errors[id]||t.tools['model-viewer'].js.errors[id],`${locale} 缺少错误文案 ${id}`);
   for(const t of Object.values(text))for(const [slug,{js}] of Object.entries(t.tools))if(js){const source=fs.readFileSync(files[`assets/tools/${slug}.js`],'utf8');for(const [,key] of source.matchAll(/(?<![\w.$])t\.(\w+)/g))if(key!=='errors')assert.ok(key in js,`${slug} 缺少文案 ${key}`);}
 });

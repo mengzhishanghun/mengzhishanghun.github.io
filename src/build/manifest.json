@@ -11551,6 +11551,23 @@
       }
     },
     {
+      "id": "page:tool-question-bank",
+      "type": "page",
+      "slug": "tool-question-bank",
+      "legacyRoutes": [
+        "/tools/question-bank/"
+      ],
+      "title": "训练题库",
+      "translationKey": "tool-question-bank",
+      "baselineTemplate": "tools/question-bank/index.html",
+      "supplementTranslationKeys": [],
+      "mediaOccurrences": [],
+      "cover": {
+        "websiteUrl": "/media/covers/tools/question-bank-20261226.webp",
+        "sha256": "78014587d7b6e53e2ec448b0fc83bd7a57882995c10ae1e94b85b4aece216d02"
+      }
+    },
+    {
       "id": "page:contact",
       "type": "page",
       "slug": "contact",

@@ -1,17 +1,17 @@
 ---
 title: Tools
-description: Small browser tools for models, textures, images, PDFs and Markdown. Nothing to install and no account needed.
+description: Small browser tools for models, textures, images, PDFs and Markdown, plus a quiz trainer for your own questions. Nothing to install and no account needed.
 type: page
 slug: tools-index
 draft: false
 sitePublish: true
 lang: en
 translationKey: tools-index
-sourceHash: 22c01b22d281b74260110233abf567b205a8f93b57cd8cb14abf330f6a1592f6
+sourceHash: 2a6583ddcb3a62dbae753f8d05c655c67aa3b8cfee760d88363ec7f7fff2493b
 translationStatus: translated
-generatedBodyHash: cd3aeba1d86aa34ac65c22b6d072b1102c175a1fc04025f979b301ec8fb9381f
+generatedBodyHash: 4453786911b754063bcc46092185be2d7452697dbe3d726d0cca056ae3dd7b76
 ---
 
 # Tools
 
-Small browser tools for models, textures, images, PDFs and Markdown. Nothing to install and no account needed.
+Small browser tools for models, textures, images, PDFs and Markdown, plus a quiz trainer for your own questions. Nothing to install and no account needed.
