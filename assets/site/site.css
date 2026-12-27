@@ -246,7 +246,7 @@ section.alt{background:var(--bg2)}
 .use p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
 .sp-gh{margin-top:16px;font-size:13px;color:var(--muted)}
 .sp-gh a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
-.free{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.free{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .fr{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}
 .fr:hover{border-color:rgba(94,224,216,.45);transform:translateY(-2px)}
 .fr svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.5}
@@ -333,6 +333,7 @@ h2{font-size:26px!important}
 .cases,.cases3,.blog,.posts3,.pick,.ent,.grid3,.pay,.qgrid,.grid2,.uses,.chk ol{grid-template-columns:1fr!important;gap:14px}
 .works{grid-template-columns:1fr!important;gap:14px}
 .free,.steps{grid-template-columns:1fr 1fr!important;gap:12px}
+.free>:last-child:nth-child(odd){grid-column:1/-1}
 .steps{gap:0}
 .works>*,.free>*,.steps>*,.cases>*,.cases3>*,.posts3>*,.blog>*{min-width:0}
 .work h3{overflow-wrap:anywhere}
