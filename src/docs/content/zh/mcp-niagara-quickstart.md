@@ -22,7 +22,7 @@ translationKey: doc:mcp-niagara:quickstart
 
 本页从已安装并加载 MCPNiagara 的 Unreal Editor 会话开始。准备目标编辑器实际配置的 MCP 服务地址，并在所用 AI 客户端中添加该服务；客户端的配置方式以其官方说明为准。
 
-插件仍在开发中，UE 5.2–5.8 的兼容性待确认。先在项目副本中使用，并确认客户端连接的是预期项目。
+插件支持 UE 5.2–5.9 编辑器。安装后默认启用，统一入口为 `http://127.0.0.1:8760/mcp`（Niagara 工具带 `NI_` 前缀），只连接本插件时用 `http://127.0.0.1:8760/mcp/niagara`；端口被占用时服务会自动尝试后续端口，实际地址以编辑器设置页显示为准。首次使用建议先在项目副本中尝试，并确认客户端连接的是预期项目。
 
 ## 首次查询
 
@@ -38,4 +38,4 @@ translationKey: doc:mcp-niagara:quickstart
 
 确定目标后，再选择相应的[系统资产操作](/zh/works/mcp-niagara/docs/niagara-system-assets/)、[发射器编辑](/zh/works/mcp-niagara/docs/edit-emitter/)或[用户参数编辑](/zh/works/mcp-niagara/docs/parameters-preview/)。创建与修改后的资产需要按对应功能说明检查并显式保存。
 
-缓存缩略图不会实时渲染，不能用来判断刚做的编辑是否已经出现在画面中。确认视觉结果时，应在目标编辑器中查看实际 Niagara 效果。
+缩略图不能用来判断刚做的编辑是否已经出现在画面中。确认视觉结果时，用 `CapturePreview` 按时间点模拟系统（见[缩略图与预览](/zh/works/mcp-niagara/docs/niagara-preview/)），或在编辑器里查看实际 Niagara 效果。

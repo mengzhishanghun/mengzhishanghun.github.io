@@ -11,9 +11,9 @@ workIds:
   - mcp-niagara
 lang: en
 translationKey: doc:mcp-niagara:inspect
-sourceHash: 65f06252c9d9fbec5bb3658098cf117baaa7b341b7ca1f51c0490bb79c1f65f1
+sourceHash: 6ceb5e12f7d9e1da3d9a653e66c06162ca85d35ebde550699e265205abf6e919
 translationStatus: translated
-generatedBodyHash: 09f7e5c7433e8a99da1a80674dfc384a748064b794acb62d4c494c6ed1cb431b
+generatedBodyHash: ce91f3eaa982bfafa711ab17c0d433b9e87f0f0a26bee0e8f28e9eaedd932c78
 docPage:
   work: mcp-niagara
   group: features
@@ -44,7 +44,7 @@ Identify the execution stage first. Locate the module by its order within that s
 
 ## Versions and usage limitations
 
-The plugin includes compatibility paths for UE 5.2 and later. Asset editing, saving, reopening, and packaging behavior has not yet been validated in the target engine. Check these operations in a copy of your project first.
+The plugin supports the UE 5.2–5.9 editor. UE 5.2–5.4 have no Data Channel support, and editing Scratch Pad modules is not supported. macOS and Linux are declared but have not been built or tested.
 
 ## Feedback
 

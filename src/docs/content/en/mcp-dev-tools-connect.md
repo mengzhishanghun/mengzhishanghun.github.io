@@ -11,9 +11,9 @@ workIds:
   - mcp-dev-tools
 lang: en
 translationKey: doc:mcp-dev-tools:connect
-sourceHash: 3d9d2b42857ac8cdf34f465a3992b057fbb02a284784f75998d9d0006e8fe2a6
+sourceHash: 2622cd204f6aab355005f687f5c53e8ccf0df8603ed6f867736a1e41e7a190f7
 translationStatus: translated
-generatedBodyHash: d4ba79b66cc61d521d452454da920381ba90d4e49baa103fe7639462a3581ff8
+generatedBodyHash: 6f47f97c33405360dd3d20cbb0279cb1976125a04ea9b96da4dae38e158e8734
 docPage:
   work: mcp-dev-tools
   group: getting-started
@@ -23,9 +23,9 @@ docPage:
 
 ## Enable and configure the plugin
 
-MCPDevTools provides asset queries, editing, and read-only diagnostics over HTTP MCP in Unreal Editor. Enter the address from the editor log in your MCP client. Once connected, use `tools/list` to check which tools that editor instance offers.
+MCPDevTools provides asset queries and editing, project workflows, and editor control and diagnostics over HTTP MCP in Unreal Editor (UE 5.2–5.9, Win64). Enter the address from the editor log in your MCP client. Once connected, use `tools/list` to check which tools that editor instance offers.
 
-Place `Plugins/MCPDevTools` in your project's `Plugins` directory and enable `MCPDevTools` in the `.uproject` `Plugins` array. After opening the editor, configure the port and automatic startup under **Project Settings → Plugins → MCPDevTools**. The default address is `http://127.0.0.1:8768/mcp`. If the port is occupied, the server tries subsequent ports; use the actual address in the editor log.
+Place `Plugins/MCPDevTools` in your project's `Plugins` directory and enable `MCPDevTools` in the `.uproject` `Plugins` array. After opening the editor, configure the port and automatic startup under **Project Settings → Plugins → MCPDevTools**. The unified endpoint is `http://127.0.0.1:8760/mcp`, where this plugin's tools carry the `DT_` prefix. The single-plugin endpoint is `http://127.0.0.1:8760/mcp/devtools`, which keeps the original tool names. Plugins in the series share the default port `8760`; when it is occupied, up to 20 candidates are tried from the configured port, so use the actual address.
 
 ## Preview writes and save explicitly
 
@@ -39,4 +39,4 @@ Place `Plugins/MCPDevTools` in your project's `Plugins` directory and enable `MC
 
 ## Scope
 
-The current tools do not provide Automation/Build/Cook/Package jobs, arbitrary commands, or editing of user C++ source code.
+Besides the asset tools, the plugin provides PIE control, console commands, project packaging, C++ classes and project files, and project settings and ini tools. For each tool's parameters and limits, go by `tools/list` on your instance. The plugin has no authentication, so expose the service only to trusted clients.

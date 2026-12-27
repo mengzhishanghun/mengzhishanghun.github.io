@@ -20,4 +20,8 @@ translationKey: doc:mcp-world-editor:save-level-packages
 
 ## 选择并保存包
 
-先用 `GetDirtyPackages` 找出要保存的包。只关心当前关卡时选 `CurrentLevel`，需要比较全部已加载脏包时选 `AllLoaded`。`CurrentLevel` 包含当前 Level 已加载的外部对象包，以及当前关卡单独存在且为 dirty 的 Map BuiltData 包。`SavePackages` 需要精确 `PackageNames`，默认 `DryRun=true`；先预览所选包的 `PlanHash`，再以 `DryRun=false` 和同一哈希执行。空包保存可能删除现有文件，须显式设置 `AllowDeleteEmptyPackages`。启用源控提供器时，此工具会拒绝本地写入。执行后逐包查看结果。若清单仍有 dirty 包，先核对这些包是否属于本次要保存的改动，再决定是否另做一次预览。旧 `SaveLevel` 无参数调用继续保存当前 Level 及引擎纳入的外部对象包，结果同时报告真实 Level 包路径和残留脏包。磁盘保存不属于编辑器 Undo。
+保存当前关卡用本插件的 `SaveLevel`。它无参数，保存当前关卡以及已加载的外部对象包和单独存在且为 dirty 的 Map BuiltData 包，结果同时报告实际的 Level 包路径和残留脏包。它不代表保存整个工程；启用源控提供器时，本地保存流程拒绝实际写入。
+
+保存其他资产用系列插件共用的 `MZSH_SaveAssets`（名称不带 `WE_` 前缀）。先用 `DryRun` 预览，再正式执行，并逐包查看结果。它拒绝关卡资产（`LevelAsset`），关卡须用 `SaveLevel`。导航或光照构建、关卡实例过渡等世界操作进行中时，整次调用会被拒绝。
+
+原有的 `GetDirtyPackages` 和 `SavePackages` 已移除。逐包保存失败不会撤回先前已写入的文件，磁盘保存也不属于编辑器 Undo。

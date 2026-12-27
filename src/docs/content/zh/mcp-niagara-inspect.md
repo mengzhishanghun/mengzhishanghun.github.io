@@ -41,7 +41,7 @@ MCP Niagara 在 Unreal Editor 中提供面向 Niagara System、Emitter、模块�
 
 ## 版本与使用限制
 
-插件提供 UE 5.2 及以上版本的兼容路径。目标引擎中的资产编辑、保存、重新打开和打包行为尚未完成验证，请先在项目副本中确认。
+插件支持 UE 5.2–5.9 编辑器。UE 5.2–5.4 没有 Data Channel 支持，Scratch Pad 模块编辑不支持。macOS 与 Linux 已声明，尚未构建和实测。
 
 ## 反馈
 

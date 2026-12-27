@@ -26,8 +26,6 @@ translationKey: doc:mcp-world-editor:editor-viewport
 
 ## 截图输出
 
-`CaptureViewport` 在 PNG 编码前会将视口 Alpha 统一为完全不透明，确保保存文件和内嵌截图可在标准图片查看器及 Fab 工作流中正确显示。
+截图使用系列插件共用的 `MZSH_CaptureViewport`（名称不带 `WE_` 前缀），它取代了原来的 `CaptureViewport`。传纯文件名 `FileName` 时保存到项目 `Saved/MZSHMCP/Captures`，不覆盖已有文件；省略时返回 PNG 图片内容。PNG 编码前 Alpha 会统一为完全不透明。
 
-`MaxCapturePixels` 默认是 8294400；内嵌截图的 Base64 也计入 `MaxResponseBodyBytes`。
-
-截图失败时，先看是画面像素数触及上限，还是内嵌数据超过响应预算；两者各有独立的限制。
+截图上限为 16,777,216 像素（4096×4096），嵌入图片不超过 8 MiB，内嵌数据还受 `MaxResponseBodyBytes` 限制。更大的图用 `FileName` 保存。没有渲染环境时返回 `RenderUnavailable`。

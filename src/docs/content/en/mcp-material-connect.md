@@ -11,9 +11,9 @@ workIds:
   - mcp-material
 lang: en
 translationKey: doc:mcp-material:connect
-sourceHash: c75a0578e9848832143e6e1ca71337dd283276e4dfdf3bc3c993abc59b4fc1af
+sourceHash: 474be1dfd7966af081ff403e9624eff9e5fa60630bdd8a0f2512b342bb48bfc2
 translationStatus: translated
-generatedBodyHash: 450edd514f3993a447248c18df7094e8cfa5e5025523722b3ddebb480d494c56
+generatedBodyHash: 3427be2aafd8075f4a49f6b53d7453c5a8f241755baffc058bce4f42e7536927
 docPage:
   work: mcp-material
   group: getting-started
@@ -23,7 +23,7 @@ docPage:
 
 ## Endpoint and supported versions
 
-MCPMaterial exposes Unreal Editor material and material-instance workflows to AI clients through MCP tools. The plugin supports Unreal Engine 5.2 and later. Its default endpoint is `http://127.0.0.1:8763/mcp`; when the port is occupied, the server tries a limited sequence of higher ports.
+MCPMaterial exposes Unreal Editor material and material-instance workflows to AI clients through MCP tools. The plugin supports Unreal Engine 5.2–5.9 (Win64, Mac, Linux). The unified endpoint is `http://127.0.0.1:8760/mcp`, where this plugin's tools carry the `MT_` prefix. The single-plugin endpoint is `http://127.0.0.1:8760/mcp/material`, which keeps original names such as `ListMaterials`. Plugins in the series share the default port `8760`; when it is occupied, up to 20 candidates are tried. `ActualPort` in the MCP Material project settings shows the port in use.
 
 ## HTTP limits and failures
 

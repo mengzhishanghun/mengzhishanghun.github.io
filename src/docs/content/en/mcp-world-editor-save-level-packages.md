@@ -11,9 +11,9 @@ workIds:
   - mcp-world-editor
 lang: en
 translationKey: doc:mcp-world-editor:save-level-packages
-sourceHash: 10ffbdb7d1aa9fe9166d8cde0c3c71cac0b581d58affcb148b3f5b1e2d139714
+sourceHash: 2259a6933759207e68a73c154b1ae637c67e1c8e2502456138f32ba74b5e0a63
 translationStatus: translated
-generatedBodyHash: dbd6a48ceee12f0a9d0ab3e176a6edfb94cbe264d595253ff61481fc184ffaf0
+generatedBodyHash: 89f2182d9bb6f7b32994621c3fb4d2be8a5b344d50122b03a7d0fa2be07a17ab
 docPage:
   work: mcp-world-editor
   group: features
@@ -23,4 +23,8 @@ docPage:
 
 ## Select and save packages
 
-Start with `GetDirtyPackages` to find the packages to save. Choose `CurrentLevel` for the current level or `AllLoaded` to review dirty packages across all loaded levels. `CurrentLevel` includes loaded external object packages and a dirty separate Map BuiltData package for the current level. `SavePackages` takes exact `PackageNames` and defaults to `DryRun=true`: preview the selection, then pass its `PlanHash` with `DryRun=false`. Saving an empty package may delete its existing file, so it requires `AllowDeleteEmptyPackages`. This tool refuses to write locally while a source control provider is enabled. After the save, review the result for each package. If any packages are still dirty, check whether they belong to this change before starting another preview. The parameterless `SaveLevel` still saves the current level and the external object packages included by the engine, and now reports the actual level package path and remaining dirty packages. Disk saves are outside editor Undo.
+Save the current level with this plugin's `SaveLevel`. It takes no parameters and saves the current level, its loaded external object packages, and the dirty standalone Map BuiltData package if there is one. The result reports the actual level package path and any packages that remain dirty. It does not save the whole project, and when a source control provider is enabled, the local save refuses to write.
+
+Save other assets with `MZSH_SaveAssets`, which the plugins in the series share (no `WE_` prefix). Preview with `DryRun`, then run it and check the result for each package. It rejects level assets (`LevelAsset`); save levels with `SaveLevel`. While a world operation such as a navigation or lighting build or a level instance transition is in progress, the whole call is rejected.
+
+The former `GetDirtyPackages` and `SavePackages` tools have been removed. A failure on one package does not undo files already written, and saving to disk is not part of editor Undo.

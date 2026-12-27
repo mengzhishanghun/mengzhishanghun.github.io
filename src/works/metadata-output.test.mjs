@@ -10,7 +10,8 @@ const restyledLocales=['zh','en'];
 // 作品状态与按钮的期望值直接从作品源数据和界面文案推出，不复用渲染代码。
 const ui=Object.fromEntries(['zh','en'].map(lang=>[lang,JSON.parse(fs.readFileSync(new URL('../site/ui/'+lang+'.json',import.meta.url),'utf8'))]));
 const channelKind=channel=>channel.kind==='sale'&&/fab\.com/.test(channel.href)?'fab':channel.kind==='open-source'&&/github\.com/.test(channel.href)?'github':channel.kind;
-const expectedStatuses=(info,lang)=>[...(info.stage?[[info.stage,ui[lang].status[info.stage]]]:[]),...info.channels.filter(c=>c.kind!=='docs').map(c=>[c.kind,ui[lang].status[channelKind(c)]])].filter(([,label])=>label);
+const facts=JSON.parse(fs.readFileSync(new URL('../site/works.json',import.meta.url),'utf8'));
+const expectedStatuses=(info,lang,slug)=>[...(info.stage?[[info.stage,ui[lang].status[info.stage]]]:[]),...(facts[slug]?.testing?[['testing',ui[lang].status.testing]]:[]),...info.channels.filter(c=>c.kind!=='docs').map(c=>[c.kind,ui[lang].status[channelKind(c)]])].filter(([,label])=>label);
 const classesOf=node=>(attrs(node).class||'').split(/\s+/);
 test('restyled work pages show source statuses and one action per channel with working documentation routes',()=>{
  let pages=0;
@@ -23,7 +24,7 @@ test('restyled work pages show source statuses and one action per channel with w
    if(node.tagName==='a'&&classes.includes('btn')&&classesOf(node.parentNode).includes('d-act'))actions.push({href:attrs(node).href,text:text(node),target:attrs(node).target});
   });
   assert.ok(info,file);
-  assert.deepEqual(badges,expectedStatuses(info,lang),file);
+  assert.deepEqual(badges,expectedStatuses(info,lang,entry.slug),file);
   assert.equal(actions.length,info.channels.length,file);
   info.channels.forEach((channel,i)=>{
    const action=actions[i],label=ui[lang].actions[channel.kind==='docs'?'docs':channelKind(channel)]||ui[lang].actions[channel.kind];
@@ -44,7 +45,7 @@ test('restyled work indexes show statuses on every published work card while oth
    if(!classesOf(card).includes('content-card')||!classesOf(card).includes('work'))return;
    const slug=attrs(card)['data-slug'],info=parseSource(fs.readFileSync(new URL('./content/'+lang+'/'+slug+'.md',import.meta.url),'utf8')).data.workInfo;
    const badges=[];walk(card,node=>{const classes=classesOf(node);if(classes.includes('st'))badges.push([classes.find(c=>c.startsWith('st-')).slice(3),text(node)]);});
-   assert.deepEqual(badges,expectedStatuses(info,lang),slug+' '+lang);seen.push(slug);
+   assert.deepEqual(badges,expectedStatuses(info,lang,slug),slug+' '+lang);seen.push(slug);
   });
   assert.deepEqual(seen.sort(),publishedWorks.map(e=>e.slug).sort(),lang);
   for(const relative of ['cases/index.html','blog/index.html']){

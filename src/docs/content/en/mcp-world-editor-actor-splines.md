@@ -11,9 +11,9 @@ workIds:
   - mcp-world-editor
 lang: en
 translationKey: doc:mcp-world-editor:actor-splines
-sourceHash: b342c27f1f8becf5c1c968fe83ed90f080cccab6ab52405a53fe7b6d31ec7f2d
+sourceHash: 16d1a4d34fc25801e1d79c7ab49b500c91f5eccf877a15fcd6002db6643a9001
 translationStatus: translated
-generatedBodyHash: c9bd91f3fb430ab7b44f83cfdd1c9cffdca423d77808be015192bcfc0ac685b0
+generatedBodyHash: 3208b67b5ccad2ac7ba940d056400eb192acc7a380430275d6becddab2a0c4ef
 docPage:
   work: mcp-world-editor
   group: features
@@ -23,7 +23,7 @@ docPage:
 
 ## Read and edit spline points
 
-For an ordinary spline component, call `GetSplineData` with `ActorName`, exact `ComponentName`, and optional `CoordinateSpace=Local|World`. Pass its `SnapshotHash` to `ApplySplinePatch` with an ordered `Operations` array (`Add`, `Remove`, `SetLocation`, `SetTangents`, `SetRotation`, `SetScale`, `SetType`, or `SetClosedLoop`). Preview first; execution needs `bDryRun=false` and the preview `PlanHash`. Insertion and deletion shift later indices in the same patch. `SetSplineMesh` edits one spline-mesh component with local `Start`, `StartTangent`, `End`, and `EndTangent`; optional scales, roll, forward axis, and static mesh can be supplied. For Landscape splines, use the tools in “Edit Landscape Splines.”
+For an ordinary spline component, call `GetSplineData` with `ActorName`, exact `ComponentName`, and optional `CoordinateSpace=Local|World`. Pass its `SnapshotHash` to `ApplySplinePatch` with an ordered `Operations` array (`Add`, `Remove`, `SetLocation`, `SetTangents`, `SetRotation`, `SetScale`, `SetType`, or `SetClosedLoop`). Preview first; execution needs `bDryRun=false` and the preview `PlanHash`. Insertion and deletion shift later indices in the same patch. `SetSplineMesh` edits one spline-mesh component with local `Start`, `StartTangent`, `End`, and `EndTangent`; optional scales, roll, forward axis, and static mesh can be supplied. This plugin does not edit Landscape splines; that belongs to MCPLandscape.
 
 `ApplySplinePatch` supports Blueprint SCS spline components and verifies the current component again after construction reruns. It rejects splines already modified by a construction script or configured to pass their points to that script. A reconstruction or readback failure may retain changes in the Undo transaction; inspect the reported state before retrying.
 

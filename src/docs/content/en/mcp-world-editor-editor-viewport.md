@@ -11,9 +11,9 @@ workIds:
   - mcp-world-editor
 lang: en
 translationKey: doc:mcp-world-editor:editor-viewport
-sourceHash: 0dc1bdb97ef8b0731cc09849bc47fbc854eeeeb3ac427b6de90859cc6f80598f
+sourceHash: 41ea07297d898f61edc817408982f2819bcdf842bd607bc33f1296da727851af
 translationStatus: translated
-generatedBodyHash: 2cd6199e636da2ed13bd3af6cc8511d35f1633714a4e4afb0c21713e0b992d5f
+generatedBodyHash: a9d6851872c0199f1c76976ee7ceebf12c14eaf1efbf43b5d808d0e3b175a145
 docPage:
   work: mcp-world-editor
   group: features
@@ -29,8 +29,6 @@ Switch to the level editor viewport you want to capture, then set the render mod
 
 ## Screenshot output
 
-`CaptureViewport` normalizes viewport alpha to fully opaque before PNG encoding, so saved files and embedded screenshots display correctly in standard image viewers and Fab workflows.
+Screenshots use `MZSH_CaptureViewport`, which the plugins in the series share (no `WE_` prefix) and which replaces the former `CaptureViewport`. If you pass a plain file name in `FileName`, the image is saved to `Saved/MZSHMCP/Captures` in the project without overwriting existing files; otherwise the PNG is returned as image content. Alpha is made fully opaque before PNG encoding.
 
-`MaxCapturePixels` defaults to 8294400. The Base64-encoded screenshot also counts against `MaxResponseBodyBytes`.
-
-If a capture fails, check whether it hit the pixel limit or exceeded the response budget for embedded data. These are separate limits.
+The capture limit is 16,777,216 pixels (4096×4096) and an embedded image can be at most 8 MiB; embedded data also counts against `MaxResponseBodyBytes`. Save larger images with `FileName`. Without a renderer the tool returns `RenderUnavailable`.

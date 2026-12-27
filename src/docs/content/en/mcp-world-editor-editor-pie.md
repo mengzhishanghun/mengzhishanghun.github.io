@@ -11,9 +11,9 @@ workIds:
   - mcp-world-editor
 lang: en
 translationKey: doc:mcp-world-editor:editor-pie
-sourceHash: a71c037a4cc2d7c8c87da2cb04786c53aa455dd76c572d0bb15daeac9760d9c4
+sourceHash: 120cd1470ddadd42c7ab79aa6d52bf8bb17a3d67ee18ee0a31b7321f518a364e
 translationStatus: translated
-generatedBodyHash: 51d84e2fbfb068a188af5724bb7019ca4f5dc0e6e51a1b673b750532e643cdc0
+generatedBodyHash: 1df57896f102702c9c0fac3eb0ed6df31cabb682ec9c963c1edbe3a3fa676d10
 docPage:
   work: mcp-world-editor
   group: features
@@ -23,6 +23,6 @@ docPage:
 
 ## Queued starts and cancellation
 
-As soon as a PIE start request enters the queue, the editor is busy. `PIEControl/GetState` and `GetEditorState` distinguish `Idle`, `StartQueued`, and `Playing`, while `Stop` can cancel a queued start.
+PIE state queries and control (`GetEditorState`, `PIEControl`) have moved to MCPDevTools. This plugin no longer provides them; to start or stop PIE, also install and enable MCPDevTools.
 
-Read the state after requesting a start. If it is `StartQueued`, wait for `Playing` before taking an action that needs a live session. If you cancel a queued start, read the state again and check that it returns to `Idle`.
+MCPDevTools tools carry the `DT_` prefix on the unified endpoint. See [how to connect MCPDevTools](/en/works/mcp-dev-tools/docs/connect/).

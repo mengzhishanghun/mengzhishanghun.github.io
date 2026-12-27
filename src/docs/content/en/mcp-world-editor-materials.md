@@ -11,9 +11,9 @@ workIds:
   - mcp-world-editor
 lang: en
 translationKey: doc:mcp-world-editor:materials
-sourceHash: ec780e9451022323e9bfe3eaf2d85cb3bf643103c4cde222d2f2fb96b6f039b8
+sourceHash: cdb5023c479ca6bc4909c6aed124dd58cb912a2b07c710430c53f0e86a33d193
 translationStatus: translated
-generatedBodyHash: faa600a8fbab6c921c79c32685ccd66dc449a04210cf28f3a047b5ac7a128184
+generatedBodyHash: a27acaa2862b4421f43afd146a8ac0aa8eb2ced8f10bdaf3b0ee0d2edc050261
 docPage:
   work: mcp-world-editor
   group: features
@@ -23,12 +23,10 @@ docPage:
 
 ## Parent material and destination path
 
-`CreateMaterialInstance` accepts a writable long package name under the project `/Game/` content root, such as `/Game/Materials/MI_Wall`. It rejects Developers and generated ExternalActors/ExternalObjects directories, invalid package names, and destinations that already exist in memory or on disk. The parent may be any loadable `MaterialInterface`, including a material instance.
+This plugin no longer provides `CreateMaterialInstance`. Use MCPMaterial to create material instances: its `CreateMaterialInstance` takes `AssetPath` and an existing `ParentPath`, and is named `MT_CreateMaterialInstance` on the unified endpoint.
 
-Check that the parent material loads, then choose an unused destination package path. Use that path to find the resulting instance after creation.
+This plugin can still assign existing materials to actors in the level (`SetMaterial`) and set dynamic material parameters on components (`SetMaterialParameter`).
 
 ## Save results and failure cleanup
 
-The tool saves the created asset through the official `EditorAssetSubsystem`. Success requires the exact expected object path, a discoverable on-disk package, and a clean package, and returns `Saved=true`. On type, path, or persistence failure, cleanup is force-deleted only when the returned object exactly matches this call's target, and succeeds only when the target object, in-memory package, and on-disk package are all absent afterward. An unexpected object is never blindly deleted, and the error warns that partial state may remain. You cannot undo asset creation with a normal editor transaction. Failure cleanup uses Unreal Force Delete, which may clear the existing Undo history.
-
-After a failure, check the target path for a remaining object, in-memory package, or file on disk before deciding whether to reuse it or choose another destination.
+Assets created by MCPMaterial stay dirty in memory until you save them with `MZSH_SaveAssets`. See [material assets](/en/works/mcp-material/docs/material-assets/).

@@ -11,9 +11,9 @@ workIds:
   - mcp-world-editor
 lang: en
 translationKey: doc:mcp-world-editor:viewport-statistics
-sourceHash: ff6be21fe69498a9a0421c7b13dfb68f7e85297dae15302f2c529c97e5b8a57d
+sourceHash: 76e9a826cdd7f27e2cfc8fa5a3bdedc071320080116e4ae2181268f2bf942be1
 translationStatus: translated
-generatedBodyHash: 00b1641dc0262577bdcc9694d165224fc50108b170d0b5f68b7b9671f2b46a53
+generatedBodyHash: 2f7c589376e52b32944450a9ab8406966c9ec55d706ce1084904bbd82d7bf708
 docPage:
   work: mcp-world-editor
   group: features
@@ -23,6 +23,6 @@ docPage:
 
 ## Run allowlisted console commands
 
-`ExecuteConsoleCommand` accepts only the seven approved `stat` commands. It calls `GEngine->Exec` and returns an error if the engine does not handle the command. Unreal `stat` commands toggle their viewport statistic display, so repeating one may turn the display off; they are not side-effect-free measurements. `Handled=true` in a successful result only means that the current engine instance accepted the command, not that the display is necessarily enabled. Some commands produce no text output.
+The console command tool `ExecuteConsoleCommand` has moved to MCPDevTools. This plugin no longer provides it; to run console commands, also install and enable MCPDevTools.
 
-Check whether the statistic is already visible before you run the command. After the call, look at the viewport. If you received no text output, check the display before sending the command again.
+MCPDevTools tools carry the `DT_` prefix on the unified endpoint. See [how to connect MCPDevTools](/en/works/mcp-dev-tools/docs/connect/).

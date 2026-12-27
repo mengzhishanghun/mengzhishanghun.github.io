@@ -20,7 +20,7 @@ translationKey: doc:mcp-material:connect
 
 ## 端点与兼容版本
 
-MCPMaterial 为 Unreal Editor 提供面向 AI 客户端的材质与材质实例 MCP 工具。插件支持 UE 5.2 及以上版本，默认端点为 `http://127.0.0.1:8763/mcp`；端口被占用时会在有限范围内递增。
+MCPMaterial 为 Unreal Editor 提供面向 AI 客户端的材质与材质实例 MCP 工具。插件支持 UE 5.2–5.9（Win64、Mac、Linux）。统一入口为 `http://127.0.0.1:8760/mcp`，本插件工具带 `MT_` 前缀；单插件入口为 `http://127.0.0.1:8760/mcp/material`，保留 `ListMaterials` 等原名。默认端口 `8760` 由系列插件共用；端口被占用时最多尝试 20 个候选，实际端口见 Project Settings 的 MCP Material 设置中的 `ActualPort`。
 
 ## HTTP 限制与失败处理
 

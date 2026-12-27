@@ -11,9 +11,9 @@ workIds:
   - mcp-material
 lang: en
 translationKey: doc:mcp-material:material-preview
-sourceHash: da32978f7d5585e29a4e90c63442948756a2462343dab285bff4f44be6d5e354
+sourceHash: 91f14239ae6f146552fad1fef3bde84eda4365e255e18917199fc4c2c8ac4368
 translationStatus: translated
-generatedBodyHash: 12c1d8eca2919227e6ac829ac4a8a34bc919137ba0324ec2fd75c63bb4c23cd5
+generatedBodyHash: 8e44fb6ecb438ef11e104dacc0311bb0156f1c30bc9640cf7e79afd486772d10
 docPage:
   work: mcp-material
   group: features
@@ -23,4 +23,6 @@ docPage:
 
 ## Preview dimensions and output
 
-Find the material or material instance in the asset list, then call `CapturePreview`. Keep each side at 1024 pixels or less and the compressed PNG at 4 MiB or less. Use the image to inspect the appearance, and check the compilation result before saving the edit.
+Find the material or material instance in the asset list, then call `MZSH_CaptureThumbnail` to get a material-sphere preview. `Width` and `Height` default to 256 and accept 64–1024; a PNG returned as image content can be at most 8 MiB. If you pass `FileName`, the image is written to `Saved/MZSHMCP/Captures` instead. It takes a plain file name only and does not overwrite existing files.
+
+Previews need a working graphics renderer; under NullRHI the tool returns `RenderUnavailable`. Use the image to inspect the appearance, and check the compilation result before saving the edit.

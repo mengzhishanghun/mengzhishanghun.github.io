@@ -20,9 +20,9 @@ translationKey: doc:mcp-dev-tools:connect
 
 ## 启用与配置
 
-MCPDevTools 在 Unreal Editor 中通过 HTTP MCP 提供资产查询、编辑和只读开发诊断。在 MCP 客户端填入编辑器日志中的实际地址，连接后用 `tools/list` 确认当前实例提供哪些工具。
+MCPDevTools 在 Unreal Editor 中通过 HTTP MCP 提供资产查询与编辑、工程流程，以及编辑器控制与诊断（支持 UE 5.2–5.9，Win64）。在 MCP 客户端填入编辑器日志中的实际地址，连接后用 `tools/list` 确认当前实例提供哪些工具。
 
-将 `Plugins/MCPDevTools` 放入项目的 `Plugins` 目录，在 `.uproject` 的 `Plugins` 数组启用 `MCPDevTools`。打开编辑器后，可在 **Project Settings → Plugins → MCPDevTools** 设置端口和自动启动。默认地址为 `http://127.0.0.1:8768/mcp`；端口被占用时会尝试后续端口，以编辑器日志中的实际地址为准。
+将 `Plugins/MCPDevTools` 放入项目的 `Plugins` 目录，在 `.uproject` 的 `Plugins` 数组启用 `MCPDevTools`。打开编辑器后，可在 **Project Settings → Plugins → MCPDevTools** 设置端口和自动启动。统一入口为 `http://127.0.0.1:8760/mcp`，本插件工具带 `DT_` 前缀；单插件入口为 `http://127.0.0.1:8760/mcp/devtools`，保留原工具名。默认端口 `8760` 由系列插件共用，被占用时从配置端口起最多尝试 20 个候选，以实际地址为准。
 
 ## 预览写入与显式保存
 
@@ -36,4 +36,4 @@ MCPDevTools 在 Unreal Editor 中通过 HTTP MCP 提供资产查询、编辑和�
 
 ## 使用范围
 
-本插件当前工具不提供 Automation/Build/Cook/Package 作业、任意命令或用户 C++ 源码编辑。
+除资产工具外，本插件还提供 PIE 控制、控制台命令、工程打包、C++ 类与工程文件、工程设置与 ini 等工具，各自的参数和限制以当前实例的 `tools/list` 为准。插件没有身份认证功能，请仅向可信客户端开放服务。

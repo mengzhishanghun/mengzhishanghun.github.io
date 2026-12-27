@@ -20,12 +20,10 @@ translationKey: doc:mcp-world-editor:materials
 
 ## 父材质与目标路径
 
-`CreateMaterialInstance` 只接受项目 `/Game/` 内容根目录下可写的 long package name，例如 `/Game/Materials/MI_Wall`。工具会拒绝 Developers 与自动生成的 ExternalActors/ExternalObjects 目录、非法包名，以及内存或磁盘上已经存在的目标。父级可以是任何可加载的 `MaterialInterface`，包括材质实例。
+本插件不再提供 `CreateMaterialInstance`。创建材质实例请使用 MCPMaterial：它的 `CreateMaterialInstance` 需要 `AssetPath` 和已有的 `ParentPath`，在统一入口中名为 `MT_CreateMaterialInstance`。
 
-先确认要继承的父材质能加载，再选一个未使用的目标包路径。这样执行后可以按这个路径核对生成的实例。
+本插件仍可给场景中的 Actor 分配现有材质（`SetMaterial`），以及设置组件上的动态材质参数（`SetMaterialParameter`）。
 
 ## 保存结果与失败清理
 
-工具创建实例后通过官方 `EditorAssetSubsystem` 保存，并核验实际对象路径、磁盘包可发现且 package 不再为 dirty；只有全部成立才返回 `Saved=true`。保存或类型/路径校验失败时，只会在返回对象精确匹配本次目标时强制清理；只有目标对象、内存包和磁盘包均不再存在才报告清理成功。异常对象不匹配目标时拒绝盲删，并明确提示可能残留部分状态。创建资产无法通过普通 Undo 撤销。失败清理使用 UE Force Delete，可能清空已有的 Undo 历史。
-
-失败后先按结果检查目标路径：确认是否还有对象、内存包或磁盘包，再决定继续使用这个路径还是另外选址。
+MCPMaterial 创建的资产先处于内存 Dirty 状态，需要用 `MZSH_SaveAssets` 保存。步骤见[材质资产说明](/zh/works/mcp-material/docs/material-assets/)。

@@ -20,6 +20,6 @@ translationKey: doc:mcp-world-editor:editor-pie
 
 ## 启动队列与取消
 
-PIE 启动请求一进入队列，编辑器便处于忙碌状态。`PIEControl/GetState` 与 `GetEditorState` 会区分 `Idle`、`StartQueued` 和 `Playing`，`Stop` 可取消尚未开始的排队请求。
+PIE 状态查询与启停（`GetEditorState`、`PIEControl`）已移到 MCPDevTools。本插件不再提供这些工具；需要启停 PIE 时请同时安装并启用 MCPDevTools。
 
-发出启动请求后，先查状态。看到 `StartQueued` 时，等到 `Playing` 再做依赖播放的操作。若在排队时取消，取消后再次查询，确认状态回到 `Idle`。
+MCPDevTools 在统一入口中的工具带 `DT_` 前缀，连接方法见[连接 MCPDevTools](/zh/works/mcp-dev-tools/docs/connect/)。

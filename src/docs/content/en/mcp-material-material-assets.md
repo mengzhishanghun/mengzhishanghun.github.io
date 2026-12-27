@@ -11,9 +11,9 @@ workIds:
   - mcp-material
 lang: en
 translationKey: doc:mcp-material:material-assets
-sourceHash: bc3da82108799fe2113e6c07c60304cb1e427d0f3ba766986e3d87a19aeea8c1
+sourceHash: fd6896671f23596ad70932320c3ef721c95b508db1e244e462e43bcec5517f18
 translationStatus: translated
-generatedBodyHash: 242bdba7bfb56fb2326adc3bc34bc389ebd53761477f0a693d4cbc585b6b6447
+generatedBodyHash: 13c7e5944b46982aaff933bb3c51f4f0e50662e463d07c2bbe4553898695a7b9
 docPage:
   work: mcp-material
   group: features
@@ -27,10 +27,12 @@ Use `ListMaterials` to find materials and material instances. The plugin can cre
 
 ## Resolve editor changes and save
 
-If the target is open in an asset editor, save or resolve changes there before using `CloseAsset`.
+If the target is open in an asset editor, save or resolve changes there before using `MZSH_CloseAsset`.
 
 Write, compile, and save tools reject targets that are still open in an asset editor. This prevents the Material Editor's transient preview and the backing asset from diverging, and prevents a later editor Apply operation from overwriting completed MCP changes.
 
-Newly created assets remain dirty in memory until `SaveAsset` is called explicitly; an underlying save failure returns an MCP error terminal state instead of a warning inside a successful result.
+Newly created assets remain dirty in memory until you call `MZSH_SaveAssets`. It reports results per package, with a reason code for any package that is rejected or fails to write.
 
-Writes use transactions and mark the package dirty. Use `CompileMaterial` to check compilation before saving. You can save first and then use `OpenAsset` to inspect the result. If you open it before saving, close the asset editor again before you save.
+Writes use transactions and mark the package dirty. Use `CompileMaterial` to check compilation before saving. You can save first and then use `MZSH_OpenAsset` to inspect the result. If you open it before saving, close the asset editor again before you save.
+
+The plugins in the series share these `MZSH_` tools, which take no `MT_` prefix.

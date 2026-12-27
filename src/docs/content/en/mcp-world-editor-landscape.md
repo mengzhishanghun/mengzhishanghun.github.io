@@ -11,9 +11,9 @@ workIds:
   - mcp-world-editor
 lang: en
 translationKey: doc:mcp-world-editor:landscape
-sourceHash: 61835960044efcae245bb7d34c3c7732a4d06cf6cdf53090b1acaf414361fe4d
+sourceHash: 1f40a6c1dabc6490be020338d679deddac63318771d22c40394ca591410e66e7
 translationStatus: translated
-generatedBodyHash: 3e8f104546574e965d74ed4e4070c228ccfcf6518613124ed2fafc979f212f73
+generatedBodyHash: 080a3291340bbd5f3d9f87719bb3e09ddbd6bf727434380aad931fc314897ccb
 docPage:
   work: mcp-world-editor
   group: features
@@ -23,8 +23,6 @@ docPage:
 
 ## Sampling bounds and write preflight
 
-`GetLandscapeHeightData` and `SetLandscapeHeightData` exchange row-major `uint16` height samples directly in JSON; they never probe or read caller-selected files. Regions use inclusive Landscape vertex coordinates and are limited to 65,536 samples per call. The target must be the main `ALandscape` actor, and the complete region must be loaded and owned by that actor. UE 5.8 and newer require an exact GUID for a standard `EditLayerGuid`; procedural and spline layers are rejected, and `SetLandscapeHeightData` also rejects locked layers while the read tool may inspect them. UE 5.2-5.7 reject landscapes that contain Edit Layers because those versions need a separate layer-aware contract.
+This plugin no longer provides Landscape tools. Reading and writing Landscape height data now belongs to the MCPLandscape plugin, and these tools are not in the MCPWorldEditor tool list.
 
-`SetLandscapeHeightData` defaults to `bDryRun=true`. Preflight returns `CurrentDataHash` and `ProposedDataHash` without changing editor state. Applying requires `bDryRun=false`, the exact fresh `ExpectedCurrentDataHash`, and the matching `ExpectedProposedDataHash`; stale state or changed proposed samples are rejected before the transaction. A write is read back and verified. If verification fails, the original samples are restored and verified before the transaction is cancelled; an unverified rollback is reported as potentially state-changing. Rollback covers the region written by one call. If you import a whole landscape across several calls, those regions cannot be rolled back together. Neither tool saves the level or assets.
-
-Read the target region first and check its endpoints and sample order. Then prepare the complete row-major samples for that region. Preview again if you change the proposed samples or another edit changes the region. Confirm the scope of this call before applying it, since later batches have separate rollback boundaries.
+MCPLandscape: Its single-plugin endpoint is `http://127.0.0.1:8760/mcp/landscape`, and its tools carry the `LD_` prefix on the unified endpoint. MCPLandscape is still in development and has not been released.

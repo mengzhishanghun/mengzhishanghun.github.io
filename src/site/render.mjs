@@ -14,6 +14,7 @@ for(const [code,copy] of Object.entries(ui)){const missing=missingKeys(ui.zh,cop
 export function requireUI(code){if(!ui[code])throw Error('缺少界面文案: ui/'+code+'.json；以后加新语言须先写 ui/'+code+'.json');return ui[code];}
 const workFacts=JSON.parse(fs.readFileSync(path.join(here,'works.json'),'utf8'));
 const reviewNote=(t,slug)=>{const r=workFacts[slug]?.review;return r?`<p class="callout review-note" role="note">${esc(t.review.replaceAll('{version}',r.version).replaceAll('{date}',r.date))}</p>`:'';};
+const testingNote=(t,slug)=>{const x=workFacts[slug]?.testing;return x?`<p class="callout testing-note" role="note">${esc(t.testing.replaceAll('{version}',x.version))}</p>`:'';};
 export const clientFiles={'assets/site/site.css':path.join(here,'client/site.css'),'assets/site/site.js':path.join(here,'client/site.js'),...tools.files};
 
 const esc=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -65,9 +66,10 @@ export function layout(ctx,{title,description,main,cta,article=false,bodyClass='
 
 // 状态胶囊：在售/开源渠道按域名区分 Fab、GitHub。
 function channelKind(channel){if(channel.kind==='sale'&&/fab\.com/.test(channel.href))return 'fab';if(channel.kind==='open-source'&&/github\.com/.test(channel.href))return 'github';return channel.kind;}
-function statuses(data,locale){
+function statuses(data,locale,slug){
   const info=data.workInfo;if(!info)return [];
   const list=info.stage?[[info.stage,ui[locale].status[info.stage]]]:[];
+  if(workFacts[slug]?.testing)list.push(['testing',ui[locale].status.testing]);
   for(const channel of info.channels.filter(c=>c.kind!=='docs'))list.push([channel.kind,ui[locale].status[channelKind(channel)]]);
   return list.filter(([,label])=>label);
 }
@@ -95,7 +97,7 @@ const seriesOrder=['mcp','ai','simple','tools'];
 const seriesFolders={'MCP系列':'mcp','Simple系列':'simple','AI系列':'ai','开发工具':'tools'};
 function workSeries(work){const id=seriesFolders[work.projectedCategory?.zh.name];if(!id)throw Error('作品未归入展示系列: '+work.id);return id;}
 function workCard(ctx,work){
-  const t=ui[ctx.locale],data=work.sources[ctx.locale].data,st=statuses(data,ctx.locale),tags=ctx.contentTags(work,ctx.locale);
+  const t=ui[ctx.locale],data=work.sources[ctx.locale].data,st=statuses(data,ctx.locale,work.slug),tags=ctx.contentTags(work,ctx.locale);
   const search=[data.title,data.description,...tags.searchTags].join(' ');
   const cover=workCover(data);
   return `<a class="work it content-card" href="${esc(ctx.localeRoute(work,ctx.locale))}" data-item data-slug="${esc(work.slug)}" data-category="${workSeries(work)}" data-taxon="${esc(work.projectedCategory[ctx.locale].id)}" data-search="${esc(search.toLowerCase())}"><div class="thumb">${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:''}</div><h3>${esc(data.title)}</h3>${tags.tags[0]?`<p class="sub">${esc(tags.tags[0])}</p>`:''}<p>${esc(data.description||'')}</p><div class="row"><b>${esc(t.viewDetail)}</b>${st.map(([kind,label])=>`<span class="st st-${esc(kind)}">${esc(label)}</span>`).join('')}</div></a>`;
@@ -154,14 +156,14 @@ export function blogIndex(ctx){
 
 export function workDetail(ctx){
   const t=ui[ctx.locale],entry=ctx.entry,data=entry.sources[ctx.locale].data,info=data.workInfo||{channels:[]};
-  const tags=ctx.contentTags(entry,ctx.locale).tags,st=statuses(data,ctx.locale);
+  const tags=ctx.contentTags(entry,ctx.locale).tags,st=statuses(data,ctx.locale,entry.slug);
   const indexHref=route(ctx,'page:works-index'),seriesId=workSeries(entry);
   const back={...ctx.articleReturnTarget(entry,indexHref,ctx.locale,ctx.entries),href:indexHref+'?category='+seriesId};
   const facts=workFacts[entry.slug]||{},spec=[facts.engines,facts.platforms?.join(' · ')].filter(Boolean);
   const buttons=info.channels.map((c,i)=>{const kind=c.kind==='docs'?'docs':channelKind(c),external=/^https?:/.test(c.href);return `<a class="btn ${i===0?'btn-b':'btn-g'}" href="${esc(c.href)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${esc(t.actions[kind]||t.actions[c.kind])}</a>`;}).join('');
   const cover=workCover(data);
   const hero=`<section class="d-hero"><div class="wrap d-head"><div><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.works)}</a><i>/</i>${esc(t.works.series[seriesId])}</div><h1>${esc(data.title)}</h1>${tags[0]?`<p class="d-sub">${esc(tags[0])}</p>`:''}<p class="lead">${esc(data.description||'')}</p><div class="d-tags">${st.map(([kind,label])=>`<span class="d-st d-st-${esc(kind)}">● ${esc(label)}</span>`).join('')}${tags.slice(1).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${spec.length?`<div class="d-meta d-spec">${spec.map(v=>`<span>${esc(v)}</span>`).join('<i></i>')}</div>`:''}<div class="d-act">${buttons}${mobileActions(ctx)}</div></div><div class="d-cover"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure></div></div></section>`;
-  const main=hero+`<div class="wrap d-body"><article class="prose">${reviewNote(t,entry.slug)}${enhanceProse(enhanceWorkBody(ctx.body.code))}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
+  const main=hero+`<div class="wrap d-body"><article class="prose">${testingNote(t,entry.slug)}${reviewNote(t,entry.slug)}${enhanceProse(enhanceWorkBody(ctx.body.code))}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+(tags[0]?' · '+tags[0]:'')+' · '+t.siteName,description:data.description||'',main,cta:'work',article:true,bodyClass:'p-work'});
 }
 
@@ -238,7 +240,7 @@ export function docPage(ctx){
   const crumb=`<div class="crumb"><a href="${esc(doc.back.href)}">${esc(workTitle)}</a><i>/</i>${esc(d.title)}${group?`<i>/</i>${esc(group.title)}`:''}</div>`;
   const pnItem=(item,label,rel,cls)=>item?`<a class="pn-n ${cls}" href="${esc(item.href)}" rel="${rel}"><small>${esc(label)}</small>${rel==='prev'?'← ':''}${esc(item.title)}${rel==='next'?' →':''}</a>`:'<span></span>';
   const pn=doc.previous||doc.next?`<nav class="pn" aria-label="${esc(d.title)}">${pnItem(doc.previous,d.previous,'prev','pn-p')}${pnItem(doc.next,d.next,'next','pn-x')}</nav>`:'';
-  const article=`<article class="prose doc-body">${crumb}${hasTitle?'':`<h1 class="d-h1">${esc(data.title)}</h1>`}<details class="dn-m"><summary>${esc(d.menu)}</summary>${tree}</details>${reviewNote(t,entry.docPage.work)}${enhanceProse(ctx.body.code)}${pn}</article>`;
+  const article=`<article class="prose doc-body">${crumb}${hasTitle?'':`<h1 class="d-h1">${esc(data.title)}</h1>`}<details class="dn-m"><summary>${esc(d.menu)}</summary>${tree}</details>${testingNote(t,entry.docPage.work)}${reviewNote(t,entry.docPage.work)}${enhanceProse(ctx.body.code)}${pn}</article>`;
   const back={href:doc.back.href};
   const main=`<div class="wrap docs">${nav}${article}${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+' · '+workTitle+' '+d.title+' · '+t.siteName,description:docDescription(data,ctx.body.code),main,cta:'docs',article:true,bodyClass:'p-doc'});

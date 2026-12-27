@@ -20,11 +20,9 @@ translationKey: doc:mcp-world-editor:connect
 
 ## 适用范围
 
-MCPWorldEditor 在 Unreal Editor 内运行 HTTP 服务，将 Actor 创建、变换与属性编辑、灯光、地形、关卡和视口操作暴露给 AI 助手。
+MCPWorldEditor 在 Unreal Editor 内运行 HTTP 服务，让 AI 助手创建 Actor、编辑变换与属性，并操作灯光、关卡和视口。
 
-> **注意**：插件仍在开发中。服务已可用，各引擎版本的功能和兼容性仍在验证。
-
-- Unreal Engine 5.2+
+- UE 5.2–5.9，Win64
 - 仅支持编辑器
 
 ## 配置
@@ -33,16 +31,15 @@ MCPWorldEditor 在 Unreal Editor 内运行 HTTP 服务，将 Actor 创建、变�
 
 | 设置 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
-| Port | int32 | 8764 | HTTP 端口；占用时最多自动递增重试 10 次 |
+| Port | int32 | 8760 | 系列插件共用；占用时从此端口起最多尝试 20 个候选 |
 | bAutoStart | bool | true | 编辑器启动时自动启动服务 |
 | RequestTimeoutSeconds | int32 | 30 | 工具执行超时时间 |
-| MaxRequestBodyBytes | int32 | 1048576 | UTF-8/JSON 解析前允许的最大 HTTP 请求体 |
-| MaxResponseBodyBytes | int32 | 8388608 | 允许返回的最大 UTF-8 JSON 响应；截图 Base64 也受此预算约束 |
-| MaxCapturePixels | int32 | 8294400 | `CaptureViewport` 允许读取的最大像素数（默认约为 4K） |
+| MaxRequestBodyBytes | int32 | 1048576 | 单插件入口请求体上限，修改后需重启编辑器 |
+| MaxResponseBodyBytes | int32 | 8388608 | 工具结果的 UTF-8 字节预算，包含截图图片数据 |
 
 ## MCP 连接
 
-先启动目标 Unreal Editor。默认启用 `bAutoStart`，服务会随编辑器启动。客户端可使用默认地址 `http://127.0.0.1:8764/mcp`；如果端口被占用，请复制编辑器工具栏显示的实际地址。
+先启动目标 Unreal Editor。默认启用 `bAutoStart`，服务会随编辑器启动。统一入口为 `http://127.0.0.1:8760/mcp`，汇总当前编辑器内已启动的同系列插件工具，本插件工具带 `WE_` 前缀；只连接本插件时用 `http://127.0.0.1:8760/mcp/worldeditor`，保留原工具名。端口被占用时，请在编辑器工具栏菜单用 **Copy Endpoint URL** 复制实际地址。
 
 ### Claude Code
 
@@ -53,7 +50,7 @@ MCPWorldEditor 在 Unreal Editor 内运行 HTTP 服务，将 Actor 创建、变�
   "mcpServers": {
     "ue-world-editor": {
       "type": "http",
-      "url": "http://127.0.0.1:8764/mcp"
+      "url": "http://127.0.0.1:8760/mcp/worldeditor"
     }
   }
 }
@@ -65,7 +62,7 @@ Cursor、Windsurf、VS Code Copilot 等客户端的配置位置不同，请按�
 
 ## 请求校验与失败处理
 
-服务器会在请求进入 Game Thread 前统一按每个工具公布的 `inputSchema` 校验顶层必填字段、精确 JSON 类型、数组元素类型、数组 `maxItems` 和未知字段；所有工具 schema 默认 `additionalProperties=false`，现有批量数组统一公布 100 项上限。业务语义（资产路径、数值范围、对象存在性等）仍由具体工具执行第二层校验。
+服务器会在请求进入 Game Thread 前按每个工具公布的 `inputSchema` 校验必填字段、类型和未知字段。资产路径、数值范围、对象是否存在等由具体工具再校验一层。
 
 工具请求在进入 Game Thread 前超时会被取消，可在安全确认后重试。若请求已被 Game Thread 领取，错误内容会返回 `code=timeout_execution_in_progress`、`retryable=false` 与 `stateMayHaveChanged=true`；此时操作仍可能完成，调用方必须先查询编辑器状态，不能盲目重试。
 

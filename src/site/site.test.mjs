@@ -93,3 +93,21 @@ test('works under Fab review show the review note on the work page and every doc
     }
   }
 });
+
+test('works in final testing show the testing note on the work page and every doc page',()=>{
+  const facts=JSON.parse(fs.readFileSync(fileURLToPath(new URL('./works.json',import.meta.url)),'utf8'));
+  const tested=Object.keys(facts).filter(slug=>facts[slug].testing);
+  for(const locale of ['zh','en']){
+    for(const slug of tested)assert.ok(fs.existsSync(path.join(root,locale,'works',slug,'index.html')),locale+' '+slug+' not published');
+    for(const slug of fs.readdirSync(path.join(root,locale,'works'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name)){
+      const dir=path.join(root,locale,'works',slug),info=facts[slug]?.testing;
+      if(!fs.existsSync(path.join(dir,'index.html')))continue;
+      const docs=fs.existsSync(path.join(dir,'docs'))?fs.readdirSync(path.join(dir,'docs'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>`${locale}/works/${slug}/docs/${d.name}/index.html`):[];
+      for(const page of [`${locale}/works/${slug}/index.html`,...docs]){
+        const html=read(page),notes=html.match(/class="callout testing-note"/g)||[];
+        assert.equal(notes.length,info?1:0,page);
+        if(info)assert.ok(html.includes(info.version),page);
+      }
+    }
+  }
+});

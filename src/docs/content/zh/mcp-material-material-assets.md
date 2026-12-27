@@ -24,10 +24,12 @@ translationKey: doc:mcp-material:material-assets
 
 ## 处理编辑器中的更改并保存
 
-如果目标已在资产编辑器中打开，先保存或处理编辑器中的更改，再调用 `CloseAsset`。
+如果目标已在资产编辑器中打开，先保存或处理编辑器中的更改，再调用 `MZSH_CloseAsset`。
 
 写入、编译和保存工具会拒绝操作仍在资产编辑器中打开的目标。这可避免 Material Editor 的 transient preview 与 backing asset 形成双状态，并防止编辑器稍后 Apply 时覆盖 MCP 已完成的修改。
 
-创建的资产先处于内存 Dirty 状态，必须显式调用 `SaveAsset` 才会写入磁盘；底层保存失败会返回 MCP 错误终态，而不是成功响应中的警告。
+创建的资产先处于内存 Dirty 状态，必须显式调用 `MZSH_SaveAssets` 才会写入磁盘。它按包返回结果，被拒绝或写入失败的包会给出原因码。
 
-写入工具会把改动记入事务，并将包标记为 Dirty。保存前可用 `CompileMaterial` 检查编译结果。若想在编辑器里查看结果，可先保存，再用 `OpenAsset` 打开；如果先打开查看，保存前要再次关闭目标编辑器。
+写入工具会把改动记入事务，并将包标记为 Dirty。保存前可用 `CompileMaterial` 检查编译结果。若想在编辑器里查看结果，可先保存，再用 `MZSH_OpenAsset` 打开；如果先打开查看，保存前要再次关闭目标编辑器。
+
+以上三个 `MZSH_` 工具由系列插件共用，不加 `MT_` 前缀。

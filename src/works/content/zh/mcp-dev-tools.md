@@ -1,15 +1,14 @@
 ---
 title: MCPDevTools
-description: MCPDevTools 是开发中的 UE 编辑器 MCP 插件，围绕资产工具与只读开发诊断提供工具接口。当前功能与兼容性仍在验证。
+description: 通过 MCP 让 AI 维护 Unreal Engine 项目资产与数据，控制编辑器运行，并执行打包和建 C++ 类等工程操作。
 type: work
 slug: mcp-dev-tools
 categoryId: ue-plugins
 categoryName: UE插件
 categoryOrder: 0
 order: 19
-status: 开发中
+status: 最终测试中
 workInfo:
-  stage: developing
   channels:
     - kind: docs
       href: /zh/works/mcp-dev-tools/docs/connect/
@@ -27,22 +26,115 @@ translationKey: mcp-dev-tools
 
 ## 作品简介
 
-MCPDevTools 是开发中的 UE 编辑器 MCP 插件。外部 AI 工具可通过 HTTP MCP 查询项目资产、修改支持的数据资产，并读取当前编辑器会话、插件状态和诊断日志。工具和反馈仍可能调整。请查看目标编辑器的 `tools/list` 和工具返回结果。
+MCPDevTools 是一款 Unreal Engine 编辑器插件。启用后，它在本机提供 MCP 服务，支持 MCP 的 AI 客户端可以按你的自然语言要求查找和维护项目资产、编辑数据与输入配置、控制编辑器运行，并执行打包、建 C++ 类等工程操作。
 
-## 开发方向
+资产和工程文件的写入类工具可以先预览（`bDryRun`），确认后再执行。数据、输入和资产设置的编辑走 UE 原生事务，可以撤销，改动只标记为已修改；导入、导出、资产文件操作、工程文件生成和打包会直接写磁盘，这类操作不能撤销。
 
-### 检查编辑器与资产引用
+[启用并连接 MCPDevTools](/zh/works/mcp-dev-tools/docs/connect/)
 
-先确认客户端连的是哪个编辑器实例，再查看插件状态、监听地址或 MCPDevTools 捕获的插件日志。诊断工具只读，不会启动测试作业、改配置或保存包。资产查询还可检查 Asset Registry 记录、类型和引用关系；PrimaryAssetLabel 有独立编辑工具，派生的 bundle 数据只读。[编辑器诊断](/zh/works/mcp-dev-tools/docs/inspect-editor/) · [资产引用](/zh/works/mcp-dev-tools/docs/asset-registry/) · [PrimaryAssetLabel](/zh/works/mcp-dev-tools/docs/primary-asset-labels/)
+## 主要功能
 
-### 编辑项目数据与输入配置
+插件提供 53 个工具，另有 11 个与同系列插件共用的 `MZSH_` 通用工具。实际可用的工具和参数以编辑器会话的 `tools/list` 为准。
 
-创建 DataAsset 并编辑可写属性；为 DataTable 选用现有行结构，再增删或修改行。Curve、CurveTable 和 StringTable 分别提供通道、行和条目的编辑工具。项目启用 Enhanced Input 后，还可配置 InputAction 和 InputMappingContext，参数以目标引擎的格式为准。[DataAsset](/zh/works/mcp-dev-tools/docs/data-assets/) · [DataTable](/zh/works/mcp-dev-tools/docs/data-tables/) · [Curve](/zh/works/mcp-dev-tools/docs/curves/) · [CurveTable](/zh/works/mcp-dev-tools/docs/curve-tables/) · [StringTable](/zh/works/mcp-dev-tools/docs/string-tables/) · [Enhanced Input](/zh/works/mcp-dev-tools/docs/enhanced-input/)
+### 资产查询与整理
+
+按路径、类型、名称和标签查找资产，读取属性和引用关系，审计并替换支持范围内的资产引用，批量预览后复制、改名、移动和删除。
+
+[查看资产查询文档](/zh/works/mcp-dev-tools/docs/asset-registry/)
+
+### 数据编辑
+
+创建和修改 DataAsset、DataTable、Curve、CurveTable、StringTable 和 PrimaryAssetLabel，数据表支持 CSV/JSON 导入导出。
+
+[DataAsset](/zh/works/mcp-dev-tools/docs/data-assets/) · [DataTable](/zh/works/mcp-dev-tools/docs/data-tables/) · [Curve](/zh/works/mcp-dev-tools/docs/curves/) · [CurveTable](/zh/works/mcp-dev-tools/docs/curve-tables/) · [StringTable](/zh/works/mcp-dev-tools/docs/string-tables/) · [PrimaryAssetLabel](/zh/works/mcp-dev-tools/docs/primary-asset-labels/)
+
+### 增强输入
+
+创建和编辑 InputAction 与 InputMappingContext。
+
+[查看增强输入文档](/zh/works/mcp-dev-tools/docs/enhanced-input/)
+
+### 资产导入导出
+
+导入和重导入模型、动画、贴图与 WAV，导出 FBX、图片和 WAV；修改贴图、网格和声音的常用设置。
+
+### 编辑器控制与诊断
+
+启停 PIE（含多人）、执行控制台命令、运行自动化测试，读取编辑器状态、日志和崩溃报告。
+
+[查看诊断文档](/zh/works/mcp-dev-tools/docs/inspect-editor/)
+
+### 工程操作
+
+读写工程设置和 Default 配置文件，打包 Win64 或仅 Cook，创建 C++ 类和模块，启用或停用工程插件，查询源控状态。
+
+## 功能与 UE 版本
+
+| 功能 | 简介 | UE 5.2 | UE 5.3 | UE 5.4 | UE 5.5 | UE 5.6 | UE 5.7 | UE 5.8 | UE 5.9 |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 资产查询 | 查找资产，读取类型、属性和引用关系。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 名称与标签筛选 | 按名称片段、Registry 标签和派生类筛选资产。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 统一引用修复 | 审计、定位并替换已适配类型和版本内的资产引用。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 数据资产（DataAsset） | 查找、读取、创建和编辑数据资产。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 数据表（DataTable） | 创建数据表，读取和修改表行。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 数据表 CSV/JSON | 导出表格文本，导入可写原生平坦字符串、名称、布尔和 int32 行。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 曲线（Curve） | 创建曲线，读取和修改通道。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 曲线表（CurveTable） | 创建曲线表，读取和修改曲线行。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 字符串表（StringTable） | 维护文本条目及元数据。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 资产标签（PrimaryAssetLabel） | 创建标签，读取和编辑属性。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 输入动作（InputAction） | 编辑输入设置、触发器和修饰器。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 输入映射（InputMappingContext） | 创建和编辑有序输入映射。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 资产保存 | 保存受支持的单个资产或引用修复批次。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 开发上下文 | 读取项目、引擎和服务器信息。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 工程插件 | 查看已发现或启用的插件。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 插件日志 | 读取当前会话的插件日志。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 编辑器日志 | 读取本进程的完整编辑器日志，支持游标续读、级别和类别过滤。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 崩溃报告 | 读取 Saved/Crashes 的崩溃摘要、调用栈、崩溃日志尾部与 Saved/Logs 日志清单。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| PIE 控制 | 启动、停止并查询 PIE 会话，可选同进程多人（ListenServer、Client）。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 自动化测试 | 列出并运行本编辑器的 Automation 测试，轮询结果、取消运行。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 编辑器状态 | 读取引擎与项目、PIE、关卡、事务、忙碌原因、已打开资产编辑器和 MZSH 框架信息。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 控制台命令 | 执行任意控制台命令并返回输出，保存、GC 或事务进行中拒绝。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 通用打开、关闭、保存与撤销 | 打开或关闭任意持久资产的编辑器，保存资产，撤销或重做最近的编辑器事务（MZSH_ 通用工具）。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 常用资产设置 | 编辑纹理、网格和声音的受支持字段、现有材质槽、网格 Socket 及静态网格简单碰撞。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 源控状态与预览 | 查询缓存状态，预览显式文件的源控操作。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Perforce 添加与签出 | 经原生提供器添加或签出明确指定的工程文件。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 资产文件操作 | 批量预览及执行受限的复制、重命名、移动和删除。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 重定向器预览 | 按目录或显式资产查看重定向器及引用包。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 重定向器修复 | 保存获准的引用包并删除已完成修复的重定向器。 | ✅ | ✅ | — | — | — | — | — | — |
+| 原生导入与重导入 | 导入模型、动画、纹理和 WAV；重导入单来源静态模型、骨骼模型、动画、纹理和 WAV。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 导入新角色与导入选项 | 骨骼网格可省略 Skeleton 由原生 FBX 工厂新建，支持材质、贴图、物理资产、碰撞和缩放选项。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 资产导出 | 用原生导出器把静态网格、骨骼网格、动画导出为 FBX，纹理导出为图片，SoundWave 导出为 WAV。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 工程设置与 ini | 读写默认地图、GameMode、碰撞通道等工程设置，以及 Default 配置文件的原始行。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 工程打包 | 预览或启动 Win64 UAT 打包、仅 Cook，查询进度及取消作业。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| C++ 类与工程文件 | 按原生模板创建工程类，单独生成工程文件。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| C++ 常用基类建类 | 按原生模板创建 Character、Pawn、PlayerController、GameMode、Subsystem 等 22 类基类的工程类。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 启停工程插件 | 预览或改写 `.uproject` 的插件启用状态，重启编辑器后生效。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 纯蓝图工程转 C++ 与新建模块 | 预览或写入新的 Runtime、Editor 模块；纯蓝图工程的第一个模块连同 Target.cs 一起生成。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 关闭编辑器（重启前） | 有未保存改动或 PIE 时拒绝，否则正常退出编辑器；不会自动重开。 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## 使用流程
 
-例如，要修改现有 DataTable 的一行，先按[连接说明](/zh/works/mcp-dev-tools/docs/connect/)接入目标编辑器，读取当前行结构与完整旧行，再提交旧值和新值，让工具预检。预检通过后设置 `bDryRun=false` 执行；如果旧值已变，工具会拒绝写入。检查结果后单独调用 `SaveAsset` 保存目标资产。工具不会自动签出文件、覆盖现有创建路径或连带保存引用资产。
+1. **连接 AI 客户端。** 安装匹配引擎版本的插件，把 MCP 地址交给客户端。
+2. **查询并定位目标。** 让 AI 查找资产、读取属性和引用。
+3. **预览后修改。** 写入类操作先预览，确认后执行，再读回核对。
+4. **保存。** 用 `MZSH_SaveAssets` 或插件的保存工具保存需要保留的改动。
 
-## 开发状态
+## 已知限制
 
-项目处于开发阶段。UE 5.2–5.8 相关版本仍在开发，兼容性待确认，各版本的测试尚未全部完成。[查看 MCPDevTools 教程](/zh/works/mcp-dev-tools/docs/inspect-editor/)
+- 只支持 Windows 编辑器。
+- 重定向器修复（非空）只在 UE 5.2、5.3 执行；5.4–5.9 会在写入前拒绝，预览可用。
+- 不提供源控的还原和提交。
+- C++ 编译只通过 Live Coding 处理工程模块；编译和打包需要本机 C++ 工具链。
+- 带蒙皮权重配置或仍在撤销历史中的骨骼网格不能重导入。
+
+## 安装与连接
+
+安装：插件上架后，通过 Epic Games 启动器将 MCPDevTools 安装到匹配的 Unreal Engine 版本。
+
+启用：重启编辑器后，插件默认启用并启动本机 MCP 服务。统一入口为 `http://127.0.0.1:8760/mcp`，汇总同一编辑器中已启动的同系列插件工具，本插件工具使用 `DT_` 前缀；只连接本插件时用 `http://127.0.0.1:8760/mcp/devtools`，工具保留原名。端口被占用时，服务会自动尝试后续端口，实际地址以编辑器设置页显示为准。
+
+插件只在编辑器中运行，不会进入打包后的游戏，不连接任何云服务。AI 客户端需要自备。
+
+## 支持
+
+如有问题或反馈，请使用[统一联系页面](https://mzsh.me/contact/)。
