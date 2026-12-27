@@ -65,7 +65,7 @@ test('home shows the featured cases, works and posts',()=>{
 test('home and contact link the three platforms',()=>{
   for(const page of ['zh/index.html','zh/contact/index.html']){
     const platforms=read(page).match(/<nav class="hp"[\s\S]*?<\/nav>/)?.[0]||'';
-    assert.deepEqual(attr(platforms,'href').map(url=>new URL(url).hostname),['space.bilibili.com','www.xiaohongshu.com','github.com'],page);
+    assert.deepEqual(attr(platforms,'href').map(url=>new URL(url).hostname),['space.bilibili.com','ifdian.net','github.com'],page);
   }
 });
 

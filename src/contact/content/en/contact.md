@@ -6,9 +6,9 @@ draft: false
 sitePublish: true
 lang: en
 translationKey: contact
-sourceHash: 09906f48b198cd83367874c0679076099eacf84c17be5ac5af4ef10015ad1e62
+sourceHash: 9d9efd151f2573b176577c91012b6a293ddd67dbebdbfbf808f82760f11a61c9
 translationStatus: translated
-generatedBodyHash: 4b7c4bb93e5f2b6a1d006aafd134589f3a6c85550d11a0624b0cdf433c695544
+generatedBodyHash: 9662886231ea4eb29bc64f0d511283c695afeb004833730ed963295b6cadfde0
 ---
 
 ![](/media-occurrence/page%3Acontact%3Amedia%3A1)
@@ -78,6 +78,6 @@ WeChat ID: mengzhishanghun
 ### Other channels
 
 - [Bilibili](https://space.bilibili.com/189167598)
-- [Xiaohongshu (RedNote)](https://www.xiaohongshu.com/user/profile/5fdc77320000000001005771)
+- [Afdian](https://ifdian.net/a/mengzhishanghun)
 - [GitHub](https://github.com/mengzhishanghun)
 - [X](https://x.com/mengzhishanghun)

@@ -103,7 +103,6 @@
   "wechat": "mengzhishanghun",
   "links": {
     "bilibili": "https://space.bilibili.com/189167598",
-    "xhs": "https://www.xiaohongshu.com/user/profile/5fdc77320000000001005771",
     "github": "https://github.com/mengzhishanghun",
     "x": "https://x.com/mengzhishanghun",
     "sponsors": "https://github.com/sponsors/mengzhishanghun",
@@ -149,7 +148,7 @@
     "other": "其他平台",
     "channels": [
       ["B站", "bilibili", "视频教程", "UE 教程中文配音版，也有原创视频"],
-      ["小红书", "xhs", "图文动态", "图文为主，最新动态先发在这里"],
+      ["爱发电", "afdian", "开发动态", "插件和工具的开发进度，都在这里更新"],
       ["GitHub", "github", "开源工具", "个人主页与源码，开源工具陆续放出"]
     ],
     "ask": "你想找我做什么？",
@@ -213,7 +212,6 @@
     "free": [
       ["star", "GitHub 点 Star", "给用得上的开源工具点个 Star，让更多人看到。", "github"],
       ["tv", "B站关注", "海外 UE 教程的中文翻译会持续更新。", "bilibili"],
-      ["heart", "小红书关注", "UE 开发技巧和插件更新会同步发在这里。", "xhs"],
       ["share", "分享给需要的人", "觉得哪篇文章有用，转给正在踩坑的朋友。", "share"]
     ],
     "shareCopied": "已复制网站链接",

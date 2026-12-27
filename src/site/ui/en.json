@@ -97,7 +97,6 @@
   "wechat": "mengzhishanghun",
   "links": {
     "bilibili": "https://space.bilibili.com/189167598",
-    "xhs": "https://www.xiaohongshu.com/user/profile/5fdc77320000000001005771",
     "github": "https://github.com/mengzhishanghun",
     "x": "https://x.com/mengzhishanghun",
     "sponsors": "https://github.com/sponsors/mengzhishanghun",
@@ -143,7 +142,7 @@
     "other": "Other platforms",
     "channels": [
       ["Bilibili", "bilibili", "Videos", "UE tutorials dubbed in Chinese, plus original videos"],
-      ["RedNote", "xhs", "Updates", "Latest updates, mostly image posts (in Chinese)"],
+      ["Afdian", "afdian", "Dev updates", "Progress on plugins and tools (in Chinese)"],
       ["GitHub", "github", "Open source", "Profile and source code; open-source tools coming over time"]
     ],
     "ask": "What can I do for you?",
@@ -207,7 +206,6 @@
     "free": [
       ["star", "Star on GitHub", "Star the open-source tools you use so more people can find them.", "github"],
       ["tv", "Follow on Bilibili", "Chinese translations of overseas Unreal Engine tutorials, updated regularly.", "bilibili"],
-      ["heart", "Follow on Xiaohongshu", "Unreal Engine tips and plugin updates are posted there too.", "xhs"],
       ["share", "Share with someone who needs it", "If an article helped, pass it to a friend stuck on the same problem.", "share"]
     ],
     "shareCopied": "Site link copied",

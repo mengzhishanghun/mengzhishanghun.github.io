@@ -75,6 +75,6 @@ mzsh.me@icloud.com
 ### 其他联系方式
 
 - [B站](https://space.bilibili.com/189167598)
-- [小红书](https://www.xiaohongshu.com/user/profile/5fdc77320000000001005771)
+- [爱发电](https://ifdian.net/a/mengzhishanghun)
 - [GitHub](https://github.com/mengzhishanghun)
 - [X](https://x.com/mengzhishanghun)
