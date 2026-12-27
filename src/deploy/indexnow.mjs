@@ -34,6 +34,19 @@ export function payloads(urls,key,codes){
   return codes.map(code=>({host:new URL(origin).host,key,keyLocation:`${origin}/${code}/${key}.txt`,urlList:urls.filter(u=>u.startsWith(`${origin}/${code}/`))})).filter(p=>p.urlList.length);
 }
 
+// 逐页核对线上内容与本次发布一致，避免让搜索引擎抓到旧页面；已删除的页面应返回 404 或 410。
+export async function staleUrls(urls,read,get=fetch){
+  const listed=sitemapUrls(read('head','sitemap.xml')),queue=[...urls],stale=[];
+  await Promise.all(Array.from({length:8},async()=>{
+    for(let url;(url=queue.shift());){
+      const response=await get(url,{cache:'no-store'}),html=await response.text();
+      const current=listed.has(url)?response.status===200&&pageContent(html)===pageContent(read('head',url.slice(origin.length+1)+'index.html')):[404,410].includes(response.status);
+      if(!current)stale.push(url);
+    }
+  }));
+  return stale.sort();
+}
+
 async function main(args){
   const site=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
   const value=name=>{const v=args[args.indexOf(name)+1];if(!args.includes(name)||!/^[a-f0-9]{40}$/.test(v||''))throw new Error(name+' 须为 40 位提交号');return v;};
@@ -41,7 +54,7 @@ async function main(args){
   const git=(...a)=>execFileSync('git',a,{cwd:site,encoding:'utf8',maxBuffer:1<<28});
   const changes=git('diff','--no-renames','--name-status','-z',commits.base,commits.head).split('\0').filter(Boolean).reduce((out,item,i,all)=>(i%2||out.push({status:item,file:all[i+1]}),out),[]);
   // 一次取出两版全部相关文件；逐个执行 git show 在全站改动时要一分多钟。
-  const wanted=[...['sitemap.xml','site-languages.json','release-provenance.json'].flatMap(file=>[['base',file],['head',file]]),
+  const wanted=[...['sitemap.xml','site-languages.json'].flatMap(file=>[['base',file],['head',file]]),
     ...changes.filter(c=>c.file.endsWith('index.html')).flatMap(({status,file})=>[...(status==='A'?[]:[['base',file]]),...(status==='D'?[]:[['head',file]])])];
   const blob=execFileSync('git',['cat-file','--batch'],{cwd:site,input:wanted.map(([side,file])=>commits[side]+':'+file).join('\n')+'\n',maxBuffer:1<<30});
   const cache=new Map();let at=0;
@@ -58,8 +71,8 @@ async function main(args){
   for(const g of groups)console.log(g.urlList.join('\n'));
   console.log(`共 ${total} 个网址`);
   if(!args.includes('--submit')){console.log('仅列出，未发送；加 --submit 才会通知搜索引擎');return;}
-  const live=await fetch(origin+'/release-provenance.json',{cache:'no-store'}),expected=JSON.parse(read('head','release-provenance.json'));
-  if(!live.ok||(await live.json()).sourceCommit!==expected.sourceCommit)throw new Error('线上还不是本次发布，未发送');
+  const stale=await staleUrls(groups.flatMap(g=>g.urlList),read);
+  if(stale.length)throw new Error(`线上有 ${stale.length} 个网址与本次发布不一致，未发送: ${stale.slice(0,3).join(' ')}`);
   for(const g of groups){
     const proof=await fetch(g.keyLocation);
     if(!proof.ok||(await proof.text()).trim()!==key)throw new Error('线上验证文件不可用，未发送: '+g.keyLocation);
