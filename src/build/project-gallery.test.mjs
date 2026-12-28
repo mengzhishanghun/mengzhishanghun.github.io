@@ -50,6 +50,15 @@ test('granted videos need a separately authorized image poster and share the sin
   fs.writeFileSync(path.join(x.site,'second.mp4'),'second');x.files.push({source:'second.mp4',outputs:['media/second.mp4'],sha256:sha('second'),mode:'frozen'});fs.writeFileSync(path.join(x.site,'src/build/resources.json'),JSON.stringify({version:1,files:x.files}));x.grants.push({...x.grants[1],id:'second-video',websiteUrl:'/media/second.mp4',sha256:sha('second')});x.save();
   x.config.galleries[0].items=[x.video,{...x.video,id:'second',grantId:'second-video'}];assert.throws(x.run);
 });
+test('localized videos replace the default video only on their own language page',t=>{
+  const x=ownedFixture(t),run=()=>api.loadProjectGalleries({...x,entries:[x.entry],codes:['zh','en']}),shell='<figure class="project-hero-media"><img src="/media/hero.png"></figure>';
+  x.config.labels.en={cover:'Cover',image:'Image',video:'Video'};x.image.alt.en=x.video.alt.en=x.video.poster.alt.en='Demo';
+  fs.writeFileSync(path.join(x.site,'zh.mp4'),'zh');x.files.push({source:'zh.mp4',outputs:['media/zh.mp4'],sha256:sha('zh'),mode:'frozen'});fs.writeFileSync(path.join(x.site,'src/build/resources.json'),JSON.stringify({version:1,files:x.files}));x.grants.push({...x.grants[1],id:'video-zh',websiteUrl:'/media/zh.mp4',sha256:sha('zh')});x.save();
+  const local={...x.video,id:'demo-zh',grantId:'video-zh'};x.config.galleries[0].localizedVideos={zh:local};
+  const zh=api.projectGallery(shell,x.entry,'zh',run()),en=api.projectGallery(shell,x.entry,'en',run());
+  assert.match(zh,/media\/zh\.mp4/);assert.doesNotMatch(zh,/media\/video\.mp4/);assert.equal((zh.match(/<video /g)||[]).length,1);assert.match(en,/media\/video\.mp4/);assert.doesNotMatch(en,/media\/zh\.mp4/);
+  for(const bad of [{},{fr:local},{zh:{...local,grantId:'image'}},{zh:{...local,id:'demo'}},{zh:{...local,grantId:'video'}},{zh:{...local,poster:undefined}},{zh:{...local,grantId:'unknown'}}]){x.config.galleries[0].localizedVideos=bad;assert.throws(run);}
+});
 test('repeating an image under another ID does not fabricate a multi-image gallery',t=>{const x=fixture(t);x.config.galleries[0].items=[{id:'first',hero:true},{id:'second',hero:true}];assert.throws(()=>api.loadProjectGalleries({...x,entries:[x.entry],codes:['zh']}));});
 test('enabled languages must each have gallery labels',t=>{const x=fixture(t);assert.throws(()=>api.loadProjectGalleries({...x,entries:[x.entry],codes:['zh','fr']}));});
 test('disabling a language preserves its existing gallery translations',t=>{const x=fixture(t);x.config.labels.en={cover:'Cover',image:'Image',video:'Video'};assert.equal(api.loadProjectGalleries({...x,entries:[x.entry],codes:['zh']}).get(x.entry.id).length,2);});

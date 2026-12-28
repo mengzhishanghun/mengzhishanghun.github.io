@@ -3562,6 +3562,14 @@
       "mode": "frozen"
     },
     {
+      "source": "src/shared/project-media/94d70f216baca35cd96707c4951496656ddabf10a5fecb8b8a2c15d94858aaab.mp4",
+      "outputs": [
+        "media/imported/projects/94d70f216baca35cd96707c4951496656ddabf10a5fecb8b8a2c15d94858aaab.mp4"
+      ],
+      "sha256": "94d70f216baca35cd96707c4951496656ddabf10a5fecb8b8a2c15d94858aaab",
+      "mode": "frozen"
+    },
+    {
       "source": "attachments/images/media/manuals/9213290f71093e8e0a71.png",
       "outputs": [
         "media/manuals/9213290f71093e8e0a71.png"

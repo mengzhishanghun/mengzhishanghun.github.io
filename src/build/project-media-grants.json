@@ -488,6 +488,14 @@
       "websiteUrl": "/media/imported/projects/2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35.png",
       "sha256": "2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35",
       "basis": "owner-explicit-publication"
+    },
+    {
+      "id": "work:mcp-blueprint:localized-video:zh",
+      "entryId": "work:mcp-blueprint",
+      "kind": "video",
+      "websiteUrl": "/media/imported/projects/94d70f216baca35cd96707c4951496656ddabf10a5fecb8b8a2c15d94858aaab.mp4",
+      "sha256": "94d70f216baca35cd96707c4951496656ddabf10a5fecb8b8a2c15d94858aaab",
+      "basis": "owner-explicit-publication"
     }
   ]
 }

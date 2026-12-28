@@ -952,7 +952,26 @@
             "en": "Project image"
           }
         }
-      ]
+      ],
+      "localizedVideos": {
+        "zh": {
+          "id": "narrated-zh",
+          "grantId": "work:mcp-blueprint:localized-video:zh",
+          "alt": {
+            "zh": "MCPBlueprint 中文配音介绍",
+            "en": "MCPBlueprint introduction with Chinese narration"
+          },
+          "poster": {
+            "grantId": "work:mcp-blueprint:ob:videoPoster:1",
+            "width": 1920,
+            "height": 786,
+            "alt": {
+              "zh": "项目图片",
+              "en": "Project image"
+            }
+          }
+        }
+      }
     }
   ]
 }

@@ -36,8 +36,8 @@ export function loadProjectGalleries({site,entries,codes,config}){
     if(!(grant.kind==='image'?imageURL(grant.websiteUrl):videoURL(grant.websiteUrl)))throw new Error('项目媒体授权类型不符');
     grants.set(grant.id,grant);
   }
-  const configured=new Map();for(const gallery of config.galleries){fields(gallery,['entryId','items']);if(configured.has(gallery.entryId)||!Array.isArray(gallery.items)||!gallery.items.length)throw new Error('图库ID重复或媒体为空');if(!entries.some(e=>e.id===gallery.entryId&&['work','case'].includes(e.type)))throw new Error('图库作品不存在');configured.set(gallery.entryId,gallery.items);}
-  const galleries=new Map();galleries.labels=labels;
+  const configured=new Map();for(const gallery of config.galleries){fields(gallery,['entryId','items','localizedVideos']);if(configured.has(gallery.entryId)||!Array.isArray(gallery.items)||!gallery.items.length)throw new Error('图库ID重复或媒体为空');if(!entries.some(e=>e.id===gallery.entryId&&['work','case'].includes(e.type)))throw new Error('图库作品不存在');configured.set(gallery.entryId,gallery);}
+  const galleries=new Map();galleries.labels=labels;galleries.localizedVideos=new Map();
   for(const entry of entries.filter(e=>['work','case'].includes(e.type))){
     const coverURL=entry.cover?.websiteUrl;if(typeof coverURL!=='string')throw new Error('图库原图缺失: '+entry.id);
     checked(coverURL);const size=mediaInfo(fs.readFileSync(resourcePath(site,coverURL.slice(1))),path.posix.extname(coverURL));
@@ -77,18 +77,26 @@ export function loadProjectGalleries({site,entries,codes,config}){
       return result;
     };
     const ids=new Set();let videos=0;
-    const items=(configured.get(entry.id)||[{id:'cover',hero:true}]).map(item=>{
+    const items=(configured.get(entry.id)?.items||[{id:'cover',hero:true}]).map(item=>{
       fields(item,['id','hero','occurrenceId','grantId','kind','websiteUrl','sha256','sourcePage','width','height','alt','poster']);
       if(typeof item.id!=='string'||!/^[-a-zA-Z0-9]+$/.test(item.id)||ids.has(item.id))throw new Error('图库媒体ID无效或重复');ids.add(item.id);
       if(item.hero!==undefined){fields(item,['id','hero']);if(item.hero!==true)throw new Error('图库原图引用无效');return {...base,id:item.id};}
       if(item.occurrenceId!==undefined){fields(item,['id','occurrenceId']);const record=entry.mediaOccurrences?.find(r=>r.id===item.occurrenceId&&r.state==='public');if(!record)throw new Error('图库媒体未获公开许可');checked(record.websiteUrl,record.publicSha256);return {id:item.id,kind:'image',websiteUrl:record.websiteUrl};}
       const result=item.grantId!==undefined?granted(item):external(item);if(result.kind==='video'&&++videos>1)throw new Error('图库最多一个视频');return result;
     });if(new Set(items.map(item=>item.websiteUrl)).size!==items.length)throw new Error('图库媒体地址重复');galleries.set(entry.id,items);
+    // 按语言替换的视频：只在对应语言页面取代默认视频，导入图库时不会改动此字段
+    const localized=configured.get(entry.id)?.localizedVideos;if(localized!==undefined){
+      fields(localized,codes);if(!Object.keys(localized).length)throw new Error('按语言视频为空');
+      galleries.localizedVideos.set(entry.id,Object.fromEntries(Object.entries(localized).map(([code,item])=>{
+        fields(item,['id','grantId','alt','poster']);if(typeof item.id!=='string'||!/^[-a-zA-Z0-9]+$/.test(item.id)||ids.has(item.id))throw new Error('图库媒体ID无效或重复');ids.add(item.id);
+        const video=granted(item);if(video.kind!=='video')throw new Error('按语言视频类型不符');if(items.some(other=>other.websiteUrl===video.websiteUrl))throw new Error('图库媒体地址重复');return [code,video];
+      })));
+    }
   }return galleries;
 }
 export function projectGallery(html,entry,locale,galleries){
   if(!galleries.has(entry.id))return html;
-  const figure=heroFigure(html),loc=figure.sourceCodeLocation,items=galleries.get(entry.id),labels=galleries.labels?.[locale];
+  const figure=heroFigure(html),loc=figure.sourceCodeLocation,localized=galleries.localizedVideos?.get(entry.id)?.[locale],items=localized?[localized,...galleries.get(entry.id).filter(item=>item.kind!=='video')]:galleries.get(entry.id),labels=galleries.labels?.[locale];
   const title=entry.sources?.[locale]?.data.title||entry.title||entry.id;
   const alt=item=>item.alt?.[locale]||(item.cover&&labels?title+' · '+labels.cover:title);
   const image=(item,thumbnail=false)=>`<img src="${escape(item.websiteUrl)}" alt="${thumbnail?'':escape(alt(item))}"${item.width?` width="${item.width}" height="${item.height}"`:''} decoding="async"${thumbnail?' loading="lazy"':''}>`;
