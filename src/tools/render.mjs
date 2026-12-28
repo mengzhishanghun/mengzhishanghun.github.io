@@ -21,6 +21,7 @@ export const files={'assets/tools/tools.css':local('client/tools.css'),
 const paths={
   play:'<path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M8 5v14M16 5v14"/>',
   up:'<path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
   lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 const svg=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
@@ -75,7 +76,7 @@ export function createPages({layout,esc,json,asset,route,enhanceProse,siteText,p
       {cls:'blank'})+`<div class="md-a"><button type="button" class="btn btn-b wide" data-out data-copy-md disabled>${esc(u.copy)}</button>${small(u.md,'data-out data-md disabled')}${small(u.html,'data-out data-html disabled')}${small(u.zip,'data-out data-zip disabled')}</div></div></div></div>`,
 
     // 训练题库的各个画面由脚本生成，这里只放容器、文件选择框和图标。
-    'question-bank':()=>`<div class="app" data-view="home"><div class="stage" data-stage></div><div class="panel" data-panel></div></div>${file('.json,.txt,.md,application/json')}<template data-icon>${svg('up')}</template>`,
+    'question-bank':()=>`<div class="app" data-view="home"><div class="stage" data-stage></div><div class="panel" data-panel></div></div>${file('.json,.txt,.md,application/json')}${['up','trash'].map(n=>`<template data-icon="${n}">${svg(n)}</template>`).join('')}`,
 
     image:(ctx,u,js,tab='format')=>{
       const edit='format size crop adjust water',merge='strip pdf',names=Object.keys(u.tabs);

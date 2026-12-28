@@ -170,6 +170,16 @@ test('题库：导出再导入不丢内容，合并保留较新的记录',()=>{
   const pick=(mode,o)=>quiz.pickQuestions(bank,mode,o).length;assert.deepEqual([pick('order'),pick('wrong'),pick('star'),pick('exam',{size:3}),pick('order',{category:'数学'})],[7,1,1,3,2]);assert.deepEqual([...quiz.pickQuestions(bank,'random')].sort(),bank.questions.map(q=>q.id).sort());
   const stats=quiz.bankStats(bank);assert.deepEqual([stats.total,stats.done,stats.wrong,stats.star],[7,1,1,1]);
 });
+test('题库：重名加序号，更新去掉旧题并保留记录',()=>{
+  assert.equal(quiz.uniqueName('甲',[]),'甲');assert.equal(quiz.uniqueName('甲',['甲','甲 (1)']),'甲 (2)');assert.ok(quiz.uniqueName('长'.repeat(60),['长'.repeat(60)]).length<=60);
+  const make=(...names)=>({...quiz.readBank({questions:names.map(question=>({question,answer:true,explanation:'旧'}))}),exams:[]}),names=b=>b.questions.map(q=>q.question).join('');
+  const bank=make('甲','乙'),next=make('丙','乙');bank.questions[1].record={...quiz.newRecord(),right:2,time:5};next.questions[1].answer=false;delete next.questions[1].explanation;
+  assert.equal(quiz.replaceBank(bank,next,10),1);assert.equal(names(bank),'丙乙');assert.deepEqual([bank.questions[1].record.right,bank.questions[1].answer,bank.questions[1].explanation,bank.cut],[2,false,undefined,10]);
+  // 另一个标签页还是替换前的内容：两边谁先保存，去掉的题都不会回来，较新的记录都保留。
+  const stale=()=>{const b=make('甲','乙');b.questions[1].record={...quiz.newRecord(),right:3,time:20};return b;};
+  const a=stale();quiz.syncBank(a,bank);assert.equal(names(a),'丙乙');assert.deepEqual([a.cut,a.questions[1].record.right,a.questions[1].answer],[10,3,false]);
+  quiz.syncBank(bank,stale());assert.equal(names(bank),'丙乙');assert.deepEqual([bank.questions[1].record.right,bank.questions[1].answer],[3,false]);
+});
 test('题库：页面上的格式说明本身能导入',()=>{
   const doc=fs.readFileSync(new URL('./content/zh/question-bank.md',import.meta.url),'utf8').replace(/\r\n/g,'\n'),block=doc.match(/```text\n([\s\S]*?)\n```/)[1],bank=quiz.readBank(JSON.parse(block.slice(block.indexOf('{'),block.lastIndexOf('}')+1)));
   assert.equal(bank.problems.length,0);assert.deepEqual(bank.questions.map(q=>q.type),quiz.types);
