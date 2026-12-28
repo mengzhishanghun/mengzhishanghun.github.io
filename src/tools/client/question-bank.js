@@ -276,8 +276,8 @@ function drawQuiz() {
     if (locked) {
       const skipped = !answered(q, a.value);
       body.push(el('div', { className: 'qb-r' + (a.ok === true ? ' ok' : a.ok === false ? ' no' : ''), role: 'status' }, el('b', {}, skipped ? t.skipped : a.ok ? t.right : t.wrong),
-        a.ok ? null : el('p', {}, el('span', {}, t.answer), answerText(q, order)),
-        q.explanation ? el('p', {}, el('span', {}, t.explanation), q.explanation) : null));
+        a.ok ? null : el('p', {}, el('span', {}, t.answer), answerText(q, order))));
+      if (q.explanation) body.push(el('div', { className: 'qb-r why', role: 'status' }, el('b', {}, t.explanation), el('p', {}, q.explanation)));
     }
   }
   if (exam && last) foot.push(button(t.submit, submit, 'btn btn-b')); else if (!q || locked || exam) foot.push(button(last ? t.seeResult : t.next, next, foot.length ? 'btn btn-g' : 'btn btn-b')); else if (!last) foot.unshift(button(t.later, () => move(s.at + 1)));
