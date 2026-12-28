@@ -1,5 +1,5 @@
 import { $, $$, download, el, fill, onFiles, say, t } from 'tools/page';
-import { answered, bankStats, check, clampClear, exportBank, letter, mergeBank, newRecord, nextRecord, optionOrder, pickQuestions, readBank, readJson, types } from 'tools/quiz';
+import { answered, bankStats, check, clampClear, exportBank, letter, mergeBank, newRecord, nextRecord, optionOrder, pickQuestions, readBank, readJson, replaceBank, syncBank, types, uniqueName } from 'tools/quiz';
 
 const app = $('.app'), stage = $('[data-stage]'), panel = $('[data-panel]'), input = $('[data-input]');
 const modes = ['order', 'random', 'wrong', 'exam', 'star'];
@@ -31,15 +31,21 @@ function save(b = bank) {
     const store = table('readwrite'), now = await wait(store.get(b.id));
     if (!now && b.rev) { banks = banks.filter((x) => x !== b); if (bank === b) { go('home', {}, true); say(t.gone, true); } return; }
     // 另一个标签页改过同一个题库时，先把那边较新的记录并进来。
-    if (now && now.rev !== b.rev) mergeBank(b, now);
+    if (now && now.rev !== b.rev) syncBank(b, now);
     b.rev = (now?.rev || 0) + 1; await wait(store.put(b));
   }).catch(() => say(t.saveFailed, true));
 }
-function saveSoon() { const b = bank; clearTimeout(draft); draft = setTimeout(() => save(b), 400); }
+function saveSoon() { const b = bank; clearTimeout(draft); draft = setTimeout(() => { draft = 0; if (banks.includes(b)) save(b); }, 400); }
+async function removeBank(b) {
+  if (!confirm(fill(t.confirmRemove, { name: b.name }))) return;
+  const before = banks; banks = banks.filter((x) => x !== b);
+  if (db) try { await saving; await wait(table('readwrite').delete(b.id)); } catch (_) { banks = before; say(t.saveFailed, true); return; }
+  if (view.name === 'home') draw(); else if (bank === b) up('home');
+}
 
 /* 画面切换：浏览器的后退键可以逐级返回 */
 const session = () => bank?.sessions[view.mode];
-const screens = { home: drawHome, import: drawImport, bank: drawBank, quiz: drawQuiz, result: drawResult };
+const screens = { home: drawHome, update: drawUpdate, import: drawImport, bank: drawBank, quiz: drawQuiz, result: drawResult };
 function draw() {
   clearInterval(timer); app.dataset.view = view.name;
   const [left, right] = screens[view.name]();
@@ -54,7 +60,7 @@ function go(name, extra = {}, replace = false) {
 const up = (name) => view.from === name ? history.back() : go(name, {}, true);
 function restoreView(state) {
   view = state?.name in screens ? state : { name: 'home' }; bank = banks.find((b) => b.id === view.id) || null;
-  const lost = view.name === 'import' ? !queue.length : view.name !== 'home' && (!bank || view.name !== 'bank' && !session());
+  const lost = view.name === 'import' ? !queue.length : view.name !== 'home' && (!bank || !['bank', 'update'].includes(view.name) && !session());
   if (lost) { view = bank ? { name: 'bank', id: bank.id } : { name: 'home' }; history.replaceState(view, ''); }
   draw();
 }
@@ -85,63 +91,88 @@ async function copy(text, done) { try { await navigator.clipboard.writeText(text
 // 复制的就是页面下方“格式说明”里的那一段。
 function copyFormat() { const pre = $('.t-help pre'); copy((pre.querySelector('code') || pre).textContent.trim(), t.formatCopied); }
 
+const icon = (name) => $(`[data-icon=${name}]`).content.cloneNode(true);
+// 选文件、拖入和粘贴，导入和更新共用。
+function picker(text) {
+  const drop = button('', () => input.click(), 'drop'), area = el('textarea', { className: 'qb-t', rows: 5, placeholder: t.pasteHint, value: paste, oninput: () => { paste = area.value; } });
+  drop.append(icon('up'), el('span', {}, text));
+  return [drop, el('div', { className: 'qb-p' }, field(t.paste, area), button(t.pasteGo, () => paste.trim() ? addTexts([[paste, '']]) : say(t.pasteEmpty, true)))];
+}
+const toHome = () => button(t.back, () => up('home'));
+
 /* 首页 */
+function bankRow(b) {
+  const s = bankStats(b), remove = button('', () => removeBank(b), 'btn btn-g', { title: t.remove, 'aria-label': fill(t.removeOne, { name: b.name }) }); remove.append(icon('trash'));
+  const row = el('div', { className: 'qb-i' }, line(b.name, fill(t.bankLine, { total: s.total, done: s.done }), s.wrong ? fill(t.wrongLine, { n: s.wrong }) : '', true, () => { bank = b; category = ''; go('bank'); }),
+    button(t.update, () => { bank = b; go('update'); }, 'btn btn-g', { 'aria-label': fill(t.updateOne, { name: b.name }) }), remove);
+  // 文件拖到这一行上就是更新这个题库。这里只要拖放，所以给一个空的事件对象代替文件选择框。
+  onFiles(row, new EventTarget(), [], (files) => addFiles(files, b.id));
+  row.addEventListener('dragover', () => stage.classList.remove('over'));
+  return row;
+}
 function drawHome() {
   bank = null;
-  const drop = button('', () => input.click(), 'drop'), area = el('textarea', { className: 'qb-t', rows: 5, placeholder: t.pasteHint, value: paste, oninput: () => { paste = area.value; } });
-  drop.append($('[data-icon]').content.cloneNode(true), el('span', {}, t.drop));
-  const list = banks.map((b) => { const s = bankStats(b); return line(b.name, fill(t.bankLine, { total: s.total, done: s.done }), s.wrong ? fill(t.wrongLine, { n: s.wrong }) : '', true, () => { bank = b; category = ''; go('bank'); }); });
+  const list = banks.map(bankRow);
   return [
-    [list.length ? bar(t.banks, fill(t.bankCount, { n: list.length })) : null, list.length ? el('div', { className: 'qb-l' }, ...list) : null, drop,
-      el('div', { className: 'qb-p' }, field(t.paste, area), button(t.pasteGo, () => paste.trim() ? addTexts([[paste, '']]) : say(t.pasteEmpty, true)))],
-    [section(t.first, el('ol', { className: 'qb-s' }, ...t.steps.map((s) => el('li', {}, s)))), p(t.keep, 'note'),
+    [list.length ? bar(t.banks, fill(t.bankCount, { n: list.length })) : null, list.length ? el('div', { className: 'qb-l' }, ...list) : null, ...picker(t.drop)],
+    [section(t.first, el('ol', { className: 'qb-s' }, ...t.steps.map((s) => el('li', {}, s)))), p(t.keep, 'note'), list.length ? p(t.updateHint, 'note') : null,
       el('div', { className: 'act md-a' }, main(t.copyFormat, copyFormat), list.length ? null : button(t.trySample, () => addTexts([[JSON.stringify(t.sample), '']])))],
   ];
 }
 
+/* 更新：先选新内容，再到检查画面确认 */
+function drawUpdate() {
+  return [[bar(fill(t.updateTitle, { name: bank.name }), '', toHome()), ...picker(t.updateDrop)], [section(t.update, p(t.updateTip))]];
+}
+
 /* 导入 */
-async function addFiles(files) {
+// 正在更新某个题库时，新选的内容也用来更新它。
+const updating = () => view.name === 'update' ? bank.id : view.name === 'import' ? queue[0]?.into : undefined;
+async function addFiles(files, into = updating()) {
   const read = [], bad = [];
   for (const file of files) {
     if (file.size > 30e6) { bad.push(fill(t.tooBig, { name: file.name })); continue; }
     try { read.push([await file.text(), file.name.replace(/\.[^.]+$/, '')]); } catch (_) { bad.push(fill(t.unreadable, { name: file.name })); }
   }
-  addTexts(read, bad);
+  addTexts(read, bad, into);
 }
-function addTexts(list, bad = []) {
+function addTexts(list, bad = [], into = updating()) {
+  // 上次没确认的内容不再保留，以免混进这一次。
+  if (view.name !== 'import') queue = [];
   for (const [text, name] of list) {
     const data = readJson(text), result = data ? readBank(data) : { error: 'json' };
-    if (result.error) bad.push(name ? fill(t.fileError, { name, text: t.fileErrors[result.error] }) : t.fileErrors[result.error]); else queue.push({ ...result, name: result.name || name.slice(0, 60) || t.untitled });
+    if (result.error) bad.push(name ? fill(t.fileError, { name, text: t.fileErrors[result.error] }) : t.fileErrors[result.error]); else queue.push({ ...result, name: result.name || name.slice(0, 60) || t.untitled, into, more: queue.some((one) => one.into === into) });
   }
   if (draft) save();
-  if (queue.length) go('import', {}, view.name === 'import');
+  if (queue.length) go('import', {}, ['import', 'update'].includes(view.name));
   if (bad.length) say(bad.join(' '), true);
 }
-// 同名，或一半以上的题相同，就默认合并。
-const sameBank = (item) => banks.find((b) => { const ids = new Set(b.questions.map((q) => q.id)); return b.name === item.name || item.questions.length && item.questions.filter((q) => ids.has(q.id)).length * 2 >= item.questions.length; });
 function nextImport() { queue.shift(); if (queue.length) go('import', {}, true); else { paste = ''; go(bank ? 'bank' : 'home', {}, true); } }
+// 导入总是新建题库；从题库的“更新”进来时，item.into 是要更新的题库。
 function drawImport() {
-  const item = queue[0], old = sameBank(item);
-  const name = el('input', { type: 'text', maxLength: 60, value: item.name, oninput: () => { item.name = name.value; } }), nameField = field(t.name, name), mergeTip = p(t.mergeTip);
-  const target = el('select', { onchange: () => show() }, el('option', { value: '' }, t.asNew), ...banks.map((b) => el('option', { value: b.id, selected: b === old }, fill(t.mergeInto, { name: b.name }))));
-  const show = () => { nameField.hidden = !!target.value; mergeTip.hidden = !target.value; }; show();
+  const item = queue[0], into = banks.find((b) => b.id === item.into), names = banks.map((b) => b.name), ids = new Set(into?.questions.map((q) => q.id));
+  const total = item.questions.length, same = item.questions.filter((q) => ids.has(q.id)).length, gone = ids.size - same;
+  const name = el('input', { type: 'text', maxLength: 60, value: uniqueName(item.name, names), oninput: () => { item.name = name.value; } });
+  // 一次选了几份文件时，后面几份默认接着加，不去掉前一份的题。
+  const mode = el('select', {}, el('option', { value: '' }, t.useNew), el('option', { value: 'keep', selected: !!item.more }, t.keepOld));
   const start = () => {
-    const into = banks.find((b) => b.id === target.value), total = item.questions.length; let added = total;
-    if (into) { bank = into; added = mergeBank(into, item); }
-    else bank = { id: Date.now().toString(36) + Math.random().toString(36).slice(2), rev: 0, name: item.name.trim() || t.untitled, questions: item.questions, exams: item.exams, clear: item.clear, shuffle: item.shuffle, sessions: {}, backup: 0, since: 0 };
+    const replace = into && !mode.value;
+    if (into) { bank = into; (replace ? replaceBank : mergeBank)(into, item); }
+    else bank = { id: Date.now().toString(36) + Math.random().toString(36).slice(2), rev: 0, name: uniqueName(name.value.trim() || t.untitled, names), questions: item.questions, exams: item.exams, clear: item.clear, shuffle: item.shuffle, sessions: {}, backup: 0, since: 0 };
     category = ''; save(); navigator.storage?.persist?.().catch(() => {}); nextImport();
-    say(into ? fill(t.merged, { added, same: total - added }) : fill(t.imported, { n: added }));
+    say(into ? fill(t.updated, { added: total - same, same, gone: replace ? gone : 0 }) : fill(t.imported, { n: total }));
   };
   const problems = item.problems.map((one) => ({ ...one, text: fill(t.problems[one.code], { other: one.other }) }));
   const report = () => copy([t.reportHead, ...problems.map((one) => fill(t.reportLine, { n: one.n, text: one.text, question: one.question.slice(0, 80) }))].join('\n'), t.reportCopied);
   const kinds = types.map((k) => [t.types[k], item.questions.filter((q) => q.type === k).length]).filter(([, n]) => n);
   return [
-    [bar(t.checkTitle, queue.length > 1 ? fill(t.queue, { n: queue.length - 1 }) : ''),
+    [bar(into ? fill(t.updateTitle, { name: into.name }) : t.checkTitle, queue.length > 1 ? fill(t.queue, { n: queue.length - 1 }) : '', toHome()),
       problems.length ? el('div', { className: 'qb-e' }, el('div', { className: 'qb-eh' }, el('b', {}, fill(t.problemCount, { n: problems.length })), button(t.report, report, 'lk')), longList(problems, (one) => el('p', {}, el('b', {}, fill(t.nth, { n: one.n })), ' ' + one.text, el('small', {}, one.question)), 20)) : null,
       item.questions.length ? longList(item.questions, (q) => el('div', { className: 'qb-q' }, el('span', { className: 'qb-k' }, t.types[q.type]), el('div', {}, el('p', {}, q.question), el('p', { className: 'qb-a' }, answerText(q)))), 50) : p(t.noneOk, 'note w qb-in')],
     [section(t.summary, rows([[t.usable, item.questions.length], ...kinds, ...(item.hasRecords ? [[t.records, t.included]] : [])])),
-      section(t.saveTo, banks.length ? field(t.target, target) : null, nameField, mergeTip), item.hasRecords ? null : p(t.aiNote, 'note'),
-      el('div', { className: 'act md-a' }, main(t.doImport, start, { disabled: !item.questions.length }), button(t.skip, nextImport))],
+      into ? section(t.update, rows([[t.addedCount, total - same], [t.sameCount, same], [t.goneCount, gone]]), field(t.updateMode, mode), same ? null : p(t.noneSame, 'note w'))
+        : section(t.saveTo, field(t.name, name), names.includes(item.name) ? p(t.renamed) : null), item.hasRecords ? null : p(t.aiNote, 'note'),
+      el('div', { className: 'act md-a' }, main(into ? t.doUpdate : t.doImport, start, { disabled: !item.questions.length }), button(into ? t.skipUpdate : t.skip, nextImport))],
   ];
 }
 
@@ -184,19 +215,13 @@ function drawBank() {
     for (const q of bank.questions) if (q.record?.star) q.record = { ...newRecord(), star: true, time: Date.now() }; else delete q.record;
     bank.exams = []; bank.sessions = {}; save(); draw();
   };
-  const remove = async () => {
-    const { id, name: title } = bank; if (!confirm(fill(t.confirmRemove, { name: title }))) return;
-    clearTimeout(draft); draft = 0; banks = banks.filter((b) => b.id !== id);
-    if (db) try { await saving; await wait(table('readwrite').delete(id)); } catch (_) { say(t.saveFailed, true); return; }
-    up('home');
-  };
   return [
-    [bar(bank.name, fill(t.bankLine, { total: s.total, done: s.done }), pick, button(t.back, () => up('home'))), el('div', { className: 'qb-m' }, ...cards)],
+    [bar(bank.name, fill(t.bankLine, { total: s.total, done: s.done }), pick, toHome()), el('div', { className: 'qb-m' }, ...cards)],
     [section(t.stats, rows([[t.done, `${s.done} / ${s.total}`], [t.accuracy, percent(s.right, s.times)], [t.wrongBook, s.wrong], [t.starred, s.star]])),
       bank.exams.length ? section(t.history, rows(bank.exams.slice(-5).reverse().map((e) => [day(e.time), fill(t.score, { score: percent(e.right, e.total), right: e.right, total: e.total })]))) : null,
       section(t.settings, field(t.name, name), field(t.clear, clear), el('label', { className: 'sw' }, mix, t.shuffle), p(t.shuffleTip)),
       section(t.save, p(bank.backup ? fill(t.lastBackup, { day: day(bank.backup), n: bank.since }) : t.noBackup, bank.since >= 100 ? 'tip bad' : 'tip')),
-      el('div', { className: 'act md-a' }, main(t.exportAll, () => out(true)), button(t.exportOnly, () => out(false)), el('div', { className: 'qb-d' }, button(t.reset, reset, 'lk'), button(t.remove, remove, 'lk')))],
+      el('div', { className: 'act md-a' }, main(t.exportAll, () => out(true)), button(t.exportOnly, () => out(false)), el('div', { className: 'qb-d' }, button(t.reset, reset, 'lk'), button(t.remove, () => removeBank(bank), 'lk')))],
   ];
 }
 
@@ -251,8 +276,8 @@ function drawQuiz() {
     if (locked) {
       const skipped = !answered(q, a.value);
       body.push(el('div', { className: 'qb-r' + (a.ok === true ? ' ok' : a.ok === false ? ' no' : ''), role: 'status' }, el('b', {}, skipped ? t.skipped : a.ok ? t.right : t.wrong),
-        a.ok ? null : el('p', {}, el('span', {}, t.answer), answerText(q, order)),
-        q.explanation ? el('p', {}, el('span', {}, t.explanation), q.explanation) : null));
+        a.ok ? null : el('p', {}, el('span', {}, t.answer), answerText(q, order))));
+      if (q.explanation) body.push(el('div', { className: 'qb-r why', role: 'status' }, el('b', {}, t.explanation), el('p', {}, q.explanation)));
     }
   }
   if (exam && last) foot.push(button(t.submit, submit, 'btn btn-b')); else if (!q || locked || exam) foot.push(button(last ? t.seeResult : t.next, next, foot.length ? 'btn btn-g' : 'btn btn-b')); else if (!last) foot.unshift(button(t.later, () => move(s.at + 1)));
@@ -278,7 +303,7 @@ function drawResult() {
   const list = s.ids.map((id, i) => ({ i, q: all.get(id), a: s.answers[id] || {} })).filter(({ q, a }) => q && a.ok === false), wrong = list.map(({ q }) => q.id);
   const open = (i) => { s.at = i; go('quiz', { mode }, true); };
   return [
-    [bar(t.modes[mode][0], s.category || '', button(t.toBank, () => up('bank'))), el('div', { className: 'qb-big' }, el('b', {}, percent(sum.right, total)), el('span', {}, fill(t.resultLine, { right: sum.right, total }))),
+    [bar(t.modes[mode][0], s.category || '', button(t.toBank, () => up('bank')), toHome()), el('div', { className: 'qb-big' }, el('b', {}, percent(sum.right, total)), el('span', {}, fill(t.resultLine, { right: sum.right, total }))),
       list.length ? longList(list, ({ i, q, a }) => line(`${i + 1}. ${q.question.slice(0, 120)}`, t.types[q.type], answered(q, a.value) ? t.wrong : t.skipped, true, () => open(i)), 50) : p(total ? t.allRight : t.nothing, 'note qb-in')],
     [section(t.summary, rows([[t.rightCount, sum.right], [t.wrongCount, sum.wrong], exam ? [t.used, clock(s.used)] : [t.openCount, sum.open]])),
       el('div', { className: 'act md-a' }, wrong.length ? main(fill(t.drill, { n: wrong.length }), () => begin('wrong', { ids: wrong })) : null, button(t.review, () => open(0)), exam ? null : button(t.again, () => { category = s.category; begin(mode); }, 'btn btn-g', { disabled: !pickQuestions(bank, mode, { category: s.category }).length }))],

@@ -114,19 +114,54 @@ export function exportBank(bank, full) {
   return JSON.stringify(out, null, 2);
 }
 
-// 合并：题目以新内容为准，每道题的记录取较新的一份。返回新增的题数。
+// 重名时在后面加序号：题库、题库 (1)、题库 (2)。
+export function uniqueName(name, names) {
+  let one = name;
+  for (let n = 1; names.includes(one); n++) one = `${name.slice(0, 54)} (${n})`;
+  return one;
+}
+
+const contents = ['question', 'options', 'answer', 'explanation', 'category'];
+// 每道题的记录取较新的一份。
+const keepNewer = (mine, q) => { if (q.record && (!mine.record || q.record.time > mine.record.time)) mine.record = q.record; };
+function joinExams(bank, exams = []) {
+  const times = new Set(bank.exams.map((e) => e.time));
+  bank.exams = [...bank.exams, ...exams.filter((e) => !times.has(e.time))].sort((a, b) => a.time - b.time).slice(-50);
+}
+// 合并：题目以新内容为准，原来的题都保留。返回新增的题数。
 export function mergeBank(bank, next) {
   const old = new Map(bank.questions.map((q) => [q.id, q])); let added = 0;
   for (const q of next.questions) {
     const mine = old.get(q.id);
     if (!mine) { bank.questions.push(q); added++; continue; }
-    const { record } = mine;
-    for (const key of ['question', 'options', 'answer', 'explanation', 'category']) if (q[key] !== undefined) mine[key] = q[key];
-    if (q.record && (!record || q.record.time > record.time)) mine.record = q.record;
+    for (const key of contents) if (q[key] !== undefined) mine[key] = q[key];
+    keepNewer(mine, q);
   }
-  const times = new Set(bank.exams.map((e) => e.time));
-  bank.exams = [...bank.exams, ...(next.exams || []).filter((e) => !times.has(e.time))].sort((a, b) => a.time - b.time).slice(-50);
+  joinExams(bank, next.exams);
   return added;
+}
+// 替换：题目、顺序和解析都以新内容为准，新内容里没有的题去掉，相同的题保留记录。cut 记下替换的时间，供 syncBank 判断。
+export function replaceBank(bank, next, cut = Date.now()) {
+  const old = new Map(bank.questions.map((q) => [q.id, q])); let added = 0;
+  bank.questions = next.questions.map((q) => {
+    const mine = old.get(q.id);
+    if (!mine) { added++; return q; }
+    for (const key of contents) if (q[key] === undefined) delete mine[key]; else mine[key] = q[key];
+    keepNewer(mine, q); return mine;
+  });
+  joinExams(bank, next.exams); bank.cut = cut;
+  return added;
+}
+// 两个标签页改过同一个题库：一边替换过题目时，以较晚替换的那份题目为准，免得去掉的题又回来。
+export function syncBank(mine, saved) {
+  const a = mine.cut || 0, b = saved.cut || 0;
+  if (a === b) mergeBank(mine, saved);
+  else if (a < b) replaceBank(mine, saved, b);
+  else {
+    const old = new Map(saved.questions.map((q) => [q.id, q]));
+    for (const q of mine.questions) if (old.has(q.id)) keepNewer(q, old.get(q.id));
+    joinExams(mine, saved.exams);
+  }
 }
 
 // value：选择题是序号数组，判断题是 true/false。
