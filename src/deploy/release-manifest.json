@@ -1060,16 +1060,16 @@
     },
     {
       "path": "assets/tools/question-bank.js",
-      "size": 26082,
-      "gitBlob": "d1810bccf18185ea5091ca29f2bcbb0e260537d4",
-      "sha256": "fb4a797734ff153b6a5054532a956c76117656573fff38181fb3d6684e779e57",
+      "size": 27989,
+      "gitBlob": "9c80055145e3764f3acb658984b4478940501b35",
+      "sha256": "7c38edd4387a7f3243b5489c4e10fe535310332797ab0b41c776d15da92dd6bf",
       "target": "both"
     },
     {
       "path": "assets/tools/quiz.js",
-      "size": 11441,
-      "gitBlob": "a90373b5cf5d8d02447046e5b9233ca650862bb3",
-      "sha256": "471cadfe326f576597712117dcf9e734d46c39115396a051e4a8d494793facd1",
+      "size": 12961,
+      "gitBlob": "77fa77bac004e3fbbf6e9743e6db324309464cd5",
+      "sha256": "5b758490ec964d61e7da7cede4d2659f9454a62ae2e159d189054fb0ef152ada",
       "target": "both"
     },
     {
@@ -1088,9 +1088,9 @@
     },
     {
       "path": "assets/tools/tools.css",
-      "size": 20581,
-      "gitBlob": "1ba582b0352fc28441c89b2dc0c38c03bb88a18e",
-      "sha256": "b3ffd770606927d3f907e5ebd69d3bf5fb3862f707e95950619f45f7b381c089",
+      "size": 21090,
+      "gitBlob": "b26c65cb722c35623ff347b125d6b78b5c249e21",
+      "sha256": "7be080a5d1d089601d6078da199bed1e35f535f87c7b9928a4d51cb3a934a23b",
       "target": "both"
     },
     {
@@ -2188,50 +2188,50 @@
     {
       "path": "en/tools/image-to-pdf/index.html",
       "size": 23396,
-      "gitBlob": "5a1b74bc78cacb57da3b872a98085e780de932ed",
-      "sha256": "9214dbbc2854d227db452b6e27a3cdd22969f7e74e945ac8d071c69c39fb07ef",
+      "gitBlob": "164e45c000278ecf7e2561ffc82bc0e313e728c3",
+      "sha256": "43dfadc1dd5914ece08031a98113c2ea0cb5418190738a1e54cf788078fcbc1e",
       "target": "both"
     },
     {
       "path": "en/tools/image/index.html",
       "size": 24686,
-      "gitBlob": "533ac2431f1b107544b44e546f65ef24449c1ca9",
-      "sha256": "7fb81772a8a669decf580a19355960f014856f89fe92ba537cd4d7fd49b54819",
+      "gitBlob": "9864da043a332b9af972852fb2962d0833d51175",
+      "sha256": "4b4126f30d47d53a8952ee89c47550b57f1137bb20e4e2ecfa51960d543d51a7",
       "target": "both"
     },
     {
       "path": "en/tools/index.html",
       "size": 9586,
-      "gitBlob": "76b89e02bb2bf6a66c046c552b6f8eaad52058e7",
-      "sha256": "2d5c8e4f8ceffb7171bfbbf7c8e9124f08798f19483c00ef8ada30521ad52c65",
+      "gitBlob": "df643486d9c7ec1f52effe078f9c5d2ef467729d",
+      "sha256": "dee5e26162aef5984871306574bc4b2666c9e84426c7c46eacf881629af2b23b",
       "target": "both"
     },
     {
       "path": "en/tools/markdown-image-embed/index.html",
       "size": 18938,
-      "gitBlob": "941877c9a555142d9d4bdd23b6e255eee8e8a107",
-      "sha256": "000c304dad8f1da4c6a98df268e8495670060e9dca3cca73095fe8d2b7a97e1b",
+      "gitBlob": "1a6f20088b7f6a988509dc47d4c71e16ff8f6cda",
+      "sha256": "e4e36591d84951b360ba2c85ee59706593f4ebc2122aa3218eaccd410d630998",
       "target": "both"
     },
     {
       "path": "en/tools/model-viewer/index.html",
       "size": 18568,
-      "gitBlob": "08d89d78ac956232285d9241d3fcf94a12eb53a3",
-      "sha256": "ce87259f29d7b11c185029ac2ca26a33e5226e4c255714b3e7755d93d0de05a1",
+      "gitBlob": "2a0dddaac59f68153da0099052e30afd4a96d44d",
+      "sha256": "5214e86b2a2badba223d2a1449b30bce2bc26e458ae4bad4465fa6e462524ac3",
       "target": "both"
     },
     {
       "path": "en/tools/question-bank/index.html",
-      "size": 52158,
-      "gitBlob": "03cb96e808c946cfb87c17fe0d2c9c3c09b98a13",
-      "sha256": "da9cbade3d89068f6e2c6b7ba51890ebf6bb222726ac5a29d456d08b28f56ed1",
+      "size": 53766,
+      "gitBlob": "ffac1afe674afc1c5c41a8b6bac681aabcd7940e",
+      "sha256": "06422746d2a30c5d8e002bc8aa842f3a4ea2766fb1632852cdb49a2b04b66f4f",
       "target": "both"
     },
     {
       "path": "en/tools/texture-channels/index.html",
       "size": 19254,
-      "gitBlob": "34ed81ac9a2631e7e484128cb8de192eb8759144",
-      "sha256": "83519da97664334356e6e888d0cf1dfaa285bb8dc17558ace4905df7e18e94f2",
+      "gitBlob": "a7e49d86dcc1427cabc96b090329e7f2a990e5e0",
+      "sha256": "1dfc42f32d0230ca17f477f3e2ee61d656e3b8c018e30609a841ff2be845ff7e",
       "target": "both"
     },
     {
@@ -6555,9 +6555,9 @@
     },
     {
       "path": "tools/question-bank/index.html",
-      "size": 2199,
-      "gitBlob": "dfb7667dac549a48d2240716194189fcefacd8ae",
-      "sha256": "819728eb9567e5f2cdf7d9fad2a4a825748a7619a737551a674a8bf8f63d1dc4",
+      "size": 2184,
+      "gitBlob": "7228ef964931913d9b551f0af2af0c78a992c02d",
+      "sha256": "f096ca31ef1c3f589a749e2b5dcf47a4031fbd2b130e07b8aaf71344b07ced29",
       "target": "both"
     },
     {
@@ -7347,50 +7347,50 @@
     {
       "path": "zh/tools/image-to-pdf/index.html",
       "size": 23011,
-      "gitBlob": "a604cdc5efc3b91e7b9a93bb263f34fc1d4e6b23",
-      "sha256": "95d96ab72f3bddbed50e4fc933de7204686ef09707b9941ba352968c541b3392",
+      "gitBlob": "59d1bfc2846f9ac86c6fea1ce2107e541b6093c8",
+      "sha256": "5aa95d0d8ef93237a8d4ab57b13ac99491f3f919178a4926d7e41e724168f480",
       "target": "both"
     },
     {
       "path": "zh/tools/image/index.html",
       "size": 24125,
-      "gitBlob": "2dea891bbe5046db8096b8aa14dc87eb1da49780",
-      "sha256": "5287d6d29f072dfc006c86d9ea64e15c0848646a2a1df7f5c44405964603eeb2",
+      "gitBlob": "e543584567a0b457fea544a886b9537f2bc878d6",
+      "sha256": "a5f0d2cd95190ae267f94d8eecffee3f6dd00b8ac36669bec6437f2e1c65ea70",
       "target": "both"
     },
     {
       "path": "zh/tools/index.html",
       "size": 9500,
-      "gitBlob": "5d5649e13c7a74052ea132e2effa4f86c0c2e5dd",
-      "sha256": "e26055b5fb50a17003788953f6166049fcfc8d7f4a366e8a0a4ba3226f2d0993",
+      "gitBlob": "f231b124ae36d5145f164f774b74256194b1809f",
+      "sha256": "e8e8d97bc34ac19988a4785d2819e8871cdf5bfccd19bfe51e91864c099fc306",
       "target": "both"
     },
     {
       "path": "zh/tools/markdown-image-embed/index.html",
       "size": 18101,
-      "gitBlob": "b945dba5ce83e3176395c532b2bdf406c4291098",
-      "sha256": "1e47e53f6de8ea418260320cde5efdb42d965f45e84ea8630cc4f2c0ba3c8954",
+      "gitBlob": "4223cbee577106711d855bcc79d6c4b57b67428c",
+      "sha256": "f934a97f477188234ef6142f22f3baab6644d9dccca08cdce83fc61ee7fe83a5",
       "target": "both"
     },
     {
       "path": "zh/tools/model-viewer/index.html",
       "size": 17823,
-      "gitBlob": "514563afef5abcf7150418ee89cbed5e5e47783c",
-      "sha256": "9ffb3af7c0a8843f451e5669264936b46c638afb643e0d84d433c23dbf9a0859",
+      "gitBlob": "571ff40f3cafef195aea30792e26cf5193223e49",
+      "sha256": "ca0a96b5ea3d6293a2e02dd2b869925a8054839208c941ae0f7ad865154c9974",
       "target": "both"
     },
     {
       "path": "zh/tools/question-bank/index.html",
-      "size": 49940,
-      "gitBlob": "ccbd027a2d35d32ca3795a6e6ccdb68e26e40cab",
-      "sha256": "8fa84f50294a6be8eed7635acee0e378b7e20080188704a9b3cbb78be64237f3",
+      "size": 51243,
+      "gitBlob": "acb42f544730f2d365837860954d1fd92e2abb66",
+      "sha256": "3051280ae88906903012ac97ee793ed21682d3bdce9eb892b54eea0986648705",
       "target": "both"
     },
     {
       "path": "zh/tools/texture-channels/index.html",
       "size": 19000,
-      "gitBlob": "12c87a6ebf46073c71e3251d0135d084b03ebe29",
-      "sha256": "3647c66be9bfef516b7f46bf7f0637fbedac213e1f4caa1b7561cbbbdb2d3419",
+      "gitBlob": "aab296119cc63f258792e72128eb379d3b1feb84",
+      "sha256": "8b848d87d8ff95b8b62c50c2b5027e070eb259e7b06850a61acdba27aa5b6001",
       "target": "both"
     },
     {

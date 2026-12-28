@@ -8,9 +8,9 @@ sitePublish: true
 websiteCoverUrl: /media/covers/tools/question-bank-20261226.webp
 lang: en
 translationKey: tool-question-bank
-sourceHash: 7401e4b54b1741855c7b1e6de1c0509dce5b7286999a42876c026ac9eb06e9ba
+sourceHash: 6ea013b7bc28aea638a83cdfb9d628cf101b98719603754d0b64abcc2d09a132
 translationStatus: translated
-generatedBodyHash: 2a29ae22b54c5dbfbcefdebb16f741cfe2af0904097bdd9f4b762d97da6609b4
+generatedBodyHash: bb475080f9de638ab63a31b826a90b796ad4e0bf3e85b469ec2fb31c76f2e12e
 ---
 
 ## How to use
@@ -65,7 +65,7 @@ Rules:
 7. If there are many questions, output them in batches. Each batch must be a complete JSON document with the same name.
 ```
 
-You can import the batches one at a time and merge them into the same question bank.
+For batches, import the first one, then click "Update" next to that question bank to add the others one at a time. Under "How to update", choose "Keep old questions, only add and update".
 
 ## FAQ
 
@@ -80,9 +80,11 @@ You will need to import an exported file if you switch to another device or brow
 - Export everything includes questions, practice records, mistakes, starred questions and exam scores. Use it for backups or for moving to another device.
 - Export questions only leaves out your personal records, so it suits sharing.
 
-### Will importing again overwrite my records?
+### What is the difference between importing and updating?
 
-Not if you merge into the original question bank. When the question and options are the same, the answer and explanation are updated and the newer practice record is kept. If the wording of the question or its options has changed, it is added as a new question.
+Importing always creates a new question bank. If the name is already taken, a number is added to it, and the existing question bank is not affected.
+
+Updating replaces the contents of an existing question bank. Click "Update" next to it and choose the new file, or drop the file on its row. When the question and options are the same, the answer and explanation are updated and the newer practice record is kept. If the wording of the question or its options has changed, it counts as a new question. Old questions that are missing from the new file are removed by default, but you can choose to keep them.
 
 ### Can I trust answers prepared by AI?
 
