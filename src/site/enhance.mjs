@@ -90,6 +90,15 @@ const tones=[
   ['info',/^(复现环境|环境|运行环境|兼容性|开发状态|开发方向|前提条件|准备工作)/],
 ];
 const addClass=(tag,cls)=>/\sclass="/.test(tag)?tag.replace(/\sclass="/,` class="${cls} `):tag.replace(/^<(\w+)/,`<$1 class="${cls}"`);
+// 表格统一套横向滚动容器，过宽时只在容器内滚动，不压到右侧大纲；
+// UE 版本对照表（六列以上“UE x.y”表头）另加 tbl-ver，收窄版本列。
+export function wrapTables(html){
+  return html.replace(/<table[\s>][\s\S]*?<\/table>/g,table=>{
+    const versions=(table.match(/<th[^>]*>\s*UE\s*\d+\.\d+\s*<\/th>/g)||[]).length;
+    return `<div class="tbl${versions>=6?' tbl-ver':''}" tabindex="0">${table}</div>`;
+  });
+}
+
 export function enhanceProse(html){
   const fragment=parseFragment(html,{sourceCodeLocationInfo:true});
   const nodes=fragment.childNodes.filter(n=>n.tagName),edits=[],slice=n=>html.slice(n.sourceCodeLocation.startOffset,n.sourceCodeLocation.endOffset);

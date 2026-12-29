@@ -22,8 +22,8 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-blueprint
-sourceHash: 5cb0814ae1aebb0406155503d9ea9c2c512a48910c76d4fc5460b4e21b47d863
-generatedBodyHash: 0bde301aacf0f740072d78ab1b41e939811df5b3208b082c4c77fad91f363514
+sourceHash: 357392730300a87dda330cafb6caaf09d6638f17aa6f05a4679967a77ebeb10f
+generatedBodyHash: 1abe5fa0ec517d2c0f5e13b9280a465142980640b19168dea7de1550652043ce
 translationStatus: translated
 coverAlt: MCPBlueprint cover
 websiteCoverUrl: /media/covers/works/mcp-blueprint-20261101.webp
@@ -99,7 +99,7 @@ A Timeline raises a door panel: the `Open` event plays `Rise`, and each frame mu
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Blueprint discovery and reading | Find Blueprints and read members, graphs, nodes, pins, and declaration details. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Ordinary Blueprints and inheritance | Create ordinary Blueprints and adjust the parent class and class settings. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Variables and defaults | Edit member variables, local variables, metadata, and class defaults. | ✅ | Local Modify limited | Local Modify limited | Local Modify limited | Local Modify limited | Local Modify limited | ✅ | ✅ |
+| Variables and defaults | Edit member variables, local variables, metadata, and class defaults. | ✅ | ⚠️¹ | ⚠️¹ | ⚠️¹ | ⚠️¹ | ⚠️¹ | ✅ | ✅ |
 | Function creation, rename, and delete | Create, rename, and delete functions. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Function signature and detail editing | Edit signatures, parameters, and details. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Events and dispatchers | Maintain custom events, component events, and dispatchers, and create call, bind, and unbind nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -113,10 +113,13 @@ A Timeline raises a door panel: the `Open` event plays `Rise`, and each frame mu
 | Compile diagnostics | Compile Blueprints and read structured errors, warnings, and related nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | User-defined structs | Create and query structs, and edit struct fields, types, and defaults. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | User-defined enum query and preview | Create and read enums, and preview enum entry changes and their impact on references. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| User-defined enum editing | Modify enum entries under reference and data-semantics gates. | ✅ | ✅ | ✅ | ✅ | ✅ | Limited by native undo | Limited by native undo | Limited by native undo |
+| User-defined enum editing | Modify enum entries under reference and data-semantics gates. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️² | ⚠️² | ⚠️² |
 | Blueprint asset operations | Explicitly save, reload, duplicate, rename, and delete Blueprint assets. Duplicate and delete also support user-defined structs and enums. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Blueprint editor window | Open and close the asset editor of a specified Blueprint. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Graph screenshots | Capture the full graph, a node, a fixed viewport, or a specified graph region. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+⚠️¹ Modify for local variables is limited; see the conditions below.\
+⚠️² Enum editing is limited by the engine's native undo.
 
 UE5.2–5.9 all support modifying function signatures and function details (Signature and Details of `ManageFunction`, including preview). On UE5.3–5.6, only when the parent class's internal handle is not yet resolved (the same applies to UE5.6 with remote object handle enabled) does the tool safely reject the request and return `AssociationGap`. Creating, renaming, and deleting functions are not affected.
 
