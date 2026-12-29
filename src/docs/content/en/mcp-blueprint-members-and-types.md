@@ -11,9 +11,9 @@ workIds:
   - mcp-blueprint
 lang: en
 translationKey: doc:mcp-blueprint:members-and-types
-sourceHash: 95de82fac258588fe50bbf70ef0d059a7e3e9ed8a23ea4fcc152c0c1cb1721db
+sourceHash: 58a4fdcfa3bdfb843ccf2064d163d4aa65421f3156a0554f50a00d4fb6d8141c
 translationStatus: translated
-generatedBodyHash: e485588cdf6f833df3b7243fb6b939a6af17813448ce5de3984586fe6c0c6f6c
+generatedBodyHash: 82633e279debbe8b4d367bff7430bddf936ff2c26ff1099a8845cd93cd047916
 docPage:
   work: mcp-blueprint
   group: features
@@ -25,7 +25,7 @@ docPage:
 
 ## `ManageFunction` (Action=Signature): function parameters are not ordinary node pins
 
-> UE5.2–5.9 all support editing function signatures and function details (`ManageFunction` Signature and Details, including preview). On UE5.3–5.6, the tool rejects the request safely and returns `AssociationGap` before any write or transaction only when the parent class's internal handle is not yet resolved (the same applies on UE5.6 when remote object handles are enabled). The Blueprint stays unchanged. Creating, renaming, and removing functions are not affected.
+> UE5.2–5.9 all support editing function signatures and function details (`ManageFunction` Signature and Details, including preview). On UE5.3 and later, the tool rejects the request safely and returns `AssociationGap` before any write or transaction only when the parent class's internal handle is not yet resolved (on UE5.6 with remote object handle enabled, the parent class chain is always treated as unresolved). The Blueprint stays unchanged. Creating, renaming, and removing functions are not affected.
 
 Function parameters appear on the entry node on the left of the function graph and on the Return Node on the right. In the image below, `BuildResult` has a Boolean input `Won` and a struct output `Result`. To add, remove, or change these parameters, use Signature. Do not use `SetPinDefaults`.
 

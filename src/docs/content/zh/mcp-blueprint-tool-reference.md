@@ -39,7 +39,7 @@ translationKey: doc:mcp-blueprint:tool-reference
 | `ModifyUserDefinedEnum` | 添加、调整或删除 Enum 条目。 | 先使用 `bDryRun`；改变序列化含义时必须显式批准。UE5.7、5.8 只能预览，不能写入。 |
 | `ManageMemberVariable` | 按 Action 添加、修改或移除成员变量，操作参数放入 Args。 | Modify 保留预览、引用更新与数据损失许可；带 RepNotify 的变量不能改名。Remove 默认拒绝引用，bForce 只删除本地引用，外部引用始终阻止删除。 |
 | `ManageMacro` | 创建、重命名、修改签名、修改详情或移除宏，支持普通蓝图与宏库。 | 使用 Action 和 Args；GraphGuid、PinId、默认预览及引用批准按具体操作填写。 |
-| `ManageFunction` | 创建、重命名、修改签名、修改声明详情或删除函数；使用 Action 和 Args。 | Rename、Signature 及 Details 声明修改默认预览；签名沿用稳定 PinId，实际执行保留引用与损失许可，不自动保存。UE5.3–5.6 上仅在父类句柄尚未解析时，Signature 与 Details 才会安全拒绝并返回 `AssociationGap`。 |
+| `ManageFunction` | 创建、重命名、修改签名、修改声明详情或删除函数；使用 Action 和 Args。 | Rename、Signature 及 Details 声明修改默认预览；签名沿用稳定 PinId，实际执行保留引用与损失许可，不自动保存。UE5.3 及以上仅在父类句柄尚未解析时，Signature 与 Details 才会安全拒绝并返回 `AssociationGap`。 |
 | `ManageSignal` | 创建、重命名、编辑签名或移除 CustomEvent/EventDispatcher，CustomEvent 另支持 Details。 | 使用 Args.Target 的操作要求外层 Kind 与 Args.Target.Kind 一致；签名及 CustomEvent 删除默认预览，Dispatcher 删除直接执行。 |
 | `AddEventNode` | 添加受支持的事件节点。 | 需指定蓝图和事件类型。 |
 | `AddBoundEvent` | 为 Actor 组件或 Level Blueprint 中的 Actor 添加绑定事件。 | 目标必须能被解析；UMG WidgetTree 事件使用 MCPUMG。 |

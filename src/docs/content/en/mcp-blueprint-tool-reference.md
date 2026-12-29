@@ -11,9 +11,9 @@ workIds:
   - mcp-blueprint
 lang: en
 translationKey: doc:mcp-blueprint:tool-reference
-sourceHash: 5ebe51f3c15186d40766031faf86641e1c89b9be554edb4a92e0a13bbceddd9c
+sourceHash: 6e6f07ca7b9d80e8af16f867b001dacb9897e7545c774aeb9debe50efd29d1cd
 translationStatus: translated
-generatedBodyHash: d519d595cd9af505541abb40bf6705ef893460e7367e2f07dae998748d446a05
+generatedBodyHash: e17091a8d45bc461215e2248fa9e45dc77b612d721a216a7ea23b3913518aa6e
 docPage:
   work: mcp-blueprint
   group: reference
@@ -42,7 +42,7 @@ Regular editing tools only mark assets dirty. They never save silently. To keep 
 | `ModifyUserDefinedEnum` | Adds, adjusts, or deletes Enum entries. | Use `bDryRun` first. Explicit approval is required when the change alters serialization semantics. UE5.7 and 5.8 can only preview, not write. |
 | `ManageMemberVariable` | Adds, modifies, or removes member variables according to Action. Put the operation parameters in Args. | Modify keeps the preview, reference updates, and data-loss permission. A variable with RepNotify cannot be renamed. Remove rejects referenced variables by default. bForce removes only local references, and external references always block deletion. |
 | `ManageMacro` | Creates, renames, changes the signature of, changes the details of, or removes a macro. Supports regular Blueprints and macro libraries. | Use Action and Args. Fill in GraphGuid, PinId, the default preview, and reference approval as the specific operation requires. |
-| `ManageFunction` | Creates, renames, changes the signature of, changes the declaration details of, or deletes a function. Uses Action and Args. | Rename, Signature, and Details declaration changes preview by default. Signature keeps stable PinIds, and actual execution keeps the reference and loss permissions. It does not save automatically. On UE5.3–5.6, only when the parent class handle is not yet resolved do Signature and Details safely reject and return `AssociationGap`. |
+| `ManageFunction` | Creates, renames, changes the signature of, changes the declaration details of, or deletes a function. Uses Action and Args. | Rename, Signature, and Details declaration changes preview by default. Signature keeps stable PinIds, and actual execution keeps the reference and loss permissions. It does not save automatically. On UE5.3 and later, only when the parent class handle is not yet resolved do Signature and Details safely reject and return `AssociationGap`. |
 | `ManageSignal` | Creates, renames, edits the signature of, or removes a CustomEvent/EventDispatcher. CustomEvent also supports Details. | For operations that use Args.Target, the outer Kind must match Args.Target.Kind. Signature changes and CustomEvent removal preview by default. Dispatcher removal executes directly. |
 | `AddEventNode` | Adds a supported event node. | Specify the Blueprint and the event type. |
 | `AddBoundEvent` | Adds a bound event for an Actor component or for an Actor in a Level Blueprint. | The target must be resolvable. For UMG WidgetTree events, use MCPUMG. |
