@@ -167,7 +167,7 @@ FieldNotify 修改涉及使用它的蓝图时，先预览影响。例如 Widget 
 <p><code>ManageMemberVariable</code>（Action=Modify） 默认 <code>bDryRun:false</code>；预览不写入或编译。实际更新消费者须传 <code>bApproveReferenceUpdates:true</code>，删除通知依赖还须传 <code>bAllowPotentialDataLoss:true</code>。启用 <code>bAutoCompileAfterModify</code> 时，工具编译受影响蓝图；关闭时，声明与当前 <code>Effective</code> 可能不同，需要显式编译。工具不自动保存，需要持久保存时调用 <code>MZSH_SaveAssets</code>。</p>
 <p>UE 5.2 的 Widget 不允许对 ReadOnly 成员启用 FieldNotify；5.2 MVVM 还需要实际注册的专用编译器，仅加载模块或类型不足以支持生成。5.3 及以上按通知接口和当前编译产物判断。相关资产未加载或引用无法确认时，请求会返回具体阻塞。UE 5.8 相关 MVVM 转换仅支持已确认的静态原生 BlueprintPure Float 函数、前向 OneTime 绑定、单个 Manual 上下文与单属性输入路径；其他标量、实例/getter、拆分 Pin、Node 或多路径转换会返回限制原因。</p>
 <h2 id="编辑函数局部变量">编辑函数局部变量</h2>
-<p>UE5.3–5.5 的 late-resolve 构建、UE5.6 的 late/remote-handle 构建及 UE5.7 会拒绝本节的 Modify 请求及预览；可用操作和版本限制见<a href="/zh/works/mcp-blueprint/">作品页的“功能与 UE 版本”表</a>。</p>
+<p>UE5.2–5.9 均支持本节的修改。UE5.3–5.6 上，只有父类链的内部句柄尚未解析（含 UE5.6 启用 remote object handle）时，Modify 请求及预览才会在任何写入前安全拒绝并返回 <code>AssociationGap</code>。版本支持见<a href="/zh/works/mcp-blueprint/">作品页的“功能与 UE 版本”表</a>。</p>
 <ol>
 <li>用 <code>ListBlueprintMembers</code> 找到局部变量，复制其完整 <code>Target</code>。<code>FunctionGraphGuid</code> 标识函数图，<code>VarGuid</code> 标识声明；可选 <code>Name</code> 若提供，必须与当前名称完全一致。</li>
 <li>将资产路径放入 <code>BlueprintPath</code>，把复制的对象放入 <code>Target</code>，再提供至少一个字段：<code>NewName</code>、<code>TypeName</code>、<code>DefaultValue</code>、<code>Category</code>、<code>Tooltip</code>。例如，提供 <code>DefaultValue: ""</code> 预览清空默认值，或同时提供 <code>NewName: "TemporaryScore"</code> 和 <code>Category: "Calculation"</code> 预览改名与分类。</li>
