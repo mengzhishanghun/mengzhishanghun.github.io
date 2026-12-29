@@ -934,9 +934,9 @@
     },
     {
       "path": "assets/site-ui/project-gallery.css",
-      "size": 1667,
-      "gitBlob": "f3995e5bf15b1c178945507902263983c3b0fbe9",
-      "sha256": "97c196ba967bab44868f808a275fc48416abfee09ab3b43abf61573374a6f2a3",
+      "size": 2128,
+      "gitBlob": "82a8ae9e1b5bf432243d06ca490d3a69894cfb90",
+      "sha256": "6d0be633082599d397c197e18ed32eb7ad69e3d99ee15eaa7c13cf8bf2be431d",
       "target": "both"
     },
     {
