@@ -22,8 +22,8 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-blueprint
-sourceHash: cb40dd1f8646e20bcf110db9ba7143b6727cafdb68d415ff107cf88c9831b06b
-generatedBodyHash: 16af49efb4cf2a994a83102d0d25e1a272ab4786c450ad675863e1d5446001bd
+sourceHash: 9b2361b4e2e6cc55590d5a64fce2621729d56571e428627ff3a1ce565506aa28
+generatedBodyHash: c1841efa7f70c7c5db5000f18bc6d06ebe13bd0225936f46057678701782d02d
 translationStatus: translated
 coverAlt: MCPBlueprint cover
 websiteCoverUrl: /media/covers/works/mcp-blueprint-20261101.webp
@@ -120,7 +120,7 @@ A Timeline raises a door panel: the `Open` event plays `Rise`, and each frame mu
 
 ⚠️¹ On UE5.7 and 5.8, user-defined enums support only creating, reading, and previewing changes; writing changes is not supported. In these two versions the engine hits an assertion crash when an enum change is undone (the name table is not cleared before deserialization; UE5.9 fixes this). In addition, UE5.8 and later accept only user-defined enums whose underlying type is `uint8`. Enums created and loaded by the editor are all `uint8`, so normal assets are not affected.
 
-UE5.2–5.9 all support modifying function signatures and function details (Signature and Details of `ManageFunction`, including preview), and modifying local variables (Modify of `ManageLocalVariable`, including preview). On UE5.3–5.6, only when an internal handle in the parent class chain is not yet resolved (including UE5.6 with remote object handle enabled) are these modifications safely rejected before any write, returning `AssociationGap`. Creating, renaming, and deleting functions are not affected.
+UE5.2–5.9 all support modifying function signatures and function details (Signature and Details of `ManageFunction`, including preview), and modifying local variables (Modify of `ManageLocalVariable`, including preview). For function signatures and details, on UE5.3–5.6, only when an internal handle in the parent class chain is not yet resolved (including UE5.6 with remote object handle enabled) is the modification safely rejected before any write, returning `AssociationGap`. For local variables, on UE5.3 and later, if an internal handle of a related class is not yet resolved (on UE5.6 with remote object handle enabled, the parent class chain is always treated as unresolved), the modification is likewise safely rejected before any write, returning `AssociationGap`. Creating, renaming, and deleting functions are not affected.
 
 Platforms: the module declares three Editor platforms in `.uplugin`: Win64, Mac, and Linux. Build and runtime verification has so far been completed only on Windows. macOS and Linux are declared but not tested.
 

@@ -117,7 +117,7 @@ Timeline 驱动门板升起：`Open` 事件播放 `Rise`，每帧用 `Alpha` 乘
 
 ⚠️¹ UE5.7、5.8 上，用户定义枚举只支持创建、读取和预览修改，不支持写入修改：这两个版本的引擎在撤销枚举修改时会断言崩溃（反序列化前没有清空名称表，UE5.9 已修复）。另外，UE5.8 及以上只接受底层类型为 `uint8` 的用户定义枚举；编辑器创建和加载的枚举都是 `uint8`，不影响正常资产。
 
-UE5.2–5.9 均支持修改函数签名和函数详情（`ManageFunction` 的 Signature、Details，含预览），也支持修改局部变量（`ManageLocalVariable` 的 Modify，含预览）。UE5.3–5.6 上，只有父类链的内部句柄尚未解析（含 UE5.6 启用 remote object handle）时，这些修改才会在任何写入前安全拒绝并返回 `AssociationGap`。创建、改名和删除函数不受影响。
+UE5.2–5.9 均支持修改函数签名和函数详情（`ManageFunction` 的 Signature、Details，含预览），也支持修改局部变量（`ManageLocalVariable` 的 Modify，含预览）。修改函数签名和函数详情时，UE5.3–5.6 上只有父类链的内部句柄尚未解析（含 UE5.6 启用 remote object handle）时，才会在任何写入前安全拒绝并返回 `AssociationGap`。修改局部变量时，UE5.3 及以上如果相关类的内部句柄尚未解析（UE5.6 启用 remote object handle 时，父类链一律按未解析处理），同样会在任何写入前安全拒绝并返回 `AssociationGap`。创建、改名和删除函数不受影响。
 
 平台：模块在 `.uplugin` 中声明 Win64、Mac、Linux 三个 Editor 平台。目前只在 Windows 上完成构建和运行验证，macOS 与 Linux 已声明、未实测。
 

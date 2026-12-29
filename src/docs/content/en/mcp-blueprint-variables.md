@@ -11,9 +11,9 @@ workIds:
   - mcp-blueprint
 lang: en
 translationKey: doc:mcp-blueprint:variables
-sourceHash: b61a6265edb017b0cf3a2e30e7167c4a7519afaedc16f636d7b69aae63703f8c
+sourceHash: a3e81a9b82089780fe28cb43a6b462beae69743419b70f09b2ef063d4538b383
 translationStatus: translated
-generatedBodyHash: b4236940234274c80ab2cfcffc60ce375b3749a7328931975fe8e3dde3c12f9d
+generatedBodyHash: 94d1902c70dc69bab2074b657adfb707b4173c408c1301893d46d3337bce4792
 docPage:
   work: mcp-blueprint
   group: features
@@ -140,7 +140,7 @@ In UE 5.2, a Widget does not allow FieldNotify on a ReadOnly member. UE 5.2 MVVM
 
 ## Edit function local variables
 
-UE5.2–5.9 all support the modifications in this section. On UE5.3–5.6, only when an internal handle in the parent class chain is not yet resolved (including UE5.6 with remote object handles enabled) are Modify requests and previews safely rejected before any write, returning `AssociationGap`. For version support, see [the "Features and UE versions" table on the work page](/en/works/mcp-blueprint/).
+UE5.2–5.9 all support the modifications in this section. On UE5.3 and later, if an internal handle of a related class is not yet resolved (on UE5.6 with remote object handles enabled, the parent class chain is always treated as unresolved), Modify requests and previews are safely rejected before any write, returning `AssociationGap`. For version support, see [the "Features and UE versions" table on the work page](/en/works/mcp-blueprint/).
 
 1. Use `ListBlueprintMembers` to find the local variable and copy its complete `Target`. `FunctionGraphGuid` identifies the function graph, and `VarGuid` identifies the declaration. If you provide the optional `Name`, it must match the current name exactly.
 2. Put the asset path in `BlueprintPath`, put the copied object in `Target`, and provide at least one field: `NewName`, `TypeName`, `DefaultValue`, `Category`, `Tooltip`. For example, provide `DefaultValue: ""` to preview clearing the default value, or provide both `NewName: "TemporaryScore"` and `Category: "Calculation"` to preview a rename and category change.

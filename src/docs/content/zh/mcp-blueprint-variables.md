@@ -137,7 +137,7 @@ UE 5.2 的 Widget 不允许对 ReadOnly 成员启用 FieldNotify；5.2 MVVM 还�
 
 ## 编辑函数局部变量
 
-UE5.2–5.9 均支持本节的修改。UE5.3–5.6 上，只有父类链的内部句柄尚未解析（含 UE5.6 启用 remote object handle）时，Modify 请求及预览才会在任何写入前安全拒绝并返回 `AssociationGap`。版本支持见[作品页的“功能与 UE 版本”表](/zh/works/mcp-blueprint/)。
+UE5.2–5.9 均支持本节的修改。UE5.3 及以上，如果相关类的内部句柄尚未解析（UE5.6 启用 remote object handle 时，父类链一律按未解析处理），Modify 请求及预览会在任何写入前安全拒绝并返回 `AssociationGap`。版本支持见[作品页的“功能与 UE 版本”表](/zh/works/mcp-blueprint/)。
 
 1. 用 `ListBlueprintMembers` 找到局部变量，复制其完整 `Target`。`FunctionGraphGuid` 标识函数图，`VarGuid` 标识声明；可选 `Name` 若提供，必须与当前名称完全一致。
 2. 将资产路径放入 `BlueprintPath`，把复制的对象放入 `Target`，再提供至少一个字段：`NewName`、`TypeName`、`DefaultValue`、`Category`、`Tooltip`。例如，提供 `DefaultValue: ""` 预览清空默认值，或同时提供 `NewName: "TemporaryScore"` 和 `Category: "Calculation"` 预览改名与分类。
