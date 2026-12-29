@@ -933,23 +933,63 @@
           }
         },
         {
-          "id": "ob-gallery-76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
-          "grantId": "work:mcp-blueprint:ob:gallery:76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
-          "width": 1920,
-          "height": 786,
+          "id": "ob-gallery-b69cfa610b6bd35a22903c611a74f3952edad13e91dede6672c6389970b9c7d1",
+          "grantId": "work:mcp-blueprint:ob:gallery:b69cfa610b6bd35a22903c611a74f3952edad13e91dede6672c6389970b9c7d1",
+          "width": 3120,
+          "height": 1770,
           "alt": {
-            "zh": "项目图片",
-            "en": "Project image"
+            "zh": "自动排版前后对比：同一张蓝图图表",
+            "en": "Before and after auto layout of the same graph"
           }
         },
         {
-          "id": "ob-gallery-2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35",
-          "grantId": "work:mcp-blueprint:ob:gallery:2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35",
-          "width": 1920,
-          "height": 786,
+          "id": "ob-gallery-8a59e0c37b293f94ba3e71133d0ec0b8f9e08c6ba0d22c11363ec9985c9ea5b5",
+          "grantId": "work:mcp-blueprint:ob:gallery:8a59e0c37b293f94ba3e71133d0ec0b8f9e08c6ba0d22c11363ec9985c9ea5b5",
+          "width": 1335,
+          "height": 751,
           "alt": {
-            "zh": "项目图片",
-            "en": "Project image"
+            "zh": "AI 搭建的函数：切换状态时改速度和灯光颜色",
+            "en": "Function built by AI that changes speed and light color with state"
+          }
+        },
+        {
+          "id": "ob-gallery-83a4eb0651b3985d6ccfde8e8d86dc7e498d480fe8eb621989ee1520e155b8dc",
+          "grantId": "work:mcp-blueprint:ob:gallery:83a4eb0651b3985d6ccfde8e8d86dc7e498d480fe8eb621989ee1520e155b8dc",
+          "width": 1680,
+          "height": 945,
+          "alt": {
+            "zh": "AI 搭建的大门蓝图：绑定事件并用 Timeline 升起",
+            "en": "Gate Blueprint built by AI with an event binding and a Timeline"
+          }
+        },
+        {
+          "id": "ob-gallery-f4f36923449afa5bc6571ea6b5cb9272e8fd09cf93a064755e234a58645fb84e",
+          "grantId": "work:mcp-blueprint:ob:gallery:f4f36923449afa5bc6571ea6b5cb9272e8fd09cf93a064755e234a58645fb84e",
+          "width": 880,
+          "height": 495,
+          "alt": {
+            "zh": "编译报错定位到具体节点",
+            "en": "Compile error shown on the exact node"
+          }
+        },
+        {
+          "id": "ob-gallery-1eab05ba761612efcf5e9ac70d6cfc8accf7aad45c81f2e02cedbe3fc5f266b5",
+          "grantId": "work:mcp-blueprint:ob:gallery:1eab05ba761612efcf5e9ac70d6cfc8accf7aad45c81f2e02cedbe3fc5f266b5",
+          "width": 1920,
+          "height": 1024,
+          "alt": {
+            "zh": "给守卫蓝图添加灯光组件并设置属性",
+            "en": "Light component added to the guard Blueprint with its properties set"
+          }
+        },
+        {
+          "id": "ob-gallery-84f0c794a8ae4b58f0249bbad554118e135a94e00037d5628f7d2a5c206f0876",
+          "grantId": "work:mcp-blueprint:ob:gallery:84f0c794a8ae4b58f0249bbad554118e135a94e00037d5628f7d2a5c206f0876",
+          "width": 1920,
+          "height": 1024,
+          "alt": {
+            "zh": "修改蓝图变量的默认值",
+            "en": "Changing the default value of a Blueprint variable"
           }
         }
       ],
@@ -962,12 +1002,12 @@
             "en": "MCPBlueprint introduction with Chinese narration"
           },
           "poster": {
-            "grantId": "work:mcp-blueprint:ob:videoPoster:1",
+            "grantId": "work:mcp-blueprint:localized-videoPoster:zh",
             "width": 1920,
-            "height": 786,
+            "height": 1080,
             "alt": {
-              "zh": "项目图片",
-              "en": "Project image"
+              "zh": "MCPBlueprint 介绍视频封面",
+              "en": "MCPBlueprint introduction video cover"
             }
           }
         }

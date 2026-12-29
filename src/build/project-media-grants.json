@@ -474,27 +474,67 @@
       "basis": "owner-explicit-publication"
     },
     {
-      "id": "work:mcp-blueprint:ob:gallery:76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
+      "id": "work:mcp-blueprint:ob:gallery:b69cfa610b6bd35a22903c611a74f3952edad13e91dede6672c6389970b9c7d1",
       "entryId": "work:mcp-blueprint",
       "kind": "image",
-      "websiteUrl": "/media/imported/projects/76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919.png",
-      "sha256": "76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
+      "websiteUrl": "/media/imported/projects/b69cfa610b6bd35a22903c611a74f3952edad13e91dede6672c6389970b9c7d1.png",
+      "sha256": "b69cfa610b6bd35a22903c611a74f3952edad13e91dede6672c6389970b9c7d1",
       "basis": "owner-explicit-publication"
     },
     {
-      "id": "work:mcp-blueprint:ob:gallery:2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35",
+      "id": "work:mcp-blueprint:ob:gallery:8a59e0c37b293f94ba3e71133d0ec0b8f9e08c6ba0d22c11363ec9985c9ea5b5",
       "entryId": "work:mcp-blueprint",
       "kind": "image",
-      "websiteUrl": "/media/imported/projects/2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35.png",
-      "sha256": "2ba068fe5b56128aea0434b83b2241cc870224814a2ab46b85bf69bed7a86e35",
+      "websiteUrl": "/media/imported/projects/8a59e0c37b293f94ba3e71133d0ec0b8f9e08c6ba0d22c11363ec9985c9ea5b5.png",
+      "sha256": "8a59e0c37b293f94ba3e71133d0ec0b8f9e08c6ba0d22c11363ec9985c9ea5b5",
+      "basis": "owner-explicit-publication"
+    },
+    {
+      "id": "work:mcp-blueprint:ob:gallery:83a4eb0651b3985d6ccfde8e8d86dc7e498d480fe8eb621989ee1520e155b8dc",
+      "entryId": "work:mcp-blueprint",
+      "kind": "image",
+      "websiteUrl": "/media/imported/projects/83a4eb0651b3985d6ccfde8e8d86dc7e498d480fe8eb621989ee1520e155b8dc.png",
+      "sha256": "83a4eb0651b3985d6ccfde8e8d86dc7e498d480fe8eb621989ee1520e155b8dc",
+      "basis": "owner-explicit-publication"
+    },
+    {
+      "id": "work:mcp-blueprint:ob:gallery:f4f36923449afa5bc6571ea6b5cb9272e8fd09cf93a064755e234a58645fb84e",
+      "entryId": "work:mcp-blueprint",
+      "kind": "image",
+      "websiteUrl": "/media/imported/projects/f4f36923449afa5bc6571ea6b5cb9272e8fd09cf93a064755e234a58645fb84e.png",
+      "sha256": "f4f36923449afa5bc6571ea6b5cb9272e8fd09cf93a064755e234a58645fb84e",
+      "basis": "owner-explicit-publication"
+    },
+    {
+      "id": "work:mcp-blueprint:ob:gallery:1eab05ba761612efcf5e9ac70d6cfc8accf7aad45c81f2e02cedbe3fc5f266b5",
+      "entryId": "work:mcp-blueprint",
+      "kind": "image",
+      "websiteUrl": "/media/imported/projects/1eab05ba761612efcf5e9ac70d6cfc8accf7aad45c81f2e02cedbe3fc5f266b5.png",
+      "sha256": "1eab05ba761612efcf5e9ac70d6cfc8accf7aad45c81f2e02cedbe3fc5f266b5",
+      "basis": "owner-explicit-publication"
+    },
+    {
+      "id": "work:mcp-blueprint:ob:gallery:84f0c794a8ae4b58f0249bbad554118e135a94e00037d5628f7d2a5c206f0876",
+      "entryId": "work:mcp-blueprint",
+      "kind": "image",
+      "websiteUrl": "/media/imported/projects/84f0c794a8ae4b58f0249bbad554118e135a94e00037d5628f7d2a5c206f0876.png",
+      "sha256": "84f0c794a8ae4b58f0249bbad554118e135a94e00037d5628f7d2a5c206f0876",
       "basis": "owner-explicit-publication"
     },
     {
       "id": "work:mcp-blueprint:localized-video:zh",
       "entryId": "work:mcp-blueprint",
       "kind": "video",
-      "websiteUrl": "/media/imported/projects/94d70f216baca35cd96707c4951496656ddabf10a5fecb8b8a2c15d94858aaab.mp4",
-      "sha256": "94d70f216baca35cd96707c4951496656ddabf10a5fecb8b8a2c15d94858aaab",
+      "websiteUrl": "/media/imported/projects/7cd73150c9f2dbd2fa3155eb75bd7234b1746aedaf7c276a4f995d1505f40169.mp4",
+      "sha256": "7cd73150c9f2dbd2fa3155eb75bd7234b1746aedaf7c276a4f995d1505f40169",
+      "basis": "owner-explicit-publication"
+    },
+    {
+      "id": "work:mcp-blueprint:localized-videoPoster:zh",
+      "entryId": "work:mcp-blueprint",
+      "kind": "image",
+      "websiteUrl": "/media/imported/projects/0658dfed52ce7cc2ab250d4dafb7c612b63547b9af17e573dd585dc9726363ee.jpg",
+      "sha256": "0658dfed52ce7cc2ab250d4dafb7c612b63547b9af17e573dd585dc9726363ee",
       "basis": "owner-explicit-publication"
     }
   ]

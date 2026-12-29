@@ -32,7 +32,7 @@ MCPBlueprint 是一款 Unreal Engine 编辑器插件。启用后，它在本机�
 
 你可以让 AI 查找蓝图、理解图表结构、创建节点和连线，维护变量、函数、宏、事件、分发器、接口、Timeline、组件、结构体和枚举；改完后编译并读取带节点定位的错误和警告，再整理布局、添加注释框，截图核对结果。大多数编辑走 UE 原生事务，可以撤销。普通编辑只把资产标为已修改，不会自动保存，什么时候保存由你决定。
 
-演示视频中的小游戏由 AI 通过 MCPBlueprint 编排蓝图逻辑，画面来自 Unreal Engine 实际运行效果。
+演示视频里的蓝图由 AI 通过 MCPBlueprint 搭建和修改，画面录自 Unreal Engine 编辑器和实际运行效果。
 
 [安装并连接 MCPBlueprint](/zh/works/mcp-blueprint/docs/connect/) · [在 Fab 购买](https://www.fab.com/listings/59bb9c7e-6448-4f68-b51f-ca63a3f9ad6e)
 

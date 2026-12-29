@@ -22,7 +22,7 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-blueprint
-sourceHash: 8e433efb752941692a38d011a98fda75d2978cc55c08f7717c270a503c5f996a
+sourceHash: 5cb0814ae1aebb0406155503d9ea9c2c512a48910c76d4fc5460b4e21b47d863
 generatedBodyHash: 0bde301aacf0f740072d78ab1b41e939811df5b3208b082c4c77fad91f363514
 translationStatus: translated
 coverAlt: MCPBlueprint cover
