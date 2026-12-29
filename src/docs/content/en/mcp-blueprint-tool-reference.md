@@ -11,9 +11,9 @@ workIds:
   - mcp-blueprint
 lang: en
 translationKey: doc:mcp-blueprint:tool-reference
-sourceHash: 1bc6f1f3c47d373a50fb3d9d688d43e907713e75f0b70b1a17e507b7e9a4e814
+sourceHash: 5ebe51f3c15186d40766031faf86641e1c89b9be554edb4a92e0a13bbceddd9c
 translationStatus: translated
-generatedBodyHash: b1f4d443e0b94a5e5d9363eef2625006d727ef7af0578688bc4efae1113c2b21
+generatedBodyHash: d519d595cd9af505541abb40bf6705ef893460e7367e2f07dae998748d446a05
 docPage:
   work: mcp-blueprint
   group: reference
@@ -39,7 +39,7 @@ Regular editing tools only mark assets dirty. They never save silently. To keep 
 | `CreateUserDefinedType` | Creates a user-defined Struct or Enum according to Kind. | Uses AssetPath. Does not save automatically, and is rejected when a transaction is already active. The initial fields of a Struct support native undo. Creating an Enum adds no undo record. Neither can delete the asset through Undo. |
 | `GetUserDefinedType` | Reads a user-defined type by Kind and AssetPath, with paging. | A Struct returns fields and stable GUIDs. An Enum returns entries, values, and display names. Rejected if Kind does not match. |
 | `ModifyUserDefinedStruct` | Adds, adjusts, or deletes Struct fields. | Use `bDryRun` first. Explicit approval is required when the change may cause data loss. |
-| `ModifyUserDefinedEnum` | Adds, adjusts, or deletes Enum entries. | Use `bDryRun` first. Explicit approval is required when the change alters serialization semantics. |
+| `ModifyUserDefinedEnum` | Adds, adjusts, or deletes Enum entries. | Use `bDryRun` first. Explicit approval is required when the change alters serialization semantics. UE5.7 and 5.8 can only preview, not write. |
 | `ManageMemberVariable` | Adds, modifies, or removes member variables according to Action. Put the operation parameters in Args. | Modify keeps the preview, reference updates, and data-loss permission. A variable with RepNotify cannot be renamed. Remove rejects referenced variables by default. bForce removes only local references, and external references always block deletion. |
 | `ManageMacro` | Creates, renames, changes the signature of, changes the details of, or removes a macro. Supports regular Blueprints and macro libraries. | Use Action and Args. Fill in GraphGuid, PinId, the default preview, and reference approval as the specific operation requires. |
 | `ManageFunction` | Creates, renames, changes the signature of, changes the declaration details of, or deletes a function. Uses Action and Args. | Rename, Signature, and Details declaration changes preview by default. Signature keeps stable PinIds, and actual execution keeps the reference and loss permissions. It does not save automatically. On UE5.3–5.6, only when the parent class handle is not yet resolved do Signature and Details safely reject and return `AssociationGap`. |

@@ -22,8 +22,8 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-blueprint
-sourceHash: 357392730300a87dda330cafb6caaf09d6638f17aa6f05a4679967a77ebeb10f
-generatedBodyHash: 1abe5fa0ec517d2c0f5e13b9280a465142980640b19168dea7de1550652043ce
+sourceHash: cb40dd1f8646e20bcf110db9ba7143b6727cafdb68d415ff107cf88c9831b06b
+generatedBodyHash: 16af49efb4cf2a994a83102d0d25e1a272ab4786c450ad675863e1d5446001bd
 translationStatus: translated
 coverAlt: MCPBlueprint cover
 websiteCoverUrl: /media/covers/works/mcp-blueprint-20261101.webp
@@ -69,7 +69,7 @@ Create custom events and component events, declare event dispatchers, and genera
 
 ### User-defined Structs and Enums
 
-Create and read user-defined Structs, add and remove fields, and rename them or change their types and defaults. Create and read user-defined Enums, add entries, change display names, delete entries, and move entries. Before you modify, you can preflight check the impact on references. Operations that may lose data or change the meaning of existing serialized values require explicit approval.
+Create and read user-defined Structs, add and remove fields, and rename them or change their types and defaults. Create and read user-defined Enums, add entries, change display names, delete entries, and move entries (UE5.7 and 5.8 cannot write enum changes; see the note under the table above). Before you modify, you can preflight check the impact on references. Operations that may lose data or change the meaning of existing serialized values require explicit approval.
 
 [Read about Structs](/en/works/mcp-blueprint/docs/user-defined-structs/) · [Read about Enums](/en/works/mcp-blueprint/docs/user-defined-enums/)
 
@@ -99,7 +99,7 @@ A Timeline raises a door panel: the `Open` event plays `Rise`, and each frame mu
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Blueprint discovery and reading | Find Blueprints and read members, graphs, nodes, pins, and declaration details. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Ordinary Blueprints and inheritance | Create ordinary Blueprints and adjust the parent class and class settings. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Variables and defaults | Edit member variables, local variables, metadata, and class defaults. | ✅ | ⚠️¹ | ⚠️¹ | ⚠️¹ | ⚠️¹ | ⚠️¹ | ✅ | ✅ |
+| Variables and defaults | Edit member variables, local variables, metadata, and class defaults. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Function creation, rename, and delete | Create, rename, and delete functions. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Function signature and detail editing | Edit signatures, parameters, and details. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Events and dispatchers | Maintain custom events, component events, and dispatchers, and create call, bind, and unbind nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -113,19 +113,14 @@ A Timeline raises a door panel: the `Open` event plays `Rise`, and each frame mu
 | Compile diagnostics | Compile Blueprints and read structured errors, warnings, and related nodes. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | User-defined structs | Create and query structs, and edit struct fields, types, and defaults. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | User-defined enum query and preview | Create and read enums, and preview enum entry changes and their impact on references. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| User-defined enum editing | Modify enum entries under reference and data-semantics gates. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️² | ⚠️² | ⚠️² |
+| User-defined enum editing | Modify enum entries under reference and data-semantics gates. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️¹ | ⚠️¹ | ✅ |
 | Blueprint asset operations | Explicitly save, reload, duplicate, rename, and delete Blueprint assets. Duplicate and delete also support user-defined structs and enums. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Blueprint editor window | Open and close the asset editor of a specified Blueprint. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Graph screenshots | Capture the full graph, a node, a fixed viewport, or a specified graph region. | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-⚠️¹ Modify for local variables is limited; see the conditions below.\
-⚠️² Enum editing is limited by the engine's native undo.
+⚠️¹ On UE5.7 and 5.8, user-defined enums support only creating, reading, and previewing changes; writing changes is not supported. In these two versions the engine hits an assertion crash when an enum change is undone (the name table is not cleared before deserialization; UE5.9 fixes this). In addition, UE5.8 and later accept only user-defined enums whose underlying type is `uint8`. Enums created and loaded by the editor are all `uint8`, so normal assets are not affected.
 
-UE5.2–5.9 all support modifying function signatures and function details (Signature and Details of `ManageFunction`, including preview). On UE5.3–5.6, only when the parent class's internal handle is not yet resolved (the same applies to UE5.6 with remote object handle enabled) does the tool safely reject the request and return `AssociationGap`. Creating, renaming, and deleting functions are not affected.
-
-When UE5.3–5.5 enable late object handle resolution, or UE5.6 enables late/remote object handle, Modify of `ManageLocalVariable` (including preview) returns `EngineVersionLimitation`, because these versions have no non-resolving `SuperStruct` read interface that can be reused directly. Local variables can still be added, read, and deleted. A modify request is rejected before edit planning and the transaction, and the details return `Editable=false` with the reason.
-
-On UE5.7, a resident subobject may still point to a component Outer that is marked Garbage, so the compile association closure cannot be completed safely. This version therefore also rejects local Modify (including preview), and the details return `Editable=false`. Add, Remove, and read keep their original capability. The tool does not skip unsafe objects or force GC to let a modification through.
+UE5.2–5.9 all support modifying function signatures and function details (Signature and Details of `ManageFunction`, including preview), and modifying local variables (Modify of `ManageLocalVariable`, including preview). On UE5.3–5.6, only when an internal handle in the parent class chain is not yet resolved (including UE5.6 with remote object handle enabled) are these modifications safely rejected before any write, returning `AssociationGap`. Creating, renaming, and deleting functions are not affected.
 
 Platforms: the module declares three Editor platforms in `.uplugin`: Win64, Mac, and Linux. Build and runtime verification has so far been completed only on Windows. macOS and Linux are declared but not tested.
 

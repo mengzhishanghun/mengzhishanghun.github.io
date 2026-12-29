@@ -36,7 +36,7 @@ translationKey: doc:mcp-blueprint:tool-reference
 | `CreateUserDefinedType` | 按 Kind 创建用户定义 Struct 或 Enum。 | 使用 AssetPath；不自动保存，已有活动事务时拒绝。Struct 的初始字段可原生撤销；Enum 创建本身不增加撤销记录，两者都不能通过 Undo 删除资产。 |
 | `GetUserDefinedType` | 按 Kind 和 AssetPath 分页读取用户定义类型。 | Struct 返回字段与稳定 GUID，Enum 返回条目、数值和显示名；Kind 不符时拒绝。 |
 | `ModifyUserDefinedStruct` | 添加、调整或删除 Struct 字段。 | 先使用 `bDryRun`；可能造成数据丢失时必须显式批准。 |
-| `ModifyUserDefinedEnum` | 添加、调整或删除 Enum 条目。 | 先使用 `bDryRun`；改变序列化含义时必须显式批准。 |
+| `ModifyUserDefinedEnum` | 添加、调整或删除 Enum 条目。 | 先使用 `bDryRun`；改变序列化含义时必须显式批准。UE5.7、5.8 只能预览，不能写入。 |
 | `ManageMemberVariable` | 按 Action 添加、修改或移除成员变量，操作参数放入 Args。 | Modify 保留预览、引用更新与数据损失许可；带 RepNotify 的变量不能改名。Remove 默认拒绝引用，bForce 只删除本地引用，外部引用始终阻止删除。 |
 | `ManageMacro` | 创建、重命名、修改签名、修改详情或移除宏，支持普通蓝图与宏库。 | 使用 Action 和 Args；GraphGuid、PinId、默认预览及引用批准按具体操作填写。 |
 | `ManageFunction` | 创建、重命名、修改签名、修改声明详情或删除函数；使用 Action 和 Args。 | Rename、Signature 及 Details 声明修改默认预览；签名沿用稳定 PinId，实际执行保留引用与损失许可，不自动保存。UE5.3–5.6 上仅在父类句柄尚未解析时，Signature 与 Details 才会安全拒绝并返回 `AssociationGap`。 |

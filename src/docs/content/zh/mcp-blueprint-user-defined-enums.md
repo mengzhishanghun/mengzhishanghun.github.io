@@ -30,6 +30,8 @@ Struct 的创建与修改见[创建与修改用户定义 Struct](/zh/works/mcp-b
 
 ![按枚举值分支的 Switch 节点](/media-occurrence/doc%3Amcp-blueprint%3Auser-defined-enums%3Amedia%3A1)
 
+> UE5.2–5.6 和 5.9 支持写入枚举修改。UE5.7、5.8 只支持创建、读取和预览，不支持写入修改：这两个版本的引擎在撤销用户定义枚举修改时会断言崩溃（反序列化前没有清空名称表，UE5.9 已修复）。另外，UE5.8 及以上只接受底层类型为 `uint8` 的用户定义枚举；编辑器创建和加载的枚举都是 `uint8`，不影响正常资产。
+
 `ModifyUserDefinedEnum` 提供 `Add`、`RenameDisplay`、`Remove` 和 `Move`。除新增外，使用 `EnumeratorIndex` 定位已有枚举项；移动还需提供 `TargetIndex`。先用 `bDryRun=true` 查看引用影响；删除或移动须显式设置 `bAllowSerializedValueSemanticChange=true`。索引不变的移动及显示名不变的重命名不会创建修改事务。
 
 ```json

@@ -11,9 +11,9 @@ workIds:
   - mcp-blueprint
 lang: en
 translationKey: doc:mcp-blueprint:user-defined-enums
-sourceHash: dfd0364d80cbb87445659ef957d5aeaf7480e666059cc9bde8f7902a3ae1c4b5
+sourceHash: b658c8805f0d8bcb8cd428da7986039961ac56a83fbd3d258b081053f556ad2b
 translationStatus: translated
-generatedBodyHash: 4a94a962cbbe1f9548b7a945423c484d49c9145e7304edf673d05c5806336c76
+generatedBodyHash: 3f34ffe555029d72c07a8848987065f5c7932f58fbae139c7228d9b2004ebb44
 docPage:
   work: mcp-blueprint
   group: features
@@ -32,6 +32,8 @@ If creation fails, the tool cleans up the unregistered object from this run only
 After an enum is created, a Switch node is commonly used in graphs to branch on the enum value, with one execution output for each enumerator. In the image below, `SetState` branches on `E_GuardState` into three paths: `Patrol`, `Chase`, and `Return`.
 
 ![Switch node branching on an enum value](/media-occurrence/doc%3Amcp-blueprint%3Auser-defined-enums%3Amedia%3A1)
+
+> UE5.2–5.6 and 5.9 support writing enum changes. UE5.7 and 5.8 support only creating, reading, and previewing, not writing changes: in these two versions the engine hits an assertion crash when a user-defined enum change is undone (the name table is not cleared before deserialization; UE5.9 fixes this). In addition, UE5.8 and later accept only user-defined enums whose underlying type is `uint8`. Enums created and loaded by the editor are all `uint8`, so normal assets are not affected.
 
 `ModifyUserDefinedEnum` provides `Add`, `RenameDisplay`, `Remove`, and `Move`. Except for adding, use `EnumeratorIndex` to locate an existing enumerator. A move also needs `TargetIndex`. First use `bDryRun=true` to see the impact on references. To delete or move, you must explicitly set `bAllowSerializedValueSemanticChange=true`. A move that leaves the index unchanged and a rename that leaves the display name unchanged do not create a modification transaction.
 
