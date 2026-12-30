@@ -139,6 +139,31 @@ test('import refuses full foreign frontmatter drift and unknown media before any
   assert.equal(fs.existsSync(path.join(site,'src/zh/example.md')),false);
 });
 
+test('approve-foreign updates only reviewed foreign fingerprints and unblocks import',async t=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'approve-foreign-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const site=path.join(root,'site'),vault=path.join(root,'vault'),config=path.join(site,'src/import/000-sync.local');
+  for(const dir of ['src/en','src/zh','src/build','src/import'])fs.mkdirSync(path.join(site,dir),{recursive:true});
+  for(const dir of ['001-作品','002-案例','003-博客'])fs.mkdirSync(path.join(vault,'网站',dir),{recursive:true});
+  fs.writeFileSync(path.join(site,'src/en/example.md'),'Reviewed\n');
+  fs.writeFileSync(path.join(vault,'primary.md'),'---\ndescription: Summary\ntitle: Source\ndraft: false\n---\n\nBody\n');
+  // 公开页只有字段顺序不同，且指纹已过期。
+  const published='---\ntitle: Source\ndescription: Summary\ndraft: false\nlang: zh\n---\n\nBody\n',output=path.join(site,'src/zh/example.md');fs.writeFileSync(output,published);
+  fs.writeFileSync(path.join(site,'src/build/manifest.json'),JSON.stringify({entries:[{id:'blog:example',legacyRoutes:['/blog/example/']}]}));
+  fs.writeFileSync(config,'---\n'+JSON.stringify({version:1,primary:'zh',records:[{id:'blog:example',kind:'blog',lang:'zh',source:'primary.md',output:'zh/example.md',images:[],publishedFingerprint:'stale'}],foreignFingerprints:{'en/example.md':sha('Old\n')}})+'\n---\n');
+  const before=fs.readFileSync(config,'utf8');
+  await assert.rejects(()=>importContent({site,vault}),/--approve-foreign.*en\/example\.md/);
+  await assert.rejects(()=>importContent({site,vault,approveForeign:true,only:['blog:example']}),/只能单独使用/);
+  assert.deepEqual((await importContent({site,vault,approveForeign:true,check:true})).differences,['en/example.md']);
+  assert.equal(fs.readFileSync(config,'utf8'),before);
+  assert.deepEqual((await importContent({site,vault,approveForeign:true})).differences,['en/example.md']);
+  assert.deepEqual((await importContent({site,vault,approveForeign:true,check:true})).differences,[]);
+  await importContent({site,vault});
+  assert.equal(fs.readFileSync(output,'utf8'),published);
+  fs.writeFileSync(output,published.replace('Body','Edited'));
+  await assert.rejects(()=>importContent({site,vault}),/公开中文来源存在人工修改.*blog:example/);
+  assert.equal(fs.readFileSync(output,'utf8'),published.replace('Body','Edited'));
+});
+
 test('missing project local config rejects without falling back to Obsidian or writing output',async t=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'local-import-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const site=path.join(root,'site'),vault=path.join(root,'vault');fs.mkdirSync(path.join(vault,'网站'),{recursive:true});fs.mkdirSync(site);

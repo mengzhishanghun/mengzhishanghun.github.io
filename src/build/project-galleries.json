@@ -831,80 +831,80 @@
           }
         },
         {
-          "id": "ob-gallery-5c626511530d6f24ab1691c74d47a1d52b26d1beea3d75580aa85aea23b0c3f4",
-          "grantId": "work:mcp-umg:ob:gallery:5c626511530d6f24ab1691c74d47a1d52b26d1beea3d75580aa85aea23b0c3f4",
+          "id": "ob-gallery-39bac83619f875b93f5c3cbe68245cc13c0d1206f1e8bc02af88b215a6d4f227",
+          "grantId": "work:mcp-umg:ob:gallery:39bac83619f875b93f5c3cbe68245cc13c0d1206f1e8bc02af88b215a6d4f227",
           "width": 1920,
-          "height": 1080,
+          "height": 1048,
           "alt": {
             "zh": "项目图片",
             "en": "Project image"
           }
         },
         {
-          "id": "ob-gallery-331a8fb12bf292bb8d5f97a4edc2b55357d21fc7483fb0607745f6661e2f6eb1",
-          "grantId": "work:mcp-umg:ob:gallery:331a8fb12bf292bb8d5f97a4edc2b55357d21fc7483fb0607745f6661e2f6eb1",
+          "id": "ob-gallery-ffd935d73e3fcc881d29b1eea37e0cb2d6e366dd6243b86a1f4699bae28b4f87",
+          "grantId": "work:mcp-umg:ob:gallery:ffd935d73e3fcc881d29b1eea37e0cb2d6e366dd6243b86a1f4699bae28b4f87",
           "width": 1920,
-          "height": 1080,
+          "height": 1048,
           "alt": {
             "zh": "项目图片",
             "en": "Project image"
           }
         },
         {
-          "id": "ob-gallery-82e2f95cbb82fa2ad7000a9293ca68968caee4b89a55c13c045929f92f27d418",
-          "grantId": "work:mcp-umg:ob:gallery:82e2f95cbb82fa2ad7000a9293ca68968caee4b89a55c13c045929f92f27d418",
+          "id": "ob-gallery-ca5a93f4f09ec8325ded730d0f3ac53c260a71bd2afced714e7926a98bad9f58",
+          "grantId": "work:mcp-umg:ob:gallery:ca5a93f4f09ec8325ded730d0f3ac53c260a71bd2afced714e7926a98bad9f58",
           "width": 1920,
-          "height": 1080,
+          "height": 1048,
           "alt": {
             "zh": "项目图片",
             "en": "Project image"
           }
         },
         {
-          "id": "ob-gallery-623a2da2f3e0b58ca29950d92964ecec76c95a7f68dc9e8f4be6e730354ee241",
-          "grantId": "work:mcp-umg:ob:gallery:623a2da2f3e0b58ca29950d92964ecec76c95a7f68dc9e8f4be6e730354ee241",
+          "id": "ob-gallery-d753296481909a6c7263c3899a9f52665f0771790f238eebac97fa1293d4a787",
+          "grantId": "work:mcp-umg:ob:gallery:d753296481909a6c7263c3899a9f52665f0771790f238eebac97fa1293d4a787",
           "width": 1920,
-          "height": 1080,
+          "height": 1048,
           "alt": {
             "zh": "项目图片",
             "en": "Project image"
           }
         },
         {
-          "id": "ob-gallery-d36ad32611fb110ad4a6b9ef07c4580e8140b7ea90d208c41e3b17d83f840e26",
-          "grantId": "work:mcp-umg:ob:gallery:d36ad32611fb110ad4a6b9ef07c4580e8140b7ea90d208c41e3b17d83f840e26",
-          "width": 1920,
-          "height": 1080,
+          "id": "ob-gallery-9faa3540e0e4bd202ac79815f33e2488cf61818046fb783830f9d831e3a947d0",
+          "grantId": "work:mcp-umg:ob:gallery:9faa3540e0e4bd202ac79815f33e2488cf61818046fb783830f9d831e3a947d0",
+          "width": 3840,
+          "height": 2048,
           "alt": {
             "zh": "项目图片",
             "en": "Project image"
           }
         },
         {
-          "id": "ob-gallery-5e6db743205f6577cb4e7e3b2e424c2fab23abbc1b8d33bb96a880606280b6a0",
-          "grantId": "work:mcp-umg:ob:gallery:5e6db743205f6577cb4e7e3b2e424c2fab23abbc1b8d33bb96a880606280b6a0",
-          "width": 1920,
-          "height": 1080,
+          "id": "ob-gallery-b9a3de9cdcca81635d1db71ba1ff0cdb704fe836bb400d2e7332e30b3ca6dc74",
+          "grantId": "work:mcp-umg:ob:gallery:b9a3de9cdcca81635d1db71ba1ff0cdb704fe836bb400d2e7332e30b3ca6dc74",
+          "width": 3840,
+          "height": 2048,
           "alt": {
             "zh": "项目图片",
             "en": "Project image"
           }
         },
         {
-          "id": "ob-gallery-d3541d09297fa44f080157f2b15a0cbfc4244cb8c39085e42c034ff2c54e5195",
-          "grantId": "work:mcp-umg:ob:gallery:d3541d09297fa44f080157f2b15a0cbfc4244cb8c39085e42c034ff2c54e5195",
-          "width": 4096,
-          "height": 4096,
+          "id": "ob-gallery-88922fa7dae79b839241edfe32454fb8482b0cb2f572294dcd5201e4508bdf1a",
+          "grantId": "work:mcp-umg:ob:gallery:88922fa7dae79b839241edfe32454fb8482b0cb2f572294dcd5201e4508bdf1a",
+          "width": 2840,
+          "height": 1640,
           "alt": {
             "zh": "项目图片",
             "en": "Project image"
           }
         },
         {
-          "id": "ob-gallery-5a6adeb87565e69f4680312a86051bf0a3fe62e4e2fec31079ddab1b7c433478",
-          "grantId": "work:mcp-umg:ob:gallery:5a6adeb87565e69f4680312a86051bf0a3fe62e4e2fec31079ddab1b7c433478",
-          "width": 4096,
-          "height": 4096,
+          "id": "ob-gallery-9d71eb40c0b815c045c602bd2d590338b0cd81b7b66a1a5d95cdd673b73b42b5",
+          "grantId": "work:mcp-umg:ob:gallery:9d71eb40c0b815c045c602bd2d590338b0cd81b7b66a1a5d95cdd673b73b42b5",
+          "width": 2139,
+          "height": 827,
           "alt": {
             "zh": "项目图片",
             "en": "Project image"

@@ -2698,9 +2698,9 @@
     },
     {
       "path": "en/works/mcp-umg/index.html",
-      "size": 36221,
-      "gitBlob": "1b3383e884af5ebcf84a3592436ac2ecf8fb5be3",
-      "sha256": "612b1250b573e7c5d5390b9e4cf2ddf446260dede5c20ae0d165fc35db102698",
+      "size": 36219,
+      "gitBlob": "d1beb768ced98b023675c7a76ae26c6b936f9166",
+      "sha256": "e7cdaf8c32d19255aa0903a3310e6099f3097784e01d93a56c8ab6623444e828",
       "target": "both"
     },
     {
@@ -4860,6 +4860,13 @@
       "target": "both"
     },
     {
+      "path": "media/imported/projects/39bac83619f875b93f5c3cbe68245cc13c0d1206f1e8bc02af88b215a6d4f227.png",
+      "size": 1552930,
+      "gitBlob": "ab2ba57ebd557050ebdf54f08eb56647341330bc",
+      "sha256": "39bac83619f875b93f5c3cbe68245cc13c0d1206f1e8bc02af88b215a6d4f227",
+      "target": "both"
+    },
+    {
       "path": "media/imported/projects/4968dd44578eeedff940542fdd9cd0e4e33b85731916c7c2c1e75a8c29a8cce5.jpg",
       "size": 241776,
       "gitBlob": "42c06c392defb33b4b3435a5a164d6f594b1ad1a",
@@ -5000,6 +5007,13 @@
       "target": "both"
     },
     {
+      "path": "media/imported/projects/88922fa7dae79b839241edfe32454fb8482b0cb2f572294dcd5201e4508bdf1a.png",
+      "size": 2303037,
+      "gitBlob": "f19e9b54cad4f9e88c1df207c0079c9c18ca6f27",
+      "sha256": "88922fa7dae79b839241edfe32454fb8482b0cb2f572294dcd5201e4508bdf1a",
+      "target": "both"
+    },
+    {
       "path": "media/imported/projects/8a59e0c37b293f94ba3e71133d0ec0b8f9e08c6ba0d22c11363ec9985c9ea5b5.png",
       "size": 94995,
       "gitBlob": "f968beb3b4701c9763e02c0c444a445c59f70255",
@@ -5032,6 +5046,20 @@
       "size": 826824,
       "gitBlob": "a966763d25bb942d325f00bf2e00c5a5502ffb08",
       "sha256": "986675d27a60afa3e302f88ea982f9a2b3ebbcc11e724d8b28e103e98f707c6c",
+      "target": "both"
+    },
+    {
+      "path": "media/imported/projects/9d71eb40c0b815c045c602bd2d590338b0cd81b7b66a1a5d95cdd673b73b42b5.png",
+      "size": 154608,
+      "gitBlob": "3bacc16881a832d28b80f9cbb84013f433fb7559",
+      "sha256": "9d71eb40c0b815c045c602bd2d590338b0cd81b7b66a1a5d95cdd673b73b42b5",
+      "target": "both"
+    },
+    {
+      "path": "media/imported/projects/9faa3540e0e4bd202ac79815f33e2488cf61818046fb783830f9d831e3a947d0.png",
+      "size": 1839650,
+      "gitBlob": "bec072697f751ea433058183c61a14204a1645eb",
+      "sha256": "9faa3540e0e4bd202ac79815f33e2488cf61818046fb783830f9d831e3a947d0",
       "target": "both"
     },
     {
@@ -5070,6 +5098,13 @@
       "target": "both"
     },
     {
+      "path": "media/imported/projects/b9a3de9cdcca81635d1db71ba1ff0cdb704fe836bb400d2e7332e30b3ca6dc74.png",
+      "size": 526921,
+      "gitBlob": "8b0680c2038d0ea282641de373a21fe6c0a2d8a6",
+      "sha256": "b9a3de9cdcca81635d1db71ba1ff0cdb704fe836bb400d2e7332e30b3ca6dc74",
+      "target": "both"
+    },
+    {
       "path": "media/imported/projects/bcac81d740e7259651416e28fb8123a834a3b2960a7556e61897edc1dc442a03.mp4",
       "size": 3857480,
       "gitBlob": "4ad45d6b28e7acabb83d043c189f0beff4dfbaed",
@@ -5095,6 +5130,13 @@
       "size": 550129,
       "gitBlob": "9dd5ddb8781ea79f90b601f2cd67422a8a89ea17",
       "sha256": "c68abee8d5b4ccaf7bfdb982b64e70293988072ec434faf90fdcb8a2879263d8",
+      "target": "both"
+    },
+    {
+      "path": "media/imported/projects/ca5a93f4f09ec8325ded730d0f3ac53c260a71bd2afced714e7926a98bad9f58.png",
+      "size": 427027,
+      "gitBlob": "02c38b3257491950cfe83a7306d6e075ce06e663",
+      "sha256": "ca5a93f4f09ec8325ded730d0f3ac53c260a71bd2afced714e7926a98bad9f58",
       "target": "both"
     },
     {
@@ -5151,6 +5193,13 @@
       "size": 838492,
       "gitBlob": "02f46f4f5e9ae6090e9fb31043b206c07bc5516e",
       "sha256": "d73d009c31d90222ed00be589a11cf9b8f6ba5f10bd19dbae5c457d757052319",
+      "target": "both"
+    },
+    {
+      "path": "media/imported/projects/d753296481909a6c7263c3899a9f52665f0771790f238eebac97fa1293d4a787.png",
+      "size": 587008,
+      "gitBlob": "f3954b394ecea7e3026beda5d971b6e8c71afbda",
+      "sha256": "d753296481909a6c7263c3899a9f52665f0771790f238eebac97fa1293d4a787",
       "target": "both"
     },
     {
@@ -5214,6 +5263,13 @@
       "size": 781741,
       "gitBlob": "3731049b477ab7011deeb774e051b39a8e06fb1d",
       "sha256": "fa41ea58cabf9597bb38479fc7896e6f424f5920196873a10fdc290336065643",
+      "target": "both"
+    },
+    {
+      "path": "media/imported/projects/ffd935d73e3fcc881d29b1eea37e0cb2d6e366dd6243b86a1f4699bae28b4f87.png",
+      "size": 1423367,
+      "gitBlob": "69dd37380622bf3f0b7f81f4b5554da3df2b4175",
+      "sha256": "ffd935d73e3fcc881d29b1eea37e0cb2d6e366dd6243b86a1f4699bae28b4f87",
       "target": "both"
     },
     {
@@ -7514,9 +7570,9 @@
     },
     {
       "path": "zh/works/mcp-umg/index.html",
-      "size": 34841,
-      "gitBlob": "ef1ab4192e7d944e17f0995cc630584ff73f36a4",
-      "sha256": "c2870006e01c6c8d426ac41e03f9e34088dbf38ec2cfc91db0bec284b3242b0e",
+      "size": 34839,
+      "gitBlob": "7aeadcff82c94e5b52b90c3a6aea37dbb7aca204",
+      "sha256": "659260b537407bb5a533b2e7cdcb67f58fad40388ebfde58bc2e0b887fde055c",
       "target": "both"
     },
     {

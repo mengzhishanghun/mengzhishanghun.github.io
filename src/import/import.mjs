@@ -26,6 +26,10 @@ export function parseSource(raw){
   return {raw,data:YAML.parse(match[1]),body:raw.slice(match[0].length)};
 }
 export const sourceText=(data,body)=>'---\n'+YAML.stringify(data,{lineWidth:0})+'---\n\n'+canonicalText(body).replace(/^\n/,'');
+// 键顺序不影响页面，比较时忽略；数组顺序与正文仍须一致。
+const sortKeys=value=>Array.isArray(value)?value.map(sortKeys):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,sortKeys(value[key])])):value;
+const equivalentSource=(a,b)=>{const [x,y]=[a,b].map(parseSource);return JSON.stringify(sortKeys(x.data))===JSON.stringify(sortKeys(y.data))&&canonicalText(x.body).replace(/^\n/,'')===canonicalText(y.body).replace(/^\n/,'');};
+const configNote='本机中文手动同步配置；包含私有路径与媒体权限，禁止提交。\n';
 const binaryHash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const validateFrozenProjection=(raw,record)=>{
   if(Object.hasOwn(record,'frozenProjectionSha256')&&(raw===null||canonicalTextHash(raw)!==record.frozenProjectionSha256))throw Error('章节冻结投影不符: '+record.id);
@@ -79,20 +83,33 @@ export async function projectSource(source,record,site,resolveLink,preparedCover
   validateFrozenProjection(raw,record);
   return {data,body:canonicalText(body),raw};
 }
-export async function importContent({site,vault,sync,check=false,taxonomyOnly=false,only,approveMedia=false}){
+export async function importContent({site,vault,sync,check=false,taxonomyOnly=false,only,approveMedia=false,approveForeign=false}){
   const configFile=sync?path.resolve(sync):safePath(site,'src/import/000-sync.local');
   if(!fs.existsSync(configFile))throw new Error('本机中文同步配置缺失；请配置 src/import/000-sync.local 或显式指定 --sync');
   if(fs.lstatSync(configFile).isSymbolicLink())throw Error('同步配置符号链接越界');
   const configRaw=fs.readFileSync(configFile),initial=new Map([[configFile,configRaw]]);
   const config=parseSource(configRaw.toString('utf8')).data;
   if(taxonomyOnly&&(approveMedia||only!==undefined))throw Error('--taxonomy-only不能与媒体审批或选择导入组合');
+  if(approveForeign&&(taxonomyOnly||approveMedia||only!==undefined))throw Error('--approve-foreign只能单独使用或与--check组合');
   if(config.version!==1||config.primary!=='zh'||!Array.isArray(config.records))throw new Error('中文同步配置无效');
   if(config.records.some(record=>!['blog','work','case','doc','supplement'].includes(record.kind)||record.id==='site-copy'||record.id?.startsWith('page:')))throw new Error('页面与公共文案仅在网站仓库维护，不得从笔记库同步');
   const contentRoot=path.join(site,'src'),files=new Map(),updates=[];
+  const foreignDrift=[];
   for(const [relative,fingerprint]of Object.entries(config.foreignFingerprints||{})){
     const file=safePath(contentRoot,relative);
-    if(!fs.existsSync(file)||canonicalTextHash(fs.readFileSync(file,'utf8'))!==fingerprint)throw new Error('外语来源存在人工修改，先审核并更新同步指纹');
+    if(!fs.existsSync(file))throw new Error('外语来源缺失: '+relative);
+    const current=canonicalTextHash(fs.readFileSync(file,'utf8'));
+    if(current!==fingerprint)foreignDrift.push([relative,current]);
   }
+  if(approveForeign){
+    for(const [relative,current]of foreignDrift)config.foreignFingerprints[relative]=current;
+    if(!check&&foreignDrift.length){
+      if(!fs.readFileSync(configFile).equals(configRaw))throw Error('写入前目标发生人工漂移: '+configFile);
+      fs.writeFileSync(configFile,sourceText(config,configNote));
+    }
+    return {files:Object.keys(config.foreignFingerprints||{}).length,differences:foreignDrift.map(([relative])=>relative)};
+  }
+  if(foreignDrift.length)throw new Error('外语来源存在人工修改，审核后用 --approve-foreign 更新同步指纹: '+foreignDrift.map(([relative])=>relative).join('、'));
   const manifestFile=safePath(site,'src/build/manifest.json'),manifestRaw=fs.readFileSync(manifestFile);initial.set(manifestFile,manifestRaw);
   const manifest=JSON.parse(manifestRaw);
   const chapters=documentRecords({config,manifest});
@@ -122,26 +139,33 @@ export async function importContent({site,vault,sync,check=false,taxonomyOnly=fa
   if(approveMedia&&selected.some(record=>!['work','case'].includes(record.kind)))throw Error('媒体审批仅允许作品与案例');
   const resolveLink=createLinkResolver({site,vault,records:config.records.map(record=>selected.includes(record)?record:{...record,attachments:[]}),manifest});
   const media=createMediaPlan({site,vault,manifest});
+  const publishedDrift=[];
   for(const record of selected){
     if(record.lang!==config.primary)throw new Error('同步仅允许中文来源');
     const output=safePath(contentRoot,record.output),input=safePath(vault,record.source);
     if(files.has(output))throw new Error('同步输出重复');
     initial.set(output,fs.existsSync(output)?fs.readFileSync(output):null);
-    if(record.publishedFingerprint && (!fs.existsSync(output)||canonicalTextHash(fs.readFileSync(output,'utf8'))!==record.publishedFingerprint))throw new Error('公开中文来源存在人工修改，保留并等待审核');
+    const published=fs.existsSync(output)?fs.readFileSync(output,'utf8'):null;
+    if(record.publishedFingerprint&&published===null)throw new Error('公开中文来源存在人工修改，保留并等待审核: '+record.id);
     const raw=fs.readFileSync(input,'utf8'),source=normalizeDocumentSource(parseSource(raw),record,chapters.get(record.source));
     if(['work','case'].includes(record.kind)&&approveMedia){media.approve(source,record);continue;}
     const managed=['work','case'].includes(record.kind)&&record.projectMedia?.some(item=>item.role==='cover')===true;
     if(['work','case'].includes(record.kind))media.project(source,record);
     const projection=await projectSource(source,record,site,resolveLink,managed);
-    files.set(output,projection.raw);updates.push({record,publishedFingerprint:canonicalTextHash(projection.raw),sourceFingerprint:binaryHash(Buffer.from(raw))});
+    // 与现有公开页内容一致时沿用原文件，避免只因字段顺序改写页面并使译文 sourceHash 失效。
+    const unchanged=published!==null&&equivalentSource(published,projection.raw);
+    if(!unchanged&&record.publishedFingerprint&&canonicalTextHash(published)!==record.publishedFingerprint){publishedDrift.push(record.id);continue;}
+    const next=unchanged?published:projection.raw;
+    files.set(output,next);updates.push({record,publishedFingerprint:canonicalTextHash(next),sourceFingerprint:binaryHash(Buffer.from(raw))});
   }
+  if(publishedDrift.length)throw new Error('公开中文来源存在人工修改，保留并等待审核: '+publishedDrift.join('、'));
   if(!approveMedia){for(const [file,bytes]of media.finish())files.set(file,bytes);for(const [file,bytes]of media.initial)if(!initial.has(file))initial.set(file,bytes);}
   const reprints=prepareReprints({site,vault,records:selectedReprints,ordinaryRecords:config.records});
   for(const [file,bytes]of reprints.files){if(files.has(file))throw Error('转载同步输出冲突');files.set(file,bytes);}
   for(const [file,bytes]of reprints.initial)if(!initial.has(file))initial.set(file,bytes);
   updates.push(...reprints.updates);
   for(const update of updates)Object.assign(update.record,{publishedFingerprint:update.publishedFingerprint,sourceFingerprint:update.sourceFingerprint});
-  files.set(configFile,sourceText(config,'本机中文手动同步配置；包含私有路径与媒体权限，禁止提交。\n'));
+  files.set(configFile,sourceText(config,configNote));
   const changed=[...files].filter(([file,bytes])=>!fs.existsSync(file)||!fs.readFileSync(file).equals(Buffer.isBuffer(bytes)?bytes:Buffer.from(bytes)));
   const differences=changed.map(([file])=>path.relative(site,file).replaceAll('\\','/'));
   if(!check){
@@ -163,6 +187,8 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   if(at<0||!args[at+1])throw new Error('手动导入必须指定 --vault <中文笔记库>；静态构建请运行 src/build/build.mjs');
   if(args.includes('--only')&&(!args[args.indexOf('--only')+1]||args[args.indexOf('--only')+1].startsWith('--')))throw Error('--only必须指定记录ID列表');
   const syncAt=args.indexOf('--sync');if(syncAt>=0&&!args[syncAt+1])throw new Error('--sync 必须指定配置文件路径');
-  const result=await importContent({site:path.resolve(here,'../..'),vault:path.resolve(args[at+1]),sync:syncAt>=0?args[syncAt+1]:undefined,check:args.includes('--check'),taxonomyOnly:args.includes('--taxonomy-only'),approveMedia:args.includes('--approve-media'),only:args.includes('--only')?args[args.indexOf('--only')+1]:undefined});
-  console.log(`中文公开来源 ${result.files}，差异 ${result.differences.length}`);if(args.includes('--check')&&result.differences.length)process.exitCode=1;
+  const result=await importContent({site:path.resolve(here,'../..'),vault:path.resolve(args[at+1]),sync:syncAt>=0?args[syncAt+1]:undefined,check:args.includes('--check'),taxonomyOnly:args.includes('--taxonomy-only'),approveMedia:args.includes('--approve-media'),approveForeign:args.includes('--approve-foreign'),only:args.includes('--only')?args[args.indexOf('--only')+1]:undefined});
+  console.log(args.includes('--approve-foreign')?`外语来源 ${result.files}，${args.includes('--check')?'待核准':'已核准'} ${result.differences.length}`:`中文公开来源 ${result.files}，差异 ${result.differences.length}`);
+  for(const file of result.differences)console.log('  '+file);
+if(args.includes('--check')&&result.differences.length)process.exitCode=1;
 }
