@@ -110,7 +110,9 @@ export function preflight({sourceRoot,site,manifest,primaryOnly=false}) {
       for(const lang of languages)if(lang.code!==primary)verifyTranslation(pair[lang.code],pair[primary],key,'补充译文');
       return pair;
     });
-    entries.push({...entry,sources,supplements,languageCodes:codes});
+    // works.json 标了 hidden 的作品连同文档章节不进正式产物；本地中文预览照常渲染。
+    const siteHidden=!primaryOnly&&siteRenderer.hiddenWorks.has(entry.docPage?.work??(entry.type==='work'?entry.slug:undefined));
+    entries.push({...entry,sources,supplements,languageCodes:codes,...(siteHidden?{siteHidden}:{})});
   }
   const common=Object.fromEntries(languages.map(lang=>[lang.code,readSource(sourceRoot,languageSource(lang,lang.commonSource),'公共来源')]));
   for(const lang of languages) {

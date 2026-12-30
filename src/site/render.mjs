@@ -14,6 +14,9 @@ for(const [code,copy] of Object.entries(ui)){const missing=missingKeys(ui.zh,cop
 export function requireUI(code){if(!ui[code])throw Error('缺少界面文案: ui/'+code+'.json；以后加新语言须先写 ui/'+code+'.json');return ui[code];}
 const pageTitles=JSON.parse(fs.readFileSync(path.join(here,'page-titles.json'),'utf8'));
 const workFacts=JSON.parse(fs.readFileSync(path.join(here,'works.json'),'utf8'));
+// hidden：作品页、文档章节、列表卡片和站内链接都不出现在正式产物里。
+export const hiddenWorks=new Set(Object.entries(workFacts).filter(([,facts])=>facts.hidden).map(([slug])=>slug));
+const developingNote=(t,slug)=>workFacts[slug]?.developing?`<p class="callout testing-note" role="note">${esc(t.developing)}</p>`:'';
 const reviewNote=(t,slug)=>{const r=workFacts[slug]?.review;return r?`<p class="callout review-note" role="note">${esc(t.review.replaceAll('{version}',r.version).replaceAll('{date}',r.date))}</p>`:'';};
 const testingNote=(t,slug)=>{const x=workFacts[slug]?.testing;return x?`<p class="callout testing-note" role="note">${esc(t.testing.replaceAll('{version}',x.version))}</p>`:'';};
 export const clientFiles={'assets/site/site.css':path.join(here,'client/site.css'),'assets/site/site.js':path.join(here,'client/site.js'),...tools.files};
@@ -70,6 +73,7 @@ function channelKind(channel){if(channel.kind==='sale'&&/fab\.com/.test(channel.
 function statuses(data,locale,slug){
   const info=data.workInfo;if(!info)return [];
   const list=info.stage?[[info.stage,ui[locale].status[info.stage]]]:[];
+  if(workFacts[slug]?.developing)list.push(['developing',ui[locale].status.developing]);
   if(workFacts[slug]?.testing)list.push(['testing',ui[locale].status.testing]);
   for(const channel of info.channels.filter(c=>c.kind!=='docs'))list.push([channel.kind,ui[locale].status[channelKind(channel)]]);
   return list.filter(([,label])=>label);
@@ -165,7 +169,7 @@ export function workDetail(ctx){
   const buttons=info.channels.map((c,i)=>{const kind=c.kind==='docs'?'docs':channelKind(c),external=/^https?:/.test(c.href);return `<a class="btn ${i===0?'btn-b':'btn-g'}" href="${esc(c.href)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${esc(t.actions[kind]||t.actions[c.kind])}</a>`;}).join('');
   const cover=workCover(data);
   const hero=`<section class="d-hero"><div class="wrap d-head"><div><div class="crumb"><a href="${esc(back.href)}">${esc(t.nav.works)}</a><i>/</i>${esc(t.works.series[seriesId])}</div><h1>${esc(data.title)}</h1>${tags[0]?`<p class="d-sub">${esc(tags[0])}</p>`:''}<p class="lead">${esc(data.description||'')}</p><div class="d-tags">${st.map(([kind,label])=>`<span class="d-st d-st-${esc(kind)}">● ${esc(label)}</span>`).join('')}${tags.slice(1).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${spec.length?`<div class="d-meta d-spec">${spec.map(v=>`<span>${esc(v)}</span>`).join('<i></i>')}</div>`:''}<div class="d-act">${buttons}${mobileActions(ctx)}</div></div><div class="d-cover"><figure class="project-hero-media">${cover?`<img src="${esc(cover)}" alt="${esc(data.coverAlt||data.title)}" decoding="async">`:''}</figure></div></div></section>`;
-  const main=hero+`<div class="wrap d-body"><article class="prose">${testingNote(t,entry.slug)}${reviewNote(t,entry.slug)}${wrapTables(enhanceProse(enhanceWorkBody(ctx.body.code)))}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
+  const main=hero+`<div class="wrap d-body"><article class="prose">${developingNote(t,entry.slug)}${testingNote(t,entry.slug)}${reviewNote(t,entry.slug)}${wrapTables(enhanceProse(enhanceWorkBody(ctx.body.code)))}</article>${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+(purpose?(ctx.locale==='zh'?'：':': ')+purpose:tags[0]?' · '+tags[0]:'')+' · '+t.siteName,description:data.description||'',main,cta:'work',article:true,bodyClass:'p-work'});
 }
 
@@ -242,7 +246,7 @@ export function docPage(ctx){
   const crumb=`<div class="crumb"><a href="${esc(doc.back.href)}">${esc(workTitle)}</a><i>/</i>${esc(d.title)}${group?`<i>/</i>${esc(group.title)}`:''}</div>`;
   const pnItem=(item,label,rel,cls)=>item?`<a class="pn-n ${cls}" href="${esc(item.href)}" rel="${rel}"><small>${esc(label)}</small>${rel==='prev'?'← ':''}${esc(item.title)}${rel==='next'?' →':''}</a>`:'<span></span>';
   const pn=doc.previous||doc.next?`<nav class="pn" aria-label="${esc(d.title)}">${pnItem(doc.previous,d.previous,'prev','pn-p')}${pnItem(doc.next,d.next,'next','pn-x')}</nav>`:'';
-  const article=`<article class="prose doc-body">${crumb}${hasTitle?'':`<h1 class="d-h1">${esc(data.title)}</h1>`}<details class="dn-m"><summary>${esc(d.menu)}</summary>${tree}</details>${testingNote(t,entry.docPage.work)}${reviewNote(t,entry.docPage.work)}${wrapTables(enhanceProse(ctx.body.code))}${pn}</article>`;
+  const article=`<article class="prose doc-body">${crumb}${hasTitle?'':`<h1 class="d-h1">${esc(data.title)}</h1>`}<details class="dn-m"><summary>${esc(d.menu)}</summary>${tree}</details>${developingNote(t,entry.docPage.work)}${testingNote(t,entry.docPage.work)}${reviewNote(t,entry.docPage.work)}${wrapTables(enhanceProse(ctx.body.code))}${pn}</article>`;
   const back={href:doc.back.href};
   const main=`<div class="wrap docs">${nav}${article}${sidebar(ctx,{headings:ctx.body.headings,back})}</div>`;
   return layout(ctx,{title:data.title+' · '+workTitle+' '+d.title+' · '+t.siteName,description:docDescription(data,ctx.body.code),main,cta:'docs',article:true,bodyClass:'p-doc'});

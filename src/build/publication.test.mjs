@@ -61,3 +61,13 @@ test('public taxonomy counts and resource ownership exclude only hidden project 
  const markup=filterPublicationHTML('<aside class="article-sidebar"><a class="article-back" href="/case/robot/">Back</a></aside>',result);
  assert.match(markup,/<span class="article-back">Back<\/span>/);assert.doesNotMatch(markup,/href=/);
 });
+
+test('隐藏作品连同文档章节一起移出，同名章节不影响其他卡片',()=>{
+ const work={...item('work:secret','work','完成'),siteHidden:true};
+ const chapter={...item('doc:secret:connect','doc','完成'),slug:'connect',docPage:{work:'secret',slug:'connect'},legacyRoutes:[],siteHidden:true};
+ const projection=projectPublication({entries:[work,chapter],config:{primary:'zh'}});
+ assert.equal(projection.entries.length,0);
+ assert.ok(projection.hiddenRoutes.has('/zh/works/secret/docs/connect/'));
+ const html=filterPublicationHTML('<p><a href="/zh/works/secret/docs/connect/">文档</a></p><a data-content-card data-slug="connect" href="/x/">保留</a>',projection);
+ assert.ok(html.includes('<p>文档</p>'));assert.ok(html.includes('保留'));
+});

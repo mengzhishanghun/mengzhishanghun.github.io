@@ -1,9 +1,9 @@
 import {parse} from 'parse5';
 import {attrs,walk,applyEdits} from './extract-dom.mjs';
 export const isDeveloping=(entry,primary='zh')=>['work','case','blog'].includes(entry.type)&&(entry.sources[primary].data.status==='开发中'||entry.sources[primary].data.workInfo?.stage==='developing');
-const route=(entry,code)=>'/'+code+(entry.legacyRoutes[0]==='/'?'/':entry.legacyRoutes[0].replace(/^\/docs\/(?:zh|en)\//,'/docs/'));
+const route=(entry,code)=>entry.docPage?'/'+code+'/works/'+entry.docPage.work+'/docs/'+entry.docPage.slug+'/':'/'+code+(entry.legacyRoutes[0]==='/'?'/':entry.legacyRoutes[0].replace(/^\/docs\/(?:zh|en)\//,'/docs/'));
 export function projectPublication({entries,config,redirects=[] ,galleries=new Map(),site}){
- const hidden=entries.filter(e=>isDeveloping(e,config.primary)),hiddenIDs=new Set(hidden.map(e=>e.id));
+ const hidden=entries.filter(e=>e.siteHidden||isDeveloping(e,config.primary)),hiddenIDs=new Set(hidden.map(e=>e.id));
  for(const alias of redirects)if(!entries.some(e=>e.id===alias.id))throw Error('旧链目标缺失: '+alias.route);
  const published=entries.filter(e=>!hiddenIDs.has(e.id)).map(entry=>{
   if(!entry.taxonomy)return entry;
@@ -32,10 +32,10 @@ export function filterPublicationHTML(html,projection){
  const remove=node=>{const loc=node.sourceCodeLocation;if(!loc)return;edits.push([loc.startOffset,loc.endOffset,'']);walk(node,n=>excluded.add(n));};
  walk(doc,node=>{
   if(excluded.has(node))return;const a=attrs(node),loc=node.sourceCodeLocation;if(!loc)return;
-  if(a['data-content-card']!==undefined&&projection.hidden.some(e=>e.slug===a['data-slug'])){remove(node);return;}
+  if(a['data-content-card']!==undefined&&projection.hidden.some(e=>!e.docPage&&e.slug===a['data-slug'])){remove(node);return;}
   if(node.tagName==='script'&&a.type==='application/json'&&loc.endTag){
    const raw=html.slice(loc.startTag.endOffset,loc.endTag.startOffset);if(!raw.trim())return;
-   const filter=value=>Array.isArray(value)?value.filter(v=>!v||typeof v!=='object'||!projection.hidden.some(e=>e.id===v.id||e.slug===v.slug&&(!v.type||v.type===e.type))).map(filter):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,filter(v)])):value;
+   const filter=value=>Array.isArray(value)?value.filter(v=>!v||typeof v!=='object'||!projection.hidden.some(e=>e.id===v.id||!e.docPage&&e.slug===v.slug&&(!v.type||v.type===e.type))).map(filter):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,filter(v)])):value;
    edits.push([loc.startTag.endOffset,loc.endTag.startOffset,JSON.stringify(filter(JSON.parse(raw))).replace(/</g,'\\u003c')]);return;
   }
   if(node.tagName==='a'&&isHiddenURL(a.href,projection)){

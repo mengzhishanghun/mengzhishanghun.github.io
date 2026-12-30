@@ -2174,8 +2174,8 @@
     {
       "path": "en/index.html",
       "size": 16426,
-      "gitBlob": "badd5d7a3a12471f52733ee0556c7a2d153acb1f",
-      "sha256": "298a4bfb7d87389ae3a96d295e7943192ad07d33cc107fcc57affd6050bd50d5",
+      "gitBlob": "46f3f6c8e7ff4ce92e70750762851f04fa28fcc4",
+      "sha256": "08059306bb9f3102ebe70d83ccdd5a9d2c97d0774edcbad1b4d98a52f7fda783",
       "target": "both"
     },
     {
@@ -2264,9 +2264,9 @@
     },
     {
       "path": "en/works/index.html",
-      "size": 36522,
-      "gitBlob": "d08c2a50b00f718b386c7364688bea979f48ac89",
-      "sha256": "0b732f83265d6d0aed93a437e2ed57b5ee71a9958c648cf517a62d8a6cc09fd1",
+      "size": 32745,
+      "gitBlob": "87073571b5d699b98a072a9f8ef365043076808b",
+      "sha256": "cb6f329673627966a0149d5829cf8409178996875e3f570d03bec72305280143",
       "target": "both"
     },
     {
@@ -2473,83 +2473,6 @@
       "target": "both"
     },
     {
-      "path": "en/works/mcp-dev-tools/docs/asset-registry/index.html",
-      "size": 12582,
-      "gitBlob": "8d0c0130d2dc6511f03b1d7d1e5c26c736e65d8c",
-      "sha256": "6e6b4f5734abd1ed7204cefb9103453f65a8ed61f809464d29cc91d47808a30c",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-dev-tools/docs/connect/index.html",
-      "size": 14179,
-      "gitBlob": "8e9aac1ee206fba52c36ede64c0f82e2089e9171",
-      "sha256": "e9247d8ebd1071b12666e89400604c7158f13729c768e32f893d43f6c0bd3704",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-dev-tools/docs/curve-tables/index.html",
-      "size": 11815,
-      "gitBlob": "e50187ebd31194f5a43473f0f92134a77853061d",
-      "sha256": "96a5cc98a2f05b9ede2d737ff14ce5c3329aea675873e9de583aea67a98dbdb5",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-dev-tools/docs/curves/index.html",
-      "size": 11596,
-      "gitBlob": "96933295f6592d60007fa800f1cef87be5810175",
-      "sha256": "5d225beea04b1e62a2c7031d9de5a4b8f86d8959e2c1def97ee63fafde2115a6",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-dev-tools/docs/data-assets/index.html",
-      "size": 36917,
-      "gitBlob": "e42fb2ecb019c325881a2c6889acaa9e093a8129",
-      "sha256": "7f48b08511d199655b77e169483399603d8095bc1e72d12319f3752483677a0f",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-dev-tools/docs/data-tables/index.html",
-      "size": 11896,
-      "gitBlob": "738b6d12217e3089bea168999064d9ebaef1513c",
-      "sha256": "db089f21b621cee5982c166dd64f00669575bae56bdfdaf363110c29e78da069",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-dev-tools/docs/enhanced-input/index.html",
-      "size": 14653,
-      "gitBlob": "e0a491f6ca48a8259f5f393b117d878ebb17ada9",
-      "sha256": "f8312dc9ca08928bd41f8e319d97360c461afefae15fd8b6a1a2dc0b06b157a0",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-dev-tools/docs/inspect-editor/index.html",
-      "size": 19175,
-      "gitBlob": "708076f2a99bd1e7c0733378cd541b2507bd8fcc",
-      "sha256": "196d2d668d9c31a92569efdc295e57879d73c30f05dbd1a3ba3d19189008fd61",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-dev-tools/docs/primary-asset-labels/index.html",
-      "size": 11917,
-      "gitBlob": "fda4b3470ce17f90e3a8ae32fa592c482a13aba9",
-      "sha256": "15b860e123393df25f2b789ea232ed9d925e9842fa4aa722775429559b0af7f3",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-dev-tools/docs/string-tables/index.html",
-      "size": 11883,
-      "gitBlob": "efa26b75b019007a54a4a629cd644d4e0bc48ec0",
-      "sha256": "27a809b05f0f57e879fe3cf7bc5aba40ba16de4d1c43a5ac1791d800dc73e16d",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-dev-tools/index.html",
-      "size": 30464,
-      "gitBlob": "179bee2094148b8db793b22c39ebdbdb42a106a4",
-      "sha256": "ffe5db31ab83c9196ae6c97ea6523a96dce0db3ab88986c0743fc0dd6c003156",
-      "target": "both"
-    },
-    {
       "path": "en/works/mcp-level-sequence/docs/connect/index.html",
       "size": 14045,
       "gitBlob": "68b782f012a39f4f813700b280725847d5cbf3f0",
@@ -2596,111 +2519,6 @@
       "size": 35489,
       "gitBlob": "869a71a50d175e976f0c71d8e7c878e38a9c91f7",
       "sha256": "353ac8ebdb772b6fc0a2946b11c4c606db5e10a5fb52012eb5e8971b135eaa4d",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-material/docs/connect/index.html",
-      "size": 11577,
-      "gitBlob": "0ff8811af89ecd06f22282ebc71e0391f6e3ed6a",
-      "sha256": "2082b4c4e28133a1229275161e8726e817361307b52aaebe2b98b14499671913",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-material/docs/edit-graph/index.html",
-      "size": 38621,
-      "gitBlob": "d305ce3e5ca499c018215057b89e83ee0e723783",
-      "sha256": "5fadc42a94fadf172f92faf28ea9ffb799dc7cab4a53d4236e7fed28bca1a07c",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-material/docs/instance-parameters/index.html",
-      "size": 37108,
-      "gitBlob": "e5f6152d82382764a0afcd5600bb433cc1a17d26",
-      "sha256": "a9dbeed322919d4d220a02ab32b9a67f00cf701554afc15ea7c0909a9487655f",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-material/docs/material-assets/index.html",
-      "size": 11137,
-      "gitBlob": "7d4fd0a326fb26fe4042d7309cd89505e511884f",
-      "sha256": "7e5a0d8380b91a438e447866386b966cde7270b2fc8c692d67da9c540df55b13",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-material/docs/material-compilation/index.html",
-      "size": 11311,
-      "gitBlob": "8d1ee3570de9994d837c38773170c6787f1d50b5",
-      "sha256": "930b3b0062e4ca8dc96739b080c564c4f36c39f439b0e2f1f521e9ec0fdc8052",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-material/docs/material-preview/index.html",
-      "size": 10434,
-      "gitBlob": "898a35ff75ed906b72b7f5b941ca00604c371d70",
-      "sha256": "b5718fd1b3fae3883b018ffaa41d767fce0092613d28bb06a252b084bcfa4a68",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-material/index.html",
-      "size": 26668,
-      "gitBlob": "ecde1022c1b4cccac1df07eadd155753219ed875",
-      "sha256": "84b77ca96fc1ef982a61008d0dc9ebfb8b90b96f6c26c3828e47284846e4b50a",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-niagara/docs/edit-emitter/index.html",
-      "size": 12980,
-      "gitBlob": "255e5ca23cdf4649126e05c41c54ef0ac1394cdf",
-      "sha256": "056b7997b9f73293bbb5bbb3c5edf80bf85f7165cfa9abee7d500f422e37df0e",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-niagara/docs/inspect/index.html",
-      "size": 14449,
-      "gitBlob": "dd7b815607ff48a1ddaf34f68ee7265a4b75df9c",
-      "sha256": "da042a740507c9a5b85e5b5648851222a25801ecc387ac9b8837254c4f7b141f",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-niagara/docs/niagara-preview/index.html",
-      "size": 11523,
-      "gitBlob": "83cab7410106811af5de42bdd3a79f9d0b31ce85",
-      "sha256": "29f820ee0bdb0e7a3195cea1212a20a40468c4144043fcdaba7d2bdd6615fda8",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-niagara/docs/niagara-renderers/index.html",
-      "size": 11861,
-      "gitBlob": "504c64b9888fb68cb83a750e0e599f8344c296ef",
-      "sha256": "cbef2744ae467d026734784439fcda19f2a703f08c510a5d39df3c125682d0a4",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-niagara/docs/niagara-system-assets/index.html",
-      "size": 11448,
-      "gitBlob": "4e3b88eee59835577a3b5676e16f46dbf671af61",
-      "sha256": "3a9ab25d6269ecc9f271a80fbfdd37c312f3a12ab449e474ddb719fc13d16f7f",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-niagara/docs/parameters-preview/index.html",
-      "size": 12210,
-      "gitBlob": "82489514c59192a8a779b70193d7d3796fe869ea",
-      "sha256": "fe48bf20763664e7277c350ab916159c47a5a35de6ec44f435a8aaab41f66c7c",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-niagara/docs/quickstart/index.html",
-      "size": 12435,
-      "gitBlob": "27d86e2f60f8bd59ee11ed51c4adeaebc9c89a35",
-      "sha256": "e297b3262524b58cf0aa3b11f61f1730ca830721847dade809b1fa6e5b8895ff",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-niagara/index.html",
-      "size": 29407,
-      "gitBlob": "2bea0b610e5f46fd99b63dab70d4266cf833d8c8",
-      "sha256": "f2333d33834ce0ef1e5e3b0e566f67eea144098bc549be65d56e7bcbe06ad4f6",
       "target": "both"
     },
     {
@@ -2883,174 +2701,6 @@
       "size": 36213,
       "gitBlob": "b717e474e1a21a8134fca9c4ceea2b790ca01412",
       "sha256": "f2ce7f8b21d83d17fd2fc593114f044235f7ff67a7e2b12e83fc878791c9f1d2",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/actor-components/index.html",
-      "size": 14106,
-      "gitBlob": "b8b06b4100fe9c64fd3a9e48a6b6c45e9b8f2c63",
-      "sha256": "b6fff16b567241281e9ae941d63b1041f90a5c904050bab866fa70b27d3e5766",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/actor-hierarchy/index.html",
-      "size": 14789,
-      "gitBlob": "07ab17ae686ba27929ff6ffcfa6b0c063e706a5e",
-      "sha256": "67b77a16cf7023422375f85490887174c7e614a94ab75aef124507defc7db394",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/actor-splines/index.html",
-      "size": 14734,
-      "gitBlob": "61bc6bf42506eb623861d9e34f18d2ba7c49bbcc",
-      "sha256": "a67c1ca1e58734525d6dd24d34928707303def015e9456de0c94c73e6428dbcf",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/actors/index.html",
-      "size": 17575,
-      "gitBlob": "9826126b59e7c0ef28a93219c030ca660f49a7ba",
-      "sha256": "d834df5dc7d0ee34cef1ac0793bc11f68538f96ed54fd8a108fe8c860c62f158",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/connect/index.html",
-      "size": 41204,
-      "gitBlob": "fbe76aae23454983eeca6867e946e982b1544b3b",
-      "sha256": "ec205b93fa2a162a8b44ece9ab2836cdd77966c7a3222cd2a606f81c9219b995",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/editor-pie/index.html",
-      "size": 13585,
-      "gitBlob": "ada385c8287d9f58278451d7c43b56b68438fb4e",
-      "sha256": "1f4bee94fb138c5cff4d6a9667aecac9f3a6a381cf625191ddb8953b77f1c5fb",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/editor-viewport/index.html",
-      "size": 14691,
-      "gitBlob": "1609e9ff79d468450c01059faf775114c67ef2cf",
-      "sha256": "3a92c4340ff4d99302bd480d6902fa4733f4f30ee7e478f9021a67563108daa3",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/foliage/index.html",
-      "size": 13763,
-      "gitBlob": "f446e163875987d1dfb8c1dd63aa2eb2f84df042",
-      "sha256": "3d3712ca055be033b54468db126cf97d10df621e2419a7959b2a332a3373f647",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/instanced-meshes/index.html",
-      "size": 14907,
-      "gitBlob": "60ec270e976bf73a74a37421bd500d41f6d88433",
-      "sha256": "2183aa4aa2e760222f2dfcd8b7fdc8c1d681acbbdc25e6f92a6b6a1d1f475576",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/landscape-paint-layers/index.html",
-      "size": 13815,
-      "gitBlob": "9823622b74ef959959f8879b771b1c0b39feb457",
-      "sha256": "48baf77d2691597692cdfe6b0ff2b8bfcb87fdeaca57c0d69fd8a900cda3d77f",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/landscape-splines/index.html",
-      "size": 13750,
-      "gitBlob": "ad8286bf69814c5fc15654d1f28741ddc046c35d",
-      "sha256": "3619bfe5de02f6cffab23f604ffc41e7c258a52c0e6a57e2f071e1c75502d921",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/landscape/index.html",
-      "size": 14853,
-      "gitBlob": "ff86df83878daae4bcc29705bb518fb54ff5b314",
-      "sha256": "ff18c746d16d1c8125b4a366be7e62e1bde1fce14c00ef5513587625c98ca93d",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/level-instances/index.html",
-      "size": 15885,
-      "gitBlob": "9ed1bb0a8da57ffbf83369de4779e5af4375939b",
-      "sha256": "b44955a9a21fe0b0d38d48f74c4524d3699730af0c50a5c3a0831d56e2bdf14d",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/lighting-build/index.html",
-      "size": 13650,
-      "gitBlob": "8ff66b21038f60483954b98f637c754f01677e62",
-      "sha256": "87161546d27f81765ffb426bb3d4f9ee9de17779ea46662895d553615b1a6009",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/maps/index.html",
-      "size": 15245,
-      "gitBlob": "3d7ec497a6bdd484c68fd50ff7373296dfbdddab",
-      "sha256": "6bff5430ab65f9d779680d2f780f8b4eb116db0303e0cf3372729c8bf02d8ff9",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/materials/index.html",
-      "size": 15189,
-      "gitBlob": "b9e30fd418d11a96ed30ac467aec585538d3dc38",
-      "sha256": "854343c68a0244be108c8284b36126393f39fda3b8dfc07c91095a74adfefbed",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/navigation/index.html",
-      "size": 15005,
-      "gitBlob": "37b1597fcdb9aaca9f42508fc16208cccf7d1cd1",
-      "sha256": "602fde9a1e799ed65520d505db35b901d66bc84ff0973464cc27c4eeb2ef5a2d",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/save-level-packages/index.html",
-      "size": 14290,
-      "gitBlob": "2ef584bd13074ce6792f6c020788f06d086062fa",
-      "sha256": "98221aaaa6633299946aa94dcfde05889028daaba9fe3636ecfc26b3a87cbb50",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/streamed-world/index.html",
-      "size": 16519,
-      "gitBlob": "b947d7cb1f9401d90e9c8579e160a0ab01edcae8",
-      "sha256": "a4fd8993484880c77a6a0b0e731110d8443b277b453609f8366baa136d307ccf",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/streaming-levels/index.html",
-      "size": 15085,
-      "gitBlob": "341d92e3ab5e46502e6ffc3a30bc5c2b0419b929",
-      "sha256": "a621f9d44d3d88e1289fc581dd14acb00ba797d09580b93ee467b4ad40d87035",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/viewport-statistics/index.html",
-      "size": 13673,
-      "gitBlob": "1b26b4780d831fc3fb21106284ccf0af2c7944f9",
-      "sha256": "bab23f029515cb72748503386158261fd7b3fe334efcfdb82b83be07266ec817",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/world-partition-regions/index.html",
-      "size": 15023,
-      "gitBlob": "17dd274c4716873d171511a4061df871ad157aff",
-      "sha256": "25bc0c287c486b9fea7c1505bbe543e1574be7ba4db6b6ad4910acd985d1a550",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/docs/world-settings/index.html",
-      "size": 14062,
-      "gitBlob": "ec2a17bfb5e5ed580521f3ec6dd7575f85cb98cd",
-      "sha256": "64976da2d5e1c9a0dbd4145c623eef588fbec0b40dc5482b6c920b8b80dc72f8",
-      "target": "both"
-    },
-    {
-      "path": "en/works/mcp-world-editor/index.html",
-      "size": 26036,
-      "gitBlob": "4939d16a7298c55418f7fc7dcbe0bfcaf1f8932c",
-      "sha256": "777aa5599ad2f1ecc42b44b0e2ec9a1033aa740d89a24e39f07a8e8256b83152",
       "target": "both"
     },
     {
@@ -4034,38 +3684,10 @@
       "target": "both"
     },
     {
-      "path": "media/covers/works/mcp-dev-tools-20261101.webp",
-      "size": 172636,
-      "gitBlob": "3f41a0a12c8f5423c1e9f44220f8aafd32315531",
-      "sha256": "eb39b861e64f9f7acbb4269fec71b0f4ebe5b212f40dd9a6f57be778473288f7",
-      "target": "both"
-    },
-    {
-      "path": "media/covers/works/mcp-material-20261101.webp",
-      "size": 204878,
-      "gitBlob": "72b0e44aeb0bbb1c7d022fbccab9d8f0adcda386",
-      "sha256": "c70f30e2780c5835054b55afc5004753963f64b1157e287767b6b38ba46ecc06",
-      "target": "both"
-    },
-    {
-      "path": "media/covers/works/mcp-niagara-20261101.webp",
-      "size": 182968,
-      "gitBlob": "47ad2309455be2602fb369a3d118b5df70ecf7c1",
-      "sha256": "b2461ac5c7a3b479fd59ebae8dfccf1d777000374d058713bbd88bf82d9f13f0",
-      "target": "both"
-    },
-    {
       "path": "media/covers/works/mcp-umg-20261101.webp",
       "size": 110068,
       "gitBlob": "504df09acd203c229435d8a33ab606a3372501ad",
       "sha256": "50f5b107bfb3c75997dba5f2ec31bec88ee5928636cd12e1fa4eff21fce2bdce",
-      "target": "both"
-    },
-    {
-      "path": "media/covers/works/mcp-world-editor-20261101.webp",
-      "size": 413242,
-      "gitBlob": "e12cfb1384a79545f2aed57b728850466793887a",
-      "sha256": "2482512fc87da29a940c13156915915be2f0f43f8011264152cac53fae22cbb0",
       "target": "both"
     },
     {
@@ -6555,9 +6177,9 @@
     },
     {
       "path": "sitemap.xml",
-      "size": 190038,
-      "gitBlob": "2f7e85cbd3223413721bef1796055757c9cd4e9d",
-      "sha256": "1309d555594ef0ed955c010ce68e3cd0bd6a811a2cb039479505eac63bc0e523",
+      "size": 160274,
+      "gitBlob": "b3c613187eab362cc6133163470a16a73f3002ca",
+      "sha256": "92a024ea78795145e31031cd057d23ab790375dbb377f8cb06ec70885b1f8634",
       "target": "both"
     },
     {
@@ -6638,38 +6260,10 @@
       "target": "both"
     },
     {
-      "path": "works/mcp-dev-tools/index.html",
-      "size": 1820,
-      "gitBlob": "f937bc7b4442a6b6aca3323078b27e533932d841",
-      "sha256": "bfc2dae256162289a43e2789258ee3811781d5a746012a06292786a06a2a8041",
-      "target": "both"
-    },
-    {
-      "path": "works/mcp-material/index.html",
-      "size": 1776,
-      "gitBlob": "cc770f9f0bd41679fe123cb76926cd81de59e0aa",
-      "sha256": "b10913fde3f63dc82e60969ae278f13306f93d6f3f07187f34ebb02e4626ec5d",
-      "target": "both"
-    },
-    {
-      "path": "works/mcp-niagara/index.html",
-      "size": 1870,
-      "gitBlob": "74ad56d252ec3234e842740b81b0457ecfce9a61",
-      "sha256": "b91331fb73fe51a9ec7d967f8e3422f5e9cae623da8b033e792863d317d01423",
-      "target": "both"
-    },
-    {
       "path": "works/mcp-umg/index.html",
       "size": 1883,
       "gitBlob": "0a14c773ad7d5cb2018dd9411b9454307e298abd",
       "sha256": "46e6d622a70c48a6d28bd77f45045ef17eaf4ae0e98750663d653ab2122a9d80",
-      "target": "both"
-    },
-    {
-      "path": "works/mcp-world-editor/index.html",
-      "size": 1787,
-      "gitBlob": "cff470f5623e46db212ea275dbb40ccadd7daf31",
-      "sha256": "af7e2437f08264ea8013fb17f43cd2a984d7173764e37493727024cf02ef0c5e",
       "target": "both"
     },
     {
@@ -7382,8 +6976,8 @@
     {
       "path": "zh/index.html",
       "size": 15811,
-      "gitBlob": "4a950cd43a8c0d170b61b0cfec9d5bf07d592384",
-      "sha256": "47d1d7a5de50f917c2c3116cebdbe6263e237b1ecaee9d4af78ca293fdb1d6a5",
+      "gitBlob": "457dc2d424146658feb721207c1c139609108122",
+      "sha256": "23fbda47901206b0915b77a4aafe1a48dc324f614cadb895207aaa9d3ce0ade2",
       "target": "both"
     },
     {
@@ -7472,9 +7066,9 @@
     },
     {
       "path": "zh/works/index.html",
-      "size": 34802,
-      "gitBlob": "e0bbebfe0e3409bff4ecdfd6c2e762cec581c618",
-      "sha256": "0c0dfdcd7aa0ebfdc800d59a2f5777327fd3d5d2fbdcbe7878995ac750e38af9",
+      "size": 31230,
+      "gitBlob": "2954b61bed14fa9270e9bf89a2ee2b225e0ceffe",
+      "sha256": "a2c1ef3f61e14ab29265dfdf71f3fd36b7ec2b600277a2462d7eac90f7e7df60",
       "target": "both"
     },
     {
@@ -7681,83 +7275,6 @@
       "target": "both"
     },
     {
-      "path": "zh/works/mcp-dev-tools/docs/asset-registry/index.html",
-      "size": 12390,
-      "gitBlob": "6e5499f7188c7b2de13e06d02b98c4b1b53032d6",
-      "sha256": "f34b34bf361cf2d16b41518e978f5ce1f42bff40120ff2177fbd6bdab665e9e1",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-dev-tools/docs/connect/index.html",
-      "size": 13947,
-      "gitBlob": "95ddf824e311b4d007661218f03aa4bb1c4df67e",
-      "sha256": "e602b18f3ab8ae17b492e52f64bf646fb351871c797653450d34a102056d56cf",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-dev-tools/docs/curve-tables/index.html",
-      "size": 11823,
-      "gitBlob": "b9e24b7c3d56e81b28219b21701f582f31b222a6",
-      "sha256": "340d89ec84efca72458e3345ab963f7d5760c397085225fffffd9025fe0154a9",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-dev-tools/docs/curves/index.html",
-      "size": 11675,
-      "gitBlob": "8765daa003830613fe6ba79479fcc4deaefd383a",
-      "sha256": "9addacf880f7c71af59d6dc687b3c68b2b0a3d7c9310a724c2ea2946e90204d5",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-dev-tools/docs/data-assets/index.html",
-      "size": 36559,
-      "gitBlob": "037c86dcdc6a1e1db47c30f066fb72e3ee5e02a4",
-      "sha256": "6b6ebe7e8a0d39a3302784c06ecee367c693570549027bab5327e1a28ac15c0d",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-dev-tools/docs/data-tables/index.html",
-      "size": 12017,
-      "gitBlob": "510f0511a654a8bb68e721f6b3fc1a6d82eb9487",
-      "sha256": "f552f87ca14c06fae3f2a341cbb4f773b99ea217f4acf7fc9ac119442ed7e652",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-dev-tools/docs/enhanced-input/index.html",
-      "size": 14374,
-      "gitBlob": "fc9030f59426bc52bd6c82428d40c2f58e912185",
-      "sha256": "5c7ebd32aba005cf0906e237dcf06c55b1b77f341bdb7dbaee0bf8ed98b18a0a",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-dev-tools/docs/inspect-editor/index.html",
-      "size": 18834,
-      "gitBlob": "2a527ff675e3054567f110cc236fcfeddcf1fe58",
-      "sha256": "6f8a5ad12077cf8c12cdf7113d064eaa2f39bec1ab93c8e9297fe56b5f254e2a",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-dev-tools/docs/primary-asset-labels/index.html",
-      "size": 12049,
-      "gitBlob": "c03adbff5cae26c18569f82210d2a4c3920c2295",
-      "sha256": "a95d00b1c09c66b74c31286ba846a89aaad589ed6bdb52899b1ed84e97adf530",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-dev-tools/docs/string-tables/index.html",
-      "size": 11966,
-      "gitBlob": "0c77232c1d85b8d80a2036da7542246786895e7a",
-      "sha256": "8df759ee592400bfd5653a258d7cbb53eadd639b6881a4740b6848bff724bb3a",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-dev-tools/index.html",
-      "size": 29911,
-      "gitBlob": "722dc52c19c00ec8f12db9c697f3743d4c36f16c",
-      "sha256": "936a7a4de66ddc6d9df5dd3df2f19221fb9fa978ff8d03911eb71b1bbd6a4755",
-      "target": "both"
-    },
-    {
       "path": "zh/works/mcp-level-sequence/docs/connect/index.html",
       "size": 13827,
       "gitBlob": "e60028540ef541394e96ba56e320d9b0c06466f0",
@@ -7804,111 +7321,6 @@
       "size": 35464,
       "gitBlob": "9018b013e30ee4a0e8934a9d2bdc350bbaf25a04",
       "sha256": "cf337eae0603cf221bfa6d9beecbe747278db9f9805d8f6962c0aa5a7decc210",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-material/docs/connect/index.html",
-      "size": 11445,
-      "gitBlob": "8d2228fa17b8661c070d165d4a4749344cd3fe46",
-      "sha256": "eefb4d8cf88bb5d9658781f2904d0681a1f1cfd1bcb18491051097baa0c2329b",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-material/docs/edit-graph/index.html",
-      "size": 38337,
-      "gitBlob": "2ef80bf4173ffa61266ca93c51eeaccd56642a31",
-      "sha256": "36391ffcdd50e823f50243e85fb00e9aeaf2ce5c059a23fa3f564f3c106ac039",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-material/docs/instance-parameters/index.html",
-      "size": 36815,
-      "gitBlob": "ecdae52cde74b77b5e81b11baa2b1fb8a3999198",
-      "sha256": "eed00cb728591ef8c54e702ecc7ae4f5ba56068aa32aa4aa296d09ecdb9abfd7",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-material/docs/material-assets/index.html",
-      "size": 11129,
-      "gitBlob": "c98a9a9aab3b8ef9badb7f0264de3a1aeb2146d0",
-      "sha256": "7563200fbab7b46d7074d8cd9abd54a54e5a8b2931525f025fc649992a2fff4e",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-material/docs/material-compilation/index.html",
-      "size": 10973,
-      "gitBlob": "d48c02cd01746d2a13c04c862a63f25d908f4942",
-      "sha256": "9fa7f4abd80006bad9d9901b10408f2383cd334a90a684257a0c8f84df7d4a6a",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-material/docs/material-preview/index.html",
-      "size": 10440,
-      "gitBlob": "b34686515b5266c2e00cf7417e7e5448171d3887",
-      "sha256": "0c9be6b0103ffd6bd99bac7703550279eb0520e6f8d04d362942d283c9ee00db",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-material/index.html",
-      "size": 22130,
-      "gitBlob": "b7ed3b47edc7ac8f5f268cd016f2e3fd1e545e35",
-      "sha256": "c64fd555e2bf290ee5af7c6354ac4796feed820bf05760efbc705df60319c2a2",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-niagara/docs/edit-emitter/index.html",
-      "size": 12836,
-      "gitBlob": "63530870ccd0866582f9c32d5d35c048c5112f75",
-      "sha256": "482685c09d0f19d64899a024e2984803ea865a5e99ca9db47bd37aebe8536850",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-niagara/docs/inspect/index.html",
-      "size": 14033,
-      "gitBlob": "a0ac5e8c0dc16b00cfb1c4abb873463b9bea9559",
-      "sha256": "c79454c8ac45d21bc3ac1503d46327b27e7f026d9a6a31a15772b54f53d8e0b5",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-niagara/docs/niagara-preview/index.html",
-      "size": 11697,
-      "gitBlob": "c260e779cffc402443878ac0c9b42ac44f20ce8a",
-      "sha256": "288a1f5216f53e357605f52e9fed1b73017e909baca4a5695ffdd6b46aedb771",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-niagara/docs/niagara-renderers/index.html",
-      "size": 11928,
-      "gitBlob": "66f91409cfc85ba44d285851b4514dd77b1ab315",
-      "sha256": "9a7af8beeefe1c2ed84a8e392229d173a8b6123fb4c3908f8401a3d9a94ec8de",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-niagara/docs/niagara-system-assets/index.html",
-      "size": 11520,
-      "gitBlob": "6a4940080f69d8cae9c6e3b75bf6e989c8354240",
-      "sha256": "c5fb9eccd8c5f58b81d9744d4ce122e8a1a5f426cf036b9fe1f18023bfbc1d6a",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-niagara/docs/parameters-preview/index.html",
-      "size": 12056,
-      "gitBlob": "a0108a1838ceb9cd2edc3750c9c797a19367c5aa",
-      "sha256": "0b989c270ec5587656274d8ccbe8fb61e9782fa91ee8840ff4056de14f247d46",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-niagara/docs/quickstart/index.html",
-      "size": 12200,
-      "gitBlob": "8de1307b2bff6fbef064f47bc47a2e32be9b1d95",
-      "sha256": "7d7c988ab4f593d81f4d114e50432cc1f9a35dc5f6823bb983f7fa40e2556731",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-niagara/index.html",
-      "size": 28578,
-      "gitBlob": "6556100d28e9396c9c0beaf86003336e592b237b",
-      "sha256": "879dc80d61a0a2e0287c206c4b8bcb387f97ee2221b0f9ee3b86affb46bc86fa",
       "target": "both"
     },
     {
@@ -8091,174 +7503,6 @@
       "size": 34803,
       "gitBlob": "f87a68b39e25db7df3eaa5eb367919c0f5dcda0b",
       "sha256": "b22a20fb48d57a290e07818e1cbca30687d8ab6093a147a065a0457512d4cc0e",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/actor-components/index.html",
-      "size": 14253,
-      "gitBlob": "4e8bdb0a18d0a094f2c9c83769c9001989f15e22",
-      "sha256": "5d8774329b78e36dce5bd926e7c73701bc2b3292ad4ab0b079065bf5b5688531",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/actor-hierarchy/index.html",
-      "size": 14910,
-      "gitBlob": "35b2edf6180d430e442946951dd739d362bf9f6a",
-      "sha256": "534ffcc1c708b6d87fecc9d11641a55fe6db71ffb2cebfea4c9ea64a15ce5840",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/actor-splines/index.html",
-      "size": 14742,
-      "gitBlob": "e8caba48bdd01e958150139a31343cd69bcc5c8d",
-      "sha256": "118558d115618d5d59c477e17fe3cf83e74519b94f1ef446be6baacb8801749f",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/actors/index.html",
-      "size": 17579,
-      "gitBlob": "5de4c7457693514e696dcfbd86e37282752b72e6",
-      "sha256": "a8bfea51648684e61e8ca5c6bb934e64c67d64d5e7b893b11065c8907d59628c",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/connect/index.html",
-      "size": 40854,
-      "gitBlob": "1d5ec73f6b82fdbb96034df9063901be5d96d360",
-      "sha256": "40f8a116573e4b076c3cd7260ffd150b6a3ac25a6034254206219e051dbeb276",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/editor-pie/index.html",
-      "size": 13493,
-      "gitBlob": "91788328e4a6e407b1c5aff273a09e56bdd510cf",
-      "sha256": "76224bd1b6566e8e1b1201c6e6f5d97a9ed7a05f3656e1b049b7ffa1e945a54b",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/editor-viewport/index.html",
-      "size": 14671,
-      "gitBlob": "48601a1819f5bbdf0564edfd6050d612c5d753df",
-      "sha256": "6c7a66a1a3a4c72420519eed2ac6cbf954eb841794be0984124f1783aa64a6eb",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/foliage/index.html",
-      "size": 13597,
-      "gitBlob": "093cf32fbeef4f2cace9c5b19d7bf167d23fa231",
-      "sha256": "53abb301069ed4749225ec9c13e4efb79af2bd6d7e8a1cd9f0295e1daa15e51d",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/instanced-meshes/index.html",
-      "size": 14846,
-      "gitBlob": "7d34a5f7cd470cbd1fade659d6b45e8a6380c75c",
-      "sha256": "23212ba38146c28a304c64f51ce665f0448d34489f8e98f985842d0061790f84",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/landscape-paint-layers/index.html",
-      "size": 13673,
-      "gitBlob": "49a8d47bdd836724c8d21e00b4fc79a9961e76ed",
-      "sha256": "aea66a346f404e5b21561ecff3da1380d001584b6d86023f2c317f9b3e84dfae",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/landscape-splines/index.html",
-      "size": 13650,
-      "gitBlob": "32aea047fcf94623d31cda83640693c246b22a75",
-      "sha256": "eaeacc1020a8e6346222ee806f029ec4b5b1ee3eb26cb6f91af3a790f730a68f",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/landscape/index.html",
-      "size": 14639,
-      "gitBlob": "f90a4aad9e9391cb40197ef9e875522c8af3639e",
-      "sha256": "6d3a9591357d324757bdb515603963cc1ea0e7659db794ceffd31944c546b440",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/level-instances/index.html",
-      "size": 15791,
-      "gitBlob": "34418f3419e99234f143f4f6f5614e56927bf340",
-      "sha256": "fdd1c1fe2d42eb2c6ee00918f3d563ba3a45161ade188ffe0d3f28ebcf302f26",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/lighting-build/index.html",
-      "size": 13569,
-      "gitBlob": "e9f15cedb2353f741bc25f285a9e3f1dac2c07a8",
-      "sha256": "3c3ccb00210d0da5010a9673e3d1dc9c4044a641d0f8bccdedd0c1729b62b066",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/maps/index.html",
-      "size": 15560,
-      "gitBlob": "2d11424bf0c88ed71022cffdd3e1908e0aedc99f",
-      "sha256": "2491faa734126763849481ffaeabd2e516438c19a66c588845ceb3c44668f8e3",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/materials/index.html",
-      "size": 15132,
-      "gitBlob": "3b456fb936f25a95055bb3b5245d19fec8502680",
-      "sha256": "a096bd343a2f685d2a09caf32e2350f8840c62a561b28770ff2ffc904e896697",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/navigation/index.html",
-      "size": 15025,
-      "gitBlob": "a42b15733907f84812abe3481f25af931934fdc3",
-      "sha256": "2d0a1f3cf46f6fe9ae491421fbbda75f40010997944461c97b2c2e283431ec5e",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/save-level-packages/index.html",
-      "size": 14332,
-      "gitBlob": "c4d988fac3ad025dc93cc8fa8b7c6ee2c0df1d16",
-      "sha256": "8850809ff2527d05bb57ea74281e29ba88a1b808e6aefebc126948dfb6563c7b",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/streamed-world/index.html",
-      "size": 16548,
-      "gitBlob": "8375a6b17e19ad7688f2463aaa60a5b966494dc3",
-      "sha256": "818a117065caf6e13faeebd24a03fbf24497ff32baa0e461fc218202a6004afb",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/streaming-levels/index.html",
-      "size": 15077,
-      "gitBlob": "7c6fdf79de02c943932ac742a84052e7791cf70c",
-      "sha256": "d60ecef92ea3d48a4fcbb1ffca05498fe2a75bd216153dc2da30d5fe6fbce0fe",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/viewport-statistics/index.html",
-      "size": 13575,
-      "gitBlob": "58fa084ac05a00298f024de99af46d2be7e2075f",
-      "sha256": "77194b5c411446504b8e2a27da6c69122274b62b4d84afcb31116382edaa6b80",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/world-partition-regions/index.html",
-      "size": 15136,
-      "gitBlob": "490480d70db8ab5e79ed8192371ffb686546b699",
-      "sha256": "c2648a23df4c4b78e93fd4e070f5d39dfa3ae1fe0a045f5968b0d8a396cd5aea",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/docs/world-settings/index.html",
-      "size": 14203,
-      "gitBlob": "05837700245f75878d617052c10a2558c770d2cc",
-      "sha256": "883a4c85f7db8dd843d289a3a6f4dd08bca104f3adf3193fa264205a1d3dde7d",
-      "target": "both"
-    },
-    {
-      "path": "zh/works/mcp-world-editor/index.html",
-      "size": 25245,
-      "gitBlob": "be2d50aa778a024d928d12f57327c84d893bf2df",
-      "sha256": "fd34562aefd45a0b646f059369bff30dcdf7903c57f9464b3cca44734ad4d63d",
       "target": "both"
     },
     {
