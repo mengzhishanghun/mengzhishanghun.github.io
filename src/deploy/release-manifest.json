@@ -2467,9 +2467,9 @@
     },
     {
       "path": "en/works/mcp-blueprint/index.html",
-      "size": 39958,
-      "gitBlob": "a216121ab0ea77a6abc82fc53efe98054c424fe8",
-      "sha256": "9b1a7c02e978cd28331b9f22df20c4d7ad91cc0fa3fc0f82ef42b1f1cd740208",
+      "size": 39978,
+      "gitBlob": "20e0c616308e53442dd4e3630ca0fe0382153b18",
+      "sha256": "78a7ac15dbbb2d9eed7a4b4be03c2ebf4f9d72eb9b835bbd81e422fd10419e29",
       "target": "both"
     },
     {
@@ -2698,9 +2698,9 @@
     },
     {
       "path": "en/works/mcp-umg/index.html",
-      "size": 36213,
-      "gitBlob": "b717e474e1a21a8134fca9c4ceea2b790ca01412",
-      "sha256": "f2ce7f8b21d83d17fd2fc593114f044235f7ff67a7e2b12e83fc878791c9f1d2",
+      "size": 36221,
+      "gitBlob": "1b3383e884af5ebcf84a3592436ac2ecf8fb5be3",
+      "sha256": "612b1250b573e7c5d5390b9e4cf2ddf446260dede5c20ae0d165fc35db102698",
       "target": "both"
     },
     {
@@ -4832,6 +4832,13 @@
       "target": "both"
     },
     {
+      "path": "media/imported/projects/2a1ce473ac85134cc44a71abe0ca89876ed71a1697d05a5d2fedcfc3dda334a7.mp4",
+      "size": 29328142,
+      "gitBlob": "1f0c73b2839ce9101f8910aafe82996547ca2cb4",
+      "sha256": "2a1ce473ac85134cc44a71abe0ca89876ed71a1697d05a5d2fedcfc3dda334a7",
+      "target": "both"
+    },
+    {
       "path": "media/imported/projects/2e8771f9b9fe98d32922db0814f61308bb1d9572c1cc9a52560944ef08528dcb.png",
       "size": 1124526,
       "gitBlob": "b9d6881d90ac9a29f979a9393f807f8a931c4df4",
@@ -5144,6 +5151,13 @@
       "size": 838492,
       "gitBlob": "02f46f4f5e9ae6090e9fb31043b206c07bc5516e",
       "sha256": "d73d009c31d90222ed00be589a11cf9b8f6ba5f10bd19dbae5c457d757052319",
+      "target": "both"
+    },
+    {
+      "path": "media/imported/projects/d9704d2475ee375948e0bdb9f41a06eb3e9e092e95c77a413d73d714dbd996a4.jpg",
+      "size": 347583,
+      "gitBlob": "33923f9f9f3c8affcd76e1868b992655c288f996",
+      "sha256": "d9704d2475ee375948e0bdb9f41a06eb3e9e092e95c77a413d73d714dbd996a4",
       "target": "both"
     },
     {
@@ -7500,9 +7514,9 @@
     },
     {
       "path": "zh/works/mcp-umg/index.html",
-      "size": 34803,
-      "gitBlob": "f87a68b39e25db7df3eaa5eb367919c0f5dcda0b",
-      "sha256": "b22a20fb48d57a290e07818e1cbca30687d8ab6093a147a065a0457512d4cc0e",
+      "size": 34841,
+      "gitBlob": "ef1ab4192e7d944e17f0995cc630584ff73f36a4",
+      "sha256": "c2870006e01c6c8d426ac41e03f9e34088dbf38ec2cfc91db0bec284b3242b0e",
       "target": "both"
     },
     {

@@ -3856,6 +3856,22 @@
       ],
       "sha256": "e714cafa9dd44f0bdf30836543c59007410a219991d43d65c1412580dcb05c4f",
       "mode": "frozen"
+    },
+    {
+      "source": "src/shared/project-media/2a1ce473ac85134cc44a71abe0ca89876ed71a1697d05a5d2fedcfc3dda334a7.mp4",
+      "outputs": [
+        "media/imported/projects/2a1ce473ac85134cc44a71abe0ca89876ed71a1697d05a5d2fedcfc3dda334a7.mp4"
+      ],
+      "sha256": "2a1ce473ac85134cc44a71abe0ca89876ed71a1697d05a5d2fedcfc3dda334a7",
+      "mode": "frozen"
+    },
+    {
+      "source": "src/shared/project-media/d9704d2475ee375948e0bdb9f41a06eb3e9e092e95c77a413d73d714dbd996a4.jpg",
+      "outputs": [
+        "media/imported/projects/d9704d2475ee375948e0bdb9f41a06eb3e9e092e95c77a413d73d714dbd996a4.jpg"
+      ],
+      "sha256": "d9704d2475ee375948e0bdb9f41a06eb3e9e092e95c77a413d73d714dbd996a4",
+      "mode": "frozen"
     }
   ]
 }

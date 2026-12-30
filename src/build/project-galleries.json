@@ -817,16 +817,16 @@
           "id": "ob-video",
           "grantId": "work:mcp-umg:ob:video:1",
           "alt": {
-            "zh": "项目视频",
-            "en": "Project video"
+            "zh": "MCPUMG 中文配音介绍",
+            "en": "MCPUMG introduction with Chinese narration"
           },
           "poster": {
             "grantId": "work:mcp-umg:ob:videoPoster:1",
             "width": 1920,
             "height": 1080,
             "alt": {
-              "zh": "项目图片",
-              "en": "Project image"
+              "zh": "MCPUMG 介绍视频封面",
+              "en": "MCPUMG introduction video cover"
             }
           }
         },
@@ -910,7 +910,26 @@
             "en": "Project image"
           }
         }
-      ]
+      ],
+      "localizedVideos": {
+        "en": {
+          "id": "demo-en",
+          "grantId": "work:mcp-umg:localized-video:en",
+          "alt": {
+            "zh": "MCPUMG 演示视频",
+            "en": "MCPUMG demo video"
+          },
+          "poster": {
+            "grantId": "work:mcp-umg:localized-videoPoster:en",
+            "width": 1920,
+            "height": 1080,
+            "alt": {
+              "zh": "MCPUMG 演示视频封面",
+              "en": "MCPUMG demo video cover"
+            }
+          }
+        }
+      }
     },
     {
       "entryId": "work:mcp-blueprint",
@@ -919,16 +938,16 @@
           "id": "ob-video",
           "grantId": "work:mcp-blueprint:ob:video:1",
           "alt": {
-            "zh": "项目视频",
-            "en": "Project video"
+            "zh": "MCPBlueprint 中文配音介绍",
+            "en": "MCPBlueprint introduction with Chinese narration"
           },
           "poster": {
             "grantId": "work:mcp-blueprint:ob:videoPoster:1",
             "width": 1920,
-            "height": 786,
+            "height": 1080,
             "alt": {
-              "zh": "项目图片",
-              "en": "Project image"
+              "zh": "MCPBlueprint 介绍视频封面",
+              "en": "MCPBlueprint introduction video cover"
             }
           }
         },
@@ -994,20 +1013,20 @@
         }
       ],
       "localizedVideos": {
-        "zh": {
-          "id": "narrated-zh",
-          "grantId": "work:mcp-blueprint:localized-video:zh",
+        "en": {
+          "id": "demo-en",
+          "grantId": "work:mcp-blueprint:localized-video:en",
           "alt": {
-            "zh": "MCPBlueprint 中文配音介绍",
-            "en": "MCPBlueprint introduction with Chinese narration"
+            "zh": "MCPBlueprint 演示视频",
+            "en": "MCPBlueprint demo video"
           },
           "poster": {
-            "grantId": "work:mcp-blueprint:localized-videoPoster:zh",
+            "grantId": "work:mcp-blueprint:localized-videoPoster:en",
             "width": 1920,
-            "height": 1080,
+            "height": 786,
             "alt": {
-              "zh": "MCPBlueprint 介绍视频封面",
-              "en": "MCPBlueprint introduction video cover"
+              "zh": "MCPBlueprint 演示视频封面",
+              "en": "MCPBlueprint demo video cover"
             }
           }
         }

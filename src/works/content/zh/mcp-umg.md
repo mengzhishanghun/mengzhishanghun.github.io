@@ -31,7 +31,7 @@ MCPUMG 是一款 Unreal Engine 编辑器插件。启用后，它在本机提供 
 
 你可以让 AI 创建 Widget 蓝图、摆放控件、调整布局和样式、制作动画、给按钮接上事件，改完后截图核对效果；也可以让它检查正在运行的界面，读取控件状态、布局溢出和点击命中路径。大多数编辑走 UE 原生事务，可以撤销。编辑只把资产标为已修改，不会自动保存，什么时候保存由你决定。
 
-演示视频及截图中的界面由 AI 通过 MCPUMG 搭建，蓝图逻辑通过 MCPBlueprint 编排，图片素材由 GPT 生成；画面来自 Unreal Engine 实际运行效果。
+演示视频及截图中的界面由 AI 通过 MCPUMG 搭建，蓝图逻辑通过 MCPBlueprint 编排，图片素材由 GPT 生成；画面录自 Unreal Engine 编辑器和实际运行效果。
 
 [安装并连接 MCPUMG](/zh/works/mcp-umg/docs/connect/) · [快速上手](/zh/works/mcp-umg/docs/quick-start/)
 

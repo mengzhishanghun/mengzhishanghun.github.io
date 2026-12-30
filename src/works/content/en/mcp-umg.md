@@ -21,7 +21,7 @@ tags:
   - MCP series
 lang: en
 translationKey: mcp-umg
-sourceHash: 7c7a07f5f1e28e7b10de18f1dd483dd21e46157d5bd7344b1a353aab99b1a40d
+sourceHash: a804bae197594e451c92921abe36aa087cf738bf3876949cb023f4409333afa4
 generatedBodyHash: 2fd4dbe2082dfee3b234ef5c6e4fe34fa9aecaca1503a48e07318122fe07ff9c
 translationStatus: translated
 coverAlt: MCPUMG cover
