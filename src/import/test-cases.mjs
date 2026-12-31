@@ -25,56 +25,55 @@ function find(node,predicate) {
   return matches;
 }
 function one(node,predicate) { const found = find(node,predicate); assert.equal(found.length,1); return found[0]; }
+const has = (a,name) => (a.class || '').split(/\s+/).includes(name);
 function text(node) { return node.nodeName === '#text' ? node.value : (node.childNodes || []).map(text).join(''); }
 const list = parse(fs.readFileSync(path.join(output,'zh/cases/index.html'),'utf8'));
-const records = JSON.parse(text(one(list,(n,a) => a['data-content-index-data'] !== undefined)));
 const validated=preflight({manifest,site});
 const publicCases=projectPublication({...validated,site,redirects:manifest.redirects}).entries.filter(entry=>entry.type==='case');
-assert.deepEqual(records.map(x=>x.slug).sort(),publicCases.map(entry=>entry.slug).sort());
-assert.equal(new Set(records.map(x => x.slug)).size,publicCases.length);
-assert.equal(find(list,(n,a) => a['data-content-card'] !== undefined).length,publicCases.length);
-const categories=new Map();for(const entry of publicCases){const category=entry.projectedCategory.zh;categories.set(category.id,(categories.get(category.id)||0)+1);assert.equal(records.find(record=>record.id===entry.id).categoryName,category.name);}
-for (const [category,count] of categories) {
-  const button = one(list,(n,a) => n.tagName === 'button' && a['data-category'] === category);
-  assert.equal(text(one(button,(n,a) => a.class?.split(' ').includes('content-category-count'))),String(count));
+const cards = find(list,(n,a) => a['data-item'] !== undefined);
+assert.deepEqual(cards.map(card => attrs(card)['data-slug']).sort(),publicCases.map(entry=>entry.slug).sort());
+// 分类：筛选按钮、分组标题、分组内卡片与显示数量都要和分类数据一致。
+const categories=new Map();for(const entry of publicCases){const name=entry.projectedCategory.zh.name;categories.set(name,[...(categories.get(name)||[]),entry.slug]);}
+const groups=find(list,(n,a) => a['data-group'] !== undefined);
+assert.deepEqual(groups.map(group=>text(one(group,n=>n.tagName==='h2'))).sort(),[...categories.keys()].sort());
+for (const group of groups) {
+  const id=attrs(group)['data-group'],name=text(one(group,n=>n.tagName==='h2')),members=find(group,(n,a)=>a['data-item']!==undefined);
+  assert.equal(text(one(list,(n,a) => n.tagName === 'button' && a['data-filter'] === id)),name);
+  assert.deepEqual(members.map(card=>attrs(card)['data-slug']).sort(),categories.get(name).sort());
+  assert.ok(members.every(card=>attrs(card)['data-category']===id));
+  assert.equal(text(one(group,(n,a) => has(a,'cnt'))),String(members.length));
 }
-const searchScript = one(list,(n,a) => n.tagName === 'script' && a.src?.includes('/ContentIndex.'));
-const searchCode = fs.readFileSync(path.join(output,attrs(searchScript).src.slice(1)),'utf8');
-const helperURL=searchCode.match(/^import[^;]+from\s+"([^"]+)";/)?.[1];
-const helperCode=helperURL?fs.readFileSync(path.join(output,helperURL.slice(1)),'utf8').replace(/^export /gm,''):'';
-// Execute the shipped ranking function; the document stub suppresses only UI initialization.
-const context = vm.createContext({document:{documentElement:{lang:"zh-CN"},addEventListener(){},querySelectorAll(){return [];}},window:{SiteLanguageCode:"zh",SitePrimaryCode:"zh"}});
-vm.runInContext(helperCode+searchCode.replace(/^import[^;]+;\s*/,''),context);
+// 执行发布脚本里的搜索判断本身，脚本改写法时这里会报错提醒同步。
+const siteScript = one(list,(n,a) => n.tagName === 'script' && a.src?.startsWith('/assets/site/site.js'));
+const siteCode = fs.readFileSync(path.join(output,attrs(siteScript).src.split('?')[0].slice(1)),'utf8');
+const matcher = siteCode.match(/query\.split\(\/\\s\+\/\)\.every\(\(word\) => item\.dataset\.search\.includes\(word\)\)/)?.[0];
+assert.ok(matcher,'发布脚本里找不到搜索判断');
+const matches=(card,query)=>vm.runInNewContext(matcher,{query:query.trim().toLowerCase(),item:{dataset:{search:attrs(card)['data-search']}}});
+assert.ok(cards.every(card=>!matches(card,'不存在的关键词zzz')));
 for (const entry of manifest.entries.filter(e=>e.type==='case')) {
   const source = fs.readFileSync(path.join(sourceRoot,languageSource(primary,primary.sources[entry.id])),'utf8');
   const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n/);
   const data = YAML.parse(match[1]);
   if(data.status==='开发中'||data.workInfo?.stage==='developing'){assert.equal(fs.existsSync(path.join(output,localeRoute(entry,'zh').slice(1),'index.html')),false);continue;}
-  const record = records.find(x => x.slug === data.slug);
-  assert.ok(record);
-  assert.equal(record.description,data.description);
-  assert.ok(data.tags.every(tag=>record.searchTags.includes(tag)));
-  assert.ok(record.body.length>0);
-  const card = one(list,(n,a) => a['data-content-card'] !== undefined && a['data-slug'] === data.slug);
+  const card = one(list,(n,a) => a['data-item'] !== undefined && a['data-slug'] === data.slug);
   assert.equal(attrs(card).href,localeRoute(entry,'zh'));
-  assert.equal(text(one(card,n => n.tagName === 'h2')),data.title);
+  assert.equal(text(one(card,n => n.tagName === 'h3')),data.title);
+  assert.ok(find(card,n => n.tagName === 'p').some(n => text(n) === data.description));
   const markup = fs.readFileSync(path.join(output,localeRoute(entry,'zh').slice(1),'index.html'),'utf8');
   const doc = parse(markup), h1 = one(doc,n => n.tagName === 'h1');
   assert.equal(text(h1),data.title);
-  assert.equal(attrs(h1).id,'detail-' + data.slug);
-  assert.equal(attrs(one(doc,n => n.tagName === 'article'))['aria-labelledby'],attrs(h1).id);
   assert.equal(attrs(one(doc,(n,a) => n.tagName === 'link' && a.rel === 'canonical')).href,'https://mzsh.me' + localeRoute(entry,'zh'));
   assert.equal(find(doc,(n,a) => n.tagName === 'script' && a['data-mzsh-analytics'] !== undefined).length,1);
-  one(doc,(n,a) => n.tagName === 'link' && a.href === '/assets/reading-area.css');
-  const prose = one(doc,(n,a) => a.class?.split(' ').includes('prose'));
-  assert.equal(record.body.replace(/\s+/g,''),text(prose).replace(/\s+/g,''));
+  one(doc,(n,a) => n.tagName === 'link' && a.href?.startsWith('/assets/site/site.css'));
+  const prose = one(doc,(n,a) => n.tagName === 'article' && has(a,'prose'));
+  assert.ok(text(prose).trim().length>0);
   const headings=[...source.slice(match[0].length).matchAll(/^## (.+)$/gm)].map(m=>m[1].trim());
   assert.ok(headings.length>0,data.slug+' source sections');
   assert.deepEqual(find(prose,n => n.tagName==='h2').map(text),headings);
   const coverUrl = entry.cover.websiteUrl;
   assert.equal(data.websiteCoverUrl,coverUrl);
   assert.ok(fs.statSync(path.join(output,coverUrl.slice(1))).isFile());
-  const heroMedia = one(doc,(n,a) => a.class?.split(' ').includes('project-hero-media'));
+  const heroMedia = one(doc,(n,a) => has(a,'project-hero-media'));
   const gallery=validated.galleries.get(entry.id);
   if(gallery){
     assert.equal(find(heroMedia,(n,a)=>a['data-gallery-panel']!==undefined).length,gallery.length);
@@ -93,8 +92,6 @@ for (const entry of manifest.entries.filter(e=>e.type==='case')) {
     assert.equal(attrs(one(heroMedia,n=>n.tagName==='img')).src,coverUrl);
   }
   assert.equal(attrs(one(card,n => n.tagName === 'img')).src,coverUrl);
-  context.record = record;
-  context.query = data.title;
-  assert.ok(vm.runInContext('o(record,n(query)).score',context) > 0,'项目无法被实际搜索函数命中');
+  for (const query of [data.title,data.description,...data.tags]) assert.ok(matches(card,query),data.slug+' 搜索不到: '+query);
 }
 console.log('公开项目案例的路由、卡片、正文、封面、放大链接、分类与搜索：通过');
