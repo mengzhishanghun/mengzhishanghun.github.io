@@ -23,7 +23,7 @@ tags:
 lang: en
 translationKey: mcp-blueprint
 sourceHash: bc371a6fabeb03f9aec28ab4f64597362933c4d6a8a3864807737758d377787a
-generatedBodyHash: f46e091c2dc94a9f99f653a80abad1dec3d611ca711202d7f1ba42983759c96a
+generatedBodyHash: ce2b7b1bccced3c2460edc05ef7df0680241a830897d285f0fde290f41298551
 translationStatus: translated
 coverAlt: MCPBlueprint cover
 websiteCoverUrl: /media/covers/works/mcp-blueprint-20261101.webp
@@ -35,7 +35,7 @@ MCPBlueprint is an Unreal Engine Editor plugin. Once enabled, it provides an MCP
 
 You can ask the AI to find Blueprints, understand graph structure, and create nodes and connections. It can maintain variables, functions, macros, events, dispatchers, interfaces, Timelines, components, structs, and enums. After the edits, it compiles and reads errors and warnings that point to nodes, then arranges the layout, adds comment boxes, and takes screenshots to check the result. Most edits use native UE transactions and can be undone. Ordinary edits only mark the asset as modified. They do not save automatically, and you decide when to save.
 
-The mini-game in the demo video was built by an AI that orchestrated Blueprint logic through MCPBlueprint. The footage comes from Unreal Engine running the game.
+The Blueprints in the demo video were built and modified by AI through MCPBlueprint. The footage comes from the Unreal Editor and the running game.
 
 [Install and connect MCPBlueprint](/en/works/mcp-blueprint/docs/connect/) · [Buy on Fab](https://www.fab.com/listings/59bb9c7e-6448-4f68-b51f-ca63a3f9ad6e)
 

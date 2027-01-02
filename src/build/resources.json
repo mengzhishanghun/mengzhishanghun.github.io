@@ -3538,6 +3538,14 @@
       "mode": "frozen"
     },
     {
+      "source": "src/shared/project-media/8880111b6ac3e6ec2cb530302883b6a7313a8cd3fb0dfc0142934d746c6cfc05.jpg",
+      "outputs": [
+        "media/imported/projects/8880111b6ac3e6ec2cb530302883b6a7313a8cd3fb0dfc0142934d746c6cfc05.jpg"
+      ],
+      "sha256": "8880111b6ac3e6ec2cb530302883b6a7313a8cd3fb0dfc0142934d746c6cfc05",
+      "mode": "frozen"
+    },
+    {
       "source": "src/shared/project-media/76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919.png",
       "outputs": [
         "media/imported/projects/76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919.png"
@@ -3591,6 +3599,14 @@
         "media/imported/projects/84f0c794a8ae4b58f0249bbad554118e135a94e00037d5628f7d2a5c206f0876.png"
       ],
       "sha256": "84f0c794a8ae4b58f0249bbad554118e135a94e00037d5628f7d2a5c206f0876",
+      "mode": "frozen"
+    },
+    {
+      "source": "src/shared/project-media/3feeed953264d69da2cf707792cd9b6d9884056cb393c4b85bcda4f8bcd72d76.mp4",
+      "outputs": [
+        "media/imported/projects/3feeed953264d69da2cf707792cd9b6d9884056cb393c4b85bcda4f8bcd72d76.mp4"
+      ],
+      "sha256": "3feeed953264d69da2cf707792cd9b6d9884056cb393c4b85bcda4f8bcd72d76",
       "mode": "frozen"
     },
     {

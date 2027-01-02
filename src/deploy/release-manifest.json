@@ -2467,9 +2467,9 @@
     },
     {
       "path": "en/works/mcp-blueprint/index.html",
-      "size": 39978,
-      "gitBlob": "20e0c616308e53442dd4e3630ca0fe0382153b18",
-      "sha256": "78a7ac15dbbb2d9eed7a4b4be03c2ebf4f9d72eb9b835bbd81e422fd10419e29",
+      "size": 40015,
+      "gitBlob": "b4d3b57475c1b47492dccce8fe372eb7fec69925",
+      "sha256": "1a662084baff4a55847acd748628849adcfb9b2a88c99de1fd004c7097c8c21f",
       "target": "both"
     },
     {
@@ -4867,6 +4867,13 @@
       "target": "both"
     },
     {
+      "path": "media/imported/projects/3feeed953264d69da2cf707792cd9b6d9884056cb393c4b85bcda4f8bcd72d76.mp4",
+      "size": 58758912,
+      "gitBlob": "293114a71ed1b251109ca0dacdd501506d86e975",
+      "sha256": "3feeed953264d69da2cf707792cd9b6d9884056cb393c4b85bcda4f8bcd72d76",
+      "target": "both"
+    },
+    {
       "path": "media/imported/projects/4968dd44578eeedff940542fdd9cd0e4e33b85731916c7c2c1e75a8c29a8cce5.jpg",
       "size": 241776,
       "gitBlob": "42c06c392defb33b4b3435a5a164d6f594b1ad1a",
@@ -5004,6 +5011,13 @@
       "size": 185486,
       "gitBlob": "78f4d61469185f132e5213df726b61dd31a3e268",
       "sha256": "84f0c794a8ae4b58f0249bbad554118e135a94e00037d5628f7d2a5c206f0876",
+      "target": "both"
+    },
+    {
+      "path": "media/imported/projects/8880111b6ac3e6ec2cb530302883b6a7313a8cd3fb0dfc0142934d746c6cfc05.jpg",
+      "size": 268586,
+      "gitBlob": "61290d0a2e03e8e3bc1443498ca4aaaf4aed4cb9",
+      "sha256": "8880111b6ac3e6ec2cb530302883b6a7313a8cd3fb0dfc0142934d746c6cfc05",
       "target": "both"
     },
     {

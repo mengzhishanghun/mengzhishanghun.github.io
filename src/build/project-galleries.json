@@ -1017,16 +1017,16 @@
           "id": "demo-en",
           "grantId": "work:mcp-blueprint:localized-video:en",
           "alt": {
-            "zh": "MCPBlueprint 演示视频",
-            "en": "MCPBlueprint demo video"
+            "zh": "MCPBlueprint 英文配音介绍",
+            "en": "MCPBlueprint introduction with English narration"
           },
           "poster": {
             "grantId": "work:mcp-blueprint:localized-videoPoster:en",
             "width": 1920,
-            "height": 786,
+            "height": 1080,
             "alt": {
-              "zh": "MCPBlueprint 演示视频封面",
-              "en": "MCPBlueprint demo video cover"
+              "zh": "MCPBlueprint 英文配音介绍视频封面",
+              "en": "MCPBlueprint introduction video cover"
             }
           }
         }

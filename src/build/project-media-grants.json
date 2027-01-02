@@ -477,16 +477,16 @@
       "id": "work:mcp-blueprint:localized-video:en",
       "entryId": "work:mcp-blueprint",
       "kind": "video",
-      "websiteUrl": "/media/imported/projects/f89964b5043154a7c8cb1c62c17a425ecde6d7367ec22c642f8bb347ffc018b1.mp4",
-      "sha256": "f89964b5043154a7c8cb1c62c17a425ecde6d7367ec22c642f8bb347ffc018b1",
+      "websiteUrl": "/media/imported/projects/3feeed953264d69da2cf707792cd9b6d9884056cb393c4b85bcda4f8bcd72d76.mp4",
+      "sha256": "3feeed953264d69da2cf707792cd9b6d9884056cb393c4b85bcda4f8bcd72d76",
       "basis": "owner-explicit-publication"
     },
     {
       "id": "work:mcp-blueprint:localized-videoPoster:en",
       "entryId": "work:mcp-blueprint",
       "kind": "image",
-      "websiteUrl": "/media/imported/projects/76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919.png",
-      "sha256": "76b4189d343061bfe898b7f11b879e84fc454f0e24dc6ada2dcebc0bc3a72919",
+      "websiteUrl": "/media/imported/projects/8880111b6ac3e6ec2cb530302883b6a7313a8cd3fb0dfc0142934d746c6cfc05.jpg",
+      "sha256": "8880111b6ac3e6ec2cb530302883b6a7313a8cd3fb0dfc0142934d746c6cfc05",
       "basis": "owner-explicit-publication"
     },
     {
