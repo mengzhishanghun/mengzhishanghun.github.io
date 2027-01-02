@@ -3378,11 +3378,27 @@
       "mode": "frozen"
     },
     {
+      "source": "src/shared/project-media/e63f8b0233ddb1f21942c8b6e3e198c08c2846a79714c95bfbae1bcf32fef8a1.mp4",
+      "outputs": [
+        "media/imported/projects/e63f8b0233ddb1f21942c8b6e3e198c08c2846a79714c95bfbae1bcf32fef8a1.mp4"
+      ],
+      "sha256": "e63f8b0233ddb1f21942c8b6e3e198c08c2846a79714c95bfbae1bcf32fef8a1",
+      "mode": "frozen"
+    },
+    {
       "source": "src/shared/project-media/08645d721b5440a9cf4585f186562c835824a2d257dfeb51e869d8d98d4cffd1.mp4",
       "outputs": [
         "media/imported/projects/08645d721b5440a9cf4585f186562c835824a2d257dfeb51e869d8d98d4cffd1.mp4"
       ],
       "sha256": "08645d721b5440a9cf4585f186562c835824a2d257dfeb51e869d8d98d4cffd1",
+      "mode": "frozen"
+    },
+    {
+      "source": "src/shared/project-media/17a4ba29084d44e398fee0d1689212ba3bd82cb62f7730c45005f77d471c5c73.jpg",
+      "outputs": [
+        "media/imported/projects/17a4ba29084d44e398fee0d1689212ba3bd82cb62f7730c45005f77d471c5c73.jpg"
+      ],
+      "sha256": "17a4ba29084d44e398fee0d1689212ba3bd82cb62f7730c45005f77d471c5c73",
       "mode": "frozen"
     },
     {

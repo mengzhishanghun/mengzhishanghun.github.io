@@ -916,16 +916,16 @@
           "id": "demo-en",
           "grantId": "work:mcp-umg:localized-video:en",
           "alt": {
-            "zh": "MCPUMG 演示视频",
-            "en": "MCPUMG demo video"
+            "zh": "MCPUMG 英文配音介绍",
+            "en": "MCPUMG introduction with English narration"
           },
           "poster": {
             "grantId": "work:mcp-umg:localized-videoPoster:en",
             "width": 1920,
             "height": 1080,
             "alt": {
-              "zh": "MCPUMG 演示视频封面",
-              "en": "MCPUMG demo video cover"
+              "zh": "MCPUMG 英文配音介绍视频封面",
+              "en": "MCPUMG introduction video cover"
             }
           }
         }
